@@ -1,0 +1,34 @@
+import Head from "next/head"
+import Header from "@/components/landing/Header"
+import Footer from "@/components/landing/Footer"
+const Layout = (props) =>{
+   return <>
+        <Head>
+      <title>INFLIV</title>
+      <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+      <meta name="keywords" content=""/>
+      <link href="/assets/landing/css2" rel="stylesheet"/>
+      <link href="/assets/landing/bootstrap.min.css" rel="stylesheet"/>
+      <link href="/assets/landing/font-awesome.min.css" rel="stylesheet"/>
+      <link href="/assets/landing/themify-icons.css" rel="stylesheet"/>
+      <link href="/assets/landing/magnific-popup.css" rel="stylesheet"/>
+      <link href="/assets/landing/animate.min.css" rel="stylesheet"/>
+      <link href="/assets/landing/owl.carousel.min.css" rel="stylesheet"/>
+      <link href="/assets/landing/owl.theme.default.min.css" rel="stylesheet"/>
+      <link href="/assets/landing/style.css" rel="stylesheet"/>
+      <link href="/assets/landing/responsive.css" rel="stylesheet"/>
+      <script src="/assets/landing/jquery-3.5.1.min.js.download"></script>
+	<script src="/assets/landing/bootstrap.min.js.download"></script>
+	<script src="/assets/landing/plugins.js.download"></script>
+	<script src="/assets/landing/wow.min.js.download"></script>
+	<script src="/assets/landing/main.js.download"></script>
+      </Head>
+         <Header/>
+          {props.children}
+          <Footer/>
+     
+   </>
+     
+   
+}
+export default Layout

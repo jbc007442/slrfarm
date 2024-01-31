@@ -3,55 +3,9 @@ import Head from 'next/head'
 export default function Home() {
   return (
     <>
-      <Head>
-      <title>Currency - Cryptocurrency Landing Page Template</title>
-      <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-      <meta name="keywords" content=""/>
-      <meta name="description" content="Currency - Cryptocurrency Landing Page Template"/>
-      <link href="/assets/landing/css2" rel="stylesheet"/>
-      <link rel="icon" type="image/png" href="https://barakahit.net/html/currency/assets/img/favicon.png"/>
-      <link href="/assets/landing/bootstrap.min.css" rel="stylesheet"/>
-      <link href="/assets/landing/font-awesome.min.css" rel="stylesheet"/>
-      <link href="/assets/landing/themify-icons.css" rel="stylesheet"/>
-      <link href="/assets/landing/magnific-popup.css" rel="stylesheet"/>
-      <link href="/assets/landing/animate.min.css" rel="stylesheet"/>
-      <link href="/assets/landing/owl.carousel.min.css" rel="stylesheet"/>
-      <link href="/assets/landing/owl.theme.default.min.css" rel="stylesheet"/>
-      <link href="/assets/landing/style.css" rel="stylesheet"/>
-      <link href="/assets/landing/responsive.css" rel="stylesheet"/>
-      <script src="/assets/landing/jquery-3.5.1.min.js.download"></script>
-	<script src="/assets/landing/bootstrap.min.js.download"></script>
-	<script src="/assets/landing/plugins.js.download"></script>
-	<script src="/assets/landing/wow.min.js.download"></script>
-	<script src="/assets/landing/main.js.download"></script>
-      </Head>
+      
 
-	<nav className="navbar navbar-b fixed-top navbar-expand-lg navbar-reduce" id="mainNav">
-		<div className="container">
-			<a className="navbar-brand js-scroll" href="https://barakahit.net/html/currency/index.html">
-				<img src="/assets/landing/logo-black.png" className="white-logo" alt="logo"/>
-				<img src="/assets/landing/logo-black.png" className="black-logo" alt="logo"/>
-			</a>
-			<button className="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault" aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
-				<span></span>
-				<span></span>
-				<span></span> 
-			</button>
-			<div className="navbar-collapse collapse justify-content-end" id="navbarDefault">
-				<ul className="navbar-nav">
-					<li className="nav-item"><a className="nav-link js-scroll active" href="https://barakahit.net/html/currency/index.html#home">Home</a></li>
-					<li className="nav-item"><a className="nav-link js-scroll" href="https://barakahit.net/html/currency/index.html#download">App Downloads</a></li>
-					<li className="nav-item"><a className="nav-link js-scroll" href="https://barakahit.net/html/currency/index.html#services">Features</a></li>
-					<li className="nav-item"><a className="nav-link js-scroll" href="https://barakahit.net/html/currency/index.html#team">Team</a></li>
-					<li className="nav-item"><a className="nav-link js-scroll" href="https://barakahit.net/html/currency/index.html#faq">Faq</a></li>
-				</ul>
-				<div className="navber-btn-box">
-					<a href="https://barakahit.net/html/currency/index.html#0" className="button nav-btn-1">Log In</a>
-					<a href="https://barakahit.net/html/currency/index.html#0" className="button nav-btn-2">Register</a>
-				</div>
-			</div>
-		</div>
-	</nav>
+	
 	<section id="home" className="home-area hero-equal-height section-padding">
 		<div className="container">
 			<div className="row">
@@ -506,79 +460,7 @@ export default function Home() {
                 </div></div></div></div><div className="owl-nav disabled"><button type="button" role="presentation" className="owl-prev"><span aria-label="Previous">‹</span></button><button type="button" role="presentation" className="owl-next"><span aria-label="Next">›</span></button></div><div className="owl-dots disabled"></div></div>
         </div>
     </div>
-	<section className="footer-area">
-		<div className="footer-top-wrapper section-padding">
-			<div className="container">
-				<div className="row">
-					<div className="col-lg-4 col-md-6">
-						<div className="footer-about">	
-							<a className="footer-logo" href="https://barakahit.net/html/currency/index.html#">
-								<img src="/assets/landing/logo-white.png" className="white-logo" alt="logo"/>
-							</a>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
-							<ul className="footer-social-icon">
-								<li><a href="https://barakahit.net/html/currency/index.html#"><i className="fa fa-facebook-f"></i></a>
-								</li>
-								<li><a href="https://barakahit.net/html/currency/index.html#"><i className="fa fa-twitter"></i></a>
-								</li>
-								<li><a href="https://barakahit.net/html/currency/index.html#"><i className="fa fa-linkedin"></i></a>
-								</li>
-								<li><a href="https://barakahit.net/html/currency/index.html#"><i className="fa fa-youtube"></i></a>
-								</li>
-							</ul>
-						</div>
-					</div>
-					<div className="col-lg-3 offset-lg-1 col-md-6">
-						<div className="footer-list">
-							<h5 className="title">Support</h5>
-							<ul>
-								<li><a href="https://barakahit.net/html/currency/index.html#">Contact Us</a></li>
-								<li><a href="https://barakahit.net/html/currency/index.html#">Support Info</a></li>
-								<li><a href="https://barakahit.net/html/currency/index.html#">Privacy Policy</a></li>
-								<li><a href="https://barakahit.net/html/currency/index.html#">Terms of Service</a></li>
-							</ul>
-						</div>
-					</div>
-					<div className="col-lg-4 col-md-6">
-						<div className="footer-list">
-							<h5 className="title">Contact Us</h5>
-							<ul className="footer-contact-info">
-								<li><i className="fa fa-phone"></i> +707 555 111 703</li>
-								<li><i className="fa fa-envelope-o"></i> <a href="mailto:contact@example.com">contact@example.com</a></li>
-								<li><i className="fa fa-home"></i> 25 Leroy Pl Newburgh, New York</li>
-							</ul>
-							<div className="newsletter-box">
-								<form action="https://barakahit.net/html/currency/index.html#">
-									<div className="input-box">
-										<input type="text" placeholder="Email Address"/>
-										<button type="submit" className="submit-btn">Subscribe</button>
-									</div>
-								</form>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div className="container">
-			<div className="footer-bottom-wrapper">
-				<div className="row">
-					<div className="col-md-12">
-						<div className="footer-content text-center">
-							<div className="footer-copyright-text">
-								<p>Currency © 2022 - Designed by Barakah Themes.</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div className="skew-bg"></div>
-	</section>
-	<div className="back-to-top active">
-		<i className="fa fa-caret-up"></i>
-		<i className="fa fa-caret-up"></i>
-	</div>
+	
 	
 
     </>
