@@ -8,6 +8,7 @@ const Layout = (props) =>{
       <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
       <meta name="keywords" content=""/>
       <link href="/assets/landing/css2" rel="stylesheet"/>
+      <link rel="icon" type="image/png" href="/assets/logo/favicon.png"/>
       <link href="/assets/landing/bootstrap.min.css" rel="stylesheet"/>
       <link href="/assets/landing/font-awesome.min.css" rel="stylesheet"/>
       <link href="/assets/landing/themify-icons.css" rel="stylesheet"/>
