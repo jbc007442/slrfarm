@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.lh/.lhignore
+package-lock.json
+package-lock.json
