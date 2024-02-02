@@ -734,7 +734,7 @@ ul {
 	position: relative;
 	z-index: 1;
 	text-align: center;
-	background: url(../img/home-bg.jpg);
+	background: url(../landing/img/home-bg.jpg);
 	background-repeat: no-repeat;
 	background-size: cover;
 	background-position: center;
@@ -890,7 +890,7 @@ ul {
 	position: relative;
 	z-index: 1;
 	text-align: center;
-	background: url(../img/banner-bg.jpg);
+	background: url(../landing/img/banner-bg.jpg);
 	background-repeat: no-repeat;
 	background-size: cover;
 	background-position: center;
