@@ -130,7 +130,7 @@ export default function SignUp() {
                     </div>
                 </div>
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" onClick={()=>signFirstStep()}>Next</button>
+                    <button className="btn btn-primary btn-block" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Next"}</button>
                 </div>
                 <div className="new-account mt-3">
                 <p>Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
@@ -152,7 +152,7 @@ export default function SignUp() {
                     <div class="mt-1 text-end text-orange"><span>Send OTP</span></div>
                 </div>
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" disabled={signUpLoader}>Submit</button>
+                    <button className="btn btn-primary btn-block" disabled={signUpLoader}>{signUpLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Submit"}</button>
                 </div>
                 <div className="new-account mt-3">
                     <p>Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
