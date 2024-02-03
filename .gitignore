@@ -36,4 +36,5 @@ yarn-error.log*
 next-env.d.ts
 .lh/.lhignore
 package-lock.json
-package-lock.json
+.history/*
+.lh/*
