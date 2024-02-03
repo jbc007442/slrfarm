@@ -17,13 +17,13 @@ const Sidebar = () =>{
 							<span className="nav-text">Dashboard</span>
 						</a>
                         <ul aria-expanded="false">
-							<li><a href="index.html">Dashboard Light</a></li>
-							<li><a href="index-2.html">Dashboard Dark</a></li>
-							<li><a href="my-wallets.html">Wallet</a></li>
-							<li><a href="tranasactions.html">Transactions</a></li>
-							<li><a href="coin-details.html">Coin Details</a></li>
-							<li><a href="portofolio.html">Portofolio</a></li>
-							<li><a href="market-capital.html">Market Capital</a></li>
+							<li><a href="/">Dashboard Light</a></li>
+							<li><a href="/">Dashboard Dark</a></li>
+							<li><a href="/">Wallet</a></li>
+							<li><a href="/">Transactions</a></li>
+							<li><a href="/">Coin Details</a></li>
+							<li><a href="/">Portofolio</a></li>
+							<li><a href="/">Market Capital</a></li>
 						</ul>
 
                     </li>
@@ -33,44 +33,44 @@ const Sidebar = () =>{
 							<span className="nav-text">Apps</span>
 						</a>
                         <ul aria-expanded="false">
-                            <li><a href="app-profile.html">Profile</a></li>
-							<li><a href="post-details.html">Post Details</a></li>
-							<li><a href="page-chat.html">Chat<span className="badge badge-xs badge-danger">New</span></a></li>
+                            <li><a href="/">Profile</a></li>
+							<li><a href="/">Post Details</a></li>
+							<li><a href="/">Chat<span className="badge badge-xs badge-danger">New</span></a></li>
 							<li><a className="has-arrow" href="javascript:void(0);" aria-expanded="false">Project<span className="badge badge-xs badge-danger">New</span></a>
                                 <ul aria-expanded="false">
-                                    <li><a href="project-list.html">Project List</a></li>
-                                    <li><a href="project-card.html">Project Card</a></li>
+                                    <li><a href="/">Project List</a></li>
+                                    <li><a href="/">Project Card</a></li>
                                 </ul>
                             </li>
 							<li><a className="has-arrow" href="javascript:void(0);" aria-expanded="false">User<span className="badge badge-xs badge-danger">New</span></a>
                                 <ul aria-expanded="false">
-                                    <li><a href="user-list-datatable.html">User List</a></li>
-                                    <li><a href="user-list-column.html">User Card</a></li>
+                                    <li><a href="/">User List</a></li>
+                                    <li><a href="/">User Card</a></li>
                                 </ul>
                             </li>
 							<li><a className="has-arrow" href="javascript:void(0);" aria-expanded="false">Contact<span className="badge badge-xs badge-danger">New</span></a>
                                 <ul aria-expanded="false">
-                                    <li><a href="contact-list.html">Contact List</a></li>
-                                    <li><a href="contact-card.html">Contact Card</a></li>
+                                    <li><a href="/">Contact List</a></li>
+                                    <li><a href="/">Contact Card</a></li>
                                 </ul>
                             </li>
                             <li><a className="has-arrow" href="javascript:void()" aria-expanded="false">Email</a>
                                 <ul aria-expanded="false">
-                                    <li><a href="email-compose.html">Compose</a></li>
-                                    <li><a href="email-inbox.html">Inbox</a></li>
-                                    <li><a href="email-read.html">Read</a></li>
+                                    <li><a href="/">Compose</a></li>
+                                    <li><a href="/">Inbox</a></li>
+                                    <li><a href="/">Read</a></li>
                                 </ul>
                             </li>
-                            <li><a href="app-calender.html">Calendar</a></li>
+                            <li><a href="/">Calendar</a></li>
 							<li><a className="has-arrow" href="javascript:void()" aria-expanded="false">Shop</a>
                                 <ul aria-expanded="false">
-                                    <li><a href="ecom-product-grid.html">Product Grid</a></li>
-									<li><a href="ecom-product-list.html">Product List</a></li>
-									<li><a href="ecom-product-detail.html">Product Details</a></li>
-									<li><a href="ecom-product-order.html">Order</a></li>
-									<li><a href="ecom-checkout.html">Checkout</a></li>
-									<li><a href="ecom-invoice.html">Invoice</a></li>
-									<li><a href="ecom-customers.html">Customers</a></li>
+                                    <li><a href="/">Product Grid</a></li>
+									<li><a href="/">Product List</a></li>
+									<li><a href="/">Product Details</a></li>
+									<li><a href="/">Order</a></li>
+									<li><a href="/">Checkout</a></li>
+									<li><a href="/">Invoice</a></li>
+									<li><a href="/">Customers</a></li>
                                 </ul>
                             </li>
                         </ul>
@@ -81,12 +81,12 @@ const Sidebar = () =>{
 							<span className="nav-text">Charts</span>
 						</a>
                         <ul aria-expanded="false">
-                            <li><a href="chart-flot.html">Flot</a></li>
-                            <li><a href="chart-morris.html">Morris</a></li>
-                            <li><a href="chart-chartjs.html">Chartjs</a></li>
-                            <li><a href="chart-chartist.html">Chartist</a></li>
-                            <li><a href="chart-sparkline.html">Sparkline</a></li>
-                            <li><a href="chart-peity.html">Peity</a></li>
+                            <li><a href="/">Flot</a></li>
+                            <li><a href="/">Morris</a></li>
+                            <li><a href="/">Chartjs</a></li>
+                            <li><a href="/">Chartist</a></li>
+                            <li><a href="/">Sparkline</a></li>
+                            <li><a href="/">Peity</a></li>
                         </ul>
                     </li>
                 </ul>
