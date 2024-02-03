@@ -7,6 +7,8 @@ import { checkEmail } from "@/utils/comman";
 export default function SignUp() {
     const [signUpStep,setSignUpStep] =useState(1)
     const [signUpLoader,setSignUpLoader] =useState(false)
+    const [passTlg,setPassTlg] =useState(true)
+    const [cfmpassTlg,setCfmpassTlg] =useState(true)
     const [signUpData,setSignUpData] =useState({username:'',email:'',mobile:'',code:'in',password:'',cfmPassword:''})
     const getphoneData = (e) =>{
         console.log("ee->",e)
@@ -109,7 +111,10 @@ export default function SignUp() {
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Password</strong></label>
-                    <input type="password" className="form-control" value={signUpData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onKeyUp={chk_psw} onChange={(e) => setSignUpData({...signUpData,password:e.target.value})} placeholder="Password"/>
+                    <div className="input-group">
+                        <input type={passTlg ? "password" : "text"} className="form-control" value={signUpData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onKeyUp={chk_psw} onChange={(e) => setSignUpData({...signUpData,password:e.target.value})} placeholder="Password"/>
+                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                    </div>
                     <div className="mt-2">
                         <p>
                         At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
@@ -118,7 +123,11 @@ export default function SignUp() {
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Confirm Password</strong></label>
-                    <input type="password" className="form-control" value={signUpData.cfmPassword} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()}  onChange={(e) => setSignUpData({...signUpData,cfmPassword:e.target.value})} placeholder="Confirm Password"/>
+                    <div className="input-group">
+                    <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={signUpData.cfmPassword} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()}  onChange={(e) => setSignUpData({...signUpData,cfmPassword:e.target.value})} placeholder="Confirm Password"/>
+                    <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-"+(cfmpassTlg ? 'eye': 'eye-slash')+""}></i></div>
+
+                    </div>
                 </div>
                 <div className="text-center mt-4">
                     <button className="btn btn-primary btn-block" onClick={()=>signFirstStep()}>Next</button>
@@ -129,6 +138,9 @@ export default function SignUp() {
                 </>:
                 <>
                 <h4 className="text-center mb-4">OTP Verification</h4>
+                <div>
+                   <p>Click 'Send OTP' to receive codes on your email and mobile. Enter both to verify and activate your account.</p>
+                </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Mobile OTP</strong></label>
                     <input type="text" className="form-control" placeholder="Mobile OTP"/>

@@ -29292,3 +29292,7 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
   border: 1px solid #eeeeee !important;
   border-radius: 0.5rem 0 0 0.5rem !important;
 }
+.input-group-text {
+  background: #ffffff !important;
+  border: 0.0625rem solid #eeeeee !important;
+}
