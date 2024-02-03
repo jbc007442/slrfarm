@@ -6,18 +6,18 @@ const Footer = () =>{
 				<div className="row">
 					<div className="col-lg-4 col-md-6">
 						<div className="footer-about">	
-							<a className="footer-logo" href="https://barakahit.net/html/currency/index.html#">
+							<a className="footer-logo" href="#">
 								<img src="/assets/logo/logo.png" className="white-logo" alt="logo"/>
 							</a>
 							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
 							<ul className="footer-social-icon">
-								<li><a href="https://barakahit.net/html/currency/index.html#"><i className="fa fa-facebook-f"></i></a>
+								<li><a href="#"><i className="fa fa-facebook-f"></i></a>
 								</li>
-								<li><a href="https://barakahit.net/html/currency/index.html#"><i className="fa fa-twitter"></i></a>
+								<li><a href="#"><i className="fa fa-twitter"></i></a>
 								</li>
-								<li><a href="https://barakahit.net/html/currency/index.html#"><i className="fa fa-linkedin"></i></a>
+								<li><a href="#"><i className="fa fa-linkedin"></i></a>
 								</li>
-								<li><a href="https://barakahit.net/html/currency/index.html#"><i className="fa fa-youtube"></i></a>
+								<li><a href="#"><i className="fa fa-youtube"></i></a>
 								</li>
 							</ul>
 						</div>
@@ -26,10 +26,10 @@ const Footer = () =>{
 						<div className="footer-list">
 							<h5 className="title">Support</h5>
 							<ul>
-								<li><a href="https://barakahit.net/html/currency/index.html#">Contact Us</a></li>
-								<li><a href="https://barakahit.net/html/currency/index.html#">Support Info</a></li>
-								<li><a href="https://barakahit.net/html/currency/index.html#">Privacy Policy</a></li>
-								<li><a href="https://barakahit.net/html/currency/index.html#">Terms of Service</a></li>
+								<li><a href="#">Contact Us</a></li>
+								<li><a href="#">Support Info</a></li>
+								<li><a href="#">Privacy Policy</a></li>
+								<li><a href="#">Terms of Service</a></li>
 							</ul>
 						</div>
 					</div>
@@ -42,7 +42,7 @@ const Footer = () =>{
 								<li><i className="fa fa-home"></i> 25 Leroy Pl Newburgh, New York</li>
 							</ul>
 							<div className="newsletter-box">
-								<form action="https://barakahit.net/html/currency/index.html#">
+								<form action="#">
 									<div className="input-box">
 										<input type="text" placeholder="Email Address"/>
 										<button type="submit" className="submit-btn">Subscribe</button>
