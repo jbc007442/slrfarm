@@ -14,7 +14,7 @@ export default function Home() {
 						<h1>The world’s most popular way to buy, sell, and trade crypto</h1>
 						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 						<div className="home-button-box">
-							<a href="https://barakahit.net/html/currency/index.html#0" className="button home-btn-1">Get Started</a>
+							<a href="#" className="button home-btn-1">Get Started</a>
 						</div>
 					</div>
 				</div>
@@ -36,7 +36,7 @@ export default function Home() {
 				</div>
 				<div className="col-lg-5 col-md-12">
 					<div className="hire-content-btn">
-						<a className="button" href="https://barakahit.net/html/currency/index.html#">Register Now</a>
+						<a className="button" href="#">Register Now</a>
 					</div>
 				</div>
 			</div>
@@ -152,8 +152,8 @@ export default function Home() {
 						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 						
                         <div className="download-btn">
-                            <a href="https://barakahit.net/html/currency/index.html#" className="app-link-btn-1"><img src="/assets/landing/appstore.png" alt="button"/></a>
-                            <a href="https://barakahit.net/html/currency/index.html#" className="app-link-btn-2"><img src="/assets/landing/playstore.png" alt="button"/></a>
+                            <a href="#" className="app-link-btn-1"><img src="/assets/landing/appstore.png" alt="button"/></a>
+                            <a href="#" className="app-link-btn-2"><img src="/assets/landing/playstore.png" alt="button"/></a>
                         </div>
 					</div>
 				</div>
@@ -311,9 +311,9 @@ export default function Home() {
 							<span>Founder, ceo</span>
 						</div>
 						<div className="team-social-icon">
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
+							<a href="#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
+							<a href="#" className="social-color-2"><i className="fa fa-twitter"></i></a>
+							<a href="#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
 						</div>
 					</div>
 				</div>
@@ -327,9 +327,9 @@ export default function Home() {
 							<span>Co-founder, cto</span>
 						</div>
 						<div className="team-social-icon">
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
+							<a href="#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
+							<a href="#" className="social-color-2"><i className="fa fa-twitter"></i></a>
+							<a href="#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
 						</div>
 					</div>
 				</div>
@@ -343,9 +343,9 @@ export default function Home() {
 							<span>Chief creative officer</span>
 						</div>
 						<div className="team-social-icon">
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
+							<a href="#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
+							<a href="#" className="social-color-2"><i className="fa fa-twitter"></i></a>
+							<a href="#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
 						</div>
 					</div>
 				</div>
@@ -359,9 +359,9 @@ export default function Home() {
 							<span>Project Manager</span>
 						</div>
 						<div className="team-social-icon">
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
+							<a href="#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
+							<a href="#" className="social-color-2"><i className="fa fa-twitter"></i></a>
+							<a href="#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
 						</div>
 					</div>
 				</div>
