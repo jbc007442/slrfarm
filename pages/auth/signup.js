@@ -3,9 +3,10 @@ import Link from "next/link"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
-import { checkEmail } from "@/utils/comman";
+import { checkEmail,setAccountVerifyToken } from "@/utils/comman";
+import { useRouter } from "next/navigation";
 export default function SignUp() {
-    const [signUpStep,setSignUpStep] =useState(1)
+    const router = useRouter()
     const [signUpLoader,setSignUpLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
@@ -80,21 +81,19 @@ export default function SignUp() {
                 data:signUpData
             })
         });
-       
         if(response.status != 200){
             response = await response.json()
             setSignUpLoader(false)
             toast.error(response.message)
         }else{
             toast.success("Registration successfully")
-            setSignUpLoader(false)
-            setSignUpStep(2)
+            setAccountVerifyToken(response.data)  
+            router.push('/auth/verifyaccount')
         }
     }
     return (
 		<>
         <Toaster/>
-            {signUpStep == 1 ? <>
                 <h4 className="text-center mb-4">Sign up your account</h4>
                 <div className="form-group">
                     <label className="mb-1"><strong>Username</strong></label>
@@ -130,35 +129,11 @@ export default function SignUp() {
                     </div>
                 </div>
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" onClick={()=>signFirstStep()}>Next</button>
+                    <button className="btn btn-primary btn-block" onClick={()=>signFirstStep()}>Submit</button>
                 </div>
                 <div className="new-account mt-3">
                 <p>Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
                 </div>
-                </>:
-                <>
-                <h4 className="text-center mb-4">OTP Verification</h4>
-                <div>
-                   <p>Click 'Send OTP' to receive codes on your email and mobile. Enter both to verify and activate your account.</p>
-                </div>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Mobile OTP</strong></label>
-                    <input type="text" className="form-control" placeholder="Mobile OTP"/>
-                    <div class="mt-1 text-end text-orange"><span>Send OTP</span></div>
-                </div>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Email OTP</strong></label>
-                    <input type="text" className="form-control" placeholder="Email OTP"/>
-                    <div class="mt-1 text-end text-orange"><span>Send OTP</span></div>
-                </div>
-                <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" disabled={signUpLoader}>Submit</button>
-                </div>
-                <div className="new-account mt-3">
-                    <p>Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
-                </div>
-                </>
-                }
             </>	 
     )
 }

@@ -1,4 +1,5 @@
 import moment from "moment"
+import { setCookie,getCookie  } from 'cookies-next';
 export  function checkEmail(str){
     return str.match(/^[a-z_0-9]+(\.[a-z0-9]+)*@[a-z0-9]+(\.[a-z0-9]+)*(\.[a-z]{2,3})$/)
   }
@@ -21,4 +22,11 @@ export  function checkEmail(str){
   export function get_currenttime(){
     return Math.floor(Date.now() / 1000)
 
+  }
+
+  export function setAccountVerifyToken(token){
+    return setCookie('infaccverify',token)
+  }
+  export function getAccountVerifyToken(){
+    return getCookie('infaccverify') ? getCookie('infaccverify') : ''
   }

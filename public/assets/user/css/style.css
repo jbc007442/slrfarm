@@ -29296,3 +29296,6 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
   background: #ffffff !important;
   border: 0.0625rem solid #eeeeee !important;
 }
+.cursor-pointer{
+  cursor: pointer;
+}
