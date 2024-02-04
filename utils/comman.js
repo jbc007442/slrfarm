@@ -33,3 +33,6 @@ export  function checkEmail(str){
   export function setAuth(token){
     return setCookie('infivdfweauthck',token)
   }
+  export function getAuth(){
+    return getCookie('infivdfweauthck')
+  }

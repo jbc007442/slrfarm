@@ -379,15 +379,15 @@
 
 	var handleImageSelect = function(){
 
-		const $_SELECT_PICKER = $('.image-select');
-		$_SELECT_PICKER.find('option').each((idx, elem) => {
-			const $OPTION = $(elem);
-			const IMAGE_URL = $OPTION.attr('data-thumbnail');
-			if (IMAGE_URL) {
-				$OPTION.attr('data-content', "<img src='%i'/> %s".replace(/%i/, IMAGE_URL).replace(/%s/, $OPTION.text()))
-			}
-		});
-		$_SELECT_PICKER.selectpicker();
+		// const $_SELECT_PICKER = $('.image-select');
+		// $_SELECT_PICKER.find('option').each((idx, elem) => {
+		// 	const $OPTION = $(elem);
+		// 	const IMAGE_URL = $OPTION.attr('data-thumbnail');
+		// 	if (IMAGE_URL) {
+		// 		$OPTION.attr('data-content', "<img src='%i'/> %s".replace(/%i/, IMAGE_URL).replace(/%s/, $OPTION.text()))
+		// 	}
+		// });
+		// $_SELECT_PICKER.selectpicker();
 	}
 	var handleThemeMode = function() {
 	

@@ -1,9 +1,36 @@
-import { createContext, useState } from "react";
-export const ContextData = createContext('ssss');
+import { getAuth, setAuth } from "@/utils/comman";
+import { useRouter } from "next/router";
+import { createContext, useEffect, useState } from "react";
+export const ContextData = createContext();
 function Authcontext({ children }) {
-   console.log('call context')
+    const router = useRouter()
     const [authData, setAuthData] = useState({email:''});
-  
+    let authtkn = getAuth()
+    const getuserDetail = async() =>{
+        let response = await fetch(process.env.API_URL+"get-userdetails", {
+          method: 'POST',
+          headers:{'content-type': 'application/json','Authentication':'Bearer '+authtkn},
+          body:JSON.stringify({
+              a:0
+          })
+      });
+      if(response.status == 200){
+        response = await response.json()
+        setAuthData(response.data)
+      }else{
+        response = await response.json()
+        if(response?.message == 'Unauthorized'){
+            setAuth('')
+            router.push('/auth/signin')
+        }
+      }
+    }
+    useEffect(()=>{
+      if(authtkn){
+        getuserDetail()
+      }
+    },[authtkn])
+   
     return (
       <ContextData.Provider value={{ authData, setAuthData }}>
         {children}

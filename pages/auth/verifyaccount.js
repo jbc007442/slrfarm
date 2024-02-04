@@ -164,12 +164,12 @@ export default function VerifyAccount() {
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Mobile OTP</strong></label>
-                    <input type="text" maxLength={6} className="form-control" placeholder="Mobile OTP" value={otpData.mobileOtp} onChange={(e)=>setOtpData({...otpData,mobileOtp:e.target.value})}/>
+                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} maxLength={6} className="form-control" placeholder="Mobile OTP" value={otpData.mobileOtp} onChange={(e)=>setOtpData({...otpData,mobileOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
                     <div className={"mt-1 text-end text-orange "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
-                    <input type="text" maxLength={6} className="form-control" placeholder="Email OTP" value={otpData.emailOtp} onChange={(e)=>setOtpData({...otpData,emailOtp:e.target.value})}/>
+                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} maxLength={6} className="form-control" placeholder="Email OTP" value={otpData.emailOtp} onChange={(e)=>setOtpData({...otpData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
                     <div className={"mt-1 text-end text-orange "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
                 </div>
                 <div className="text-center mt-4">

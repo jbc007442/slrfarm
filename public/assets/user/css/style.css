@@ -29303,3 +29303,9 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
   width: 15px !important;
   height: 15px !important;
 }
+.sidelogo{
+  width: 160px;
+}
+.modal-footer {
+  padding: 10px 10px !important;
+}

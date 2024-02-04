@@ -6,10 +6,9 @@ import toast, { Toaster } from 'react-hot-toast';
 import { checkEmail,setAccountVerifyToken,getAccountVerifyToken, setAuth  } from "@/utils/comman";
 import { useRouter } from "next/router";
 import { useContext } from "react";
-import Authcontext from "@/context/authcontext"
+import {ContextData} from "@/context/authcontext"
 export default function SignIn() {
-    const cd = useContext(Authcontext)
-    console.log('cd',cd)
+    const {setAuthData} = useContext(ContextData)
     const router = useRouter()
     const [signInStep,setSignInStep] =useState(1)
     const [signInLoader,setSignInLoader] =useState(false)
@@ -147,8 +146,8 @@ export default function SignIn() {
         }else{
             response = await response.json()
             setAccountVerifyToken('')
-            setAuth(response?.token)
-            setAuthData({email:response?.email})
+            setAuth(response?.data?.token)
+            setAuthData({email:response?.data?.email})
             toast.success("Login successfully")
             setTimeout(()=>{
                 router.push('/dashboard')
@@ -211,11 +210,11 @@ export default function SignIn() {
                 </div>
                 {signInData.signInBy==1 ? <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
-                    <input type="text" value={otp} onChange={(e)=>setOtp(e.target.value)} maxLength={6} className="form-control" placeholder="Email OTP"/>
+                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Email OTP"/>
                     <div className={"mt-1 text-end text-orange "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
                 </div> :<div className="form-group">
                     <label className="mb-1"><strong>Mobile OTP</strong></label>
-                    <input type="text" value={otp} onChange={(e)=>setOtp(e.target.value)} maxLength={6} className="form-control" placeholder="Mobile OTP"/>
+                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Mobile OTP"/>
                     <div className={"mt-1 text-end text-orange "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
                 </div>
                 }

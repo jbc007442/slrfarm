@@ -6,8 +6,8 @@ const Layout = (props) =>{
    return <>
         <Head>
       <title>INFLIV</title>
-      <meta charset="utf-8"/>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+      <meta charSet="utf-8"/>
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="keywords" content=""/>
 	<meta name="author" content=""/>
 	<meta name="robots" content=""/>
