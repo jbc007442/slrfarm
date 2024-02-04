@@ -5,7 +5,6 @@ import {useRouter} from "next/router"
 import Authcontext from "@/context/authcontext"
 export default function App({ Component, pageProps }) {
    let router = useRouter()
-   console.log('router ->',router)
    if(router?.pathname == '/'){
    return <Authcontext><LendingLayout><Component {...pageProps} /></LendingLayout></Authcontext>
    }else if(router?.pathname.includes('auth')){
