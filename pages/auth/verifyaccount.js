@@ -2,7 +2,7 @@ import { useState } from "react"
 import Link from "next/link"
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
-import { getAccountVerifyToken } from "@/utils/comman";
+import { getAccountVerifyToken, setAccountVerifyToken } from "@/utils/comman";
 import { useRouter } from "next/router";
 export default function VerifyAccount() {
     const router = useRouter()
@@ -142,11 +142,17 @@ export default function VerifyAccount() {
             response = await response.json()
             setVerifyLoader(false)
             toast.error(response.message)
+            if(response.data == 2){
+                setTimeout(()=>{
+                    router.push('/auth/signin')
+                },2000)
+            }
         }else{
+            setAccountVerifyToken('')
             toast.success("Your account has been verified successfully")
             setTimeout(()=>{
                 router.push('/auth/signin')
-            },1000)
+            },2000)
         }
     }
     return (

@@ -30,3 +30,6 @@ export  function checkEmail(str){
   export function getAccountVerifyToken(){
     return getCookie('infaccverify') ? getCookie('infaccverify') : ''
   }
+  export function setAuth(token){
+    return setCookie('infivdfweauthck',token)
+  }

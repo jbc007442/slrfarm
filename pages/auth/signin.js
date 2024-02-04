@@ -3,7 +3,7 @@ import Link from "next/link"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
-import { checkEmail,setAccountVerifyToken  } from "@/utils/comman";
+import { checkEmail,setAccountVerifyToken,getAccountVerifyToken, setAuth  } from "@/utils/comman";
 import { useRouter } from "next/router";
 export default function SignIn() {
     const router = useRouter()
@@ -12,6 +12,9 @@ export default function SignIn() {
     const [passTlg,setPassTlg] =useState(true)
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
     const [signInData,setSignInData] =useState({signInBy:1, email:'',mobile:'',code:'in',password:''})
+    const [otpLoader,setOtpLoader] = useState(false)
+    const [otptime,setOtptime] = useState('')
+    const [otp,setOtp] = useState('')
     const getphoneData = (e) =>{
         console.log("ee->",e)
         setSignInData({...signInData,mobile:e})
@@ -55,9 +58,96 @@ export default function SignIn() {
             },3000)
 
         }else{
-            toast.success("Login successfully")
+            response = await response.json()
+            setAccountVerifyToken(response.data?.token)
             setSignInLoader(false)
             setSignInStep(2)
+        }
+    }
+
+    const otpDuration = 120;
+    let otpstinterval = ''
+    const nextResendOtp=()=>{
+        let countdown = otpDuration
+        const minutes = Math.floor(otpDuration / 60);
+        const seconds = countdown % 60;
+        setOtptime(minutes+'M : '+seconds+'s')
+        if(otpstinterval){
+            clearInterval(otpstinterval);
+        }
+        otpstinterval = setInterval(function(){
+            countdown--;
+            const minutes = Math.floor(countdown / 60);
+            const seconds = countdown % 60;
+            setOtptime(minutes+'M : '+seconds+'s')      
+            if (countdown <= 0) {
+              clearInterval(otpstinterval);
+              setOtptime('')
+
+            }
+        }, 1000);
+        
+    };
+    const sendOtp = async() =>{
+        console.log('otptime',otptime)
+        if(otpLoader || otptime){
+            return false
+        }
+        setOtpLoader(true)
+        let authTkn = getAccountVerifyToken()
+        console.log("authTkn",authTkn)
+        let response = await fetch(process.env.API_URL+(signInData.signInBy == 1 ? "send-email-otp" : "send-mobile-otp"), {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                a:0
+            })
+        });
+        if(response.status != 200){
+            response = await response.json()
+            setOtpLoader(false)
+            toast.error(response.message)
+        }else{
+            setOtpLoader(false)
+            nextResendOtp()
+        }
+    }
+
+    const verify = async() =>{
+        if(signInLoader){
+            return false
+        }
+        let keyWord = signInData.signInBy == 1 ? 'Email' : 'Mobile'
+        if(!otp){
+           toast.error("Enter "+keyWord+" OTP")
+           return false
+        } 
+        if(otp.length != 6){
+            toast.error(keyWord+" OTP length must be 6 digit")
+            return false
+         } 
+         setSignInLoader(true)
+        let authTkn = getAccountVerifyToken()
+        console.log("authTkn",authTkn)
+        let response = await fetch(process.env.API_URL+"verify-login", {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                otp,authValue:(signInData.signInBy == 1 ? signInData.email : signInData.mobile),type:signInData.signInBy
+            })
+        });
+        if(response.status != 200){
+            response = await response.json()
+            setSignInLoader(false)
+            toast.error(response.message)
+        }else{
+            response = await response.json()
+            setAccountVerifyToken('')
+            setAuth(response?.token)
+            toast.success("Login successfully")
+            setTimeout(()=>{
+                router.push('/dashboard')
+            },2000)
         }
     }
     return (
@@ -116,16 +206,16 @@ export default function SignIn() {
                 </div>
                 {signInData.signInBy==1 ? <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
-                    <input type="text" className="form-control" placeholder="Email OTP"/>
-                    <div class="mt-1 text-end text-orange"><span>Send OTP</span></div>
+                    <input type="text" value={otp} onChange={(e)=>setOtp(e.target.value)} maxLength={6} className="form-control" placeholder="Email OTP"/>
+                    <div className={"mt-1 text-end text-orange "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
                 </div> :<div className="form-group">
                     <label className="mb-1"><strong>Mobile OTP</strong></label>
-                    <input type="text" className="form-control" placeholder="Mobile OTP"/>
-                    <div class="mt-1 text-end text-orange"><span>Send OTP</span></div>
+                    <input type="text" value={otp} onChange={(e)=>setOtp(e.target.value)} maxLength={6} className="form-control" placeholder="Mobile OTP"/>
+                    <div className={"mt-1 text-end text-orange "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
                 </div>
                 }
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" disabled={signInLoader}> {signInLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Submit"}</button>
+                    <button className="btn btn-primary btn-block" onClick={()=>verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Submit"}</button>
                 </div>
                 
                 </>
