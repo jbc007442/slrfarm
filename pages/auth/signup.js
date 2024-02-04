@@ -87,8 +87,10 @@ export default function SignUp() {
             toast.error(response.message)
         }else{
             toast.success("Registration successfully")
-            setAccountVerifyToken(response.data)  
-            router.push('/auth/verifyaccount')
+            setAccountVerifyToken(response.data)
+            setTimeout(()=>{  
+                router.push('/auth/verifyaccount')
+            },1000)
         }
     }
     return (

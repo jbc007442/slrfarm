@@ -3,8 +3,10 @@ import Link from "next/link"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
-import { checkEmail } from "@/utils/comman";
+import { checkEmail,setAccountVerifyToken  } from "@/utils/comman";
+import { useRouter } from "next/router";
 export default function SignIn() {
+    const router = useRouter()
     const [signInStep,setSignInStep] =useState(1)
     const [signInLoader,setSignInLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
@@ -45,9 +47,10 @@ export default function SignIn() {
             response = await response.json()
             setSignInLoader(false)
             toast.error(response.message)
+            setAccountVerifyToken(response.data?.token)
             setTimeout(()=>{
-                if(response.data[0]?.verify==false){
-                    window.location.href = '/auth/signup?email='+response.data[0]?.email
+                if(response.data?.verify==false){
+                    router.push('/auth/verifyaccount')
                 }
             },3000)
 

@@ -2,19 +2,23 @@ import { useState } from "react"
 import Link from "next/link"
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
-import Cookies from 'js-cookie';
 import { getAccountVerifyToken } from "@/utils/comman";
-export default function SignUp() {
+import { useRouter } from "next/router";
+export default function VerifyAccount() {
+    const router = useRouter()
     const [mobileLoader,setMobileLoader] = useState(false)
+    const [emailLoader,setEmailLoader] = useState(false)
+    const [verifyLoader,setVerifyLoader] = useState(false)
     const [otpData,setOtpData] =useState({mobileOtp:'',emailOtp:''})
-    const [mobileOtpStatus,setMobileOtpStatus] = useState({sendStatus:true,time:''})
+    const [mobileOtptime,setMobileOtptime] = useState('')
+    const [emailOtptime,setEmailOtptime] = useState('')
     const mobileDuration = 120;
     let stinterval = ''
-    const nextResendOtp=()=>{
+    const nextMobileResendOtp=()=>{
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
-        setMobileOtpStatus({sendStatus:false,time:minutes+'M : '+seconds+'s'})
+        setMobileOtptime(minutes+'M : '+seconds+'s')
         if(stinterval){
             clearInterval(stinterval);
         }
@@ -22,21 +26,23 @@ export default function SignUp() {
             countdown--;
             const minutes = Math.floor(countdown / 60);
             const seconds = countdown % 60;
-            setMobileOtpStatus({...mobileOtpStatus,time:minutes+'M : '+seconds+'s'})      
+            setMobileOtptime(minutes+'M : '+seconds+'s')      
             if (countdown <= 0) {
               clearInterval(stinterval);
-              setMobileOtpStatus({sendStatus:true,time:''})
+              setMobileOtptime('')
 
             }
         }, 1000);
         
     };
     const sendMobileOtp = async() =>{
-        if(mobileLoader || !mobileOtpStatus.sendStatus){
+        console.log('mobileOtpStatus',mobileOtptime)
+        if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAccountVerifyToken()
+        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-mobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -49,7 +55,98 @@ export default function SignUp() {
             setMobileLoader(false)
             toast.error(response.message)
         }else{
-            nextResendOtp()
+            setMobileLoader(false)
+            nextMobileResendOtp()
+        }
+    }
+
+    const emailDuration = 120;
+    let emailstinterval = ''
+    const nextEmailResendOtp=()=>{
+        let countdown = emailDuration
+        const minutes = Math.floor(emailDuration / 60);
+        const seconds = countdown % 60;
+        setEmailOtptime(minutes+'M : '+seconds+'s')
+        if(emailstinterval){
+            clearInterval(emailstinterval);
+        }
+        emailstinterval = setInterval(function(){
+            countdown--;
+            const minutes = Math.floor(countdown / 60);
+            const seconds = countdown % 60;
+            setEmailOtptime(minutes+'M : '+seconds+'s')      
+            if (countdown <= 0) {
+              clearInterval(emailstinterval);
+              setEmailOtptime('')
+
+            }
+        }, 1000);
+        
+    };
+    const sendEmailOtp = async() =>{
+        console.log('emailOtptime',emailOtptime)
+        if(emailLoader || emailOtptime){
+            return false
+        }
+        setEmailLoader(true)
+        let authTkn = getAccountVerifyToken()
+        console.log("authTkn",authTkn)
+        let response = await fetch(process.env.API_URL+"send-email-otp", {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                a:0
+            })
+        });
+        if(response.status != 200){
+            response = await response.json()
+            setEmailLoader(false)
+            toast.error(response.message)
+        }else{
+            setEmailLoader(false)
+            nextEmailResendOtp()
+        }
+    }
+
+    const verify = async() =>{
+        if(verifyLoader){
+            return false
+        }
+        if(!otpData.mobileOtp){
+           toast.error("Enter mobile OTP")
+           return false
+        } 
+        if(otpData.mobileOtp.length != 6){
+            toast.error("Mobile OTP length must be 6 digit")
+            return false
+         } 
+        if(!otpData.emailOtp){
+            toast.error("Enter email OTP")
+            return false
+        } 
+        if(otpData.emailOtp.length != 6){
+            toast.error("Email OTP length must be 6 digit")
+            return false
+         } 
+        setVerifyLoader(true)
+        let authTkn = getAccountVerifyToken()
+        console.log("authTkn",authTkn)
+        let response = await fetch(process.env.API_URL+"verify-account", {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                mobileOtp:otpData.mobileOtp,emailOtp:otpData.emailOtp
+            })
+        });
+        if(response.status != 200){
+            response = await response.json()
+            setVerifyLoader(false)
+            toast.error(response.message)
+        }else{
+            toast.success("Your account has been verified successfully")
+            setTimeout(()=>{
+                router.push('/auth/signin')
+            },1000)
         }
     }
     return (
@@ -61,16 +158,16 @@ export default function SignUp() {
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Mobile OTP</strong></label>
-                    <input type="text" className="form-control" placeholder="Mobile OTP"/>
-                    <div class="mt-1 text-end text-orange cursor-pointer" onClick={()=>sendMobileOtp()}><span>Send OTP {mobileOtpStatus.time}</span></div>
+                    <input type="text" maxLength={6} className="form-control" placeholder="Mobile OTP" value={otpData.mobileOtp} onChange={(e)=>setOtpData({...otpData,mobileOtp:e.target.value})}/>
+                    <div className={"mt-1 text-end text-orange "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
-                    <input type="text" className="form-control" placeholder="Email OTP"/>
-                    <div class="mt-1 text-end text-orange"><span>Send OTP</span></div>
+                    <input type="text" maxLength={6} className="form-control" placeholder="Email OTP" value={otpData.emailOtp} onChange={(e)=>setOtpData({...otpData,emailOtp:e.target.value})}/>
+                    <div className={"mt-1 text-end text-orange "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
                 </div>
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block">Submit</button>
+                    <button className="btn btn-primary btn-block" disabled={verifyLoader} onClick={()=>verify()}>{verifyLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Submit"}</button>
                 </div>
                 <div className="new-account mt-3">
                     <p>Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>

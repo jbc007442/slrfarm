@@ -29299,3 +29299,7 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
 .cursor-pointer{
   cursor: pointer;
 }
+.otpSpin{
+  width: 15px !important;
+  height: 15px !important;
+}
