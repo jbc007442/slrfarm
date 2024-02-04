@@ -1,4 +1,7 @@
+import { useContext } from "react";
+import {ContextData} from "@/context/authcontext"
 const Header = () =>{
+    const {authData} = useContext(ContextData)
    return <nav className="navbar navbar-b fixed-top navbar-expand-lg navbar-reduce" id="mainNav">
    <div className="container">
        <a className="navbar-brand js-scroll" href="">
@@ -19,8 +22,12 @@ const Header = () =>{
                <li className="nav-item"><a className="nav-link js-scroll" href="#faq">Faq</a></li>
            </ul>
            <div className="navber-btn-box">
-               <a href="#0" className="button nav-btn-1">Log In</a>
-               <a href="#0" className="button nav-btn-2">Register</a>
+            {!authData?.email ?
+               <><a href="/auth/signin" className="button nav-btn-1">Log In</a>
+               <a href="/auth/signup" className="button nav-btn-2">Register</a></>
+            :
+            <a href="/dashboard" className="button nav-btn-1">{authData?.username}</a> 
+            }
            </div>
        </div>
    </div>

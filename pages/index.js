@@ -1,11 +1,22 @@
-
+import { useEffect } from "react"
+import $ from 'jquery'
 
 export default function Home() {
+  useEffect(()=>{
+	$('.accordion').find('.accordion-title').on('click', function(){
+		// Adds Active Class
+		$(this).toggleClass('active');
+		// Expand or Collapse This Panel
+		$(this).next().slideToggle('slow');
+		// Hide The Other Panels
+		$('.accordion-content').not($(this).next()).slideUp('slow');
+		// Removes Active Class From Other Titles
+		$('.accordion-title').not($(this)).removeClass('active');		
+	});
+  })
   return (
-    <>
-      
-
 	
+    <>
 	<section id="home" className="home-area hero-equal-height section-padding">
 		<div className="container">
 			<div className="row">

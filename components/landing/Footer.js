@@ -60,7 +60,7 @@ const Footer = () =>{
 					<div className="col-md-12">
 						<div className="footer-content text-center">
 							<div className="footer-copyright-text">
-								<p>Currency © 2022 - Designed by Barakah Themes.</p>
+								<p>Currency © 2024 - Infliv.</p>
 							</div>
 						</div>
 					</div>

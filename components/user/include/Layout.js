@@ -14,14 +14,12 @@ const Layout = (props) =>{
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon.png"/>
     <link href="/assets/user/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet"/>
-	<link rel="stylesheet" href="/assets/user/vendor/chartist/css/chartist.min.css"/>
-	<link href="/assets/user/vendor/owl-carousel/owl.carousel.css" rel="stylesheet"/>
     <link href="/assets/user/css/style.css" rel="stylesheet"/>
+    
     <script src="/assets/user/vendor/global/global.min.js"></script>
 
 	<script src="/assets/user/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
 	
-    <script src="/assets/user/vendor/peity/jquery.peity.min.js"></script>
     
 	<script src="/assets/user/js/custom.js"></script>
 	<script src="/assets/user/js/deznav-init.js"></script> 

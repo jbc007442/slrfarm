@@ -3,6 +3,9 @@ export default function Dashboard() {
 		<>
         <div className="content-body">
 			<div className="container-fluid">
+			    <div class="form-head mb-sm-5 mb-3 d-flex flex-wrap align-items-center">
+					<h2 class="font-w600 title mb-2 me-auto ">Dashboard</h2>
+				</div>
 				<div className="row">
 					<div className="col-xl-3 col-sm-6 m-t35">
 						<div className="card card-coin">

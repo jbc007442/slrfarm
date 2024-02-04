@@ -22,9 +22,6 @@ const Header = () =>{
 							
                         </div>
                         <ul className="navbar-nav header-right main-notification">
-							
-							
-							
                             <li className="nav-item dropdown header-profile">
                                 <a className="nav-link" href="#" role="button" data-bs-toggle="dropdown">
                                     <img src="/assets/user/images/profile/pic1.jpg" width="20" alt=""/>
