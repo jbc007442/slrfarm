@@ -5,7 +5,11 @@ import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
 import { checkEmail,setAccountVerifyToken,getAccountVerifyToken, setAuth  } from "@/utils/comman";
 import { useRouter } from "next/router";
+import { useContext } from "react";
+import Authcontext from "@/context/authcontext"
 export default function SignIn() {
+    const cd = useContext(Authcontext)
+    console.log('cd',cd)
     const router = useRouter()
     const [signInStep,setSignInStep] =useState(1)
     const [signInLoader,setSignInLoader] =useState(false)
@@ -144,6 +148,7 @@ export default function SignIn() {
             response = await response.json()
             setAccountVerifyToken('')
             setAuth(response?.token)
+            setAuthData({email:response?.email})
             toast.success("Login successfully")
             setTimeout(()=>{
                 router.push('/dashboard')
@@ -156,27 +161,27 @@ export default function SignIn() {
             {signInStep == 1 ? <>
                 <h4 className="text-center mb-4">Sign in your account</h4>
                 
-                <div class="card-body p-0">
-                    <div class="custom-tab-1">
-                        <ul class="nav nav-tabs">
-                            <li class="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:1})}>
-                                <a class="nav-link active" data-bs-toggle="tab" href="#home1"><i class="la la-mail-bulk me-2"></i> Email</a>
+                <div className="card-body p-0">
+                    <div className="custom-tab-1">
+                        <ul className="nav nav-tabs">
+                            <li className="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:1})}>
+                                <a className="nav-link active" data-bs-toggle="tab" href="#home1"><i className="la la-mail-bulk me-2"></i> Email</a>
                             </li>
-                            <li class="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:2})}>
-                                <a class="nav-link" data-bs-toggle="tab" href="#profile1"><i class="la la-phone me-2"></i> Mobile</a>
+                            <li className="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:2})}>
+                                <a className="nav-link" data-bs-toggle="tab" href="#profile1"><i className="la la-phone me-2"></i> Mobile</a>
                             </li>
                         </ul>
-                        <div class="tab-content pt-3">
-                            <div class="tab-pane fade show active" id="home1" role="tabpanel">
+                        <div className="tab-content pt-3">
+                            <div className="tab-pane fade show active" id="home1" role="tabpanel">
                                 <div className="form-group">
                                     <label className="mb-1"><strong>Email</strong></label>
                                     <input type="text" className="form-control" value={signInData.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,email:e.target.value})} placeholder="Email"/>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="profile1">
+                            <div className="tab-pane fade" id="profile1">
                                 <div className="form-group">
                                     <label className="mb-1"><strong>Mobile</strong></label>
-                                    <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signInData.mobile} country={signInData.code}
+                                    <PhoneInput searchclassName={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signInData.mobile} country={signInData.code}
                                                         onChange={(e) => getphoneData(e)} />
                                 </div>
                             </div>
@@ -188,7 +193,7 @@ export default function SignIn() {
                     <label className="mb-1"><strong>Password</strong></label>
                     <div className="input-group">
                         <input type={passTlg ? "password" : "text"} className="form-control" value={signInData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,password:e.target.value})} placeholder="Password"/>
-                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                        <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
                     </div>
                 </div>
                 

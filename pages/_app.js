@@ -2,15 +2,16 @@ import Layout from "@/components/user/include/Layout"
 import LendingLayout from "@/components/landing/Layout"
 import AuthLayout from "@/components/user/auth/Layout"
 import {useRouter} from "next/router"
+import Authcontext from "@/context/authcontext"
 export default function App({ Component, pageProps }) {
    let router = useRouter()
    console.log('router ->',router)
    if(router?.pathname == '/'){
-   return <LendingLayout><Component {...pageProps} /></LendingLayout>
+   return <Authcontext><LendingLayout><Component {...pageProps} /></LendingLayout></Authcontext>
    }else if(router?.pathname.includes('auth')){
-    return <AuthLayout><Component {...pageProps} /></AuthLayout>
+    return <Authcontext><AuthLayout><Component {...pageProps} /></AuthLayout></Authcontext>
    }else{
-   return <Layout><Component {...pageProps} /></Layout>
+   return <Authcontext><Layout><Component {...pageProps} /></Layout></Authcontext>
   }
   
 }

@@ -1,5 +1,9 @@
 import Head from "next/head"
+import { useContext } from "react";
+import Authcontext from "@/context/authcontext"
 const Layout = (props) =>{
+    const cnd = useContext(Authcontext)
+    console.log("auth layouit",cnd)
    return <>
         <Head>
       <title>INFLIV</title>
