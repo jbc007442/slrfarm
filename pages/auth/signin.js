@@ -1,25 +1,132 @@
-import Link from "next/link"
 import { useState } from "react"
-
+import Link from "next/link"
+import PhoneInput from 'react-phone-input-2'
+import 'react-phone-input-2/lib/style.css'
+import toast, { Toaster } from 'react-hot-toast';
+import { checkEmail } from "@/utils/comman";
 export default function SignIn() {
+    const [signInStep,setSignInStep] =useState(1)
+    const [signInLoader,setSignInLoader] =useState(false)
+    const [passTlg,setPassTlg] =useState(true)
+    const [cfmpassTlg,setCfmpassTlg] =useState(true)
+    const [signInData,setSignInData] =useState({signInBy:1, email:'',mobile:'',code:'in',password:''})
+    const getphoneData = (e) =>{
+        console.log("ee->",e)
+        setSignInData({...signInData,mobile:e})
+    }
+   
+    const signFirstStep = async() =>{
+        if(signInLoader){
+            return false
+        }
+        if(signInData.signInBy==1 && signInData.email == ''){
+            toast.error("Enter email")
+            return false
+        }else if(signInData.signInBy==1 && !checkEmail(signInData.email)){
+            toast.error("Invalid email")
+            return false
+        }else if(signInData.signInBy==2 && signInData.mobile == ''){
+            toast.error("Enter mobile number")
+            return false
+        }else if(signInData.password == ''){
+            toast.error("Enter password")
+            return false
+        }
+        setSignInLoader(true)
+        let response = await fetch(process.env.API_URL+"login", {
+            method: 'POST',
+            headers:{'content-type': 'application/json'},
+            body:JSON.stringify({
+                data:signInData
+            })
+        });
+       
+        if(response.status != 200){
+            response = await response.json()
+            setSignInLoader(false)
+            toast.error(response.message)
+            setTimeout(()=>{
+                if(response.data[0]?.verify==false){
+                    window.location.href = '/auth/signup?email='+response.data[0]?.email
+                }
+            },3000)
+
+        }else{
+            toast.success("Login successfully")
+            setSignInLoader(false)
+            setSignInStep(2)
+        }
+    }
     return (
 		<>
-                <h4 className="text-center mb-4">Sign In</h4>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Email</strong></label>
-                    <input type="email" className="form-control" placeholder="Email"/>
+        <Toaster/>
+            {signInStep == 1 ? <>
+                <h4 className="text-center mb-4">Sign in your account</h4>
+                
+                <div class="card-body p-0">
+                    <div class="custom-tab-1">
+                        <ul class="nav nav-tabs">
+                            <li class="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:1})}>
+                                <a class="nav-link active" data-bs-toggle="tab" href="#home1"><i class="la la-mail-bulk me-2"></i> Email</a>
+                            </li>
+                            <li class="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:2})}>
+                                <a class="nav-link" data-bs-toggle="tab" href="#profile1"><i class="la la-phone me-2"></i> Mobile</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content pt-3">
+                            <div class="tab-pane fade show active" id="home1" role="tabpanel">
+                                <div className="form-group">
+                                    <label className="mb-1"><strong>Email</strong></label>
+                                    <input type="text" className="form-control" value={signInData.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,email:e.target.value})} placeholder="Email"/>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="profile1">
+                                <div className="form-group">
+                                    <label className="mb-1"><strong>Mobile</strong></label>
+                                    <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signInData.mobile} country={signInData.code}
+                                                        onChange={(e) => getphoneData(e)} />
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Password</strong></label>
-                    <input type="password" className="form-control" value="Password"/>
+                    <div className="input-group">
+                        <input type={passTlg ? "password" : "text"} className="form-control" value={signInData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,password:e.target.value})} placeholder="Password"/>
+                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                    </div>
                 </div>
+                
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" >Next</button>
+                    <button className="btn btn-primary btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Next"}</button>
                 </div>
                 <div className="new-account mt-3">
                     <p>Don't have an account? <Link href="/auth/signup"  className="text-primary">Sign up</Link></p>
                 </div>
+                </>:
+                <>
+                <h4 className="text-center mb-4">OTP Verification</h4>
+                <div>
+                   <p>Click 'Send OTP' to receive codes on your {signInData.signInBy==1 ? "email" : "mobile"}.</p>
+                </div>
+                {signInData.signInBy==1 ? <div className="form-group">
+                    <label className="mb-1"><strong>Email OTP</strong></label>
+                    <input type="text" className="form-control" placeholder="Email OTP"/>
+                    <div class="mt-1 text-end text-orange"><span>Send OTP</span></div>
+                </div> :<div className="form-group">
+                    <label className="mb-1"><strong>Mobile OTP</strong></label>
+                    <input type="text" className="form-control" placeholder="Mobile OTP"/>
+                    <div class="mt-1 text-end text-orange"><span>Send OTP</span></div>
+                </div>
+                }
+                <div className="text-center mt-4">
+                    <button className="btn btn-primary btn-block" disabled={signInLoader}> {signInLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Submit"}</button>
+                </div>
                 
+                </>
+                }
             </>	 
     )
 }
