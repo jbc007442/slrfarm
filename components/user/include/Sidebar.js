@@ -39,12 +39,12 @@ const Sidebar = () =>{
 						</Link>
 					</li>
                     <li><Link href="/swap"  className="ai-icon cursor-pointer" aria-expanded="false" >
-							<i className="fa fa-exchange-alt"></i>
+							<i className="flaticon-381-repeat-1"></i>
 							<span className="nav-text">Swap</span>
 						</Link>
 					</li>
                     <li><a  className="ai-icon cursor-pointer" aria-expanded="false" onClick={()=>logout()}>
-							<i className="flaticon-381-settings-2"></i>
+							<i className="fa fa-sign-out-alt"></i>
 							<span className="nav-text">Logout</span>
 						</a>
 					</li>
