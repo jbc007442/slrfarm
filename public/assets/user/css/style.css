@@ -26349,11 +26349,11 @@ table.dataTable.display tbody td {
   text-decoration: underline; }
 
 .ic-icon {
-  height: 63px;
-  width: 63px;
-  min-width: 63px;
+  height: 50px;
+  width: 50px;
+  min-width: 50px;
   display: inline-block;
-  line-height: 63px;
+  line-height: 50px;
   text-align: center;
   border-radius: 14px;
   margin-right: 12px; }

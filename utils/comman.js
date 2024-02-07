@@ -25,13 +25,13 @@ export  function checkEmail(str){
   }
 
   export function setAccountVerifyToken(token){
-    return setCookie('infaccverify',token)
+    return setCookie('infaccverify',token,{ path: '/', domain: 'localhost' })
   }
   export function getAccountVerifyToken(){
     return getCookie('infaccverify') ? getCookie('infaccverify') : ''
   }
   export function setAuth(token){
-    return setCookie('infivdfweauthck',token)
+    return setCookie('infivdfweauthck',token,{ path: '/', domain: 'localhost' })
   }
   export function getAuth(){
     return getCookie('infivdfweauthck')

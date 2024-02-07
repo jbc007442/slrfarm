@@ -1,12 +1,16 @@
-import { useState } from "react"
+import { useState,useEffect } from "react"
 import Link from "next/link"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
 import { checkEmail,setAccountVerifyToken } from "@/utils/comman";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 export default function SignUp() {
     const router = useRouter()
+    const reffer=(router?.query?.ref ? router.query.ref : '');
+    console.log("reffer",reffer)
+    console.log("router",router)
+    const [ref,setRef] = useState('');
     const [signUpLoader,setSignUpLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
@@ -43,7 +47,9 @@ export default function SignUp() {
                 }
             }
         }
-    
+    useEffect(() =>{
+        setRef(reffer)
+        },[reffer]);
     const signFirstStep = async() =>{
         if(signUpLoader){
             return false
@@ -78,7 +84,7 @@ export default function SignUp() {
             method: 'POST',
             headers:{'content-type': 'application/json'},
             body:JSON.stringify({
-                data:signUpData
+                data:{...signUpData,refCode:ref}
             })
         });
         if(response.status != 200){
@@ -105,6 +111,7 @@ export default function SignUp() {
                     <label className="mb-1"><strong>Email</strong></label>
                     <input type="text" className="form-control" value={signUpData.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,email:e.target.value})} placeholder="Email"/>
                 </div>
+                
                 <div className="form-group">
                     <label className="mb-1"><strong>Mobile</strong></label>
                     <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signUpData.mobile} country={signUpData.code}
@@ -125,10 +132,15 @@ export default function SignUp() {
                 <div className="form-group">
                     <label className="mb-1"><strong>Confirm Password</strong></label>
                     <div className="input-group">
-                    <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={signUpData.cfmPassword} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()}  onChange={(e) => setSignUpData({...signUpData,cfmPassword:e.target.value})} placeholder="Confirm Password"/>
-                    <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-"+(cfmpassTlg ? 'eye': 'eye-slash')+""}></i></div>
-
+                        <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={signUpData.cfmPassword} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()}  onChange={(e) => setSignUpData({...signUpData,cfmPassword:e.target.value})} placeholder="Confirm Password"/>
+                        <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}>
+                            <i className={"fa fa-"+(cfmpassTlg ? 'eye': 'eye-slash')+""}></i>
+                        </div>
                     </div>
+                </div>
+                <div className="form-group">
+                    <label className="mb-1"><strong>Referral code (Optional)</strong></label>
+                    <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
                 </div>
                 <div className="text-center mt-4">
                     <button className="btn btn-primary btn-block" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Next"}</button>
