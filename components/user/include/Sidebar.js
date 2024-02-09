@@ -43,9 +43,16 @@ const Sidebar = () =>{
 							<span className="nav-text">Swap</span>
 						</Link>
 					</li>
+                    <li className="nav-label first">History</li>
                     <li><Link href="/transaction-history" className="ai-icon cursor-pointer" aria-expanded="false" >
-							<i className="flaticon-048-justify"></i>
+							<i className="flaticon-066-refresh"></i>
 							<span className="nav-text">Transaction History</span>
+						</Link>
+					</li>
+                    <li className="nav-label first">Profile</li>
+                    <li><Link href="/profile" className="ai-icon cursor-pointer" aria-expanded="false" >
+							<i className="flaticon-028-user-1"></i>
+							<span className="nav-text">Profile</span>
 						</Link>
 					</li>
                     <li><a  className="ai-icon cursor-pointer" aria-expanded="false" onClick={()=>logout()}>
