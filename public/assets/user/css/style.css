@@ -24941,8 +24941,8 @@ code {
     .card-table th:last-child, .card-table td:last-child {
       padding-right: 15px; } }
 
-table.table tr {
-  border: hidden; }
+/* table.table tr {
+  border: hidden; } */
 
 .ck-table .custom-control {
   display: flex;
@@ -26349,11 +26349,11 @@ table.dataTable.display tbody td {
   text-decoration: underline; }
 
 .ic-icon {
-  height: 50px;
-  width: 50px;
-  min-width: 50px;
+  height: 45px;
+  width: 45px;
+  min-width: 45px;
   display: inline-block;
-  line-height: 50px;
+  line-height: 45px;
   text-align: center;
   border-radius: 14px;
   margin-right: 12px; }
@@ -29308,4 +29308,16 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
 }
 .modal-footer {
   padding: 10px 10px !important;
+}
+.ser-btn{
+  margin-top: 27px;
+}
+.nodataimg{
+  width: 250px;
+}
+.table th{
+  padding-top: 20px !important;
+}
+tbody td {
+  border-color: #EEEEEE;
 }

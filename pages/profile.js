@@ -93,7 +93,7 @@ export default function Profile() {
         <div className="content-body">
 			<div className="container-fluid pt-0">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h2 className="font-w600 title mb-2 me-auto ">Profile</h2>
+					<h3 className="font-w600 title mb-2 me-auto ">Profile</h3>
 				</div>
 				<div className="row">
 					<div className="col-xl-6">

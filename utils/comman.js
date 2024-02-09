@@ -10,15 +10,9 @@ export  function checkEmail(str){
     return parseFloat(parseFloat(amt).toFixed(decimal))
   }
   export function dateconvert(date){
-     return moment(new Date(date).getTime()).format("Do MMM YYYY, h:mm a");
-  }
-  export function datetimeconvert(date){
      return moment(new Date(date*1000).getTime()).format("Do MMM YYYY, h:mm a");
   }
-  export function filterdate(date){
-    return new Date(date).getFullYear()+'-'+(parseInt(new Date(date).getMonth()) + 1)+'-'+new Date(date).getDate();
-
-  }
+ 
   export function get_currenttime(){
     return Math.floor(Date.now() / 1000)
 
@@ -36,3 +30,8 @@ export  function checkEmail(str){
   export function getAuth(){
     return getCookie('infivdfweauthck')
   }
+ export function filterdate(date,type){
+   let time = type == 1 ? '23:59:59' : '00:00:00'
+   return Math.floor(new Date(new Date(date).getFullYear()+'-'+(parseInt(new Date(date).getMonth()) + 1)+'-'+new Date(date).getDate()+' '+time).getTime() / 1000);
+
+ }

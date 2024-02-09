@@ -2,7 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   env:{
-    API_URL:process.env.API_URL
+    API_URL:process.env.API_URL,
+    PAGELIMIT:10,
+    TRANSACTIONTYPE:'[{"type":0,"text":"Withdraw"},{"type":1,"text":"Deposit"},{"type":2,"text":"Swap"},{"type":3,"text":"Liquidity"},{"type":4,"text":"Fees"},{"type":5,"text":"TDS"}]',
+
   }
 }
 
