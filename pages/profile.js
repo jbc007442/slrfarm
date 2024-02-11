@@ -1,8 +1,13 @@
 import { getAuth, setAuth } from "@/utils/comman";
 import { useRouter } from "next/router";
-import { useState } from "react"
+import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
+import {ContextData} from "@/context/authcontext"
 export default function Profile() {
+    const {setPageLoader} = useContext(ContextData)
+    useEffect(()=>{
+		setPageLoader(false)
+	},[])
 	const router = useRouter()
 	const [passTlg,setPassTlg] = useState(true)
 	const [newPassTlg,setNewPassTlg] = useState(true)

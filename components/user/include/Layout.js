@@ -2,7 +2,10 @@ import Head from "next/head"
 import Header from "./Header"
 import Footer from "./Footer"
 import Sidebar from "./Sidebar"
+import { useContext } from "react";
+import {ContextData} from "@/context/authcontext"
 const Layout = (props) =>{
+const {pageLoader} = useContext(ContextData)
    return <>
         <Head>
       <title>INFLIV</title>
@@ -26,14 +29,8 @@ const Layout = (props) =>{
 
 
       </Head>
-      <div id="preloader">
-        <div className="sk-three-bounce">
-            <div className="sk-child sk-bounce1"></div>
-            <div className="sk-child sk-bounce2"></div>
-            <div className="sk-child sk-bounce3"></div>
-        </div>
-    </div>
-    <div id="main-wrapper">
+      <div id="loader" style={{display:(pageLoader ? "block" : "none")}}></div>
+      <div id="main-wrapper">
 
          <Header/>
          <Sidebar/>

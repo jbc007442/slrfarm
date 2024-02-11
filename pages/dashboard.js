@@ -1,4 +1,10 @@
+import { useContext, useEffect } from "react";
+import {ContextData} from "@/context/authcontext"
 export default function Dashboard() {
+	const {setPageLoader} = useContext(ContextData)
+	useEffect(()=>{
+		setPageLoader(false)
+	},[])
     return (
 		<>
         <div className="content-body">

@@ -5,6 +5,7 @@ export const ContextData = createContext();
 function Authcontext({ children }) {
     const router = useRouter()
     const [authData, setAuthData] = useState({email:''});
+    const [pageLoader,setPageLoader] = useState(true);
     let authtkn = getAuth()
     const getuserDetail = async() =>{
         let response = await fetch(process.env.API_URL+"get-userdetails", {
@@ -32,7 +33,7 @@ function Authcontext({ children }) {
     },[authtkn])
    
     return (
-      <ContextData.Provider value={{ authData, setAuthData }}>
+      <ContextData.Provider value={{ authData, setAuthData,pageLoader,setPageLoader }}>
         {children}
       </ContextData.Provider>
     );

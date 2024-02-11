@@ -1,19 +1,19 @@
-import { useEffect,useState  } from "react"
-import $ from 'jquery'
+import { useEffect,useState,useContext  } from "react"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
+import {ContextData} from "@/context/authcontext"
 export default function TransactionHistory() {
-	const [transData,setTransData] = useState([])
+   const {setPageLoader} = useContext(ContextData)
+  const [transData,setTransData] = useState([])
   const [transLoader,setTransLoader] = useState(false)
   const [page, setPage] = useState(0);  
   const [totalPage, setTotalPage] = useState(0);  
   const [type, setType] = useState(''); 
   const [io, setIo] = useState('');
-
-
+  
   let sdate = new Date(moment().subtract(1, 'year'));
   let edate = new Date()
   const [dateRange, setDateRange] = useState([sdate,edate]);  
@@ -34,7 +34,7 @@ export default function TransactionHistory() {
       })
     });
    
-   
+    setPageLoader(false)
     if(response.status == 200){
       response = await response.json()
       setTransLoader(false)
@@ -105,11 +105,11 @@ export default function TransactionHistory() {
 								</div>
 							</div>
 							<div className="col-md-2 mb-3">
-								<button className='btn btn-primary ser-btn' disabled={transLoader} onClick={()=>searchdata()}><i className={transLoader ? 'fa fa-spin spinner-border' : 'fa fa-search'}></i> Search</button>
+								<button className='btn click-btn btn-common ser-btn' disabled={transLoader} onClick={()=>searchdata()}><i className={'p-1 '+(transLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
 					</div>
-					<div className="card-body">
+					<div className="card-body pt-1">
 						<div className="row">
 							<div className="col-xl-12">
 								<div className="table-responsive table-hover fs-14">

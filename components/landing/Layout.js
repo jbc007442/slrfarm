@@ -2,7 +2,9 @@ import Head from "next/head"
 import Header from "@/components/landing/Header"
 import Footer from "@/components/landing/Footer"
 import Script from "next/script"
+
 const Layout = (props) =>{
+   
    return <>
         <Head>
       <title>INFLIV</title>
