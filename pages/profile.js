@@ -136,8 +136,8 @@ export default function Profile() {
 											<div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
 										</div>
 									</div>
-									<div className="form-group mb-0 text-center">
-									     <button className="btn btn-primary" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : ""} Change</button>
+									<div className="form-group mb-0 text-center m-auto">
+									     <button className="btn  btn-common" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : ""} Change</button>
 									</div>
                                 </div>
 							</div>

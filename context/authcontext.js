@@ -6,6 +6,7 @@ function Authcontext({ children }) {
     const router = useRouter()
     const [authData, setAuthData] = useState({email:''});
     const [pageLoader,setPageLoader] = useState(true);
+    const [isLogout,setIsLogout] = useState(false);
     let authtkn = getAuth()
     const getuserDetail = async() =>{
         let response = await fetch(process.env.API_URL+"get-userdetails", {
@@ -31,9 +32,14 @@ function Authcontext({ children }) {
         getuserDetail()
       }
     },[authtkn])
-   
+    useEffect(()=>{
+      if(isLogout){
+        setAuth('')
+        router.push('/auth/signin')
+      }
+    },[isLogout])
     return (
-      <ContextData.Provider value={{ authData, setAuthData,pageLoader,setPageLoader }}>
+      <ContextData.Provider value={{ authData, setAuthData,pageLoader,setPageLoader,isLogout,setIsLogout }}>
         {children}
       </ContextData.Provider>
     );

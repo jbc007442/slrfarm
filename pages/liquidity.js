@@ -1,0 +1,440 @@
+import { useEffect,useContext, useState } from "react"
+import {ContextData} from "@/context/authcontext"
+import { dateconvert, filterdate,getAuth, toFloat } from "@/utils/comman"
+import toast, { Toaster } from "react-hot-toast"
+import ReactPaginate from 'react-paginate';
+import Flatpickr from "react-flatpickr";
+import "flatpickr/dist/flatpickr.css";
+import moment from 'moment';
+export default function Liquidity() {
+	const {setPageLoader,setIsLogout} = useContext(ContextData)
+	const LiqType = ['INR-USDT','USDT-INR']
+	const [liqData,setLiqData] = useState({pair:LiqType[0],amount:0,liqAmount:0,lpAmount:0})
+	const [LiqLoader,setLiqLoader] = useState(false)
+	const [liqInfo,setLiqInfo] = useState()
+	const getLiqData = async() =>{
+		let authTkn = getAuth()
+       let response = await fetch(process.env.API_URL+"get-lpData", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			pair:liqData.pair
+		})
+		});
+		if(response.status == 200){
+		response = await response.json()
+		setLiqInfo(response.data)
+		setLiqData({...liqData,amount:0,liqAmount:0,lpAmount:0})
+		setPageLoader(false)
+		}else{
+		response = await response.json()
+		if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		}
+		}
+	}
+	useEffect(()=>{
+		getLiqData()
+	},[liqData.pair])
+    useEffect(()=>{
+		setPageLoader(false)
+	},[])
+	const calAmount = (amount) =>{
+        let amt = amount > 0 ? toFloat((amount / 2) * liqInfo.marketPrice,2) : 0
+		let lpAmt = amount > 0 ? toFloat(amount * liqInfo.LpMarketPrice,2) : 0
+		console.log('amt',amt,liqInfo.marketPrice,amount)
+		setLiqData({...liqData,amount:amount,liqAmount:amt,lpAmount:lpAmt})
+		
+	}
+	const addCoinLiq = async() =>{
+		if(LiqLoader){
+            return false
+		}
+		if(!liqData.amount || liqData.amount == ''){
+           toast.error("Enter "+liqInfo.ticker+" amount")
+		   return false
+		}
+		if(((liqData.amount-10000)/100)  % 1 != 0){ 
+            toast.error('You can set liquidity like 10,000, 10,100, 10,200 and so on');
+			return false
+        }
+		if(parseFloat(liqInfo?.minLiquidityAmount) >  parseFloat(liqData.amount)){
+			toast.error("You must be provide minimum "+liqInfo?.minLiquidityAmount+" "+liqInfo?.ticker)
+			return false
+		}
+		if(parseFloat(liqData.amount / 2) > parseFloat(liqInfo.coinBalance)){
+			toast.error(liqInfo.ticker+" balance is insufficiant")
+			return false
+		 }
+		if(parseFloat(liqData.liqAmount) > parseFloat(liqInfo.LiqCoinBalance)){
+			toast.error(liqInfo.LiqCoinTicker+" balance is insufficiant")
+			return false
+		 }
+		let authTkn = getAuth()
+		setLiqLoader(true)
+		let response = await fetch(process.env.API_URL+"provide-liquidity", {
+		 method: 'POST',
+		 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		 body:JSON.stringify({
+			 pair:liqData.pair,
+			 amount:parseFloat(liqData.amount)
+		 })
+		 });
+		 if(response.status == 200){
+		 response = await response.json()
+		 getLiqData()
+		 setLiqData({...liqData,amount:0,toAmount:0})
+		 setLiqLoader(false)
+		 toast.success(response.message)
+		 }else{
+		 response = await response.json()
+		 if(response.message == 'Unauthorized'){
+			 setIsLogout(true)
+		 }else{
+			setLiqLoader(false)
+			toast.error(response.message)
+		 }
+		 }
+	}
+
+
+    // Liquidity List
+
+	const [liquidityHis,setLiquidityHis] = useState([])
+	const [liqHisLoader,setLiqHisLoader] = useState(false)
+	const [page, setPage] = useState(0);  
+	const [totalPage, setTotalPage] = useState(0);  
+	const [type, setType] = useState(''); 
+	let sdate = new Date(moment().subtract(1, 'year'));
+	let edate = new Date()
+	const [dateRange, setDateRange] = useState([sdate,edate]);  
+
+
+	const getLiquidityHistory = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-liquidity-history", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			page,
+			type,
+			sdate:filterdate(dateRange[0],0),
+			edate:filterdate(dateRange[1],1),
+			limit:process.env.PAGELIMIT
+		})
+		});
+	
+		setPageLoader(false)
+		if(response.status == 200){
+		response = await response.json()
+		setLiqHisLoader(false)
+		console.log("response.data.liquiHisData",response.data.liquiHisData)
+		setLiquidityHis(response.data.liquiHisData)
+		setTotalPage(response.data.totalPage)
+		}else{
+		response = await response.json()
+		if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		}
+		}
+	}
+	useEffect(()=>{
+		getLiquidityHistory()
+	},[page])
+	
+	const handlePageClick = (event) => {
+		setPage(event.selected)
+		console.log(event)
+	};
+	const searchdata = () =>{
+		setLiqHisLoader(true)
+		if(page > 0){
+		setPage(0)
+		}else{
+		getLiquidityHistory()
+		}
+	}
+
+    return (
+		<>
+		<Toaster position="top-right"/>
+        <div className="content-body">
+			<div className="container-fluid pt-0">
+			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
+					<h2 className="font-w600 title mb-2 me-auto ">Liquidity</h2>
+				</div>
+				<div className="row">
+					<div className="col-xl-12">
+						<div className="row">
+							<div className="col-md-6">
+								<div className="row">
+									<div className="col-xl-6">
+										<div className="widget-stat card bg-blue-light">
+										<div className="card-body p-4">
+											<div className="media">
+											<span className="me-3">
+												<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
+											</span>
+											<div className="media-body text-white">
+												<p className="mb-1">Market price</p>
+												<h6 className="text-white">{liqInfo?.marketPrice} {liqInfo?.LiqCoinTicker}</h6>
+												<div className="progress mb-2 bg-blue-light">
+												<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+												</div>
+												<small>{liqInfo?.pair}</small>
+											</div>
+											</div>
+										</div>
+										</div>
+									</div>
+									<div className="col-xl-6">
+										<div className="widget-stat card bg-black">
+										<div className="card-body p-4">
+											<div className="media">
+											<span className="me-3">
+												LP
+											</span>
+											<div className="media-body text-white">
+												<p className="mb-1">Market price</p>
+												<h6 className="text-white">{liqInfo?.LpMarketPrice} LP</h6>
+												<div className="progress mb-2 bg-black">
+												<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+												</div>
+												<small>{liqInfo?.ticker}/LP</small>
+											</div>
+											</div>
+										</div>
+										</div>
+									</div>
+									<div className="col-xl-6">
+										<div className="widget-stat card">
+										<div className="card-body p-4">
+											<div className="ai-icon media mt-2">
+											<span className="bg-light me-3 text-black">
+											<i className="fa fa-wallet"></i>
+											</span>
+											<div className="media-body">
+												<p className="mb-1">{liqInfo?.ticker} Balance</p>
+												<h4 className="mb-0">{liqInfo?.coinBalance} {liqInfo?.ticker}</h4>
+											</div>
+											</div>
+										</div>
+										</div>
+									</div>
+									<div className="col-xl-6">
+										<div className="widget-stat card">
+										<div className="card-body p-4">
+											<div className="ai-icon media mt-2">
+											<span className="bgl-warning me-3 text-warning">
+												<span><i className="fa fa-wallet"></i></span>
+											</span>
+											<div className="media-body text-warning">
+												<p className="mb-1">{liqInfo?.LiqCoinTicker} Balance</p>
+												<h4 className="mb-0">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h4>
+											</div>
+											</div>
+										</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div className="col-md-6">
+								<div className="row">
+								<div className="col-md-12">
+								<div className="card">
+										<div className="card-header d-sm-flex d-block pb-0 border-0">
+											<div>
+												<h4 className="fs-20 text-black">Liquidity</h4>
+												<p className="mb-0 fs-12"><span className="badge badge-success light">LP Balance : {liqInfo?.LPBalance} LP</span></p>
+											</div>
+											<div className="dropdown">
+												<button className="btn light btn-info p-1" href="#" role="button" data-bs-toggle="dropdown">
+												<div className="header-info">
+													<div className="align-items-center d-flex">
+													<img className="w-25px " src={"/assets/user/images/"+liqData?.pair.split('-')[0]+".png"} alt="Icons"/>
+														<img src={"/assets/user/images/"+liqData?.pair.split('-')[1]+".png"} alt="Icons" className="w-25px quisel"/>
+														<h6 className="mb-0 px-2">{liqData?.pair} <i className="fa fa-angle-down"></i></h6></div></div>
+												</button>
+												<div className="dropdown-menu dropdown-menu-end">
+													<div className="dropdown-item ai-icon">
+														{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
+															return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
+															<div className="align-items-center d-flex">
+																<img src={"/assets/user/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
+																<img className="w-25px quisel" src={"/assets/user/images/"+l.split('-')[1]+".png"} alt="Icons"/>
+																<h6 className="mb-0 px-2">{l}</h6>
+															</div>
+														</div>
+														})}
+														
+													</div>
+												</div>
+											</div>
+										</div>
+										<div className="card-body pt-3">
+											<div className="form-wrapper">
+												<div className="form-group">
+													<div className="input-group">
+														<div className="input-group-prepend">
+															<span className="input-group-text qui-input">Amount INR</span>
+														</div>
+														<input type="text" onChange={(e)=>calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="form-control" value={liqData.amount} placeholder="Amount"/>
+													</div>
+													<div className="mt-1 text-end"><span>Minimum liquidity amount : <b className="text-black">{liqInfo?.minLiquidityAmount} {liqInfo?.ticker}</b></span></div>
+												</div>
+											</div>
+											<div className="col-md-12">
+												<div className="row mt-4">
+												{liqData?.liqAmount ? 
+													<div className="col-md-4 border-right-warning">
+														<label className="mb-1">Pay INR</label>
+														<div>
+															<img src={"/assets/user/images/"+liqInfo?.ticker+".png"} alt="Icons" className=" w-25px"/> <b className="text-black">{toFloat(liqData?.amount / 2,0)} {liqInfo?.ticker}</b>
+														</div>
+													</div>:''}
+													{liqData?.liqAmount ? 
+													<div className="col-md-4 border-right-warning">
+														<label className="mb-1">Pay Liquidity Coin</label>
+														<div>
+															<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"} alt="Icons" className="w-25px"/> <b className="text-black">{liqData?.liqAmount} {liqInfo?.LiqCoinTicker}</b>
+														</div>
+													</div>:''}
+													{liqData?.lpAmount ? 
+													<div className="col-md-4">
+														<label className="mb-1">You will Get</label>
+														<div><b className="text-black">{liqData?.lpAmount} LP</b></div>
+												
+													</div>
+													: ''}
+													
+												</div>
+											</div>
+											<div className="row pt-3 align-items-center">
+												<div className="col-sm-12 text-end">
+												<button className='btn  btn-common' disabled={LiqLoader} onClick={()=>addCoinLiq()}><i className={(LiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
+
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								</div>
+							</div>
+						</div>
+						<div className="row">
+							<div className="col-md-12">
+							<div className="card">
+									<div className="card-header pb-2 d-block border-0">
+										<div className="row">
+											<div className="col-md-3">
+												<div className="form-group">
+													<label className="mb-1"><strong>Date</strong></label>
+													<div>
+													<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+													</div>
+												</div>
+											</div>
+											<div className="col-md-2">
+											<div className="form-group">
+													<label className="mb-1"><strong>Type</strong></label>
+													<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
+													<option value="">All</option>
+													{LiqType.map((s,k)=>{
+														return <option value={s}>{s.toUpperCase()}</option>
+													})}
+													
+													</select>
+												</div>
+											</div>
+											<div className="col-md-2 mb-3">
+												<button className='btn click-btn btn-common ser-btn' disabled={liqHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(liqHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						    <div className="col-md-12">
+								
+								<div className="project-list-group">
+									{liquidityHis.map((s,k)=>{
+										return <div className="card" key={k}>
+										<div className="project-info">
+											<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+												<p className="text-primary mb-1"><b>{s.pair}</b></p>
+												<h5 className="title font-w600 mb-2"><span className="text-black">Market price : {s.marketPrice} {s.liquiTicker}</span></h5>
+												<div className="text-dark"><i className="far fa-calendar me-3" aria-hidden="true"></i>Date : {dateconvert(s.date)}</div>
+											</div>
+											<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+												<div className="d-flex align-items-center">
+													<div className="project-media">
+														<img src={"/assets/user/images/"+s.ticker+".png"} alt=""/>
+													</div>
+													<div className="ms-2">
+														<span>Total Amount</span>
+														<h5 className="mb-0 pt-1 font-w50 text-black">{s.totalAmount} {s.ticker}</h5>
+													</div>
+												</div>
+											</div>
+											<div className="col-xl-2 my-2 col-lg-4 col-sm-6">
+												<div className="d-flex align-items-center">
+													<div className="project-media">
+														<img src={"/assets/user/images/"+s.ticker+".png"} alt=""/>
+													</div>
+													<div className="ms-2">
+														<span>Amount</span>
+														<h5 className="mb-0 pt-1 font-w50 text-black">{s.amount1} {s.ticker}</h5>
+													</div>
+												</div>
+											</div>
+											<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+												<div className="d-flex align-items-center">
+													<div className="project-media">
+														<img src={"/assets/user/images/"+s.liquiTicker+".png"} alt=""/>
+													</div>
+													<div className="ms-2">
+														<span>Liquidity Amount</span>
+														<h5 className="mb-0 pt-1 font-w50 text-black">{s.amount2} {s.liquiTicker}</h5>
+													</div>
+												</div>
+											</div>
+											<div className="col-xl-1 my-2 col-lg-4 col-sm-6">
+												<div className="d-flex align-items-center">
+													<div className="ms-2">
+														<span>LP Amount</span>
+														<h5 className="mb-0 pt-1 font-w50 text-black">{s.lpToken} LP</h5>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									})}
+									
+								</div>
+								{liquidityHis.length > 0 ? 
+								<div className="col-xl-12">
+									<ReactPaginate
+										breakLabel="..."
+										nextLabel=">"
+										onPageChange={handlePageClick}
+										pageRangeDisplayed={process.env.ADM_PAGE_LIMIT}
+										pageCount={totalPage}
+										previousLabel="<"
+										renderOnZeroPageCount={null}
+										containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
+										pageClassName="page-item"
+										pageLinkClassName="page-link"
+										previousLinkClassName="page-link"
+										nextLinkClassName="page-link"
+										activeClassName="active"
+										previousClassName="page-item page-indicator"
+										nextClassName="page-item page-indicator"
+										/>
+								</div>:''}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div></>	 
+    )
+}

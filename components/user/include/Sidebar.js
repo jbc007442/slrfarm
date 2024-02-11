@@ -24,8 +24,7 @@ const Sidebar = () =>{
             <div className="deznav-scroll">
 				<div className="main-profile">
 					<div className="image-bx">
-						<img src="/assets/user/images/Untitled-1.jpg" alt=""/>
-						<a href="javascript:void(0);"><i className="fa fa-cog" aria-hidden="true"></i></a>
+						<div className="profileimg"><span>{authData?.username ? authData?.username.substr(0,1).toUpperCase() : ''}</span></div>
 					</div>
 					<h5 className="name"><span className="font-w400">Hello,</span> {authData?.username ? authData?.username : ''}</h5>
 					<p className="email">{authData?.email ? authData?.email : ''}</p>
@@ -33,24 +32,34 @@ const Sidebar = () =>{
 				<ul className="metismenu" id="menu">
 					<li className="nav-label first">Main Menu</li>
                    
-                    <li><Link href="/dashboard"  className="ai-icon cursor-pointer" aria-expanded="false" >
+                    <li className={router.pathname == "/dashboard" ? 'mm-active' : ''}><Link href="/dashboard"  className={"ai-icon cursor-pointer "+(router.pathname == "/dashboard" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-144-layout"></i>
 							<span className="nav-text">Dashboard</span>
 						</Link>
 					</li>
-                    <li><Link href="/swap"  className="ai-icon cursor-pointer" aria-expanded="false" >
+                    <li className={router.pathname == "/swap" ? 'mm-active' : ''}><Link href="/swap"  className={"ai-icon cursor-pointer "+(router.pathname == "/swap" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-381-repeat-1"></i>
 							<span className="nav-text">Swap</span>
 						</Link>
 					</li>
+                    <li className={router.pathname == "/swap-history" ? 'mm-active' : ''}><Link href="/swap-history"  className={"ai-icon cursor-pointer "+(router.pathname == "/swap-history" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="flaticon-381-list"></i>
+							<span className="nav-text">Swap History</span>
+						</Link>
+					</li>
+                    <li className={router.pathname == "/liquidity" ? 'mm-active' : ''}><Link href="/liquidity"  className={"ai-icon cursor-pointer "+(router.pathname == "/liquidity" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="flaticon-381-repeat-1"></i>
+							<span className="nav-text">Liquidity</span>
+						</Link>
+					</li>
                     <li className="nav-label first">History</li>
-                    <li><Link href="/transaction-history" className="ai-icon cursor-pointer" aria-expanded="false" >
+                    <li className={router.pathname == "/transaction-history" ? 'mm-active' : ''}><Link href="/transaction-history" className={"ai-icon cursor-pointer "+(router.pathname == "/transaction-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-066-refresh"></i>
 							<span className="nav-text">Transaction History</span>
 						</Link>
 					</li>
                     <li className="nav-label first">Profile</li>
-                    <li><Link href="/profile" className="ai-icon cursor-pointer" aria-expanded="false" >
+                    <li className={router.pathname == "/profile" ? 'mm-active' : ''}><Link href="/profile" className={"ai-icon cursor-pointer "+(router.pathname == "/profile" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-028-user-1"></i>
 							<span className="nav-text">Profile</span>
 						</Link>

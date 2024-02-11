@@ -6,7 +6,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 export default function TransactionHistory() {
-   const {setPageLoader} = useContext(ContextData)
+   const {setPageLoader,setIsLogout} = useContext(ContextData)
   const [transData,setTransData] = useState([])
   const [transLoader,setTransLoader] = useState(false)
   const [page, setPage] = useState(0);  
