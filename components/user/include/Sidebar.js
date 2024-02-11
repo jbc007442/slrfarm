@@ -75,10 +75,10 @@ const Sidebar = () =>{
         <Modal show={showMdl}>
         <Modal.Body><div className="text-center"><h6 className="mb-0">Are you sure,You want to logout ?</h6></div></Modal.Body>
         <Modal.Footer className="justify-content-center">
-            <button className="btn btn-primary light btn-sm" onClick={()=>handleLogoutMdl(0)}>
+            <button className="btn btn-dark light btn-sm" onClick={()=>handleLogoutMdl(0)}>
                 No
             </button>
-            <button className="btn  btn-primary btn-sm"  onClick={()=>handleLogoutMdl(1)}>
+            <button className="btn btn-danger btn-sm"  onClick={()=>handleLogoutMdl(1)}>
                 Yes
             </button>
         </Modal.Footer>
