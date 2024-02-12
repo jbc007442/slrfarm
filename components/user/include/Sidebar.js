@@ -59,6 +59,11 @@ const Sidebar = () =>{
 						</Link>
 					</li>
                     <li className="nav-label first">Profile</li>
+                    <li className={router.pathname == "/kyc" ? 'mm-active' : ''}><Link href="/kyc" className={"ai-icon cursor-pointer "+(router.pathname == "/kyc" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="flaticon-151-check"></i>
+							<span className="nav-text">KYC</span>
+						</Link>
+					</li>
                     <li className={router.pathname == "/profile" ? 'mm-active' : ''}><Link href="/profile" className={"ai-icon cursor-pointer "+(router.pathname == "/profile" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-028-user-1"></i>
 							<span className="nav-text">Profile</span>

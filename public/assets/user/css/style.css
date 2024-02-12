@@ -29546,3 +29546,51 @@ tbody td {
 .header-right .header-profile .dropdown-menu a:hover, .header-right .header-profile .dropdown-menu a:focus, .header-right .header-profile .dropdown-menu a.active {
   color: #42c6bb;
 }
+.fie-upload-cover {
+    background: #7f9fde12;
+    width: 350px;
+    height: 257px;
+    justify-content: center;
+    margin: 0 auto;
+    display: flex !important;
+    align-items: center;
+    cursor: pointer;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    border: #c5d5f34f 2px solid;
+    border-radius: 8px;
+}
+.wh-160 {
+    width: 160px !important;
+    height: 160px !important;
+}
+.pos-relative {
+    position: relative;
+}
+.remove-img {
+    position: absolute;
+    right: 8px;
+    top: 3px;
+    z-index: 1;
+}
+.wh-uploader {
+  width: 250px !important;
+  height: 200px !important;
+  object-fit: cover;
+  max-width: 100%;
+}
+.bkg-image-set {
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+}
+.kycover{
+  position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    background: #ffffff36;
+    z-index: 9999999;
+}
