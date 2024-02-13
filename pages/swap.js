@@ -225,7 +225,7 @@ export default function Swap() {
 										</div>
 									</div>
 									<div className="col-md-12 text-center mt-3">
-										<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : 'p-1 fa fa-exchange-alt')}></i> Swap</button>
+										<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
 									</div>
 								</div>
 								</div>
