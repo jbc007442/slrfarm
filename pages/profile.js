@@ -137,7 +137,7 @@ export default function Profile() {
 										</div>
 									</div>
 									<div className="form-group mb-0 text-center m-auto">
-									     <button className="btn  btn-common" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : ""} Change</button>
+									     <button className="btn  btn-common" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
 									</div>
                                 </div>
 							</div>

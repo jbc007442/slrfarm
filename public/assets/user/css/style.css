@@ -8967,8 +8967,8 @@ a {
 .text-red {
   color: #EE3232; }
 
-.text-orange {
-  color: #ff9900; }
+.text-custom {
+  color: #66d2ce; }
 
 .text-yellow {
   color: #FFFA6F; }
@@ -19482,7 +19482,7 @@ svg text {
     background: #fff;
     color: #6e6e6e; }
   .form-control:focus {
-    border-color: var(--primary); }
+    border-color: #5bcfc5; }
   .form-control.solid {
     background: #f7f7f7;
     border-color: #ececec;
@@ -29593,4 +29593,75 @@ tbody td {
     width: 100%;
     background: #ffffff36;
     z-index: 9999999;
+}
+.custom-tab-1 .nav-link:focus, .custom-tab-1 .nav-link:hover, .custom-tab-1 .nav-link.active {
+    border-color: #5bcfc5 !important;
+    border-radius: 0;
+    color: #5bcfc5 !important;
+    border-width: 0 0rem 0.1875rem 0;
+}
+.custom-tab-1 .nav-link i {
+  display: inline-block;
+  transform: scale(1.5);
+  color: #5bcfc5 !important;
+}
+.nav-link {
+  color: #5bcfc5 !important;
+}
+.auth-btn {
+  width: 100%;
+  height: 40px;
+  color: #fff;
+  border-radius: 5px;
+  padding: 10px 25px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+   box-shadow:inset 2px 2px 2px 0px rgba(255,255,255,.5),
+   7px 7px 20px 0px rgba(0,0,0,.1),
+   4px 4px 5px 0px rgba(0,0,0,.1);
+  outline: none;
+}
+.auth-btnsub {
+  border: none;
+  background: rgb(251,33,117);
+  background: linear-gradient(0deg, rgb(91 211 214) 0%, rgb(112 209 199) 100%);
+    color: #fff;
+    overflow: hidden;
+}
+.auth-btnsub:hover {
+    text-decoration: none;
+    color: #fff;
+}
+.auth-btnsub:before {
+    position: absolute;
+    content: '';
+    display: inline-block;
+    top: -180px;
+    left: 0;
+    width: 30px;
+    height: 100%;
+    background-color: #fff;
+    animation: shiny-btn1 3s ease-in-out infinite;
+}
+.auth-btnsub:hover{
+  opacity: .7;
+}
+.auth-btnsub:active{
+  box-shadow:  4px 4px 6px 0 rgba(255,255,255,.3),
+              -4px -4px 6px 0 rgba(116, 125, 136, .2), 
+    inset -4px -4px 6px 0 rgba(255,255,255,.2),
+    inset 4px 4px 6px 0 rgba(0, 0, 0, .2);
+}
+
+
+@-webkit-keyframes shiny-btn1 {
+    0% { -webkit-transform: scale(0) rotate(45deg); opacity: 0; }
+    80% { -webkit-transform: scale(0) rotate(45deg); opacity: 0.5; }
+    81% { -webkit-transform: scale(4) rotate(45deg); opacity: 1; }
+    100% { -webkit-transform: scale(50) rotate(45deg); opacity: 0; }
 }

@@ -197,7 +197,7 @@ export default function SignIn() {
                 </div>
                 
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Next"}</button>
+                    <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
                 </div>
                 <div className="new-account mt-3">
                     <p>Don't have an account? <Link href="/auth/signup"  className="text-primary">Sign up</Link></p>
@@ -211,15 +211,15 @@ export default function SignIn() {
                 {signInData.signInBy==1 ? <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
                     <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Email OTP"/>
-                    <div className={"mt-1 text-end text-orange "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
+                    <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
                 </div> :<div className="form-group">
                     <label className="mb-1"><strong>Mobile OTP</strong></label>
                     <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Mobile OTP"/>
-                    <div className={"mt-1 text-end text-orange "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
+                    <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
                 </div>
                 }
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" onClick={()=>verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Submit"}</button>
+                    <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
                 </div>
                 
                 </>

@@ -143,7 +143,7 @@ export default function SignUp() {
                     <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
                 </div>
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa fa-circle-notch fa-spin"}></i> : "Next"}</button>
+                    <button className="btn auth-btnsub auth-btn btn-block" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
                 </div>
                 <div className="new-account mt-3">
                 <p>Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
