@@ -29436,9 +29436,6 @@ tbody td {
   width: 100%;
 	display: flex;
 }
-.swap-subbox{
-  width: 49%;
-}
 .swap-subbox > div{
   border-radius: 6px;
   background-color: #fbfbfb;
@@ -29450,11 +29447,11 @@ tbody td {
 }
 .swap-icon{
   text-align: center;
-						margin-right: -15px;
-						margin-left: -15px;
+						margin-top: -15px;
+						margin-bottom: -15px;
 						z-index: 9;
 						display: flex;
-						height: 149px;
+						height: 55px;
 						justify-content: center;
 						align-items: center;
 						cursor: pointer;
@@ -29463,7 +29460,7 @@ tbody td {
   background: black;
   color: white;
   border: #5bcfc5 4px solid;
-  padding: 12px !important;
+  padding: 10px !important;
             
 }
 .w-30{
@@ -29664,4 +29661,13 @@ tbody td {
     80% { -webkit-transform: scale(0) rotate(45deg); opacity: 0.5; }
     81% { -webkit-transform: scale(4) rotate(45deg); opacity: 1; }
     100% { -webkit-transform: scale(50) rotate(45deg); opacity: 0; }
+}
+.badge-cyan{
+  background: #5bcfc5;
+    border-radius: 4px;
+}
+.swapicon{
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }

@@ -32,9 +32,6 @@ export default function Swap() {
 	useEffect(()=>{
 		getSwapdata()
 	},[swapData.pair])
-    useEffect(()=>{
-		setPageLoader(false)
-	},[])
 	const calAmount = (type,amount) =>{
         if(type == 1){
            let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice,2) : 0
@@ -100,61 +97,9 @@ export default function Swap() {
 					<h2 className="font-w600 title mb-2 me-auto ">Swap</h2>
 				</div>
 				<div className="row">
-					<div className="col-xl-9 m-auto">
+					<div className="col-xl-7"></div>
+					<div className="col-xl-5">
 						<div className="row">
-						<div className="col-md-12">
-						<div className="row">
-							<div className="col-xl-4">
-								<div className="widget-stat card bg-blue-light">
-								<div className="card-body p-4">
-									<div className="media">
-									<span className="me-3">
-										<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"}/>
-									</span>
-									<div className="media-body text-white">
-										<p className="mb-1">Market price</p>
-										<h6 className="text-white">{swapInfo?.marketPrice} {swapInfo?.buyTicker}</h6>
-										<div className="progress mb-2 bg-blue-light">
-										<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
-										</div>
-										<small>{swapInfo?.pair}</small>
-									</div>
-									</div>
-								</div>
-								</div>
-							</div>
-							<div className="col-xl-4">
-								<div className="widget-stat card">
-								<div className="card-body p-4">
-									<div className="ai-icon media mt-2">
-									<span className="bg-light me-3 text-black">
-									<i className="fa fa-wallet"></i>
-									</span>
-									<div className="media-body">
-										<p className="mb-1">{swapInfo?.sellTicker} Balance</p>
-										<h4 className="mb-0">{swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</h4>
-									</div>
-									</div>
-								</div>
-								</div>
-							</div>
-							<div className="col-xl-4">
-								<div className="widget-stat card">
-								<div className="card-body p-4">
-									<div className="ai-icon media mt-2">
-									<span className="bgl-warning me-3 text-warning">
-										<span><i className="fa fa-wallet"></i></span>
-									</span>
-									<div className="media-body text-warning">
-										<p className="mb-1">{swapInfo?.buyTicker} Balance</p>
-										<h4 className="mb-0">{swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</h4>
-									</div>
-									</div>
-								</div>
-								</div>
-							</div>
-							</div>
-						</div>
 						<div className="col-md-12">
 							<div className="row">
 							<div className="col-md-12">
@@ -163,8 +108,12 @@ export default function Swap() {
 									<h4>Swap {swapInfo?.pair}</h4>
 								</div>
 								<div className="card-body">
-									<div className="swap-box">
-										<div className="swap-subbox">
+								<div className="row">
+									<div className="col-md-12 mb-2 text-center">
+										<span className="badge me-2 badge-cyan">{swapInfo?.sellTicker} Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
+										<span className="badge badge-cyan">{swapInfo?.buyTicker} Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span></div></div>
+									<div className="row">
+										<div className="swap-subbox col-md-12">
 											<div className="p-4 p-sm-5 p-md-6">
 											<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
 												<h5>Pay</h5>
@@ -193,10 +142,10 @@ export default function Swap() {
 										</div>
 										<div className="swap-icon">
 											<div className="px-2 py-3 rounded-5">
-											<i className="fa fa-exchange-alt  p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}></i>
+											   <span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}><img className="swapicon" src="/assets/user/images/swap.png"/></span>
 											</div>
 										</div>
-										<div className="swap-subbox">
+										<div className="swap-subbox col-md-12">
 											<div className="p-4 p-sm-5 p-md-6">
 											<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
 												<h5>Receive</h5>
@@ -216,9 +165,10 @@ export default function Swap() {
 												</p>
 												</div>
 												<div className="form-group">
-												<div className="input-group">
-													<input type="text" className="form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount"/>
-												</div>
+													<div className="input-group">
+														<input type="text" className="form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount"/>
+													</div>
+													<div className="mt-1"><span className="text-dark">Market Price : <b className="text-black">{swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span></div>
 												</div>
 											</div>
 											</div>
