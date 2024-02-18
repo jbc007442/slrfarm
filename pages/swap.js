@@ -1,7 +1,11 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import { getAuth, toFloat } from "@/utils/comman"
+import { getAuth, toFloat,dateconvert, filterdate } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
+import ReactPaginate from 'react-paginate';
+import Flatpickr from "react-flatpickr";
+import "flatpickr/dist/flatpickr.css";
+import moment from 'moment';
 export default function Swap() {
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const swapTypes = ['INR-USDT','USDT-INR']
@@ -88,6 +92,87 @@ export default function Swap() {
 		 }
 		 }
 	}
+
+	// Swap history
+
+	const [swapList,setSwapList] = useState([])
+	const [swapHisLoader,setSwapHisLoader] = useState(false)
+	const [page, setPage] = useState(0);  
+	const [totalPage, setTotalPage] = useState(0);  
+	const [type, setType] = useState(''); 
+	let sdate = new Date(moment().subtract(1, 'year'));
+	let edate = new Date()
+	const [dateRange, setDateRange] = useState([sdate,edate]);  
+	
+	const getSwapHistory = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-swaplist", {
+		  method: 'POST',
+		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		  body:JSON.stringify({
+			page,
+			type,
+			sdate:filterdate(dateRange[0],0),
+			edate:filterdate(dateRange[1],1),
+			limit:process.env.PAGELIMIT
+		  })
+		});
+	   
+		if(response.status == 200){
+		  response = await response.json()
+		  setSwapHisLoader(false)
+		  setSwapList(response.data.swapData)
+		  setTotalPage(response.data.totalPage)
+		}else{
+		  response = await response.json()
+		  if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		  }
+		}
+	  }
+	  useEffect(()=>{
+		getSwapHistory()
+	  },[page])
+	 
+	  const handlePageClick = (event) => {
+		setPage(event.selected)
+		console.log(event)
+	  };
+	  const searchdata = () =>{
+		setSwapHisLoader(true)
+		if(page > 0){
+		  setPage(0)
+		}else{
+		  getSwapHistory()
+		}
+	  }
+
+
+	  // market trade history
+	  const [marketTradeList,setMarketTradeList] = useState([])
+	  const getMarketTradeHis = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-markettrade-history", {
+		  method: 'POST',
+		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		  body:JSON.stringify({
+			limit:10
+		  })
+		});
+	   
+		if(response.status == 200){
+		  response = await response.json()
+		  setMarketTradeList(response.data.tradeData)
+		}else{
+		  response = await response.json()
+		  if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		  }
+		}
+	  }
+	  useEffect(()=>{
+		getMarketTradeHis()
+	  },[])
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -97,94 +182,255 @@ export default function Swap() {
 					<h2 className="font-w600 title mb-2 me-auto ">Swap</h2>
 				</div>
 				<div className="row">
-					<div className="col-xl-7"></div>
+					<div className="col-xl-7">
+					    <div className="row">
+						    <div className="col-md-12">
+							    <div className="card">
+								    <div className="card-header">
+										<h4 className="mb-0">Market Trade History</h4>
+									</div>
+									<div className="card-body tbl-markethis customscroll">
+									    <div className="table-responsive">
+											<table className="table shadow-hover card-table border-no tbl-btn short-one">
+											    <thead>
+													<tr>
+														<td className="text-black"><div className="w-maxcontent"><b>Pay</b></div></td>
+													    <td className="text-black"><div className="w-maxcontent"><b>Receive</b></div></td>
+														<td className="text-black"><div className="w-maxcontent"><b>Market Price</b></div></td>
+														<td className="text-black"><div className="w-maxcontent"><b>Fee</b></div></td>
+														<td className="text-black"><div className="w-maxcontent"><b>Date</b></div></td>
+													</tr>
+												</thead>
+												<tbody>
+													{marketTradeList.map((s,k)=>{
+														return <tr key={k}>
+															<td>
+																<div className="align-items-center d-flex w-maxcontent">
+																	<div>
+																		<img src={"/assets/user/images/"+s.sellTicker+".png"}  className="w-30" alt=""/>
+																	</div>
+																	<div className="ms-2">
+																		<h5 className="font-w50 mb-0 text-black">{s.sellAmount} {s.sellTicker}</h5>
+																	</div>
+																</div>
+															</td>
+															<td>
+															    <div className="align-items-center d-flex w-maxcontent">
+																	<div>
+																		<img src={"/assets/user/images/"+s.buyTicker+".png"}  className="w-30" alt=""/>
+																	</div>
+																	<div className="ms-2">
+																		<h5 className="font-w50 mb-0 text-black">{s.buyAmount} {s.buyTicker}</h5>
+																	</div>
+																</div>
+															</td>
+															<td>
+																<div className="w-maxcontent"><span className="text-black">{s.marketPrice} {s.buyTicker}</span></div>
+															</td>
+															<td>
+															    <div className="w-maxcontent">
+																	{s.fee ? <div className="text-dark"><span>Swap fee : <b>{s.fee} {s.buyTicker}</b></span></div> : '-'}
+																	{s.tds ? <div className="text-dark"><span>TDS : <b>{s.tds} {s.buyTicker}</b></span></div> : ''}
+																</div>
+															</td>
+															<td>
+															   <div className="w-maxcontent"><span className="text-black">{dateconvert(s.date)}</span></div>
+															</td>
+														</tr>
+													})}
+													
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 					<div className="col-xl-5">
 						<div className="row">
-						<div className="col-md-12">
-							<div className="row">
-							<div className="col-md-12">
+						    <div className="col-md-12">
 								<div className="card">
-								<div className="card-header">
-									<h4>Swap {swapInfo?.pair}</h4>
-								</div>
-								<div className="card-body">
-								<div className="row">
-									<div className="col-md-12 mb-2 text-center">
-										<span className="badge me-2 badge-cyan">{swapInfo?.sellTicker} Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
-										<span className="badge badge-cyan">{swapInfo?.buyTicker} Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span></div></div>
+									<div className="card-header">
+										<h4>Swap {swapInfo?.pair}</h4>
+									</div>
+									<div className="card-body pt-3 pb-4">
 									<div className="row">
-										<div className="swap-subbox col-md-12">
-											<div className="p-4 p-sm-5 p-md-6">
-											<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
-												<h5>Pay</h5>
-												<div className="d-flex align-items-center gap-2">
-												<i className="fa fa-wallet walleticon"></i>
-												<span className="badge badge-warning badge-sm light">Min Sell: <b>{swapInfo?.minSell} {swapInfo?.sellTicker}</b>
-												</span>
-												</div>
-											</div>
-											<div className="d-flex align-items-center justify-content-between gap-3">
-												<div className="text-end">
-												<p className="me-2">
-													<span>
-													<img src={"/assets/user/images/"+swapInfo?.sellTicker+".png"} className="w-30"/>
-													<span> {swapInfo?.sellTicker}</span>
+										<div className="col-md-12 mb-2 text-center">
+											<span className="badge me-2 badge-cyan">{swapInfo?.sellTicker} Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
+											<span className="badge badge-cyan">{swapInfo?.buyTicker} Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span></div></div>
+										<div className="row">
+											<div className="swap-subbox col-md-12">
+												<div className="p-4 p-sm-5 p-md-6">
+												<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
+													<h5>Pay</h5>
+													<div className="d-flex align-items-center gap-2">
+													<i className="fa fa-wallet walleticon"></i>
+													<span className="badge badge-warning badge-sm light">Min Sell: <b>{swapInfo?.minSell} {swapInfo?.sellTicker}</b>
 													</span>
-												</p>
-												</div>
-												<div className="form-group">
-												<div className="input-group">
-													<input type="text" className="form-control" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount" />
-												</div>
-												</div>
-											</div>
-											</div>
-										</div>
-										<div className="swap-icon">
-											<div className="px-2 py-3 rounded-5">
-											   <span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}><img className="swapicon" src="/assets/user/images/swap.png"/></span>
-											</div>
-										</div>
-										<div className="swap-subbox col-md-12">
-											<div className="p-4 p-sm-5 p-md-6">
-											<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
-												<h5>Receive</h5>
-												<div className="d-flex align-items-center gap-2">
-												<i className="fa fa-wallet walleticon"></i>
-												<span className="badge badge-success badge-sm light">Min Buy: <b>{swapInfo?.minBuy} {swapInfo?.buyTicker}</b>
-												</span>
-												</div>
-											</div>
-											<div className="d-flex align-items-center justify-content-between gap-3">
-												<div className="text-end">
-												<p className="me-2">
-													<span>
-													<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"} className="w-30"/>
-													<span> {swapInfo?.buyTicker}</span>
-													</span>
-												</p>
-												</div>
-												<div className="form-group">
-													<div className="input-group">
-														<input type="text" className="form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount"/>
 													</div>
-													<div className="mt-1"><span className="text-dark">Market Price : <b className="text-black">{swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span></div>
+												</div>
+												<div className="d-flex align-items-center justify-content-between gap-3">
+													<div className="text-end">
+													<p className="me-2">
+														<span>
+														<img src={"/assets/user/images/"+swapInfo?.sellTicker+".png"} className="w-30"/>
+														<span> {swapInfo?.sellTicker}</span>
+														</span>
+													</p>
+													</div>
+													<div className="form-group">
+													<div className="input-group">
+														<input type="text" className="form-control" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount" />
+													</div>
+													</div>
+												</div>
 												</div>
 											</div>
+											<div className="swap-icon">
+												<div className="px-2 py-3 rounded-5">
+												<span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}><img className="swapicon" src="/assets/user/images/swap.png"/></span>
+												</div>
+											</div>
+											<div className="swap-subbox col-md-12">
+												<div className="p-4 p-sm-5 p-md-6">
+												<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
+													<h5>Receive</h5>
+													<div className="d-flex align-items-center gap-2">
+													<i className="fa fa-wallet walleticon"></i>
+													<span className="badge badge-success badge-sm light">Min Buy: <b>{swapInfo?.minBuy} {swapInfo?.buyTicker}</b>
+													</span>
+													</div>
+												</div>
+												<div className="d-flex align-items-center justify-content-between gap-3">
+													<div className="text-end">
+													<p className="me-2">
+														<span>
+														<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"} className="w-30"/>
+														<span> {swapInfo?.buyTicker}</span>
+														</span>
+													</p>
+													</div>
+													<div className="form-group">
+														<div className="input-group">
+															<input type="text" className="form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount"/>
+														</div>
+														<div className="mt-1"><span className="text-dark">Market Price : <b className="text-black">{swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span></div>
+													</div>
+												</div>
+												</div>
 											</div>
 										</div>
-									</div>
-									<div className="col-md-12 text-center mt-3">
-										<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
+										<div className="col-md-12 text-center mt-3">
+											<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
+										</div>
 									</div>
 								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div className="form-head  mb-3 d-flex flex-wrap align-items-center">
+					<h3 className="font-w600 title mb-2 me-auto ">My Trade History</h3>
+				</div>
+				<div className="card">
+					<div className="card-header pb-2 d-block border-0">
+						<div className="row">
+							<div className="col-md-3">
+								<div className="form-group">
+									<label className="mb-1"><strong>Date</strong></label>
+									<div>
+									<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+									</div>
 								</div>
 							</div>
+							<div className="col-md-2">
+							<div className="form-group">
+									<label className="mb-1"><strong>Type</strong></label>
+									<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
+									<option value="">All</option>
+									{swapTypes.map((s,k)=>{
+										return <option value={s}>{s.toUpperCase()}</option>
+									})}
+									
+									</select>
+								</div>
+							</div>
+							<div className="col-md-2 mb-3">
+								<button className='btn click-btn btn-common ser-btn' disabled={swapLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
+					</div>
+				</div>
+				<div className="project-list-group">
+					{swapList.map((s,k)=>{
+						return <div className="card" key={k}>
+						<div className="project-info">
+							<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+								<p className="text-primary mb-1"><b>{s.pair}</b></p>
+								<h5 className="title font-w600 mb-2"><span className="text-black">Market price : {s.marketPrice} {s.buyTicker}</span></h5>
+								<div className="text-dark"><i className="far fa-calendar me-3" aria-hidden="true"></i>Date : {dateconvert(s.date)}</div>
+							</div>
+							<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+								<div className="d-flex align-items-center">
+									<div className="project-media">
+										<img src={"/assets/user/images/"+s.sellTicker+".png"} alt=""/>
+									</div>
+									<div className="ms-2">
+										<span>Pay</span>
+										<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellAmount} {s.sellTicker}</h5>
+									</div>
+								</div>
+							</div>
+							<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+								<div className="d-flex align-items-center">
+									<div className="project-media">
+										<img src={"/assets/user/images/"+s.buyTicker+".png"} alt=""/>
+									</div>
+									<div className="ms-2">
+										<span>Receive</span>
+										<h5 className="mb-0 pt-1 font-w50 text-black">{s.buyAmount} {s.buyTicker}</h5>
+									</div>
+								</div>
+							</div>
+							<div className="col-xl-2 my-2 col-lg-6 col-sm-6">
+								<div className="d-flex align-items-center">
+									<div className="ms-2">
+										<h5 className="title font-w600 mb-0">Fee</h5>
+										{s.fee ? <div className="text-dark"><span>Swap fee : <b>{s.fee} {s.buyTicker}</b></span></div> : '-'}
+										{s.tds ? <div className="text-dark"><span>TDS : <b>{s.tds} {s.buyTicker}</b></span></div> : ''}
+									</div>
+								</div>
+							</div>
+							<div className="col-xl-1 my-2 text-end col-lg-6 col-sm-6">
+							<span className="badge light badge-info"><i className="fa fa-download"></i></span>
+							</div>
 						</div>
 					</div>
-					</div>
+					})}
+					
+				</div>
+				{swapList.length > 0 ? 
+						<div className="col-xl-12">
+							<ReactPaginate
+								breakLabel="..."
+								nextLabel=">"
+								onPageChange={handlePageClick}
+								pageRangeDisplayed={process.env.ADM_PAGE_LIMIT}
+								pageCount={totalPage}
+								previousLabel="<"
+								renderOnZeroPageCount={null}
+								containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
+								pageClassName="page-item"
+								pageLinkClassName="page-link"
+								previousLinkClassName="page-link"
+								nextLinkClassName="page-link"
+								activeClassName="active"
+								previousClassName="page-item page-indicator"
+								nextClassName="page-item page-indicator"
+								/>
+						</div>:''}
+				
 			</div>
 		</div></>	 
     )

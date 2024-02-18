@@ -7,8 +7,8 @@ import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 export default function SwapHis() {
    const {setPageLoader} = useContext(ContextData)
-  const [swapData,setSwapData] = useState([])
-  const [swapLoader,setSwapLoader] = useState(false)
+  const [swapList,setSwapList] = useState([])
+  const [swapHisLoader,setSwapHisLoader] = useState(false)
   const [page, setPage] = useState(0);  
   const [totalPage, setTotalPage] = useState(0);  
   const [type, setType] = useState(''); 
@@ -18,7 +18,7 @@ export default function SwapHis() {
   const [dateRange, setDateRange] = useState([sdate,edate]);  
 
 
-  const getSwapData = async() =>{
+  const getSwapHistory = async() =>{
 	let authTkn = getAuth()
     let response = await fetch(process.env.API_URL+"get-swaplist", {
       method: 'POST',
@@ -35,8 +35,8 @@ export default function SwapHis() {
     setPageLoader(false)
     if(response.status == 200){
       response = await response.json()
-      setSwapLoader(false)
-      setSwapData(response.data.swapData)
+      setSwapHisLoader(false)
+      setSwapList(response.data.swapData)
       setTotalPage(response.data.totalPage)
     }else{
       response = await response.json()
@@ -46,7 +46,7 @@ export default function SwapHis() {
     }
   }
   useEffect(()=>{
-    getSwapData()
+    getSwapHistory()
   },[page])
  
   const handlePageClick = (event) => {
@@ -54,11 +54,11 @@ export default function SwapHis() {
     console.log(event)
   };
   const searchdata = () =>{
-    setSwapLoader(true)
+    setSwapHisLoader(true)
     if(page > 0){
       setPage(0)
     }else{
-      getSwapData()
+      getSwapHistory()
     }
   }
     return (
@@ -92,13 +92,13 @@ export default function SwapHis() {
 								</div>
 							</div>
 							<div className="col-md-2 mb-3">
-								<button className='btn click-btn btn-common ser-btn' disabled={swapLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+								<button className='btn click-btn btn-common ser-btn' disabled={swapHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
 					</div>
 				</div>
 				<div className="project-list-group">
-					{swapData.map((s,k)=>{
+					{swapList.map((s,k)=>{
 						return <div className="card" key={k}>
 						<div className="project-info">
 							<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
@@ -145,7 +145,7 @@ export default function SwapHis() {
 					})}
 			     	
 				</div>
-				{swapData.length > 0 ? 
+				{swapList.length > 0 ? 
 						<div className="col-xl-12">
 							<ReactPaginate
 								breakLabel="..."
