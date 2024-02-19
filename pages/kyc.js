@@ -163,7 +163,7 @@ export default function Kyc() {
 		<>
 		  <Toaster position="top-right"/>
         <div className="content-body">
-			<div className="container-fluid pt-0">
+			<div className="container-fluid">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
 					<h3 className="font-w600 title mb-2 me-auto ">KYC Verification</h3>
 				</div>
