@@ -1,15 +1,25 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import { getAuth, toFloat } from "@/utils/comman"
+import { getAuth, toFloat,dateconvert } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import Modal from 'react-bootstrap/Modal';
+import CountFillingDays from "@/components/user/farm/CountFillingDays";
+import CountLockingDays from "@/components/user/farm/CountLockingDays";
 export default function Farming() {
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const [planList,setPlanList] = useState([])
 	const [gstPerc,setGstPerc] = useState(0)
 	const [showMdl,setShowMdl] = useState(false)
 	const [stakeLoader,setStakeLoader] = useState(false)
+	const [openbox,setOpenbox] = useState(-1)
+	const [openSubbox,setOpenSubbox] = useState(-1)
 	const [cfmData,setCfmData] = useState({fee:0,gst:0,totalFee:0,farmName:'',farmId:''})
+	const [activeFarmLoader,setActiveFarmLoader] = useState(false)
+	const [activeFarmData,setActiveFarmData] = useState([])
+	const [fillStakeMdl,setFillStakeMdl] = useState(false)
+	const [fillStakeLoader,setFillStakeLoader] = useState(false)
+	const [cfmStakeData,setCfmStakeData] = useState({remainStake:0,farmName:'',userfarmId:''})
+	
 	const getPlanList = async() =>{
         let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"get-farmPlanList", {
@@ -83,6 +93,54 @@ export default function Farming() {
 			}
 		}
 	}
+	const getActiveFarmData = async(k) =>{
+		if(activeFarmLoader){ return false}
+		setOpenSubbox(-1)
+		if(openbox != k){
+			setActiveFarmLoader(true)
+			let authTkn = getAuth()
+			let response = await fetch(process.env.API_URL+"user-farm-data", {
+				method: 'POST',
+				headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+				body:JSON.stringify({
+					_farmId:planList[k]['_farm']
+				})
+			});
+			if(response.status == 200){
+				setActiveFarmLoader(false)
+				response = await response.json()
+				setActiveFarmData(response.data)
+				setOpenbox(k)
+			}else{
+				response = await response.json()
+				if(response.message == 'Unauthorized'){
+					setIsLogout(true)
+				}else{
+					setActiveFarmLoader(false)
+					toast.error(response.message)
+				}
+			}
+	    }else{
+			setActiveFarmLoader(false)
+			setActiveFarmData([])
+			setOpenbox(-1)
+		}
+
+	}
+	const handleFillStakeMdl=(t,name='',remainStake='',userFarm='')=>{
+		setFillStakeLoader(false)
+        if(t == 1){
+			setCfmStakeData({remainStake:remainStake,farmName:name,userfarmId:userFarm})
+			setFillStakeMdl(true)
+		}else{
+			setCfmStakeData({remainStake:'',farmName:'',userfarmId:''})
+			setFillStakeMdl(false)
+		}
+	}
+	const fillStake = () =>{
+
+	}
+	
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -91,80 +149,158 @@ export default function Farming() {
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
 					<h2 className="font-w600 title mb-2 me-auto ">Farm</h2>
 				</div>
-				<div className="row">
-					{planList.map((p,k)=>{
-                        return <div className="col-xl-6 col-lg-12" key={k}>
-						<div className="card project-card">
-							<div className="card-body">
-								<div className="d-flex mb-4 align-items-start">
-									<div className="dz-media me-3 farm-pkg">
-										<span>{p.ticker}</span>
+				<div className="project-list-group">
+						{planList.map((s,k)=>{
+						return <div className="card table-responsive" key={k}>
+									<div className="d-flex farm-card">
+										<div className="my-3 projectrow">
+											<h5 className="title font-w600 mb-2 w-maxcontent"><span><b className="text-black">{s.name}</b></span></h5>
+											<div className="text-dark w-maxcontent">Filling Period <b>{s.fillPeriod} days</b></div>
+										</div>
+										<div className="my-3 projectrow">
+											<div className="d-flex align-items-center w-maxcontent">
+												<div className="project-media">
+												    <div className="farm-pkg">
+														<span>{s.ticker}</span>
+													</div>
+												</div>
+												<div className="ms-2">
+													<span>Maximum Stake</span>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.maxStakeLimit} {s.ticker}</h5>
+												</div>
+											</div>
+										</div>
+										<div className="my-3  projectrow">
+											<div className="d-flex align-items-center w-maxcontent">
+												<div className="ms-2">
+													<h5 className="title font-w600 mb-0">Fee</h5>
+													<div className="text-dark"><span>Swap fee : <b>{s.feeAmount} {s.feeTicker} + GST {gstPerc ? "("+gstPerc+"%)" : ""}</b></span></div>
+												</div>
+											</div>
+										</div>
+										<div className="my-3 projectrow">
+											<div className="d-flex align-items-center w-maxcontent">
+												<div className="ms-2">
+													<span>Lock for</span>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.lockingPeriod} days</h5>
+												</div>
+											</div>
+										</div>
+										<div className="my-3 projectrow">
+											<div className="d-flex align-items-center w-maxcontent">
+												<div className="ms-2">
+													<span>Reward till</span>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.rewardPeriod} days</h5>
+												</div>
+											</div>
+										</div>
+										<div className="my-3  projectrow">
+										    <button className="btn light mt-1 w-maxcontent btn-success btn-sm pt-2 pb-2" onClick={()=>getActiveFarmData(k)}>Details <i className={"fa fa-caret-"+(openbox == k ? 'up' : 'down')}></i></button>
+										</div>
 									</div>
-									<div className="me-auto">
-										<h5 className="title font-w600 mb-2"><a href="post-details.html" className="text-primary">{p?.name}</a></h5>
-										<span className="text-dark">Maximum <b>{p.maxStakeLimit} {p.ticker}</b></span>
-										<p className="text-dark">Stake Fee <b>{p.feeAmount} {p.feeTicker} + GST {gstPerc ? "("+gstPerc+"%)" : ""}</b></p></div>
-										<button className="btn btn-sm btn-success pb-2 pt-2" onClick={()=>handleBuyMdl(1,k)}>View Stake Data</button>
-								</div>
-								<div className="row mb-4">
-									<div className="d-flex col-sm-4 mb-sm-0 mb-3">
-										<div className="bgl-warning dt-icon me-3">
-											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path d="M19 5H18V3C18 2.73478 17.8946 2.48043 17.7071 2.29289C17.5196 2.10536 17.2652 2 17 2C16.7348 2 16.4804 2.10536 16.2929 2.29289C16.1054 2.48043 16 2.73478 16 3V5H8V3C8 2.73478 7.89464 2.48043 7.70711 2.29289C7.51957 2.10536 7.26522 2 7 2C6.73478 2 6.48043 2.10536 6.29289 2.29289C6.10536 2.48043 6 2.73478 6 3V5H5C4.20435 5 3.44129 5.31607 2.87868 5.87868C2.31607 6.44129 2 7.20435 2 8V9H22V8C22 7.20435 21.6839 6.44129 21.1213 5.87868C20.5587 5.31607 19.7957 5 19 5Z" fill="#ffab2d"></path>
-												<path d="M2 19C2 19.7956 2.31607 20.5587 2.87868 21.1213C3.44129 21.6839 4.20435 22 5 22H19C19.7957 22 20.5587 21.6839 21.1213 21.1213C21.6839 20.5587 22 19.7956 22 19V11H2V19Z" fill="#ffab2d"></path>
-											</svg>
+									<div className={"activefarmbox "+(openbox != k ? 'd-none' : '')}>
+										<div className="d-flex farm-card">
+										    <div className="my-3 projectrow">
+												<button className="btn  btn-outline-dark btn-sm pt-2 pb-2">Get LP</button>
+											</div>
+											<div className="my-3 projectrow">
+												<div><span>Available {s.ticker}</span></div>
+												<div className="text-dark"><b>{activeFarmData?.LPbalance} {s.ticker}</b></div>
+											</div>
+											<div className="my-3 projectrow">
+												<div><span>Total Staked {s.ticker}</span></div>
+												<div className="text-dark"><b>{activeFarmData?.totalStakeLP} {s.ticker}</b></div>
+											</div>
+											<div className="my-3 projectrow">
+												<div className="ms-2">
+													<p className="title font-w600 mb-0">Create New Farm</p>
+													<button className="btn btn-sm  btn-success pt-2 pb-2" onClick={()=>handleBuyMdl(1,k)}>Enable Farm</button>
+												</div>
+											</div>
+											<div className="my-3 projectrow">
+												<div className="ms-2">
+													<p className="title font-w600 mb-0">Active Farm</p>
+													<button className="btn btn-info light btn-sm pt-2 pb-2" onClick={()=>setOpenSubbox(openSubbox == k ? -1 : k)}>Farm Details <i className={"fa fa-caret-"+(openSubbox == k ? 'up' : 'down')}></i></button>
+												</div>
+											</div>
+											<div className="my-3 projectrow">
+												<button className="btn btn-outline-success btn-sm pt-2 pb-2">Harvest</button>
+											</div>
+											<div className="my-3 projectrow">
+												<div className="ms-2 text-center">
+													<span>Earned</span>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{activeFarmData?.totalEarn} IFV</h5>
+												</div>
+											</div>
+											
 										</div>
-										<div>
-											<span>Filling Period</span>
-											<p className="mb-0 pt-1 font-w500 text-black">{p.fillPeriod} days</p>
+										{activeFarmData?.list?.length > 0 ?
+										<div className={"stakebox "+(openSubbox != k ? 'd-none' : '')}>
+											{activeFarmData.list.map((f,fk)=>{
+                                                return <div className="d-flex farm-card" key={fk}>
+											    <div className="my-3 projectrow">
+													<h5 className="title font-w600 mb-2"><span className="text-black">Farn Enabled</span></h5>
+													<div className="text-dark">{dateconvert(f.date)}</div>
+												</div>
+												<div className="my-3 projectrow">
+													<div><span>Max Limit</span></div>
+													<div className="text-dark"><b>{f.stakeLimit} {f.ticker}</b></div>
+												</div>
+												<div className="my-3 projectrow">
+													<div><span>Staked</span></div>
+													<div className="text-dark"><b>{f.filledStake} {f.ticker}</b></div>
+												</div>
+												<div className="my-3 projectrow">
+													<CountFillingDays fillingEndTime={f.fillPeriodEndOn}/>
+												</div>
+												<div className="my-3 projectrow">
+													<div><span>Remaining LP</span></div>
+													<div className="text-dark"><b>{f.remainStake} {f.ticker}</b></div>
+												</div>
+												<div className="my-3 projectrow">
+													<CountLockingDays lockingEndTime={f.lockingPeriodEndOn}/>
+												</div>
+												<div className="my-3 projectrow">
+													<button className="btn btn-warning light mt-1 btn-sm pt-2 pb-2" onClick={()=>handleFillStakeMdl(1,s.name,f.remainStake,f._userfarm)} >Stake {f.ticker}</button>
+												</div>
+											</div>
+											})}
+											
 										</div>
+										:''}
 									</div>
-									<div className="d-flex col-sm-4 mb-sm-0 mb-3">
-										<div className="dt-icon bgl-info me-3">
-											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-												<path d="M19 5H18V3C18 2.73478 17.8946 2.48043 17.7071 2.29289C17.5196 2.10536 17.2652 2 17 2C16.7348 2 16.4804 2.10536 16.2929 2.29289C16.1054 2.48043 16 2.73478 16 3V5H8V3C8 2.73478 7.89464 2.48043 7.70711 2.29289C7.51957 2.10536 7.26522 2 7 2C6.73478 2 6.48043 2.10536 6.29289 2.29289C6.10536 2.48043 6 2.73478 6 3V5H5C4.20435 5 3.44129 5.31607 2.87868 5.87868C2.31607 6.44129 2 7.20435 2 8V9H22V8C22 7.20435 21.6839 6.44129 21.1213 5.87868C20.5587 5.31607 19.7957 5 19 5Z" fill="#92caff"></path>
-												<path d="M2 19C2 19.7956 2.31607 20.5587 2.87868 21.1213C3.44129 21.6839 4.20435 22 5 22H19C19.7957 22 20.5587 21.6839 21.1213 21.1213C21.6839 20.5587 22 19.7956 22 19V11H2V19Z" fill="#51A6F5"></path>
-											</svg>
-										</div>
-										<div>
-											<span>Lock for</span>
-											<p className="mb-0 pt-1 font-w500 text-black">{p.lockingPeriod} days</p>
-										</div>
-									</div><div className="d-flex  col-sm-4">
-										<div className="dt-icon me-3 bgl-success">
-											<i className="fa fa-gift text-success"></i>
-										</div>
-										<div>
-											<span>Reward till</span>
-											<p className="mb-0 pt-1 font-w500 text-black">{p.rewardPeriod} days</p>
-										</div>
-									</div>
 								</div>
-								<div className="float-end">
-								<button className="btn btn-sm btn-common" onClick={()=>handleBuyMdl(1,k)}>Stake Now</button>
-
-								</div>
-							</div>
-						</div>
+						})}
 					</div>
-					})}
-				    
-				</div>
 			</div>
 		</div>
 		<Modal show={showMdl} centered>
-        <Modal.Body><div className="text-center">
-			<h6 className="mb-0 text-black-50">Are you sure,You want to stake in <span className="text-black">{cfmData?.farmName}</span> farm with <span className="text-black">{cfmData?.totalFee} INR</span> fee with GST?</h6>
-		</div></Modal.Body>
-        <Modal.Footer className="justify-content-center">
-            <button className="btn btn-dark light btn-sm" onClick={()=>handleBuyMdl(0)}>
-                No
-            </button>
-            <button className="btn btn-success btn-sm" disabled={stakeLoader}  onClick={()=>stakeInFarm()}>
-			<i className={(stakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Yes
-            </button>
-        </Modal.Footer>
-      </Modal>
+			<Modal.Body><div className="text-center">
+				<h6 className="mb-0 text-black-50">Are you sure,You want to stake in <span className="text-black">{cfmData?.farmName}</span> farm with <span className="text-black">{cfmData?.totalFee} INR</span> fee with GST?</h6>
+			</div></Modal.Body>
+			<Modal.Footer className="justify-content-center">
+				<button className="btn btn-dark light btn-sm" onClick={()=>handleBuyMdl(0)}>
+					No
+				</button>
+				<button className="btn btn-success btn-sm" disabled={stakeLoader}  onClick={()=>stakeInFarm()}>
+				<i className={(stakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Yes
+				</button>
+			</Modal.Footer>
+        </Modal>
+		<Modal show={fillStakeMdl} centered>
+			<Modal.Body><div className="text-center">
+				<h6 className="mb-0 text-black-50">Are you sure,You want to fillup in <span className="text-black">{cfmStakeData?.farmName}</span> farm?</h6>
+			</div></Modal.Body>
+			<Modal.Footer className="justify-content-center">
+
+				<button className="btn btn-dark light btn-sm" onClick={()=>handleFillStakeMdl(0)}>
+					Cancel
+				</button>
+				<button className="btn btn-success btn-sm" onClick={()=>fillStake()} disabled={fillStakeLoader}>
+				<i className={(fillStakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
+				</button>
+			</Modal.Footer>
+        </Modal>
 		</>	 
     )
 }

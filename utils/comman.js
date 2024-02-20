@@ -35,3 +35,25 @@ export  function checkEmail(str){
    return Math.floor(new Date(new Date(date).getFullYear()+'-'+(parseInt(new Date(date).getMonth()) + 1)+'-'+new Date(date).getDate()+' '+time).getTime() / 1000);
 
  }
+ export function calTimeDiff(startTime, endTime) {
+  const startDate = new Date(startTime*1000);
+  const endDate = new Date(endTime*1000);
+  let timeDifference = endDate - startDate;
+  if(timeDifference >= 0){
+    const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+    timeDifference -= days * (1000 * 60 * 60 * 24);
+    const hours = Math.floor(timeDifference / (1000 * 60 * 60));
+    timeDifference -= hours * (1000 * 60 * 60);
+    const minutes = Math.floor(timeDifference / (1000 * 60));
+    timeDifference -= minutes * (1000 * 60);
+    const seconds = Math.floor(timeDifference / 1000);
+    return {
+      days,
+      hours,
+      minutes,
+      seconds
+    };
+  }else{
+    return '';
+  }
+}

@@ -29697,10 +29697,42 @@ tbody td {
 }
 .farm-pkg{
   text-align: center;
-    justify-content: center;
-    align-items: center;
-    display: flex;
-    background: #5bcfc5;
-    color: white;
-    font-size: 30px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  background: #5bcfc5;
+  color: white;
+  font-size: 19px;
+  border-radius: 100%;
+  width: 40px;
+  height: 40px;
+}
+.stakebox{
+  background: #5bcfc512;
+  margin: 10px;
+  border-radius: 3px;
+  border: #5bcfc5 1px solid;
+  height: 240px;
+  overflow: scroll;
+}
+.stakebox > .farm-card{
+  border-bottom: #5bcfc570 1px solid;
+}
+.activefarmbox{
+  background: #5bcfc512;
+  border-radius: 5px;
+  margin: 3px;
+}
+.projectrow{
+  width: max-content;
+  margin: auto;
+}
+@media (max-width: 1300px) {
+   .projectrow{
+      margin-right: 20px  !important;
+      margin-left: 20px !important;
+   }
+   .farm-card{
+      width: fit-content;
+   }
 }
