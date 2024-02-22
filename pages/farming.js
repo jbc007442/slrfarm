@@ -5,21 +5,23 @@ import toast, { Toaster } from "react-hot-toast"
 import Modal from 'react-bootstrap/Modal';
 import CountFillingDays from "@/components/user/farm/CountFillingDays";
 import CountLockingDays from "@/components/user/farm/CountLockingDays";
+import CountRewardTime from "@/components/user/farm/CountRewardTime";
 export default function Farming() {
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const [planList,setPlanList] = useState([])
 	const [gstPerc,setGstPerc] = useState(0)
 	const [showMdl,setShowMdl] = useState(false)
 	const [stakeLoader,setStakeLoader] = useState(false)
-	const [openbox,setOpenbox] = useState(-1)
-	const [openSubbox,setOpenSubbox] = useState(-1)
-	const [cfmData,setCfmData] = useState({fee:0,gst:0,totalFee:0,farmName:'',farmId:''})
+	const [openbox,setOpenbox] = useState([])
+	const [openSubbox,setOpenSubbox] = useState([])
+	const [cfmData,setCfmData] = useState({fee:0,gst:0,totalFee:0,farmName:'',farmId:'',farmKey:-1})
 	const [activeFarmLoader,setActiveFarmLoader] = useState(false)
-	const [activeFarmData,setActiveFarmData] = useState([])
+	const [activeFarmData,setActiveFarmData] = useState({})
 	const [fillStakeMdl,setFillStakeMdl] = useState(false)
 	const [fillStakeLoader,setFillStakeLoader] = useState(false)
-	const [cfmStakeData,setCfmStakeData] = useState({remainStake:0,farmName:'',userfarmId:''})
-	
+	const [cfmStakeData,setCfmStakeData] = useState({remainStake:0,farmName:'',userfarmId:'',farmKey:-1})
+	const [stakeAmt,setStakeAmt] = useState(0)
+	let ci = {}
 	const getPlanList = async() =>{
         let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"get-farmPlanList", {
@@ -45,12 +47,12 @@ export default function Farming() {
 	},[])
 	const handleBuyMdl = (t,index = -1) =>{
 		setStakeLoader(false)
-		setCfmData({fee:0,gst:0,totalFee:0,farmName:'',farmId:''})
+		setCfmData({fee:0,gst:0,totalFee:0,farmName:'',farmId:'',farmKey:-1})
        if(t == 1){
 		    let fee = planList[index]['feeAmount']
 			let name = planList[index]['name']
 		    let gstFee = gstPerc > 0 ? toFloat((fee * gstPerc) / 100,2) : 0
-			setCfmData({fee:fee,gst:gstFee,totalFee:toFloat(toFloat(fee) + gstFee,2),farmName:name,farmId:planList[index]['_farm']})
+			setCfmData({fee:fee,gst:gstFee,totalFee:toFloat(toFloat(fee) + gstFee,2),farmName:name,farmId:planList[index]['_farm'],farmKey:index})
 			if(toFloat(authData?.balance?.INR) < toFloat(toFloat(fee) + gstFee,2)){
                 toast.error("INR balance is insufficiant")
 				return false
@@ -59,6 +61,53 @@ export default function Farming() {
 	   }else{
 		setShowMdl(false)
 	   }
+	}
+	const getActiveFarmData = async(k,isOpen=0) =>{
+		console.log('ddddd',k)
+		if(activeFarmLoader){ return false}
+		if(!openbox[k] || isOpen == 1){
+			setActiveFarmLoader(true)
+			let authTkn = getAuth()
+			let response = await fetch(process.env.API_URL+"user-farm-data", {
+				method: 'POST',
+				headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+				body:JSON.stringify({
+					_farmId:planList[k]['_farm']
+				})
+			});
+			if(response.status == 200){
+				setActiveFarmLoader(false)
+				response = await response.json()
+				setActiveFarmData({...activeFarmData,[k]:response.data})
+				console.log('ind k openbox openSubbox ',k,openbox,openSubbox)
+				openbox[k] = true
+				setOpenbox([...openbox])
+				if(isOpen == 1){
+					openSubbox[k] = true
+				   setOpenSubbox([...openSubbox])
+				}else{
+					openSubbox[k] = false
+				   setOpenSubbox([...openSubbox])
+				}
+			}else{
+				response = await response.json()
+				if(response.message == 'Unauthorized'){
+					setIsLogout(true)
+				}else{
+					setActiveFarmLoader(false)
+					toast.error(response.message)
+				}
+			}
+	    }else{
+			openbox[k] = false
+			setOpenbox([...openbox])
+			setActiveFarmLoader(false)
+			openSubbox[k] = false
+			setOpenSubbox([...openSubbox])
+			setActiveFarmData({...activeFarmData,[k]:[]})
+			
+		}
+
 	}
 	const stakeInFarm = async() =>{
 		if(stakeLoader || !cfmData.farmId){
@@ -77,12 +126,13 @@ export default function Farming() {
 			setStakeLoader(false)
 			response = await response.json()
 			toast.success(cfmData.farmName+" farm has been active successfully")
-			setCfmData({fee:0,gst:0,totalFee:0,farmName:'',farmId:''})
+			getActiveFarmData(cfmData.farmKey,1)
+			setCfmData({fee:0,gst:0,totalFee:0,farmName:'',farmId:'',farmKey:-1})
 			if(response.data){
-			setAuthData({...authData,balance:{...authData.balance,INR:response.data}})
+			   setAuthData({...authData,balance:{...authData.balance,INR:response.data}})
 			}
 			handleBuyMdl(0)
-			getPlanList()
+			
 		}else{
 			response = await response.json()
 			if(response.message == 'Unauthorized'){
@@ -93,54 +143,67 @@ export default function Farming() {
 			}
 		}
 	}
-	const getActiveFarmData = async(k) =>{
-		if(activeFarmLoader){ return false}
-		setOpenSubbox(-1)
-		if(openbox != k){
-			setActiveFarmLoader(true)
-			let authTkn = getAuth()
-			let response = await fetch(process.env.API_URL+"user-farm-data", {
-				method: 'POST',
-				headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-				body:JSON.stringify({
-					_farmId:planList[k]['_farm']
-				})
-			});
-			if(response.status == 200){
-				setActiveFarmLoader(false)
-				response = await response.json()
-				setActiveFarmData(response.data)
-				setOpenbox(k)
-			}else{
-				response = await response.json()
-				if(response.message == 'Unauthorized'){
-					setIsLogout(true)
-				}else{
-					setActiveFarmLoader(false)
-					toast.error(response.message)
-				}
-			}
-	    }else{
-			setActiveFarmLoader(false)
-			setActiveFarmData([])
-			setOpenbox(-1)
-		}
-
-	}
-	const handleFillStakeMdl=(t,name='',remainStake='',userFarm='')=>{
+	
+	const handleFillStakeMdl=(t,name='',remainStake='',userFarm='',farmKey=-1)=>{
 		setFillStakeLoader(false)
         if(t == 1){
-			setCfmStakeData({remainStake:remainStake,farmName:name,userfarmId:userFarm})
+			setCfmStakeData({remainStake:remainStake,farmName:name,userfarmId:userFarm,farmKey})
 			setFillStakeMdl(true)
 		}else{
-			setCfmStakeData({remainStake:'',farmName:'',userfarmId:''})
+			setCfmStakeData({remainStake:'',farmName:'',userfarmId:'',farmKey:-1})
 			setFillStakeMdl(false)
 		}
 	}
-	const fillStake = () =>{
+	const fillStake = async() =>{
+        if(fillStakeLoader || !cfmStakeData.userfarmId || cfmStakeData.farmKey == -1){
+			return false
+		}
+		if(!stakeAmt || stakeAmt == 0){
+			toast.error("Enter Amount")
+			return false
+		}
+		if(toFloat(stakeAmt) > toFloat(cfmStakeData.remainStake)){
+			toast.error("Your remain amount is "+toFloat(cfmStakeData.remainStake)+" LP")
+			return false
+		}
+		if(toFloat(stakeAmt) > toFloat(authData?.balance?.LP)){
+			toast.error("Your LP balance is insufficiant")
+			return false
+		}
+		setFillStakeLoader(true)
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"fill-stake", {
+			method: 'POST',
+			headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+			body:JSON.stringify({
+				_userFarmId:cfmStakeData.userfarmId,
+				amount:stakeAmt
+			})
+		});
+		if(response.status == 200){
+			setFillStakeLoader(true)
+			response = await response.json()
+			setActiveFarmLoader(false)
+			getActiveFarmData(cfmStakeData.farmKey,1)
+			handleFillStakeMdl(0)
+			setStakeAmt(0)
+			setAuthData({...authData,balance:{...authData.balance,LP:response?.data?.LP}})
+			toast.success(response.message)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}else{
+				setFillStakeLoader(true)
+				toast.error(response.message)
+			}
+		}
 
 	}
-	
+	const openFarmdetails = (k) =>{
+		openSubbox[k] = !openSubbox[k]
+		setOpenSubbox([...openSubbox])
+	}
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -195,21 +258,22 @@ export default function Farming() {
 											</div>
 										</div>
 										<div className="my-3  projectrow">
-										    <button className="btn light mt-1 w-maxcontent btn-success btn-sm pt-2 pb-2" onClick={()=>getActiveFarmData(k)}>Details <i className={"fa fa-caret-"+(openbox == k ? 'up' : 'down')}></i></button>
+										    <button className="btn light mt-1 w-maxcontent btn-success btn-sm pt-2 pb-2" onClick={()=>getActiveFarmData(k)}>Details <i className={"fa fa-caret-"+(openbox[k] ? 'up' : 'down')}></i></button>
 										</div>
 									</div>
-									<div className={"activefarmbox "+(openbox != k ? 'd-none' : '')}>
+									{openbox[k] ?
+									<div className="activefarmbox">
 										<div className="d-flex farm-card">
 										    <div className="my-3 projectrow">
 												<button className="btn  btn-outline-dark btn-sm pt-2 pb-2">Get LP</button>
 											</div>
 											<div className="my-3 projectrow">
 												<div><span>Available {s.ticker}</span></div>
-												<div className="text-dark"><b>{activeFarmData?.LPbalance} {s.ticker}</b></div>
+												<div className="text-dark"><b>{activeFarmData[k]?.LPbalance} {s.ticker}</b></div>
 											</div>
 											<div className="my-3 projectrow">
 												<div><span>Total Staked {s.ticker}</span></div>
-												<div className="text-dark"><b>{activeFarmData?.totalStakeLP} {s.ticker}</b></div>
+												<div className="text-dark"><b>{activeFarmData[k]?.totalStakeLP} {s.ticker}</b></div>
 											</div>
 											<div className="my-3 projectrow">
 												<div className="ms-2">
@@ -220,7 +284,7 @@ export default function Farming() {
 											<div className="my-3 projectrow">
 												<div className="ms-2">
 													<p className="title font-w600 mb-0">Active Farm</p>
-													<button className="btn btn-info light btn-sm pt-2 pb-2" onClick={()=>setOpenSubbox(openSubbox == k ? -1 : k)}>Farm Details <i className={"fa fa-caret-"+(openSubbox == k ? 'up' : 'down')}></i></button>
+													<button className="btn btn-info light btn-sm pt-2 pb-2" onClick={()=>openFarmdetails(k)}>Farm Details <i className={"fa fa-caret-"+(openSubbox[k] ? 'up' : 'down')}></i></button>
 												</div>
 											</div>
 											<div className="my-3 projectrow">
@@ -229,46 +293,79 @@ export default function Farming() {
 											<div className="my-3 projectrow">
 												<div className="ms-2 text-center">
 													<span>Earned</span>
-													<h5 className="mb-0 pt-1 font-w50 text-black">{activeFarmData?.totalEarn} IFV</h5>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{activeFarmData[k]?.totalEarn || 0} IFV</h5>
 												</div>
 											</div>
 											
 										</div>
-										{activeFarmData?.list?.length > 0 ?
-										<div className={"stakebox "+(openSubbox != k ? 'd-none' : '')}>
-											{activeFarmData.list.map((f,fk)=>{
-                                                return <div className="d-flex farm-card" key={fk}>
-											    <div className="my-3 projectrow">
-													<h5 className="title font-w600 mb-2"><span className="text-black">Farn Enabled</span></h5>
-													<div className="text-dark">{dateconvert(f.date)}</div>
+										{activeFarmData[k]?.list?.length > 0 && openSubbox[k] ?
+											<div className="stakebox">
+												{activeFarmData[k].list.map((f,fk)=>{
+													return <div className="d-flex farm-card" key={fk}>
+													<div className="my-3 projectrow">
+														<h5 className="title font-w600 mb-2"><span className="text-black">Farm Enabled</span></h5>
+														<div className="text-dark">{dateconvert(f.date)}</div>
+													</div>
+													<div className="my-3 projectrow">
+														<div><span>Max Limit</span></div>
+														<div className="text-dark"><b>{f.stakeLimit} {f.ticker}</b></div>
+													</div>
+													<div className="my-3 projectrow">
+														<div><span>Staked</span></div>
+														<div className="text-dark"><b>{f.filledStake} {f.ticker}</b></div>
+													</div>
+													<div className="my-3 projectrow">
+														{f.remainStake > 0 ? 
+														<>
+															{f.status == 2 ? 
+																<>
+																	<div><span>Filing Remaining</span></div>
+																	<div className="text-dark"><b>0 days</b></div>
+																</>
+																: <CountFillingDays fillingEndTime={f.fillPeriodEndOn} k={k+''+fk}/>}
+														</>
+														: 
+														<CountRewardTime rewardEndOn = {f.rewardPeriodEndOn} k={k+''+fk}/>
+														}
+														
+														
+													</div>
+													<div className="my-3 projectrow">
+														<div><span>Remaining LP</span></div>
+														<div className="text-dark"><b>{f.remainStake} {f.ticker}</b></div>
+													</div>
+													<div className="my-3 projectrow">
+													{f.status == 2 ? 
+														<>
+															<div><span>Locking Period</span></div>
+															<div className="text-dark"><b>-</b></div>
+														</>
+														:
+														<CountLockingDays lockingEndTime={f.lockingPeriodEndOn}  k={k+''+fk}/>
+													}
+													</div>
+													<div className="my-3 projectrow">
+													{f.remainStake > 0 ? 
+													<>
+														{f.status == 2 ?
+															<span className="badge badge-danger">Cancelled</span>
+														:
+															<button className="btn btn-warning light mt-1 btn-sm pt-2 pb-2" onClick={()=>handleFillStakeMdl(1,s.name,f.remainStake,f._userfarm,k)} >Stake {f.ticker}</button>
+														}
+														</>	:
+														<>
+														<div><span>Earn Reward</span></div>
+															<div className="text-dark"><b>{f?.totalEarn || 0} IFV</b></div>
+														</>
+													}
+													</div>
 												</div>
-												<div className="my-3 projectrow">
-													<div><span>Max Limit</span></div>
-													<div className="text-dark"><b>{f.stakeLimit} {f.ticker}</b></div>
-												</div>
-												<div className="my-3 projectrow">
-													<div><span>Staked</span></div>
-													<div className="text-dark"><b>{f.filledStake} {f.ticker}</b></div>
-												</div>
-												<div className="my-3 projectrow">
-													<CountFillingDays fillingEndTime={f.fillPeriodEndOn}/>
-												</div>
-												<div className="my-3 projectrow">
-													<div><span>Remaining LP</span></div>
-													<div className="text-dark"><b>{f.remainStake} {f.ticker}</b></div>
-												</div>
-												<div className="my-3 projectrow">
-													<CountLockingDays lockingEndTime={f.lockingPeriodEndOn}/>
-												</div>
-												<div className="my-3 projectrow">
-													<button className="btn btn-warning light mt-1 btn-sm pt-2 pb-2" onClick={()=>handleFillStakeMdl(1,s.name,f.remainStake,f._userfarm)} >Stake {f.ticker}</button>
-												</div>
+												})}
+												
 											</div>
-											})}
-											
-										</div>
 										:''}
 									</div>
+									:''}
 								</div>
 						})}
 					</div>
@@ -288,11 +385,24 @@ export default function Farming() {
 			</Modal.Footer>
         </Modal>
 		<Modal show={fillStakeMdl} centered>
-			<Modal.Body><div className="text-center">
-				<h6 className="mb-0 text-black-50">Are you sure,You want to fillup in <span className="text-black">{cfmStakeData?.farmName}</span> farm?</h6>
-			</div></Modal.Body>
+			<Modal.Header>
+			    <div className="text-center">
+				    <h6 className="mb-0 text-black-50">Are you sure,You want to fillup in <span className="text-black">{cfmStakeData?.farmName}</span> farm?</h6>
+			    </div>
+			</Modal.Header>
+			<Modal.Body>
+				<div className="row text-start">
+					<div className="col-md-12">
+						<div className="form-group">
+							<label><strong>Amount (LP Balance : {authData?.balance?.LP} LP)</strong></label>
+							<input onChange={(e)=>setStakeAmt(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} type="text" placeholder="Enter Amount" value={stakeAmt} className="form-control"/>
+						    <div className="mt-1"><span className="text-black">Remaining Stake LP : <b>{cfmStakeData.remainStake} LP</b></span></div>
+						</div>
+					</div>
+				</div>
+			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
-
+   
 				<button className="btn btn-dark light btn-sm" onClick={()=>handleFillStakeMdl(0)}>
 					Cancel
 				</button>

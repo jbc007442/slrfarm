@@ -29712,7 +29712,7 @@ tbody td {
   margin: 10px;
   border-radius: 3px;
   border: #5bcfc5 1px solid;
-  height: 240px;
+  max-height: 240px;
   overflow: scroll;
 }
 .stakebox > .farm-card{

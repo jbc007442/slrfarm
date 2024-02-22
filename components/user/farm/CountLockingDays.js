@@ -24,6 +24,9 @@ const CountLockingDays = ({lockingEndTime,k}) =>{
 		},1000)
 	}
     useEffect(()=>{
+        if(t){
+            clearInterval(t)
+        }
         if(lockingEndTime > get_currenttime()){
            getFillDays()
         }else{
