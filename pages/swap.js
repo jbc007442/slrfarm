@@ -38,29 +38,43 @@ export default function Swap() {
 	},[swapData.pair])
 	const calAmount = (type,amount) =>{
 		let pairArr=swapData.pair.split('-');
-		let SwapType=(swapData.pair[0]=="INR" ? 1 : 2)
 		
         if(type == 1){
 			let sellFee = 0
-			if(SwapType==1 && amount > 0){ // Buy with INR (fee will deduct from INR wallet)
+			if(pairArr[0]=="INR" && amount > 0){ // Buy with INR (fee will deduct from INR wallet)
 				sellFee = (amount * 0.005); // 1% fees with 18% GST
 			}else{
 				sellFee = 0
 			}
-           let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice,2) : 0
-		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:sellFee})
+			let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice,2) : 0
+			let buyFee = 0
+			let tds = 0
+			if(pairArr[0] != "INR" && amt > 0){
+				buyFee = (amt * 0.005); // 1% fees with 18% GST
+				tds =  (amt * 0.01) // 1% TDS
+			}else{
+				buyFee = 0
+				tds = 0
+			}
+		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:sellFee,buyFee:buyFee,tds:tds})
 		}else{
 			let buyFee = 0
 			let tds = 0
-			if(SwapType == 2 && amount > 0){
+			if(pairArr[0] != "INR" && amount > 0){
 				buyFee = (amount * 0.005); // 1% fees with 18% GST
-				tds = (amount * 0.01) // 1% TDS
+				tds =  (amount * 0.01) // 1% TDS
 			}else{
 				buyFee = 0
 				tds = 0
 			}
 			let amt = amount > 0 ? toFloat(amount / swapInfo.marketPrice,2) : 0
-		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,buyFee:buyFee,tds:tds})
+			let sellFee = 0
+			if(pairArr[0]=="INR" && amt > 0){ // Buy with INR (fee will deduct from INR wallet)
+				sellFee = (amt * 0.005); // 1% fees with 18% GST
+			}else{
+				sellFee = 0
+			}
+		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,sellFee:sellFee,buyFee:buyFee,tds:tds})
 		}
 	}
 	const swapCoin = async() =>{
@@ -341,6 +355,11 @@ export default function Swap() {
 												</div>
 											</div>
 										</div>
+										{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
+										<div className="col-md-12 mt-3">
+                                             <p>You will get {parseFloat(swapData.toAmount) - (swapData.buyFee > 0 ? parseFloat(swapData.buyFee) : 0) - (swapData.tds > 0 ? parseFloat(swapData.tds) : 0)} {swapInfo.buyTicker} Fee:{(swapData.buyFee > 0 ? parseFloat(swapData.buyFee) : 0)},TDS : {(swapData.tds > 0 ? parseFloat(swapData.tds) : 0)} worth of  {parseFloat(swapData.fromAmount) + (swapData.sellFee > 0 ? parseFloat(swapData.sellFee) : 0)} {swapInfo?.sellTicker} {swapData.sellFee > 0 ? '(Included '+swapData.sellFee+' '+swapInfo?.sellTicker+' fee)' : ''}</p>
+										</div>
+										:''}
 										<div className="col-md-12 text-center mt-3">
 											<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
 										</div>
@@ -377,7 +396,7 @@ export default function Swap() {
 								</div>
 							</div>
 							<div className="col-md-2 mb-3">
-								<button className='btn click-btn btn-common ser-btn' disabled={swapLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+								<button className='btn click-btn btn-common ser-btn' disabled={swapHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
 					</div>
@@ -423,7 +442,7 @@ export default function Swap() {
 								</div>
 							</div>
 							<div className="col-xl-1 my-2 text-end col-lg-6 col-sm-6">
-							<span className="badge light badge-info"><i className="fa fa-download"></i></span>
+							  <a download={true} href={"/invoices/swap/"+s.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>
 							</div>
 						</div>
 					</div>
