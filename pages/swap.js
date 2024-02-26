@@ -77,55 +77,7 @@ export default function Swap() {
 		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,sellFee:sellFee,buyFee:buyFee,tds:tds})
 		}
 	}
-	const swapCoin = async() =>{
-		if(swapLoader){
-            return false
-		}
-		
-
-		if(!swapData.fromAmount || swapData.fromAmount == ''){
-           toast.error("Enter "+swapInfo.sellTicker+" amount")
-		   return false
-		}
-		if(parseFloat(swapData.fromAmount) < parseFloat(swapInfo.minSell)){
-			toast.error("You must be sell minimum "+swapInfo.minSell+" "+swapInfo.sellTicker)
-			return false
-		 }
-		 if(parseFloat(swapData.toAmount) < parseFloat(swapInfo.minBuy)){
-			toast.error("You must be buy minimum "+swapInfo.minBuy+" "+swapInfo.buyTicker)
-			return false
-		 }
-		 if(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0) > parseFloat(swapInfo.sellCoinBalance)){
-			toast.error(swapInfo.sellTicker+" balance is insufficiant")
-			return false
-		 }
-		let authTkn = getAuth()
-		setSwapLoader(true)
-		let response = await fetch(process.env.API_URL+"create-swap", {
-		 method: 'POST',
-		 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-		 body:JSON.stringify({
-			 pair:swapData.pair,
-			 fromAmount:parseFloat(swapData.fromAmount),
-			 tmpTtoAmount:parseFloat(swapData.toAmount)
-		 })
-		 });
-		 if(response.status == 200){
-		 response = await response.json()
-		 getSwapdata()
-		 setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
-		 setSwapLoader(false)
-		 toast.success(response.message)
-		 }else{
-		 response = await response.json()
-		 if(response.message == 'Unauthorized'){
-			 setIsLogout(true)
-		 }else{
-			setSwapLoader(false)
-			toast.error(response.message)
-		 }
-		 }
-	}
+	
 
 	// Swap history
 
@@ -207,6 +159,61 @@ export default function Swap() {
 	  useEffect(()=>{
 		getMarketTradeHis()
 	  },[])
+	  const swapCoin = async() =>{
+		if(swapLoader){
+            return false
+		}
+		
+
+		if(!swapData.fromAmount || swapData.fromAmount == ''){
+           toast.error("Enter "+swapInfo.sellTicker+" amount")
+		   return false
+		}
+		if(parseFloat(swapData.fromAmount) < parseFloat(swapInfo.minSell)){
+			toast.error("You must be sell minimum "+swapInfo.minSell+" "+swapInfo.sellTicker)
+			return false
+		 }
+		 if(parseFloat(swapData.toAmount) < parseFloat(swapInfo.minBuy)){
+			toast.error("You must be buy minimum "+swapInfo.minBuy+" "+swapInfo.buyTicker)
+			return false
+		 }
+		 if(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0) > parseFloat(swapInfo.sellCoinBalance)){
+			toast.error(swapInfo.sellTicker+" balance is insufficiant")
+			return false
+		 }
+		let authTkn = getAuth()
+		setSwapLoader(true)
+		let response = await fetch(process.env.API_URL+"create-swap", {
+		 method: 'POST',
+		 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		 body:JSON.stringify({
+			 pair:swapData.pair,
+			 fromAmount:parseFloat(swapData.fromAmount),
+			 tmpTtoAmount:parseFloat(swapData.toAmount)
+		 })
+		 });
+		 if(response.status == 200){
+		 response = await response.json()
+		 getSwapdata()
+		 getMarketTradeHis()
+		 if(page == 0){
+			getSwapHistory()
+		 }else{
+			setPage(0)
+		 }
+		 setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
+		 setSwapLoader(false)
+		 toast.success(response.message)
+		 }else{
+		 response = await response.json()
+		 if(response.message == 'Unauthorized'){
+			 setIsLogout(true)
+		 }else{
+			setSwapLoader(false)
+			toast.error(response.message)
+		 }
+		 }
+	}
     return (
 		<>
 		<Toaster position="top-right"/>
