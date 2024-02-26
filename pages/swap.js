@@ -9,7 +9,7 @@ import moment from 'moment';
 export default function Swap() {
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const swapTypes = ['INR-USDT','USDT-INR']
-	const [swapData,setSwapData] = useState({pair:swapTypes[0],fromAmount:0,toAmount:0})
+	const [swapData,setSwapData] = useState({pair:swapTypes[0],fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
 	const [swapLoader,setSwapLoader] = useState(false)
 	const [swapInfo,setSwapInfo] = useState()
 	const getSwapdata = async() =>{
@@ -24,7 +24,7 @@ export default function Swap() {
 		if(response.status == 200){
 		response = await response.json()
 		setSwapInfo(response.data)
-		setSwapData({...swapData,fromAmount:0,toAmount:0})
+		setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
 		setPageLoader(false)
 		}else{
 		response = await response.json()
@@ -37,18 +37,38 @@ export default function Swap() {
 		getSwapdata()
 	},[swapData.pair])
 	const calAmount = (type,amount) =>{
+		let pairArr=swapData.pair.split('-');
+		let SwapType=(swapData.pair[0]=="INR" ? 1 : 2)
+		
         if(type == 1){
+			let sellFee = 0
+			if(SwapType==1 && amount > 0){ // Buy with INR (fee will deduct from INR wallet)
+				sellFee = (amount * 0.005); // 1% fees with 18% GST
+			}else{
+				sellFee = 0
+			}
            let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice,2) : 0
-		   setSwapData({...swapData,fromAmount:amount,toAmount:amt})
+		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:sellFee})
 		}else{
+			let buyFee = 0
+			let tds = 0
+			if(SwapType == 2 && amount > 0){
+				buyFee = (amount * 0.005); // 1% fees with 18% GST
+				tds = (amount * 0.01) // 1% TDS
+			}else{
+				buyFee = 0
+				tds = 0
+			}
 			let amt = amount > 0 ? toFloat(amount / swapInfo.marketPrice,2) : 0
-		   setSwapData({...swapData,toAmount:amount,fromAmount:amt})
+		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,buyFee:buyFee,tds:tds})
 		}
 	}
 	const swapCoin = async() =>{
 		if(swapLoader){
             return false
 		}
+		
+
 		if(!swapData.fromAmount || swapData.fromAmount == ''){
            toast.error("Enter "+swapInfo.sellTicker+" amount")
 		   return false
@@ -61,7 +81,7 @@ export default function Swap() {
 			toast.error("You must be buy minimum "+swapInfo.minBuy+" "+swapInfo.buyTicker)
 			return false
 		 }
-		 if(parseFloat(swapData.fromAmount) > parseFloat(swapInfo.sellCoinBalance)){
+		 if(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0) > parseFloat(swapInfo.sellCoinBalance)){
 			toast.error(swapInfo.sellTicker+" balance is insufficiant")
 			return false
 		 }
@@ -79,7 +99,7 @@ export default function Swap() {
 		 if(response.status == 200){
 		 response = await response.json()
 		 getSwapdata()
-		 setSwapData({...swapData,fromAmount:0,toAmount:0})
+		 setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
 		 setSwapLoader(false)
 		 toast.success(response.message)
 		 }else{
