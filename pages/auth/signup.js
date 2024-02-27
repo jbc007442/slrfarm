@@ -92,6 +92,7 @@ export default function SignUp() {
             setSignUpLoader(false)
             toast.error(response.message)
         }else{
+            response = await response.json()
             toast.success("Registration successfully")
             setAccountVerifyToken(response.data)
             setTimeout(()=>{  
