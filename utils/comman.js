@@ -6,8 +6,9 @@ export  function checkEmail(str){
   export  function checkUserName(str){
     return true
   }
-  export  function toFloat(amt,decimal = 8){
-    return parseFloat(parseFloat(amt).toFixed(decimal))
+  export  function toFloat(amt,decimal = 2){
+    const multiplier = Math.pow(10, decimal);
+    return Math.floor(amt * multiplier) / multiplier
   }
   export function dateconvert(date){
      return moment(new Date(date*1000).getTime()).format("Do MMM YYYY, h:mm a");
@@ -19,13 +20,13 @@ export  function checkEmail(str){
   }
 
   export function setAccountVerifyToken(token){
-    return setCookie('infaccverify',token,{ path: '/', domain: 'localhost' })
+    return setCookie('infaccverify',token,{ path: '/', domain: (process.env.TESTNET == 'false' ? 'slrfarm.infliv.in' : 'localhost') })
   }
   export function getAccountVerifyToken(){
     return getCookie('infaccverify') ? getCookie('infaccverify') : ''
   }
   export function setAuth(token){
-    return setCookie('infivdfweauthck',token,{ path: '/', domain: 'localhost' })
+    return setCookie('infivdfweauthck',token,{ path: '/', domain: (process.env.TESTNET == 'false' ? 'slrfarm.infliv.in' : 'localhost') })
   }
   export function getAuth(){
     return getCookie('infivdfweauthck')

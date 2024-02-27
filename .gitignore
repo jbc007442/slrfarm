@@ -39,3 +39,4 @@ package-lock.json
 .history/*
 .lh/*
 public/invoices/swap/
+.env
