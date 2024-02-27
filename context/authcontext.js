@@ -4,7 +4,7 @@ import { createContext, useEffect, useState } from "react";
 export const ContextData = createContext();
 function Authcontext({ children }) {
     const router = useRouter()
-    const [authData, setAuthData] = useState({email:'',username:'',balance:{}});
+    const [authData, setAuthData] = useState({email:'',username:'',balance:{},referralCode:''});
     const [pageLoader,setPageLoader] = useState(true);
     const [isLogout,setIsLogout] = useState(false);
     let authtkn = getAuth()

@@ -1,7 +1,7 @@
 import { useContext,useState } from "react";
 import {ContextData} from "@/context/authcontext"
 import { setAuth } from "@/utils/comman";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
 const Sidebar = () =>{
@@ -42,21 +42,21 @@ const Sidebar = () =>{
 							<span className="nav-text">Swap</span>
 						</Link>
 					</li>
-                    <li className={router.pathname == "/swap-history" ? 'mm-active' : ''}><Link href="/swap-history"  className={"ai-icon cursor-pointer "+(router.pathname == "/swap-history" ? 'mm-active' : '')} aria-expanded="false" >
+                    {/* <li className={router.pathname == "/swap-history" ? 'mm-active' : ''}><Link href="/swap-history"  className={"ai-icon cursor-pointer "+(router.pathname == "/swap-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-381-list"></i>
 							<span className="nav-text">Swap History</span>
 						</Link>
-					</li>
+					</li> */}
                     <li className={router.pathname == "/liquidity" ? 'mm-active' : ''}><Link href="/liquidity"  className={"ai-icon cursor-pointer "+(router.pathname == "/liquidity" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-381-repeat-1"></i>
 							<span className="nav-text">Liquidity</span>
 						</Link>
 					</li>
-					<li className={router.pathname == "/farming" ? 'mm-active' : ''}><Link href="/farming"  className={"ai-icon cursor-pointer "+(router.pathname == "/farming" ? 'mm-active' : '')} aria-expanded="false" >
+					{/* <li className={router.pathname == "/farming" ? 'mm-active' : ''}><Link href="/farming"  className={"ai-icon cursor-pointer "+(router.pathname == "/farming" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-381-repeat-1"></i>
 							<span className="nav-text">Farming</span>
 						</Link>
-					</li>
+					</li> */}
                     <li className="nav-label first">History</li>
                     <li className={router.pathname == "/transaction-history" ? 'mm-active' : ''}><Link href="/transaction-history" className={"ai-icon cursor-pointer "+(router.pathname == "/transaction-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-066-refresh"></i>

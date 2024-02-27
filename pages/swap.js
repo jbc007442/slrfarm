@@ -12,7 +12,12 @@ export default function Swap() {
 	const [swapData,setSwapData] = useState({pair:swapTypes[0],fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
 	const [swapLoader,setSwapLoader] = useState(false)
 	const [swapInfo,setSwapInfo] = useState()
+	const [pairLoader,setPairLoader] = useState(false)
 	const getSwapdata = async() =>{
+		if(pairLoader){
+			return false
+		}
+		setPairLoader(true)
 		let authTkn = getAuth()
        let response = await fetch(process.env.API_URL+"get-swapdata", {
 		method: 'POST',
@@ -20,17 +25,20 @@ export default function Swap() {
 		body:JSON.stringify({
 			pair:swapData.pair
 		})
-		});``	
+		});
 		if(response.status == 200){
-		response = await response.json()
-		setSwapInfo(response.data)
-		setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
-		setPageLoader(false)
+			setPairLoader(false)
+			response = await response.json()
+			setSwapInfo(response.data)
+			setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
+			setPageLoader(false)
 		}else{
-		response = await response.json()
-		if(response.message == 'Unauthorized'){
-			setIsLogout(true)
-		}
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}else{
+				setPairLoader(false)
+			}
 		}
 	}
 	useEffect(()=>{
@@ -38,7 +46,6 @@ export default function Swap() {
 	},[swapData.pair])
 	const calAmount = (type,amount) =>{
 		let pairArr=swapData.pair.split('-');
-		
         if(type == 1){
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amount > 0){ // Buy with INR (fee will deduct from INR wallet)
@@ -330,7 +337,9 @@ export default function Swap() {
 											</div>
 											<div className="swap-icon">
 												<div className="px-2 py-3 rounded-5">
-												<span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}><img className="swapicon" src="/assets/user/images/swap.png"/></span>
+												<span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}>
+													{pairLoader ? <i className="fa fa-spin spinner-border"></i> : <img className="swapicon" src="/assets/user/images/swap.png"/>}
+													</span>
 												</div>
 											</div>
 											<div className="swap-subbox col-md-12">

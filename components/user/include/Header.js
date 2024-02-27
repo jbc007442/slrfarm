@@ -4,6 +4,8 @@ import Link from "next/link";
 import { setAuth } from "@/utils/comman";
 import { useRouter } from "next/navigation";
 import Modal from 'react-bootstrap/Modal';
+import copy from 'copy-text-to-clipboard';
+import toast, { Toaster } from 'react-hot-toast';
 const Header = () =>{
 	const {authData} = useContext(ContextData);
     const [showMdl, setShowMdl] = useState(false);
@@ -18,8 +20,14 @@ const Header = () =>{
             router.push('/auth/signin')
         }
     }
+    const copyReferral = () =>{
+        copy(process.env.BASE_URL+"auth/signup?ref="+authData?.referralCode)
+        toast.success("Referral code copied")
+    }
    return  (
-   <><div className="nav-header">
+   <>
+   <Toaster position="top-right"/>
+   <div className="nav-header">
    <a href="/" className="brand-logo">
        <img src="/assets/logo/logo.png" className="sidelogo"/>
    </a>
@@ -35,7 +43,7 @@ const Header = () =>{
                 <nav className="navbar navbar-expand">
                     <div className="collapse navbar-collapse justify-content-between">
                         <div className="header-left">
-							
+							<div className="badge badge-info light">Referral Code : {authData?.referralCode} <i className="cursor-pointer fa fa-copy ml-11" onClick={()=>copyReferral()}></i></div>
                         </div>
                         <ul className="navbar-nav header-right main-notification">
                             <li className="nav-item dropdown header-profile">
