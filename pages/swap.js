@@ -9,7 +9,7 @@ import moment from 'moment';
 export default function Swap() {
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const swapTypes = ['INR-USDT','USDT-INR']
-	const [swapData,setSwapData] = useState({pair:swapTypes[0],fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
+	const [swapData,setSwapData] = useState({pair:swapTypes[0],fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 	const [swapLoader,setSwapLoader] = useState(false)
 	const [swapInfo,setSwapInfo] = useState()
 	const [pairLoader,setPairLoader] = useState(false)
@@ -30,7 +30,7 @@ export default function Swap() {
 			setPairLoader(false)
 			response = await response.json()
 			setSwapInfo(response.data)
-			setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
+			setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 			setPageLoader(false)
 		}else{
 			response = await response.json()
@@ -45,43 +45,42 @@ export default function Swap() {
 		getSwapdata()
 	},[swapData.pair])
 	const calAmount = (type,amount) =>{
+		amount = amount ? toFloat(amount) : 0
 		let pairArr=swapData.pair.split('-');
         if(type == 1){
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amount > 0){ // Buy with INR (fee will deduct from INR wallet)
-				sellFee = (amount * 0.005); // 1% fees with 18% GST
+				sellFee = toFloat(amount * 0.005); // 1% fees with 18% GST
 			}else{
 				sellFee = 0
 			}
-			let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice,2) : 0
+			let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice) : 0
 			let buyFee = 0
-			let tds = 0
 			if(pairArr[0] != "INR" && amt > 0){
-				buyFee = (amt * 0.005); // 1% fees with 18% GST
-				tds =  (amt * 0.01) // 1% TDS
+				buyFee = toFloat((amt * 0.005) + (amt * 0.01)); // 1% fees with 18% GST // 1% TDS
 			}else{
 				buyFee = 0
-				tds = 0
 			}
-		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:sellFee,buyFee:buyFee,tds:tds})
+			let totalPay = toFloat(amount + sellFee)
+			let totalGet = toFloat(amt - buyFee)
+		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:sellFee,buyFee:buyFee,totalGet:totalGet,totalPay:totalPay})
 		}else{
 			let buyFee = 0
-			let tds = 0
 			if(pairArr[0] != "INR" && amount > 0){
-				buyFee = (amount * 0.005); // 1% fees with 18% GST
-				tds =  (amount * 0.01) // 1% TDS
+				buyFee = toFloat((amount * 0.005) + (amount * 0.01)); // 1% fees with 18% GST  // 1% TDS
 			}else{
 				buyFee = 0
-				tds = 0
 			}
-			let amt = amount > 0 ? toFloat(amount / swapInfo.marketPrice,2) : 0
+			let amt = amount > 0 ? toFloat(amount / swapInfo.marketPrice) : 0
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amt > 0){ // Buy with INR (fee will deduct from INR wallet)
-				sellFee = (amt * 0.005); // 1% fees with 18% GST
+				sellFee = toFloat(amt * 0.005); // 1% fees with 18% GST
 			}else{
 				sellFee = 0
 			}
-		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,sellFee:sellFee,buyFee:buyFee,tds:tds})
+			let totalPay = toFloat(amt + sellFee)
+			let totalGet = toFloat(amount - buyFee)
+		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,sellFee:sellFee,buyFee:buyFee,totalGet:totalGet,totalPay:totalPay})
 		}
 	}
 	
@@ -208,7 +207,7 @@ export default function Swap() {
 		 }else{
 			setPage(0)
 		 }
-		 setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,tds:0})
+		 setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 		 setSwapLoader(false)
 		 toast.success(response.message)
 		 }else{
@@ -237,7 +236,7 @@ export default function Swap() {
 								    <div className="card-header">
 										<h4 className="mb-0">Market Trade History</h4>
 									</div>
-									<div className="card-body tbl-markethis customscroll">
+									<div className="card-body tbl-markethis customscroll pt-2">
 									    <div className="table-responsive">
 											<table className="table shadow-hover card-table border-no tbl-btn short-one">
 											    <thead>
@@ -328,9 +327,12 @@ export default function Swap() {
 													</p>
 													</div>
 													<div className="form-group">
-													<div className="input-group">
-														<input type="text" className="form-control" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount" />
-													</div>
+														<div className="input-group">
+															<input type="text" className="form-control" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount" />
+														</div>
+														{swapData?.sellFee > 0 ?
+														<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.sellFee} {swapInfo?.sellTicker}</b></div>
+														:''}
 													</div>
 												</div>
 												</div>
@@ -365,7 +367,10 @@ export default function Swap() {
 														<div className="input-group">
 															<input type="text" className="form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount"/>
 														</div>
-														<div className="mt-1"><span className="text-dark">Market Price : <b className="text-black">{swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span></div>
+														{swapData?.buyFee > 0 ?
+														<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></div>
+														:''}
+														<div className="mt-1"><span className="text-dark">Market Price : <b className="text-black">1 {swapInfo?.sellTicker} = {swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span></div>
 													</div>
 												</div>
 												</div>
@@ -373,7 +378,7 @@ export default function Swap() {
 										</div>
 										{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
 										<div className="col-md-12 mt-3">
-                                             <p>You will get {parseFloat(swapData.toAmount) - (swapData.buyFee > 0 ? parseFloat(swapData.buyFee) : 0) - (swapData.tds > 0 ? parseFloat(swapData.tds) : 0)} {swapInfo.buyTicker} Fee:{(swapData.buyFee > 0 ? parseFloat(swapData.buyFee) : 0)},TDS : {(swapData.tds > 0 ? parseFloat(swapData.tds) : 0)} worth of  {parseFloat(swapData.fromAmount) + (swapData.sellFee > 0 ? parseFloat(swapData.sellFee) : 0)} {swapInfo?.sellTicker} {swapData.sellFee > 0 ? '(Included '+swapData.sellFee+' '+swapInfo?.sellTicker+' fee)' : ''}</p>
+                                             <p className="text-black">You will get <b>{swapData?.totalGet} {swapInfo?.buyTicker}</b> by swapping <b>{swapData?.totalPay} {swapInfo?.sellTicker}</b></p>
 										</div>
 										:''}
 										<div className="col-md-12 text-center mt-3">
