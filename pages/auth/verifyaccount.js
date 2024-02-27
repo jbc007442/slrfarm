@@ -18,7 +18,7 @@ export default function VerifyAccount() {
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
-        setMobileOtptime(minutes+'M : '+seconds+'s')
+        setMobileOtptime(minutes+' : '+seconds+'s')
         if(stinterval){
             clearInterval(stinterval);
         }
@@ -26,7 +26,7 @@ export default function VerifyAccount() {
             countdown--;
             const minutes = Math.floor(countdown / 60);
             const seconds = countdown % 60;
-            setMobileOtptime(minutes+'M : '+seconds+'s')      
+            setMobileOtptime(minutes+' : '+seconds+'s')      
             if (countdown <= 0) {
               clearInterval(stinterval);
               setMobileOtptime('')
@@ -66,7 +66,7 @@ export default function VerifyAccount() {
         let countdown = emailDuration
         const minutes = Math.floor(emailDuration / 60);
         const seconds = countdown % 60;
-        setEmailOtptime(minutes+'M : '+seconds+'s')
+        setEmailOtptime(minutes+' : '+seconds+'s')
         if(emailstinterval){
             clearInterval(emailstinterval);
         }
@@ -74,7 +74,7 @@ export default function VerifyAccount() {
             countdown--;
             const minutes = Math.floor(countdown / 60);
             const seconds = countdown % 60;
-            setEmailOtptime(minutes+'M : '+seconds+'s')      
+            setEmailOtptime(minutes+' : '+seconds+'s')      
             if (countdown <= 0) {
               clearInterval(emailstinterval);
               setEmailOtptime('')

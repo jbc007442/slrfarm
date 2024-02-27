@@ -74,7 +74,7 @@ export default function SignIn() {
         let countdown = otpDuration
         const minutes = Math.floor(otpDuration / 60);
         const seconds = countdown % 60;
-        setOtptime(minutes+'M : '+seconds+'s')
+        setOtptime(minutes+' : '+seconds+'s')
         if(otpstinterval){
             clearInterval(otpstinterval);
         }
@@ -82,7 +82,7 @@ export default function SignIn() {
             countdown--;
             const minutes = Math.floor(countdown / 60);
             const seconds = countdown % 60;
-            setOtptime(minutes+'M : '+seconds+'s')      
+            setOtptime(minutes+' : '+seconds+'s')      
             if (countdown <= 0) {
               clearInterval(otpstinterval);
               setOtptime('')
