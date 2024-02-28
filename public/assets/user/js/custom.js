@@ -496,3 +496,23 @@ jQuery(window).on('resize',function () {
 	}, 1000);
 });
 /*  Window Resize END */
+$(function () {
+	$('.genealogy-tree ul').hide();
+	$('.genealogy-tree>ul').show();
+	$('.genealogy-tree ul.active').show();
+	$('.genealogy-tree li').on('click', function (e) {
+		var children = $(this).find('> ul');
+		console.log("children",children)
+		if (children.is(":visible")){
+			children.hide('fast').removeClass('active')
+			$(this).find('i').addClass('fa-plus')
+			$(this).find('i').removeClass('fa-minus')
+		}
+		else {
+			children.show('fast').addClass('active')
+			$(this).find('i').removeClass('fa-plus')
+			$(this).find('i').addClass('fa-minus')
+		};
+		// e.stopPropagation();
+	});
+});
