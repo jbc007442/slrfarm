@@ -3,7 +3,7 @@ import {ContextData} from "@/context/authcontext"
 import { getAuth } from "@/utils/comman";
 import DownlineUser from "@/components/user/downline/DownlineUser";
 export default function DLine() {
-	const {setPageLoader} = useContext(ContextData)
+	const {setPageLoader,setIsLogout} = useContext(ContextData)
     const [downlineData,setDownlineData] = useState({})
     const getDownlineData = async(_uplineUser='') =>{
 		let authTkn = getAuth()     

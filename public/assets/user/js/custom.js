@@ -501,8 +501,8 @@ $(function () {
 	$('.genealogy-tree>ul').show();
 	$('.genealogy-tree ul.active').show();
 	$('.genealogy-tree li').on('click', function (e) {
-		var children = $(this).find('> ul');
-		console.log("children",children)
+		var children = $(this).parent().find('> ul');
+		console.log("children",children.is(":visible"))
 		if (children.is(":visible")){
 			children.hide('fast').removeClass('active')
 			$(this).find('i').addClass('fa-plus')
