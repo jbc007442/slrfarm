@@ -12,6 +12,46 @@ export default function Liquidity() {
 	const [liqData,setLiqData] = useState({pair:LiqType[0],amount:0,liqAmount:0,lpAmount:0})
 	const [LiqLoader,setLiqLoader] = useState(false)
 	const [liqInfo,setLiqInfo] = useState()
+
+	const [liquidityHis,setLiquidityHis] = useState([])
+	const [liqHisLoader,setLiqHisLoader] = useState(false)
+	const [page, setPage] = useState(0);  
+	const [totalPage, setTotalPage] = useState(0);  
+	const [type, setType] = useState(''); 
+	let sdate = new Date(moment().subtract(1, 'year'));
+	let edate = new Date()
+	const [dateRange, setDateRange] = useState([sdate,edate]);  
+
+
+	const getLiquidityHistory = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-liquidity-history", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			page,
+			type,
+			sdate:filterdate(dateRange[0],0),
+			edate:filterdate(dateRange[1],1),
+			limit:process.env.PAGELIMIT
+		})
+		});
+	
+		setPageLoader(false)
+		if(response.status == 200){
+		response = await response.json()
+		setLiqHisLoader(false)
+		console.log("response.data.liquiHisData",response.data.liquiHisData)
+		setLiquidityHis(response.data.liquiHisData)
+		setTotalPage(response.data.totalPage)
+		}else{
+		response = await response.json()
+		if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		}
+		}
+	}
+
 	const getLiqData = async() =>{
 		let authTkn = getAuth()
        let response = await fetch(process.env.API_URL+"get-lpData", {
@@ -83,6 +123,11 @@ export default function Liquidity() {
 		 if(response.status == 200){
 		 response = await response.json()
 		 getLiqData()
+		 if(page > 0){
+			setPage(0)
+		 }else{
+			getLiquidityHistory()
+		 }
 		 setLiqData({...liqData,amount:0,toAmount:0})
 		 setLiqLoader(false)
 		 toast.success(response.message)
@@ -100,44 +145,7 @@ export default function Liquidity() {
 
     // Liquidity List
 
-	const [liquidityHis,setLiquidityHis] = useState([])
-	const [liqHisLoader,setLiqHisLoader] = useState(false)
-	const [page, setPage] = useState(0);  
-	const [totalPage, setTotalPage] = useState(0);  
-	const [type, setType] = useState(''); 
-	let sdate = new Date(moment().subtract(1, 'year'));
-	let edate = new Date()
-	const [dateRange, setDateRange] = useState([sdate,edate]);  
-
-
-	const getLiquidityHistory = async() =>{
-		let authTkn = getAuth()
-		let response = await fetch(process.env.API_URL+"get-liquidity-history", {
-		method: 'POST',
-		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-		body:JSON.stringify({
-			page,
-			type,
-			sdate:filterdate(dateRange[0],0),
-			edate:filterdate(dateRange[1],1),
-			limit:process.env.PAGELIMIT
-		})
-		});
 	
-		setPageLoader(false)
-		if(response.status == 200){
-		response = await response.json()
-		setLiqHisLoader(false)
-		console.log("response.data.liquiHisData",response.data.liquiHisData)
-		setLiquidityHis(response.data.liquiHisData)
-		setTotalPage(response.data.totalPage)
-		}else{
-		response = await response.json()
-		if(response.message == 'Unauthorized'){
-			setIsLogout(true)
-		}
-		}
-	}
 	useEffect(()=>{
 		getLiquidityHistory()
 	},[page])
