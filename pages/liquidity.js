@@ -416,7 +416,14 @@ export default function Liquidity() {
 										</div>
 									</div>
 									})}
-									
+									{liquidityHis.length <= 0 ?
+										<div className="card">
+											<div className="col-md-12 pb-3 pt-3 text-center">
+												<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+												<p><b className="text-black">Liquidity History Not Found</b></p>
+											</div>
+										</div>
+									:''}
 								</div>
 								{liquidityHis.length > 0 ? 
 								<div className="col-xl-12">
