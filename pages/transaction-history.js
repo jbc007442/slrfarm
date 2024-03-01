@@ -140,7 +140,7 @@ export default function TransactionHistory() {
 														</svg>
 													</span>}
 												</td>
-												<td>{t.amount} {t.coinType}</td>
+												<td>{t.amount} {t.ticker}</td>
 												<td>{transTypes.find(item => item.type == t.txType)?.text}</td>
 												<td>{t.details}</td>
 												<td>{dateconvert(t.date)}</td>
