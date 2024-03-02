@@ -13,7 +13,9 @@ export  function checkEmail(str){
   export function dateconvert(date){
      return moment(new Date(date*1000).getTime()).format("Do MMM YYYY, h:mm a");
   }
- 
+  export function dateconverttime(date){
+    return moment(new Date(date*1000).getTime()).format("HH:mm:ss");
+ }
   export function get_currenttime(){
     return Math.floor(Date.now() / 1000)
 

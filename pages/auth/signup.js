@@ -103,7 +103,7 @@ export default function SignUp() {
     return (
 		<>
         <Toaster/>
-                <h4 className="text-center mb-4">Sign up your account</h4>
+                <h6 className="text-center mb-1">Sign up your account</h6>
                 <div className="form-group">
                     <label className="mb-1"><strong>Username</strong></label>
                     <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Username"/>
@@ -112,7 +112,6 @@ export default function SignUp() {
                     <label className="mb-1"><strong>Email</strong></label>
                     <input type="text" className="form-control" value={signUpData.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,email:e.target.value})} placeholder="Email"/>
                 </div>
-                
                 <div className="form-group">
                     <label className="mb-1"><strong>Mobile</strong></label>
                     <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signUpData.mobile} country={signUpData.code}
@@ -125,7 +124,7 @@ export default function SignUp() {
                         <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
                     </div>
                     <div className="mt-2">
-                        <p>
+                        <p className="mb-0 font-12">
                         At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
                         </p>
                     </div>
@@ -143,11 +142,11 @@ export default function SignUp() {
                     <label className="mb-1"><strong>Referral code (Optional)</strong></label>
                     <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
                 </div>
-                <div className="text-center mt-4">
+                <div className="text-center mt-3">
                     <button className="btn auth-btnsub auth-btn btn-block" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
                 </div>
-                <div className="new-account mt-3">
-                <p>Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
+                <div className="new-account mt-2">
+                <p className="mb-0">Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
                 </div>
             </>	 
     )

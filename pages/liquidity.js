@@ -184,7 +184,7 @@ export default function Liquidity() {
 												<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
 											</span>
 											<div className="media-body text-white">
-												<p className="mb-1">Market price</p>
+												<p className="mb-1 font-13">Market price</p>
 												<h6 className="text-white">{liqInfo?.marketPrice} {liqInfo?.LiqCoinTicker}</h6>
 												<div className="progress mb-2 bg-blue-light">
 												<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
@@ -203,7 +203,7 @@ export default function Liquidity() {
 												LP
 											</span>
 											<div className="media-body text-white">
-												<p className="mb-1">Market price</p>
+												<p className="mb-1 font-13">Market price</p>
 												<h6 className="text-white">{liqInfo?.LpMarketPrice} LP</h6>
 												<div className="progress mb-2 bg-black">
 												<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
@@ -223,7 +223,7 @@ export default function Liquidity() {
 											</span>
 											<div className="media-body">
 												<p className="mb-1">{liqInfo?.ticker} Balance</p>
-												<h4 className="mb-0">{liqInfo?.coinBalance} {liqInfo?.ticker}</h4>
+												<h5 className="mb-0">{liqInfo?.coinBalance} {liqInfo?.ticker}</h5>
 											</div>
 											</div>
 										</div>
@@ -238,7 +238,7 @@ export default function Liquidity() {
 											</span>
 											<div className="media-body text-warning">
 												<p className="mb-1">{liqInfo?.LiqCoinTicker} Balance</p>
-												<h4 className="mb-0">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h4>
+												<h5 className="mb-0">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
 											</div>
 											</div>
 										</div>

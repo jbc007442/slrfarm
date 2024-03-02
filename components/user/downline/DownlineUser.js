@@ -38,7 +38,7 @@ const DownlineUser = ({data}) =>{
     return <>
         <li>
             <a href="javascript:void(0);">
-                <div className="member-view-box" onClick={()=>getdownline()}>
+                <div className="member-view-box" onClick={()=>data.isUpline ? getdownline() : ''}>
                     <div className="member-image">
                         <div className="member-details">
                             <div className="d-flex align-items-center justify-content-center">

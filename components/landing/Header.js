@@ -14,13 +14,6 @@ const Header = () =>{
            <span></span> 
        </button>
        <div className="navbar-collapse collapse justify-content-end" id="navbarDefault">
-           <ul className="navbar-nav">
-               <li className="nav-item"><a className="nav-link js-scroll active" href="#home">Home</a></li>
-               <li className="nav-item"><a className="nav-link js-scroll" href="#download">App Downloads</a></li>
-               <li className="nav-item"><a className="nav-link js-scroll" href="#services">Features</a></li>
-               <li className="nav-item"><a className="nav-link js-scroll" href="#team">Team</a></li>
-               <li className="nav-item"><a className="nav-link js-scroll" href="#faq">Faq</a></li>
-           </ul>
            <div className="navber-btn-box">
             {!authData?.email ?
                <><a href="/auth/signin" className="button nav-btn-1">Log In</a>

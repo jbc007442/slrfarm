@@ -18,9 +18,10 @@ export default function Kyc() {
 	useEffect(()=>{
         let token
         (async()=>{
+            let authTkn = getAuth()
            let response= await fetch(process.env.API_URL+"get-kyc-auth-token", {
                 method: 'POST',
-                headers:{'content-type': 'application/json'},
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             });
             let res=await response.json()
             if(response.status == 200){

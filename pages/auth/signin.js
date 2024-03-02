@@ -158,7 +158,7 @@ export default function SignIn() {
 		<>
         <Toaster/>
             {signInStep == 1 ? <>
-                <h4 className="text-center mb-4">Sign in your account</h4>
+                <h6 className="text-center mb-1">Sign in your account</h6>
                 
                 <div className="card-body p-0">
                     <div className="custom-tab-1">
@@ -196,15 +196,15 @@ export default function SignIn() {
                     </div>
                 </div>
                 
-                <div className="text-center mt-4">
+                <div className="text-center mt-3">
                     <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
                 </div>
-                <div className="new-account mt-3">
-                    <p>Don't have an account? <Link href="/auth/signup"  className="text-primary">Sign up</Link></p>
+                <div className="new-account mt-2">
+                    <p className="mb-2">Don't have an account? <Link href="/auth/signup"  className="text-primary">Sign up</Link></p>
                 </div>
                 </>:
                 <>
-                <h4 className="text-center mb-4">OTP Verification</h4>
+                <h6 className="text-center">OTP Verification</h6>
                 <div>
                    <p>Click 'Send OTP' to receive codes on your {signInData.signInBy==1 ? "email" : "mobile"}.</p>
                 </div>
@@ -218,7 +218,7 @@ export default function SignIn() {
                     <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
                 </div>
                 }
-                <div className="text-center mt-4">
+                <div className="text-center mt-3 mb-2">
                     <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
                 </div>
                 

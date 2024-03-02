@@ -26,8 +26,8 @@ const Sidebar = () =>{
 					<div className="image-bx">
 						<div className="profileimg"><span>{authData?.username ? authData?.username.substr(0,1).toUpperCase() : ''}</span></div>
 					</div>
-					<h5 className="name"><span className="font-w400">Hello,</span> {authData?.username ? authData?.username : ''}</h5>
-					<p className="email">{authData?.email ? authData?.email : ''}</p>
+					<div className="sidebar-userinfo"><h5 className="name"><p className="font-w400 mb-0">Hello,</p> {authData?.username ? authData?.username : ''}</h5>
+					<p className="email">{authData?.email ? authData?.email : ''}</p></div>
 				</div>
 				<ul className="metismenu" id="menu">
 					<li className="nav-label first">Main Menu</li>
@@ -57,6 +57,11 @@ const Sidebar = () =>{
 							<span className="nav-text">Farming</span>
 						</Link>
 					</li> */}
+					<li className={router.pathname == "/downline" ? 'mm-active' : ''}><Link href="/downline"  className={"ai-icon cursor-pointer "+(router.pathname == "/downline" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="flaticon-149-diagram"></i>
+							<span className="nav-text">Downline</span>
+						</Link>
+					</li>
                     <li className="nav-label first">History</li>
                     <li className={router.pathname == "/transaction-history" ? 'mm-active' : ''}><Link href="/transaction-history" className={"ai-icon cursor-pointer "+(router.pathname == "/transaction-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-066-refresh"></i>

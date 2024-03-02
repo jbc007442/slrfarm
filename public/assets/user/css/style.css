@@ -1613,8 +1613,8 @@ progress {
   border-top-width: 0; }
 
 .table-striped > tbody > tr:nth-of-type(odd) > * {
-  --bs-table-accent-bg: var(--bs-table-striped-bg);
-  color: var(--bs-table-striped-color); }
+  --bs-table-accent-bg: rgb(0 0 0 / 0%);
+  color: #7e7e7e00; }
 
 .table-striped-columns > :not(caption) > tr > :nth-child(even) {
   --bs-table-accent-bg: var(--bs-table-striped-bg);
@@ -8849,9 +8849,9 @@ a {
       max-width: 100%; } }
 
 .content-body .container-fluid, .content-body .container-sm, .content-body .container-md, .content-body .container-lg, .content-body .container-xl, .content-body .container-xxl {
-  padding-top: 40px;
-  padding-right: 40px;
-  padding-left: 40px; }
+  padding-top: 30px;
+  padding-right: 25px;
+  padding-left: 25px; }
   @media only screen and (max-width: 1200px) {
     .content-body .container-fluid, .content-body .container-sm, .content-body .container-md, .content-body .container-lg, .content-body .container-xl, .content-body .container-xxl {
       padding-top: 30px;
@@ -10929,12 +10929,12 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
   top: 0.625rem; }
 
 .content-body {
-  margin-left: 17.5rem;
+  margin-left: 15rem;
   z-index: 0;
   transition: all .2s ease; }
   @media only screen and (max-width: 1350px) {
     .content-body {
-      margin-left: 17rem; } }
+      margin-left: 15rem; } }
 
 .bell img {
   -webkit-animation: ring 8s .7s ease-in-out infinite;
@@ -11094,7 +11094,7 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
     transform: rotate(0); } }
 
 .deznav {
-  width: 17.5rem;
+  width: 15rem;
   padding-bottom: 0;
   height: calc(100% - 72px);
   position: absolute;
@@ -11118,7 +11118,7 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
     overflow-y: scroll; }
   @media only screen and (max-width: 1350px) {
     .deznav {
-      width: 17rem; } }
+      width: 15rem; } }
   .deznav ul {
     padding: 0;
     margin: 0;
@@ -22790,7 +22790,7 @@ button {
       margin-bottom: 0.938rem;
       height: calc(100% - 0.938rem); } }
   .card-body {
-    padding: 1.875rem; }
+    padding: 20px; }
     @media only screen and (max-width: 575px) {
       .card-body {
         padding: 1rem; } }
@@ -22809,7 +22809,7 @@ button {
     border-color: #EEEEEE;
     position: relative;
     background: transparent;
-    padding: 1.5rem 1.875rem 1.25rem;
+    padding: 15px 18px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center; }
@@ -24735,7 +24735,7 @@ code {
       border-color: #473F72; }
   .table.table-striped tbody tr:nth-of-type(odd),
   .table.table-hover tr:hover {
-    background-color: #f2f4fa; }
+    background-color: #f2fbfab8; }
     [data-theme-version="dark"] .table.table-striped tbody tr:nth-of-type(odd), [data-theme-version="dark"]
     .table.table-hover tr:hover {
       background-color: #2C254A; }
@@ -25252,7 +25252,7 @@ table.dataTable.display tbody td {
           padding: 0px 7px; }
 
 .auth-form {
-  padding: 50px 50px; }
+  padding: 15px 25px }
   @media only screen and (max-width: 575px) {
     .auth-form {
       padding: 30px; } }
@@ -29276,14 +29276,14 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
 
 /*# sourceMappingURL=style.css.map */
 .authlogo{
-  width: 190px;
+  width: 140px;
 }
 .form-control{
   height: 44px !important;
 }
 .react-tel-input .form-control {
   border-radius: 0.5rem !important;
-  height: 50px !important;
+  height: 45px !important;
   width: 100% !important;
   border: 1px solid #eeeeee !important;
 }
@@ -29675,7 +29675,6 @@ tbody td {
   width: max-content
 }
 .tbl-markethis{
-  height: 490px;
   overflow: scroll;
 }
 .customscroll::-webkit-scrollbar-track
@@ -29862,7 +29861,7 @@ tbody td {
   font-size: 10px;
 }
 .font-13{
-font-size: 13px;
+font-size: 13px !important;
 }
 .downlineprofile{
   width: 20px;
@@ -29878,4 +29877,29 @@ font-size: 13px;
   line-height: 5px;
   border-radius: 100%;
   display: flex;
+}
+.auth-form strong{
+  font-size: 13px;
+}
+.auth-form label{
+margin-bottom: 1px;
+}
+.auth-form .form-group{
+  margin-bottom: 7px;
+}
+.font-12 {
+  font-size: 12px;
+}
+.sidebar-userinfo{
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.tbl-markethis .table th, .table td{
+  padding: 8.5px 8px;
+}
+.wp-25{
+  width: 25px ;
+}
+.h-25px{
+  height: 25px !important;
 }
