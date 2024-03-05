@@ -21,6 +21,7 @@
     "react-flatpickr": "^3.10.13",
     "react-hot-toast": "^2.4.1",
     "react-paginate": "^8.2.0",
-    "react-phone-input-2": "^2.15.1"
+    "react-phone-input-2": "^2.15.1",
+    "sweetalert2": "^11.10.5"
   }
 }

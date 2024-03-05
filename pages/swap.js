@@ -1,11 +1,12 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import { getAuth, toFloat,dateconvert, filterdate } from "@/utils/comman"
+import { getAuth, toFloat,dateconvert,dateconverttime, filterdate } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
+import Modal from 'react-bootstrap/Modal';
 export default function Swap() {
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const swapTypes = ['INR-USDT','USDT-INR']
@@ -13,6 +14,8 @@ export default function Swap() {
 	const [swapLoader,setSwapLoader] = useState(false)
 	const [swapInfo,setSwapInfo] = useState()
 	const [pairLoader,setPairLoader] = useState(false)
+	const [showMdl,setShowMdl] = useState(false)
+	const [orderDetails,setOrderDetails] = useState({})
 	const getSwapdata = async() =>{
 		if(pairLoader){
 			return false
@@ -220,13 +223,17 @@ export default function Swap() {
 		 }
 		 }
 	}
+	const handleOrderModel = (t,k=-1) =>{
+		setOrderDetails(t && k != -1 ? swapList[k] : {})
+		setShowMdl(t)
+	}
     return (
 		<>
 		<Toaster position="top-right"/>
         <div className="content-body">
 			<div className="container-fluid">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h2 className="font-w600 title mb-2 me-auto ">Swap</h2>
+					<h3 className="font-w600 title mb-0 me-auto ">Swap</h3>
 				</div>
 				<div className="row">
 					<div className="col-xl-7">
@@ -236,53 +243,51 @@ export default function Swap() {
 								    <div className="card-header">
 										<h4 className="mb-0">Market Trade History</h4>
 									</div>
-									<div className="card-body tbl-markethis customscroll pt-2">
+									<div className="card-body tbl-markethis customscroll pt-2 pb-0">
 									    <div className="table-responsive">
-											<table className="table shadow-hover card-table border-no tbl-btn short-one">
+											<table className="table-striped table shadow-hover card-table border-no tbl-btn short-one mb-0">
 											    <thead>
 													<tr>
-														<td className="text-black"><div className="w-maxcontent"><b>Pay</b></div></td>
-													    <td className="text-black"><div className="w-maxcontent"><b>Receive</b></div></td>
-														<td className="text-black"><div className="w-maxcontent"><b>Market Price</b></div></td>
-														<td className="text-black"><div className="w-maxcontent"><b>Fee</b></div></td>
-														<td className="text-black"><div className="w-maxcontent"><b>Date</b></div></td>
+													    <td className="text-black"><div className="w-maxcontent"><b>Time</b></div></td>
+														<td className="text-black"><div className="w-maxcontent"><b>Price</b></div></td>
+														<td className="text-black"><div className="w-maxcontent"><b>Volume</b></div></td>
+													    <td className="text-black"><div className="w-maxcontent"><b>Oder</b></div></td>
+														<td className="text-black"><div className="w-maxcontent"><b>State</b></div></td>
 													</tr>
 												</thead>
 												<tbody>
 													{marketTradeList.map((s,k)=>{
 														return <tr key={k}>
 															<td>
+															   <div className="w-maxcontent"><span className="text-black">{dateconverttime(s.date)}</span></div>
+															</td>
+															<td>
 																<div className="align-items-center d-flex w-maxcontent">
 																	<div>
-																		<img src={"/assets/user/images/"+s.sellTicker+".png"}  className="w-30" alt=""/>
+																		<img src={"/assets/user/images/INR.png"}  className="wp-25" alt=""/>
 																	</div>
-																	<div className="ms-2">
-																		<h5 className="font-w50 mb-0 text-black">{s.sellAmount} {s.sellTicker}</h5>
+																	<div className="ms-1">
+																		<span className="font-w50 mb-0 text-black"><b>{s.inrPrice} INR</b></span>
 																	</div>
 																</div>
 															</td>
 															<td>
 															    <div className="align-items-center d-flex w-maxcontent">
 																	<div>
-																		<img src={"/assets/user/images/"+s.buyTicker+".png"}  className="w-30" alt=""/>
+																		<img src={"/assets/user/images/"+s.buyTicker+".png"}  className="wp-25" alt=""/>
 																	</div>
-																	<div className="ms-2">
-																		<h5 className="font-w50 mb-0 text-black">{s.buyAmount} {s.buyTicker}</h5>
+																	<div className="ms-1">
+																		<span className="font-w50 mb-0 text-black"><b>{s.buyAmount} {s.buyTicker}</b></span>
 																	</div>
 																</div>
 															</td>
 															<td>
-																<div className="w-maxcontent"><span className="text-black">{s.marketPrice} {s.buyTicker}</span></div>
+																<div className="w-maxcontent"><span className={"text-"+(s.buyTicker == 'INR' ? 'danger' : 'success')}>{s.buyTicker == 'INR' ? "Sell" : "Buy"}</span></div>
 															</td>
 															<td>
-															    <div className="w-maxcontent">
-																	{s.fee ? <div className="text-dark"><span>Swap fee : <b>{s.fee} {s.buyTicker}</b></span></div> : '-'}
-																	{s.tds ? <div className="text-dark"><span>TDS : <b>{s.tds} {s.buyTicker}</b></span></div> : ''}
-																</div>
+																<div className="w-maxcontent"><span className="text-black">{s.state}</span></div>
 															</td>
-															<td>
-															   <div className="w-maxcontent"><span className="text-black">{dateconvert(s.date)}</span></div>
-															</td>
+															
 														</tr>
 													})}
 													
@@ -299,7 +304,7 @@ export default function Swap() {
 						    <div className="col-md-12">
 								<div className="card">
 									<div className="card-header">
-										<h4>Swap {swapInfo?.pair}</h4>
+										<h4 className="mb-0">Swap {swapInfo?.pair}</h4>
 									</div>
 									<div className="card-body pt-3 pb-4">
 									<div className="row">
@@ -424,46 +429,51 @@ export default function Swap() {
 				</div>
 				<div className="project-list-group">
 					{swapList.map((s,k)=>{
-						return <div className="card" key={k}>
-						<div className="project-info">
-							<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
-								<p className="text-primary mb-1"><b>{s.pair}</b></p>
-								<h5 className="title font-w600 mb-2"><span className="text-black">Market price : {s.marketPrice} {s.buyTicker}</span></h5>
-								<div className="text-dark"><i className="far fa-calendar me-3" aria-hidden="true"></i>Date : {dateconvert(s.date)}</div>
+						return <div className="card table-responsive" key={k}>
+						<div className="d-flex">
+						    <div className="my-3 projectrow">
+							    <span>Date</span>
+								<div className="text-dark w-maxcontent"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(s.date)}</b></div>
 							</div>
-							<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+							<div className="my-3 projectrow">
+							     <span>Pair</span>
+								<div className="text-dark w-maxcontent"><b>{s.pair}</b></div>
+							</div>
+							<div className="my-3 projectrow">
+							    <span>Amount (USDT)</span>
 								<div className="d-flex align-items-center">
 									<div className="project-media">
-										<img src={"/assets/user/images/"+s.sellTicker+".png"} alt=""/>
+										<img src={"/assets/user/images/USDT.png"} className="w-25px h-25px" alt=""/>
 									</div>
-									<div className="ms-2">
-										<span>Pay</span>
-										<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellAmount} {s.sellTicker}</h5>
+									<div className="ms-1">
+										<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
 									</div>
 								</div>
 							</div>
-							<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+							<div className="my-3 projectrow">
+							    <span>Price (INR)</span>
 								<div className="d-flex align-items-center">
 									<div className="project-media">
-										<img src={"/assets/user/images/"+s.buyTicker+".png"} alt=""/>
+										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 									</div>
-									<div className="ms-2">
-										<span>Receive</span>
-										<h5 className="mb-0 pt-1 font-w50 text-black">{s.buyAmount} {s.buyTicker}</h5>
+									<div className="ms-1">
+										<h5 className="mb-0 pt-1 font-w50 text-black">{s.inrPrice} INR</h5>
 									</div>
 								</div>
 							</div>
-							<div className="col-xl-2 my-2 col-lg-6 col-sm-6">
+							<div className="my-3 projectrow">
+							    <span>Total (INR)</span>
 								<div className="d-flex align-items-center">
-									<div className="ms-2">
-										<h5 className="title font-w600 mb-0">Fee</h5>
-										{s.fee ? <div className="text-dark"><span>Swap fee : <b>{s.fee} {s.buyTicker}</b></span></div> : '-'}
-										{s.tds ? <div className="text-dark"><span>TDS : <b>{s.tds} {s.buyTicker}</b></span></div> : ''}
+									<div className="project-media">
+										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+									</div>
+									<div className="ms-1">
+										<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.sellAmount : s.buyAmount} INR</h5>
 									</div>
 								</div>
 							</div>
-							<div className="col-xl-1 my-2 text-end col-lg-6 col-sm-6">
-							  <a download={true} href={"/invoices/swap/"+s.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>
+							<div className="my-3 projectrow align-items-center justify-content-center d-flex">
+							  <button className="btn btn-sm btn-dark" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
 							</div>
 						</div>
 					</div>
@@ -499,6 +509,51 @@ export default function Swap() {
 						</div>:''}
 				
 			</div>
-		</div></>	 
+		</div>
+		<Modal show={showMdl} centered onHide={()=>handleOrderModel(false)}>
+			<Modal.Header closeButton>
+                 <h5>Order Details</h5>
+			</Modal.Header>
+			<Modal.Body>
+				<div className="col-md-12">
+					<table className="table orderdetail">
+					    <tr className={"badge-"+(orderDetails.sellTicker == 'INR' ? 'success' : 'danger')+" light"}>
+							<th>{orderDetails.pair}</th>
+							<td className="text-end">{orderDetails.sellTicker == 'INR' ? 'Buy' : 'Sell'}</td>
+						</tr>
+						<tr>
+							<th>Placed On</th>
+							<td className="text-end">{dateconvert(orderDetails.date)}</td>
+						</tr>
+						<tr>
+							<th>Swap Amount</th>
+							<td className="text-end">{orderDetails.sellAmount} {orderDetails.sellTicker}</td>
+						</tr>
+						<tr>
+							<th>Price</th>
+							<td className="text-end">{orderDetails.marketPrice} {orderDetails.buyTicker}</td>
+						</tr>
+						<tr>
+							<th>Total</th>
+							<td className="text-end">{orderDetails.buyAmount} {orderDetails.buyTicker}</td>
+						</tr>
+					</table>
+					<hr/>
+					<table className="table orderdetail mb-0">
+						<tr>
+							<th>Fee</th>
+							<td className="text-end">{orderDetails.fee} INR</td>
+						</tr>
+						{orderDetails.tds ?
+						<tr>
+							<th>TDS</th>
+							<td  className="text-end">{orderDetails.tds} INR</td>
+						</tr>:''}
+					</table>
+			   </div>
+			   
+			</Modal.Body>
+        </Modal>
+		</>	 
     )
 }

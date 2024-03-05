@@ -26349,13 +26349,13 @@ table.dataTable.display tbody td {
   text-decoration: underline; }
 
 .ic-icon {
-  height: 45px;
-  width: 45px;
-  min-width: 45px;
+  height: 40px;
+  width: 40px;
+  min-width: 40px;
   display: inline-block;
-  line-height: 45px;
+  line-height: 40px;
   text-align: center;
-  border-radius: 14px;
+  border-radius: 8px;
   margin-right: 12px; }
   @media only screen and (max-width: 575px) {
     .ic-icon {
@@ -27458,7 +27458,7 @@ body > * {
         width: 100%; }
 
 .project-list-group .card {
-  margin-bottom: 17px;
+  margin-bottom: 10px;
   border: 1px solid;
   border-style: dashed;
   border-width: 2px;
@@ -29313,7 +29313,7 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
   margin-top: 27px;
 }
 .nodataimg{
-  width: 250px;
+  width: 220px;
 }
 .table th{
   padding-top: 20px !important;
@@ -29902,4 +29902,38 @@ margin-bottom: 1px;
 }
 .h-25px{
   height: 25px !important;
+}
+.swal2-popup {
+  display: none;
+  position: relative;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0,100%);
+  width: 24em !important;
+  max-width: 100%;
+  padding: 0 0 1.25em;
+  border: none;
+  border-radius: 5px;
+  background: #fff;
+  color: #545454;
+  font-family: inherit;
+  font-size: 13px !important;
+}
+.swal2-styled.swal2-confirm{
+  background-color: rgb(32 184 171) !important;
+}
+.swal2-styled.swal2-cancel{
+  background-color: rgb(191 184 184) !important;
+  color: #363738 !important;
+}
+.swal2-title{
+  font-size: 20px !important;
+}
+.btn-sm{
+  padding: 7px 10px;
+}
+.orderdetail th{
+  padding-top: 8px !important;
+}
+.orderdetail th, .orderdetail td {
+  padding: 9px 9px !important;
 }

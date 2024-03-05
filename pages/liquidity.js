@@ -5,6 +5,7 @@ import toast, { Toaster } from "react-hot-toast"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
+import Swal from 'sweetalert2';
 import moment from 'moment';
 export default function Liquidity() {
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
@@ -18,6 +19,10 @@ export default function Liquidity() {
 	const [page, setPage] = useState(0);  
 	const [totalPage, setTotalPage] = useState(0);  
 	const [type, setType] = useState(''); 
+	const [InrToUsdt, setInrToUsdt] = useState(0); 
+	const [LpToInr, setLpToInr] = useState(0); 
+
+	const [removeLiqLoader,setRemoveLiqLoader] = useState(false)
 	let sdate = new Date(moment().subtract(1, 'year'));
 	let edate = new Date()
 	const [dateRange, setDateRange] = useState([sdate,edate]);  
@@ -64,6 +69,8 @@ export default function Liquidity() {
 		if(response.status == 200){
 		response = await response.json()
 		setLiqInfo(response.data)
+		setInrToUsdt(response?.data?.inrTousdtRate || 0)
+		setLpToInr(response?.data?.lpToinrRate || 0)
 		setLiqData({...liqData,amount:0,liqAmount:0,lpAmount:0})
 		setPageLoader(false)
 		}else{
@@ -162,14 +169,62 @@ export default function Liquidity() {
 		getLiquidityHistory()
 		}
 	}
-
+    const removelp = () =>{
+		if(removeLiqLoader || liqInfo?.LPBalance <= 0){
+           return false
+		}
+        let totalInr = toFloat(liqInfo?.LPBalance * LpToInr)
+		let getInr = toFloat(totalInr/2)
+		let getUsdt = toFloat(getInr * InrToUsdt)
+		Swal.fire({
+			title: 'Are you sure?',  
+			html: `You will get <b>${getInr} INR</b> & <b>${getUsdt} USDT</b>`,  
+			icon: 'warning',  
+			showCancelButton: true,  
+			confirmButtonColor: '#3085d6',  
+			cancelButtonColor: '#d33',  
+			confirmButtonText: 'Yes'  
+		}).then(async(result) => {
+			if (result.isConfirmed) {
+				let authTkn = getAuth()
+		        setRemoveLiqLoader(true)
+				let response = await fetch(process.env.API_URL+"remove-liquidity", {
+					method: 'POST',
+					headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+					body:JSON.stringify({
+						a:1
+					})
+					});
+					if(response.status == 200){
+						response = await response.json()
+						getLiqData()
+						if(page > 0){
+						    setPage(0)
+						}else{
+						    getLiquidityHistory()
+						}
+						setRemoveLiqLoader(false)
+						toast.success(response.message)
+					}else{
+						response = await response.json()
+						if(response.message == 'Unauthorized'){
+							setIsLogout(true)
+						}else{
+							setRemoveLiqLoader(false)
+							toast.error(response.message)
+						}
+					}
+			}
+			setRemoveLiqLoader(false);
+		})
+	}
     return (
 		<>
 		<Toaster position="top-right"/>
         <div className="content-body">
 			<div className="container-fluid">
-			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h2 className="font-w600 title mb-2 me-auto ">Liquidity</h2>
+			    <div className="form-head  mb-1 d-flex flex-wrap align-items-center">
+					<h4 className="font-w600 title  me-auto ">Liquidity</h4>
 				</div>
 				<div className="row">
 					<div className="col-xl-12">
@@ -295,7 +350,7 @@ export default function Liquidity() {
 												<div className="row mt-4">
 												{liqData?.liqAmount ? 
 													<div className="col-md-4 border-right-warning">
-														<label className="mb-1">Pay INR</label>
+														<label className="mb-1">Pay {liqInfo?.ticker}</label>
 														<div>
 															<img src={"/assets/user/images/"+liqInfo?.ticker+".png"} alt="Icons" className=" w-25px"/> <b className="text-black">{toFloat(liqData?.amount / 2,0)} {liqInfo?.ticker}</b>
 														</div>
@@ -331,7 +386,42 @@ export default function Liquidity() {
 						</div>
 						<div className="row">
 							<div className="col-md-12">
-							<div className="card">
+							   <div className="card">
+								    <div className="card-header">
+									    <h4 className="font-w600 title mb-2 me-auto ">Open LP</h4>
+									</div>
+									<div className="card-body">
+                                         <div className="row">
+											 <div className="col-md-3 text-center border-right-warning">
+                                                 <div>
+													<span>Total LPs</span>
+													<h5 className="mt-1"><b>{liqInfo?.LPBalance} LP</b></h5>
+												 </div>
+											 </div>
+											 <div className="col-md-3 text-center border-right-warning">
+											    <div>
+													<span>Value (INR)</span>
+													<h5 className="mt-1"><img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/> <b>{liqInfo?.LPBalance > 0 ? toFloat(liqInfo?.LPBalance * LpToInr) : 0} INR</b></h5>
+												 </div>
+											 </div>
+											 <div className="col-md-3 text-center border-right-warning">
+                                                 <div><button className="btn btn-sm btn-dark mt-1" disabled={liqInfo?.LPBalance == 0 || removeLiqLoader} onClick={()=>{liqInfo?.LPBalance > 0 ? removelp() : ''}}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-wallet mx-2')}></i>Redeem</button></div>
+											 </div>
+											 <div className="col-md-3 text-center">
+											    <div><a href="/farming"><button className="btn btn-sm btn-linkedin mt-1" disabled={removeLiqLoader}><i className="fa fa-wallet mx-2"></i>Farming</button></a></div>
+											 </div>
+										 </div>
+									</div>
+							   </div>
+							</div>
+						</div>
+						<div className="row">
+						       <div className="col-md-12">
+									<h4 className="font-w600 title mb-2 me-auto ">Liquidity History</h4>
+								</div>
+							<div className="col-md-12">
+								
+							    <div className="card">
 									<div className="card-header pb-2 d-block border-0">
 										<div className="row">
 											<div className="col-md-3">
@@ -367,49 +457,52 @@ export default function Liquidity() {
 									{liquidityHis.map((s,k)=>{
 										return <div className="card" key={k}>
 										<div className="project-info">
-											<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
-												<p className="text-primary mb-1"><b>{s.pair}</b></p>
-												<h5 className="title font-w600 mb-2"><span className="text-black">Market price : {s.marketPrice} {s.liquiTicker}</span></h5>
-												<div className="text-dark"><i className="far fa-calendar me-3" aria-hidden="true"></i>Date : {dateconvert(s.date)}</div>
+										    <div className="my-3 projectrow">
+												<span>Date</span>
+												<div className="text-dark w-maxcontent"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(s.date)}</b></div>
 											</div>
-											<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+											<div className="my-3 projectrow">
+												<span>Mode</span>
+												<div className="text-dark w-maxcontent"><span className={"badge light badge-"+(s.mode == 2 ? 'danger' : 'success')}><b>{s.mode == 2 ? 'Remove' : 'Add'}</b></span></div>
+											</div>
+											<div className="my-3 projectrow">
+												<span>Pair</span>
+												<div className="text-dark w-maxcontent"><b>{s.pair}</b></div>
+											</div>
+											<div className="my-3 projectrow">
+												<span>Volume(LPs)</span>
+												<div className="text-dark w-maxcontent"><b>{s.lpToken} LP</b></div>
+											</div>
+											<div className="my-3 projectrow">
+												<span>Amount(INR)</span>
 												<div className="d-flex align-items-center">
 													<div className="project-media">
-														<img src={"/assets/user/images/"+s.ticker+".png"} alt=""/>
+															<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+														</div>
+														<div className="ms-1">
+															<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.amount1 : s.amount2} INR</h5>
+														</div>
 													</div>
-													<div className="ms-2">
-														<span>Total Amount</span>
-														<h5 className="mb-0 pt-1 font-w50 text-black">{s.totalAmount} {s.ticker}</h5>
-													</div>
-												</div>
 											</div>
-											<div className="col-xl-2 my-2 col-lg-4 col-sm-6">
+											<div className="my-3 projectrow">
+												<span>Amount(USDT)</span>
 												<div className="d-flex align-items-center">
 													<div className="project-media">
-														<img src={"/assets/user/images/"+s.ticker+".png"} alt=""/>
+															<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
+														</div>
+														<div className="ms-1">
+															<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT</h5>
+														</div>
 													</div>
-													<div className="ms-2">
-														<span>Amount</span>
-														<h5 className="mb-0 pt-1 font-w50 text-black">{s.amount1} {s.ticker}</h5>
-													</div>
-												</div>
 											</div>
-											<div className="col-xl-3 my-2 col-lg-4 col-sm-6">
+											<div className="my-3 projectrow">
+											<span>Total (INR)</span>
 												<div className="d-flex align-items-center">
 													<div className="project-media">
-														<img src={"/assets/user/images/"+s.liquiTicker+".png"} alt=""/>
+														<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
 													</div>
-													<div className="ms-2">
-														<span>Liquidity Amount</span>
-														<h5 className="mb-0 pt-1 font-w50 text-black">{s.amount2} {s.liquiTicker}</h5>
-													</div>
-												</div>
-											</div>
-											<div className="col-xl-1 my-2 col-lg-4 col-sm-6">
-												<div className="d-flex align-items-center">
-													<div className="ms-2">
-														<span>LP Amount</span>
-														<h5 className="mb-0 pt-1 font-w50 text-black">{s.lpToken} LP</h5>
+													<div className="ms-1">
+														<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.totalAmount : s.amount2} INR</h5>
 													</div>
 												</div>
 											</div>
