@@ -36,6 +36,7 @@ export default function Farming() {
 			setPlanList(response.data)
 			setGstPerc(response.gstPer)
 		}else{
+			response = await response.json()
 			if(response.message == 'Unauthorized'){
 				setIsLogout(true)
 			}
@@ -341,7 +342,7 @@ export default function Farming() {
 															<div className="text-dark"><b>-</b></div>
 														</>
 														:
-														<CountLockingDays lockingEndTime={f.lockingPeriodEndOn}  k={k+''+fk}/>
+														<CountLockingDays stakeLimit = {f.stakeLimit} getActiveFarmData={()=>getActiveFarmData(k,1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status}  k={k+''+fk}/>
 													}
 													</div>
 													<div className="my-3 projectrow">

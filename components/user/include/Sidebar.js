@@ -73,6 +73,11 @@ const Sidebar = () =>{
 							<span className="nav-text">Farm Activation History</span>
 						</Link>
 					</li>
+					<li className={router.pathname == "/harvest-history" ? 'mm-active' : ''}><Link href="/harvest-history" className={"ai-icon cursor-pointer "+(router.pathname == "/harvest-history" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="fa fa-wallet"></i>
+							<span className="nav-text">Harvest History</span>
+						</Link>
+					</li>
                     <li className="nav-label first">Profile</li>
                     <li className={router.pathname == "/kyc" ? 'mm-active' : ''}><Link href="/kyc" className={"ai-icon cursor-pointer "+(router.pathname == "/kyc" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-151-check"></i>
