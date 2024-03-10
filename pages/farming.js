@@ -7,7 +7,9 @@ import CountFillingDays from "@/components/user/farm/CountFillingDays";
 import CountLockingDays from "@/components/user/farm/CountLockingDays";
 import CountRewardTime from "@/components/user/farm/CountRewardTime";
 import Swal from 'sweetalert2';
+import {useRouter } from "next/router";
 export default function Farming() {
+	const Router = useRouter()
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const [planList,setPlanList] = useState([])
 	const [gstPerc,setGstPerc] = useState(0)
@@ -130,8 +132,11 @@ export default function Farming() {
 			getActiveFarmData(cfmData.farmKey,1)
 			setCfmData({fee:0,gst:0,totalFee:0,farmName:'',farmId:'',farmKey:-1})
 			if(response.data){
-			   setAuthData({...authData,balance:{...authData.balance,INR:response.data}})
+			   setAuthData({...authData,balance:{...authData.balance,INR:response.data?.INR,LP:response?.data?.LP}})
 			}
+			setTimeout(()=>{
+               Router.push('/farm-activation-history')
+			},2000)
 			handleBuyMdl(0)
 			
 		}else{
