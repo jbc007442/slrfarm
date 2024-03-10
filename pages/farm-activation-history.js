@@ -66,7 +66,7 @@ export default function FarmActivationHistory() {
         <div className="content-body">
 			<div className="container-fluid">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-2 me-auto ">Farm Activation History</h3>
+					<h4 className="font-w600 title mb-2 me-auto ">Farm Activation History</h4>
 				</div>
 				<div className="card">
 				    <div className="card-header pb-2 d-block border-0">
@@ -84,6 +84,10 @@ export default function FarmActivationHistory() {
 									<label className="mb-1"><strong>Status</strong></label>
 									<select  value={status} onChange={(e)=>setStatus(e.target.value)} className="form-control">
 										<option value="">All</option>
+										<option value="1">Active</option>
+										<option value="2">Expired</option>
+										<option value="3">Eligable for Unstake</option>
+										<option value="4">Unstaked</option>
 									</select>
 								</div>
 							</div>
@@ -117,7 +121,7 @@ export default function FarmActivationHistory() {
 								</div>
 							</div>
 							<div className="my-2 projectrow align-items-center justify-content-center d-flex">
-							  <a download={true} href={"/invoices/swap/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>
+							  <a download={true} href={"/invoices/farm/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>
 							</div>
 						</div>
 					</div>

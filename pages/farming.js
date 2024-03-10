@@ -1,11 +1,12 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import { getAuth, toFloat,dateconvert } from "@/utils/comman"
+import { getAuth, toFloat,dateconvert, get_currenttime } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import Modal from 'react-bootstrap/Modal';
 import CountFillingDays from "@/components/user/farm/CountFillingDays";
 import CountLockingDays from "@/components/user/farm/CountLockingDays";
 import CountRewardTime from "@/components/user/farm/CountRewardTime";
+import Swal from 'sweetalert2';
 export default function Farming() {
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const [planList,setPlanList] = useState([])
@@ -21,7 +22,6 @@ export default function Farming() {
 	const [fillStakeLoader,setFillStakeLoader] = useState(false)
 	const [cfmStakeData,setCfmStakeData] = useState({remainStake:0,farmName:'',userfarmId:'',farmKey:-1})
 	const [stakeAmt,setStakeAmt] = useState(0)
-	let ci = {}
 	const getPlanList = async() =>{
         let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"get-farmPlanList", {
@@ -205,6 +205,48 @@ export default function Farming() {
 		openSubbox[k] = !openSubbox[k]
 		setOpenSubbox([...openSubbox])
 	}
+	const [harvestLoader,setharvestLoader] = useState()
+	const handleHarvest = async(k) =>{
+        if(harvestLoader || activeFarmData[k]?.totalRemainHarvestEarn <= 0){
+           return false
+        }
+        Swal.fire({
+			title: 'Are you sure?',  
+			html: `You want to harvest <b>${activeFarmData[k]?.totalRemainHarvestEarn} INR</b>`,  
+			icon: 'warning',  
+			showCancelButton: true,  
+			confirmButtonColor: '#3085d6',  
+			cancelButtonColor: '#d33',  
+			confirmButtonText: 'Yes'  
+		}).then(async(result) => {
+			if (result.isConfirmed) {
+                setharvestLoader(true)
+                let authTkn = getAuth()
+                let response = await fetch(process.env.API_URL+"harvest-reward", {
+                    method: 'POST',
+                    headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                    body:JSON.stringify({
+                        userFarmIds:activeFarmData[k]?.userFarmIds
+                    })
+                });
+                if(response.status == 200){
+                    setharvestLoader(false)
+                    response = await response.json()
+                    toast.success(response.message)
+                    getActiveFarmData(k,1)
+                }else{
+                    response = await response.json()
+                    if(response.message == 'Unauthorized'){
+                        setIsLogout(true)
+                    }else{
+                        setharvestLoader(false)
+                        toast.error(response.message)
+                    }
+                }
+            }
+            setharvestLoader(false)
+        })
+    } 
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -289,15 +331,14 @@ export default function Farming() {
 												</div>
 											</div>
 											<div className="my-3 projectrow">
-												<button className="btn btn-outline-success btn-sm pt-2 pb-2">Harvest</button>
+												<button className="btn btn-outline-success btn-sm pt-2 pb-2" disabled={harvestLoader || !activeFarmData[k]?.totalRemainHarvestEarn} onClick={()=>handleHarvest(k,1)}> {harvestLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button>
 											</div>
 											<div className="my-3 projectrow">
 												<div className="ms-2 text-center">
-													<span>Earned</span>
-													<h5 className="mb-0 pt-1 font-w50 text-black">{activeFarmData[k]?.totalEarn || 0} IFV</h5>
+													<span>Total Earned</span>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{activeFarmData[k]?.totalRemainHarvestEarn || 0} INR</h5>
 												</div>
 											</div>
-											
 										</div>
 										{activeFarmData[k]?.list?.length > 0 && openSubbox[k] ?
 											<div className="stakebox">
@@ -317,14 +358,7 @@ export default function Farming() {
 													</div>
 													<div className="my-3 projectrow">
 														{f.remainStake > 0 ? 
-														<>
-															{f.status == 2 ? 
-																<>
-																	<div><span>Filing Remaining</span></div>
-																	<div className="text-dark"><b>0 days</b></div>
-																</>
-																: <CountFillingDays fillingEndTime={f.fillPeriodEndOn} k={k+''+fk}/>}
-														</>
+														<CountFillingDays fillingEndTime={f.fillPeriodEndOn} k={k+''+fk}/>
 														: 
 														<CountRewardTime rewardEndOn = {f.rewardPeriodEndOn} k={k+''+fk}/>
 														}
@@ -336,27 +370,17 @@ export default function Farming() {
 														<div className="text-dark"><b>{f.remainStake} {f.ticker}</b></div>
 													</div>
 													<div className="my-3 projectrow">
-													{f.status == 2 ? 
-														<>
-															<div><span>Locking Period</span></div>
-															<div className="text-dark"><b>-</b></div>
-														</>
-														:
-														<CountLockingDays stakeLimit = {f.stakeLimit} getActiveFarmData={()=>getActiveFarmData(k,1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status}  k={k+''+fk}/>
-													}
+													<CountLockingDays stakeLimit = {f.stakeLimit} getActiveFarmData={()=>getActiveFarmData(k,1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status}  k={k+''+fk}/>
+
 													</div>
 													<div className="my-3 projectrow">
-													{f.remainStake > 0 ? 
-													<>
-														{f.status == 2 ?
-															<span className="badge badge-danger">Cancelled</span>
-														:
+													{f.remainStake > 0 && f.fillPeriodEndOn > get_currenttime() ? 
 															<button className="btn btn-warning light mt-1 btn-sm pt-2 pb-2" onClick={()=>handleFillStakeMdl(1,s.name,f.remainStake,f._userfarm,k)} >Stake {f.ticker}</button>
-														}
-														</>	:
+														
+														:
 														<>
 														<div><span>Earn Reward</span></div>
-															<div className="text-dark"><b>{f?.totalEarn || 0} IFV</b></div>
+															<div className="text-dark"><b>{f?.remainHarvestEarn || 0} INR</b></div>
 														</>
 													}
 													</div>

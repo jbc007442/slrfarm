@@ -69,7 +69,7 @@ export default function TransactionHistory() {
         <div className="content-body">
 			<div className="container-fluid">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-2 me-auto ">Transaction History</h3>
+					<h4 className="font-w600 title mb-2 me-auto ">Transaction History</h4>
 				</div>
 				<div className="card">
 				    <div className="card-header pb-2 d-block border-0">

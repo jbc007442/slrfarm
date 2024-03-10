@@ -233,21 +233,21 @@ export default function Liquidity() {
 								<div className="row">
 									<div className="col-xl-6">
 										<div className="widget-stat card bg-blue-light">
-										<div className="card-body p-4">
-											<div className="media">
-											<span className="me-3">
-												<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
-											</span>
-											<div className="media-body text-white">
-												<p className="mb-1 font-13">Market price</p>
-												<h6 className="text-white">{liqInfo?.marketPrice} {liqInfo?.LiqCoinTicker}</h6>
-												<div className="progress mb-2 bg-blue-light">
-												<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+											<div className="card-body p-4">
+												<div className="media">
+												<span className="me-3">
+													<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
+												</span>
+												<div className="media-body text-white">
+													<p className="mb-1 font-13">Market price</p>
+													<h6 className="text-white">{liqInfo?.marketPrice} {liqInfo?.LiqCoinTicker}</h6>
+													<div className="progress mb-2 bg-blue-light">
+													<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+													</div>
+													<small>{liqInfo?.pair}</small>
 												</div>
-												<small>{liqInfo?.pair}</small>
+												</div>
 											</div>
-											</div>
-										</div>
 										</div>
 									</div>
 									<div className="col-xl-6">
@@ -271,17 +271,17 @@ export default function Liquidity() {
 									</div>
 									<div className="col-xl-6">
 										<div className="widget-stat card">
-										<div className="card-body p-4">
-											<div className="ai-icon media mt-2">
-											<span className="bg-light me-3 text-black">
-											<i className="fa fa-wallet"></i>
-											</span>
-											<div className="media-body">
-												<p className="mb-1">{liqInfo?.ticker} Balance</p>
-												<h5 className="mb-0">{liqInfo?.coinBalance} {liqInfo?.ticker}</h5>
+											<div className="card-body p-4">
+												<div className="ai-icon media mt-2">
+												<span className="bg-light me-3 text-black">
+												<i className="fa fa-wallet"></i>
+												</span>
+												<div className="media-body">
+													<p className="mb-1">{liqInfo?.ticker} Balance</p>
+													<h5 className="mb-0">{liqInfo?.coinBalance} {liqInfo?.ticker}</h5>
+												</div>
+												</div>
 											</div>
-											</div>
-										</div>
 										</div>
 									</div>
 									<div className="col-xl-6">

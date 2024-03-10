@@ -2,7 +2,7 @@ import { calTimeDiff, get_currenttime  } from "@/utils/comman"
 import { useEffect, useState } from "react"
 
 const CountRewardTime = ({rewardEndOn}) =>{
-    const [rewardTime,setRewardTime] = useState(-1)
+    const [rewardTime,setRewardTime] = useState('')
     let t
     let time
     const getFillDays = () =>{
@@ -30,13 +30,7 @@ const CountRewardTime = ({rewardEndOn}) =>{
             setRewardTime('')
         }
     },[rewardEndOn])
-    return <>
-    {rewardTime == '' ?
-       <button className="btn light btn-warning btn-sm">Harvest</button>
-    :
-        <><div><span>Reward till</span></div>
-        <div className="text-dark"><b>{rewardTime}</b></div></>
-    }
-    </>
+    return <><div><span>Reward till</span></div>
+        <div className="text-dark"><b>{rewardTime ? rewardTime : '0 day'}</b></div></>
  }
  export default CountRewardTime

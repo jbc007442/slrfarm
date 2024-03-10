@@ -52,11 +52,11 @@ const Sidebar = () =>{
 							<span className="nav-text">Liquidity</span>
 						</Link>
 					</li>
-					{/* <li className={router.pathname == "/farming" ? 'mm-active' : ''}><Link href="/farming"  className={"ai-icon cursor-pointer "+(router.pathname == "/farming" ? 'mm-active' : '')} aria-expanded="false" >
+					<li className={router.pathname == "/farming" ? 'mm-active' : ''}><Link href="/farming"  className={"ai-icon cursor-pointer "+(router.pathname == "/farming" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-381-repeat-1"></i>
 							<span className="nav-text">Farming</span>
 						</Link>
-					</li> */}
+					</li>
 					<li className={router.pathname == "/downline" ? 'mm-active' : ''}><Link href="/downline"  className={"ai-icon cursor-pointer "+(router.pathname == "/downline" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-149-diagram"></i>
 							<span className="nav-text">Downline</span>
@@ -68,13 +68,14 @@ const Sidebar = () =>{
 							<span className="nav-text">Transaction History</span>
 						</Link>
 					</li>
-                    <li className={router.pathname == "/farm-activation-history" ? 'mm-active' : ''}><Link href="/farm-activation-history" className={"ai-icon cursor-pointer "+(router.pathname == "/farm-activation-history" ? 'mm-active' : '')} aria-expanded="false" >
+                    <li className={router.pathname == "/farm-activation-history" ? 'mm-active' : ''}>
+						<Link href="/farm-activation-history" className={"ai-icon cursor-pointer "+(router.pathname == "/farm-activation-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-048-justify"></i>
 							<span className="nav-text">Farm Activation History</span>
 						</Link>
 					</li>
 					<li className={router.pathname == "/harvest-history" ? 'mm-active' : ''}><Link href="/harvest-history" className={"ai-icon cursor-pointer "+(router.pathname == "/harvest-history" ? 'mm-active' : '')} aria-expanded="false" >
-							<i className="fa fa-wallet"></i>
+							<i className="flaticon-008-credit-card"></i>
 							<span className="nav-text">Harvest History</span>
 						</Link>
 					</li>

@@ -2,14 +2,14 @@ import { calTimeDiff, get_currenttime  } from "@/utils/comman"
 import { useEffect, useState } from "react"
 
 const CountFillingDays = ({fillingEndTime,k}) =>{
-    const [fillingTime,setFillingTime] = useState(-1)
+    const [fillingTime,setFillingTime] = useState('')
     let t = {[k]:''}
     let time
     const getFillDays = () =>{
 		time = get_currenttime()
 		let gettime = calTimeDiff(time,fillingEndTime)
         if(gettime == ''){
-            setFillingTime('')
+            setFillingTime('0 day')
          }
 		setFillingTime(gettime?.days > 0 ? gettime?.days+' days' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
 		 t[k] = setInterval(()=>{
@@ -17,7 +17,7 @@ const CountFillingDays = ({fillingEndTime,k}) =>{
 			let gettime = calTimeDiff(time,fillingEndTime)
             if(gettime == '' && t[k]){
                clearInterval(t[k])
-               setFillingTime('')
+               setFillingTime('0 day')
             }else{
 			    setFillingTime(gettime?.days > 0 ? gettime?.days+' days' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
             }
@@ -27,12 +27,12 @@ const CountFillingDays = ({fillingEndTime,k}) =>{
         if(fillingEndTime > get_currenttime()){
            getFillDays()
         }else{
-            setFillingTime('')
+            setFillingTime('0 day')
         }
     },[fillingEndTime])
     return <>
          <div><span>Filing Remaining</span></div>
-        <div className="text-dark"><b>{fillingTime}</b></div>
+        <div className="text-dark"><b>{fillingTime ? fillingTime : ''}</b></div>
     </>
  }
  export default CountFillingDays

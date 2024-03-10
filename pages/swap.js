@@ -232,9 +232,6 @@ export default function Swap() {
 		<Toaster position="top-right"/>
         <div className="content-body">
 			<div className="container-fluid">
-			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-0 me-auto ">Swap</h3>
-				</div>
 				<div className="row">
 					<div className="col-xl-7">
 					    <div className="row">
@@ -396,7 +393,7 @@ export default function Swap() {
 					</div>
 				</div>
 				<div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-2 me-auto ">My Trade History</h3>
+					<h4 className="font-w600 title mb-2 me-auto">My Trade History</h4>
 				</div>
 				<div className="card">
 					<div className="card-header pb-2 d-block border-0">
