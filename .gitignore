@@ -38,5 +38,5 @@ next-env.d.ts
 package-lock.json
 .history/*
 .lh/*
-public/invoices/swap/
+public/invoices/*
 .env
