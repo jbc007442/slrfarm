@@ -10,41 +10,18 @@ export default function Kyc() {
 
     function starOnboarding() {
         if(hyperKycConfig){
-        const handler = async (HyperKycResult) => {
-            console.log("HyperKycResult",HyperKycResult)
-            let response= await fetch(process.env.API_URL+"update-kyc-status", {
-                method: 'POST',
-                headers:{'content-type': 'application/json',},
-                body:JSON.stringify(HyperKycResult)
-            });
-            let res=await response.json()
-            if(res.status == 200){
-                // status
-            }
-            switch (HyperKycResult.status) {
-                case "user_cancelled":
-                    console.log("HyperKycResult.status",HyperKycResult.status)
-                    // <<Insert code block 1>>
-                    break;
-                case "error":
-                    console.log("HyperKycResult.status",HyperKycResult.status)
-                    // <<Insert code block 2>>
-                    break;
-            
-                    // ----Complete workflow-----
-            
-                case "auto_approved":
-                    console.log("HyperKycResult.status",HyperKycResult.status)
-                    // <<Insert code block 3>>
-                    break;
-                case "auto_declined":
-                    console.log("HyperKycResult.status",HyperKycResult.status)
-                    // <<Insert code block 4>>
-                    break;
-                case "needs_review":
-                    console.log("HyperKycResult.status",HyperKycResult.status)
-                    // <<Insert code block 5>>
-                    break;
+            const handler = async (HyperKycResult) => {
+                console.log("HyperKycResult",HyperKycResult)
+                let response= await fetch(process.env.API_URL+"update-kyc-status", {
+                    method: 'POST',
+                    headers:{'content-type': 'application/json',},
+                    body:JSON.stringify(HyperKycResult)
+                });
+                let res=await response.json()
+                if(res.status==1){
+                    toast.success(res.message)
+                }else{
+                    toast.error(res.message)
                 }
             }
             window.HyperKYCModule.launch(hyperKycConfig, handler);
@@ -61,7 +38,7 @@ export default function Kyc() {
                 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             });
             let res=await response.json()
-            if(res.status == 200){
+            if(res?.data?.token){
                 token= res?.data?.token ?? ''
                 transactionId= res?.data?.transactionId ?? ''
             }
