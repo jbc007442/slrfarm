@@ -2,59 +2,57 @@ import { getAuth} from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
-import { HeadersAdapter } from "next/dist/server/web/spec-extension/adapters/headers";
 var _ = require('lodash');
 
 export default function Kyc() {
     const {setPageLoader,authData} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
-    const [hyperHandler, setHyperHandler] =useState()
 
     function starOnboarding() {
-        if(hyperKycConfig)
-        window.HyperKYCModule.launch(hyperKycConfig, hyperHandler);
+        if(hyperKycConfig){
+            const handler = async (HyperKycResult) => {
+                console.log("HyperKycResult",HyperKycResult)
+                let response= await fetch(process.env.API_URL+"update-kyc-status", {
+                    method: 'POST',
+                    headers:{'content-type': 'application/json',},
+                    body:JSON.stringify(HyperKycResult)
+                });
+                let res=await response.json()
+                if(res.status==1){
+                    toast.success(res.message)
+                }else{
+                    toast.error(res.message)
+                }
+            }
+            window.HyperKYCModule.launch(hyperKycConfig, handler);
+        }
     }
     
 	useEffect(()=>{
         let token
+        let transactionId
         (async()=>{
-            let authTkn = getAuth()
+           let authTkn = getAuth()
            let response= await fetch(process.env.API_URL+"get-kyc-auth-token", {
                 method: 'POST',
                 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             });
             let res=await response.json()
-            if(response.status == 200){
-                token= res?.data ?? ''
+            if(res?.data?.token){
+                token= res?.data?.token ?? ''
+                transactionId= res?.data?.transactionId ?? ''
             }
             const accessToken = token
             const workflowId="workflow_jsstRQr"
-            const transactionId="123"
 
             const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
             setHyperKycConfig(_hyperKycConfig)
             setPageLoader(false)
         })()
 	},[authData])
-
-    useEffect(()=>{
-        setHyperHandler((HyperKycResult) => {
-            console.log("HyperKycResult",HyperKycResult)
-            if (HyperKycResult?.Cancelled) {
-              // user cancelled
-                console.log(HyperKycResult?.Cancelled);
-            } else if (HyperKycResult?.Failure) {
-              // failure
-                console.log(HyperKycResult?.Failure);
-            } else if (HyperKycResult?.Success) {
-              // success
-                console.log(HyperKycResult?.Success);
-            }
-        })
-	},[hyperKycConfig])
 	
     return ( <>
-        <script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@6.1.1/src/sdk.min.js"></script>
+        <script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js"></script>
         
 		  <Toaster position="top-right"/>
             <div className="content-body">
