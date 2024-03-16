@@ -12,6 +12,7 @@ const Levelfriendlist = () =>{
     const [page, setPage] = useState(0);  
     const [totalPage, setTotalPage] = useState(0);  
     const [username, setUsername] = useState('');
+    const [level, setLevel] = useState('');
     
     let sdate = new Date(moment().subtract(1, 'year'));
     let edate = new Date()
@@ -28,7 +29,8 @@ const Levelfriendlist = () =>{
           username,
           sdate:filterdate(dateRange[0],0),
           edate:filterdate(dateRange[1],1),
-          limit:20
+          limit:20,
+          level
         })
       });
      
@@ -76,6 +78,18 @@ const Levelfriendlist = () =>{
                             <div className="form-group">
                                 <label className="mb-1"><strong>Username</strong></label>
                                 <input  value={username} onChange={(e)=>setUsername(e.target.value)} className="form-control" placeholder="Enter Username"/>
+                            </div>
+                        </div>
+                        <div className="col-md-3">
+                            <div className="form-group">
+                                <label className="mb-1"><strong>Level</strong></label>
+                                <select  value={level} onChange={(e)=>setLevel(e.target.value)} className="form-control">
+                                    <option value="">All</option>
+                                    {[...Array(20).keys()].map(i => i + 1).map((i)=>{
+                                        return <option value={i+1}>Level {i+1}</option>
+                                    })}
+                                    
+                                </select>
                             </div>
                         </div>
                         <div className="col-md-2 mb-3">
