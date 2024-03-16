@@ -132,7 +132,7 @@ export default function Farming() {
 			getActiveFarmData(cfmData.farmKey,1)
 			setCfmData({fee:0,gst:0,totalFee:0,farmName:'',farmId:'',farmKey:-1})
 			if(response.data){
-			   setAuthData({...authData,balance:{...authData.balance,INR:response.data?.INR,LP:response?.data?.LP}})
+			   setAuthData({...authData,balance:{...authData.balance,INR:response.data?.INR}})
 			}
 			setTimeout(()=>{
                Router.push('/farm-activation-history')
@@ -227,7 +227,7 @@ export default function Farming() {
 			if (result.isConfirmed) {
                 setharvestLoader(true)
                 let authTkn = getAuth()
-                let response = await fetch(process.env.API_URL+"harvest-reward", {
+                let response = await fetch(process.env.API_URL+"harvest-farm-reward", {
                     method: 'POST',
                     headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
                     body:JSON.stringify({
