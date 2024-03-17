@@ -3,11 +3,11 @@ import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 var _ = require('lodash');
-
 export default function Kyc() {
-    const {setPageLoader,authData} = useContext(ContextData)
+    const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
     const [kycst, setKycst] =useState(0)
+    
 
     function starOnboarding() {
         if(hyperKycConfig){
@@ -39,18 +39,25 @@ export default function Kyc() {
                 method: 'POST',
                 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             });
-            let res=await response.json()
-            if(res?.data?.token){
-                token= res?.data?.token ?? ''
-                transactionId= res?.data?.transactionId ?? ''
-                setKycst(res?.data?.status ?? 0)
-            }
-            const accessToken = token
-            const workflowId="workflow_jsstRQr"
+            if(response.status != 200){
+                let r = await response.json()
+                if(r.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }
+            }else{
+                let res=await response.json()
+                if(res?.data?.token){
+                    token= res?.data?.token ?? ''
+                    transactionId= res?.data?.transactionId ?? ''
+                    setKycst(res?.data?.status ?? 0)
+                }
+                const accessToken = token
+                const workflowId="workflow_jsstRQr"
 
-            const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
-            setHyperKycConfig(_hyperKycConfig)
-            setPageLoader(false)
+                const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
+                setHyperKycConfig(_hyperKycConfig)
+                setPageLoader(false)
+            }
         })()
 	},[authData])
 	
