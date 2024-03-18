@@ -4,7 +4,7 @@ import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 export default function Profile() {
-    const {setPageLoader} = useContext(ContextData)
+    const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
     useEffect(()=>{
 		setPageLoader(false)
 	},[])
@@ -79,8 +79,12 @@ export default function Profile() {
         });
         if(response.status != 200){
             response = await response.json()
-            setChangeLoader(false)
-            toast.error(response.message)
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }else{
+                setChangeLoader(false)
+                toast.error(response.message)
+            }
         }else{
             response = await response.json()
             setAuth('')
@@ -91,10 +95,102 @@ export default function Profile() {
         }
      
 	}
-	
+    
+    const [isOnOff,setIsonoff] = useState(false)
+    const [isUserOnOff,setIsUseronoff] = useState(false)
+    const [qrLoader,setQrLoader] = useState(false)
+    const [submitLoader,setSubmitLoader] = useState(false)
+    const [qrc,setQrc] = useState()
+    const [skey,setskey] = useState()
+    const [qrcbox,setQrcbox] = useState(false)
+    const [otp,setOtp] = useState('')
+    useEffect(()=>{
+        console.log("authData",authData)
+        setIsonoff(authData?.istwofa ? true : false)
+        setIsUseronoff(authData?.istwofa ? true : false)
+    },[authData])
+    const getQrcode = async(e) =>{
+        if(!qrLoader){
+            setIsonoff(e.target.checked)
+            setQrLoader(true)
+            if(e.target.checked){
+                let authTkn = getAuth()
+                let response = await fetch(`${process.env.API_URL}getuser-twofa-code`,{
+                    method:"POST",
+                    headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                    body: JSON.stringify({
+                      a:1
+                    })
+                  })
+                if(response.status != 200){
+                    response = await response.json()
+                    if(response.message == 'Unauthorized'){
+                        setIsLogout(true)
+                    }else{
+                        setQrLoader(false)
+                        toast.error(response.message)
+                    }
+                }else{
+                    response = await response.json()
+                    setQrLoader(false)
+                    setQrcbox(!qrcbox)
+                    setQrc(response.data.qrcode);
+                    setskey(response.data.key);
+                }
+            }else{
+                setQrLoader(false)
+                setQrcbox(!qrcbox)
+            }
+            
+        }
+    }
+    const verifyOTP = async() =>{
+        if(!submitLoader){
+            if(otp == '' || typeof otp === undefined){
+                toast.error("Enter OTP")
+                return false
+            }
+            setSubmitLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}verify-twofa`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                  otp:otp,
+                  status:isOnOff
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    setSubmitLoader(false)
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setSubmitLoader(false)
+                setQrc(false);
+                setQrcbox(false);
+                setOtp('');
+                setIsUseronoff(response.data)
+                toast.success(response.message)
+            }
+        }
+    }
+    function copyToClipboard(str) {
+        let el = document.createElement('textarea');
+        el.value = str;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        toast.success("Copied to Clipboard")
+      };
     return (
 		<>
-		  <Toaster position="top-right"/>
+		<Toaster position="top-right"/>
         <div className="content-body">
 			<div className="container-fluid">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
@@ -144,6 +240,65 @@ export default function Profile() {
 							
 						</div>
 					</div>
+                    <div className="col-xl-6">
+						<div className="card">
+                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                <div className="col-md-12">
+                                    <div className="row">
+                                        <div className="col-md-10">
+                                            <h4 className="fs-20 text-black">Two Fector Authentication</h4>
+                                        </div>
+                                        <div className="col-md-2 text-right">
+                                            <div className="custom-control custom-switch">
+                                                <input type="checkbox" className="custom-control-input" checked={isOnOff} id="customSwitch1" onChange={(e) => getQrcode(e)}/>
+                                                <label className="custom-control-label" htmlFor="customSwitch1"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+							</div>
+                            <div className="card-body">
+                                <div className="col-md-12">
+                                    
+                                    {qrcbox &&
+                                    <div className="row">
+                                        {qrcbox && !isUserOnOff ? 
+                                        <div className="col-md-12 text-center">
+                                        <img src={qrc} width="140" alt="" />
+                                        </div>
+                                        : ''}
+                                        <div className="col-md-12">
+                                        {skey ? 
+                                            <div class="text-center mb-4">
+                                                <p class="font-weight-bold mb-3 text-content">
+                                                    Save this below key, This will useful in future if you loss 2FA
+                                                </p>
+                                                <div className="col-md-12 m-auto">
+                                                    <span className="g-secret"><span className="twof-eli">{skey}</span> <span className="cursor-pointer" onClick={()=>copyToClipboard(skey)}><i className="fa fa-copy pl-3 font-weight-bold font-15"></i></span></span>
+                                                    
+                                                </div>
+                                            </div>
+                                            : ''}
+                                            <div className="row form-group">
+                                                <div className="col-md-2 col-sm-2"></div>
+                                                <div className="col-md-6 col-sm-6 col-8">
+                                                    <input type="text" maxLength="6" value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Enter OTP" onKeyDown={e => e.key === 'Enter' &&  verifyOTP()} className="form-control font-weight-bold text-muted"/>
+                                                </div>
+                                                <div className="col-md-4 col-sm-4  col-4 ">
+                                                    <button className="btn  btn-common" disabled={submitLoader} onClick={()=>verifyOTP()}>{submitLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                                </div>
+                                                <div className="col-md-2 col-sm-2 "></div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    }
+                                    <p className="text-muted mt-3">Download Two-fector authentication app in your device, this is to help keep your account secure.</p>
+                                    <p className="text-muted">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 				</div>
 			</div>
 		</div></>	 

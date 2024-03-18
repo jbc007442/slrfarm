@@ -13,11 +13,11 @@ export default function SignIn() {
     const [signInStep,setSignInStep] =useState(1)
     const [signInLoader,setSignInLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
-    const [cfmpassTlg,setCfmpassTlg] =useState(true)
     const [signInData,setSignInData] =useState({signInBy:1, email:'',mobile:'',code:'in',password:''})
     const [otpLoader,setOtpLoader] = useState(false)
     const [otptime,setOtptime] = useState('')
     const [otp,setOtp] = useState('')
+    const [twofaotp,setTwofaotp] = useState('')
     const getphoneData = (e) =>{
         console.log("ee->",e)
         setSignInData({...signInData,mobile:e})
@@ -145,6 +145,50 @@ export default function SignIn() {
             toast.error(response.message)
         }else{
             response = await response.json()
+            if(response?.data?.isTwoFa){
+                setSignInStep(3)
+                setSignInLoader(false)
+                setAccountVerifyToken(response?.data?.token)
+            }else{
+                setAccountVerifyToken('')
+                setAuth(response?.data?.token)
+                setAuthData({email:response?.data?.email})
+                toast.success("Login successfully")
+                setTimeout(()=>{
+                    router.push('/swap')
+                },2000)
+            }
+            
+        }
+    }
+    const verify_twofa = async() =>{
+        if(signInLoader){
+            return false
+        }
+        if(!twofaotp){
+           toast.error("Enter Two Fector Authentication OTP")
+           return false
+        } 
+        if(twofaotp.length != 6){
+            toast.error("OTP length must be 6 digit")
+            return false
+         } 
+         setSignInLoader(true)
+        let authTkn = getAccountVerifyToken()
+        console.log("authTkn",authTkn)
+        let response = await fetch(process.env.API_URL+"verify-twofa-auth", {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                otp:twofaotp
+            })
+        });
+        if(response.status != 200){
+            response = await response.json()
+            setSignInLoader(false)
+            toast.error(response.message)
+        }else{
+            response = await response.json()
             setAccountVerifyToken('')
             setAuth(response?.data?.token)
             setAuthData({email:response?.data?.email})
@@ -154,75 +198,91 @@ export default function SignIn() {
             },2000)
         }
     }
+
     return (
 		<>
         <Toaster/>
-            {signInStep == 1 ? <>
-                <h6 className="text-center mb-1">Sign in your account</h6>
-                
-                <div className="card-body p-0">
-                    <div className="custom-tab-1">
-                        <ul className="nav nav-tabs">
-                            <li className="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:1})}>
-                                <a className="nav-link active" data-bs-toggle="tab" href="#home1"><i className="la la-mail-bulk me-2"></i> Email</a>
-                            </li>
-                            <li className="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:2})}>
-                                <a className="nav-link" data-bs-toggle="tab" href="#profile1"><i className="la la-phone me-2"></i> Mobile</a>
-                            </li>
-                        </ul>
-                        <div className="tab-content pt-3">
-                            <div className="tab-pane fade show active" id="home1" role="tabpanel">
-                                <div className="form-group">
-                                    <label className="mb-1"><strong>Email</strong></label>
-                                    <input type="text" className="form-control" value={signInData.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,email:e.target.value})} placeholder="Email"/>
+            {signInStep == 1 ? 
+                <>
+                    <h6 className="text-center mb-1">Sign in your account</h6>
+                    <div className="card-body p-0">
+                        <div className="custom-tab-1">
+                            <ul className="nav nav-tabs">
+                                <li className="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:1})}>
+                                    <a className="nav-link active" data-bs-toggle="tab" href="#home1"><i className="la la-mail-bulk me-2"></i> Email</a>
+                                </li>
+                                <li className="nav-item w-50 text-center" onClick={()=> setSignInData({...signInData,signInBy:2})}>
+                                    <a className="nav-link" data-bs-toggle="tab" href="#profile1"><i className="la la-phone me-2"></i> Mobile</a>
+                                </li>
+                            </ul>
+                            <div className="tab-content pt-3">
+                                <div className="tab-pane fade show active" id="home1" role="tabpanel">
+                                    <div className="form-group">
+                                        <label className="mb-1"><strong>Email</strong></label>
+                                        <input type="text" className="form-control" value={signInData.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,email:e.target.value})} placeholder="Email"/>
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="tab-pane fade" id="profile1">
-                                <div className="form-group">
-                                    <label className="mb-1"><strong>Mobile</strong></label>
-                                    <PhoneInput searchclassName={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signInData.mobile} country={signInData.code}
-                                                        onChange={(e) => getphoneData(e)} />
+                                <div className="tab-pane fade" id="profile1">
+                                    <div className="form-group">
+                                        <label className="mb-1"><strong>Mobile</strong></label>
+                                        <PhoneInput searchclassName={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signInData.mobile} country={signInData.code}
+                                                            onChange={(e) => getphoneData(e)} />
+                                    </div>
                                 </div>
+                                
                             </div>
-                            
                         </div>
                     </div>
-                </div>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Password</strong></label>
-                    <div className="input-group">
-                        <input type={passTlg ? "password" : "text"} className="form-control" value={signInData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,password:e.target.value})} placeholder="Password"/>
-                        <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                    <div className="form-group">
+                        <label className="mb-1"><strong>Password</strong></label>
+                        <div className="input-group">
+                            <input type={passTlg ? "password" : "text"} className="form-control" value={signInData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,password:e.target.value})} placeholder="Password"/>
+                            <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                        </div>
                     </div>
-                </div>
-                
-                <div className="text-center mt-3">
-                    <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
-                </div>
-                <div className="new-account mt-2">
-                    <p className="mb-2">Don't have an account? <Link href="/auth/signup"  className="text-primary">Sign up</Link></p>
-                </div>
-                </>:
+                    <div className="text-center mt-3">
+                        <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
+                    </div>
+                    <div className="new-account mt-2">
+                        <p className="mb-2">Don't have an account? <Link href="/auth/signup"  className="text-primary">Sign up</Link></p>
+                    </div>
+                </> :
+                (signInStep == 2 ?
+                    <>
+                    <h6 className="text-center">OTP Verification</h6>
+                    <div>
+                    <p>Click 'Send OTP' to receive codes on your {signInData.signInBy==1 ? "email" : "mobile"}.</p>
+                    </div>
+                    {signInData.signInBy==1 ? <div className="form-group">
+                        <label className="mb-1"><strong>Email OTP</strong></label>
+                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Email OTP"/>
+                        <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
+                    </div> : 
+                    <div className="form-group">
+                        <label className="mb-1"><strong>Mobile OTP</strong></label>
+                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Mobile OTP"/>
+                        <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
+                    </div>
+                    }
+                    <div className="text-center mt-3 mb-2">
+                        <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                    </div>
+                </>   
+                : 
                 <>
-                <h6 className="text-center">OTP Verification</h6>
-                <div>
-                   <p>Click 'Send OTP' to receive codes on your {signInData.signInBy==1 ? "email" : "mobile"}.</p>
-                </div>
-                {signInData.signInBy==1 ? <div className="form-group">
-                    <label className="mb-1"><strong>Email OTP</strong></label>
-                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Email OTP"/>
-                    <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
-                </div> :<div className="form-group">
-                    <label className="mb-1"><strong>Mobile OTP</strong></label>
-                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Mobile OTP"/>
-                    <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
-                </div>
-                }
-                <div className="text-center mt-3 mb-2">
-                    <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
-                </div>
-                
+                    <h6 className="text-center"></h6>
+                    <div>
+                        <p>Verify Two-Fector Authentication</p>
+                    </div>
+                    <div className="form-group">
+                        <label className="mb-1"><strong>OTP</strong></label>
+                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify_twofa()} value={twofaotp} onChange={(e)=>setTwofaotp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Enter OTP"/>
+                    </div>
+                    <div className="text-center mt-3 mb-2">
+                        <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>verify_twofa()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                    </div>
                 </>
+                )
                 }
             </>	 
     )
