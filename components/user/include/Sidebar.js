@@ -62,6 +62,11 @@ const Sidebar = () =>{
 							<span className="nav-text">Downline</span>
 						</Link>
 					</li>
+					<li className={router.pathname == "/referral" ? 'mm-active' : ''}><Link href="/referral"  className={"ai-icon cursor-pointer "+(router.pathname == "/referral" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="flaticon-149-diagram"></i>
+							<span className="nav-text">Referral</span>
+						</Link>
+					</li>
                     <li className="nav-label first">History</li>
                     <li className={router.pathname == "/transaction-history" ? 'mm-active' : ''}><Link href="/transaction-history" className={"ai-icon cursor-pointer "+(router.pathname == "/transaction-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-066-refresh"></i>
