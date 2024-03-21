@@ -848,7 +848,7 @@ export default function Referral() {
 								<div className="d-flex">
 									<div className="my-2 projectrow">
 										<span>Date</span>
-										<div className="text-dark w-maxcontent"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
+										<div className="text-dark w-maxcontent"><b><i className="fa mr-1 fa-calendar" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
 									</div>
 									<div className="my-2 projectrow">
 										<span>Harvest Amount</span>
