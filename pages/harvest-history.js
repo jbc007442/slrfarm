@@ -6,17 +6,14 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 export default function HarvestHistory() {
-   const {setPageLoader,setIsLogout} = useContext(ContextData)
+  const {setPageLoader,setIsLogout} = useContext(ContextData)
   const [harvestData,setHarvestData] = useState([])
   const [harvestLoader,setHarvestLoader] = useState(false)
   const [page, setPage] = useState(0);  
-  const [totalPage, setTotalPage] = useState(0);  
-  
+  const [totalPage, setTotalPage] = useState(0);
   let sdate = new Date(moment().subtract(1, 'year'));
   let edate = new Date()
-  const [dateRange, setDateRange] = useState([sdate,edate]);  
-
-
+  const [dateRange, setDateRange] = useState([sdate,edate]); 
   const getHarvestData = async() =>{
 	let authTkn = getAuth()
     let response = await fetch(process.env.API_URL+"get-harvest-history", {

@@ -6,6 +6,9 @@ import ReactPaginate from 'react-paginate';
 import Swal from 'sweetalert2';
 import Myfriendlist from "@/components/referral/Myfriendlist";
 import Levelfriendlist from "@/components/referral/Levelfriendlist";
+import Flatpickr from "react-flatpickr";
+import "flatpickr/dist/flatpickr.css";
+import moment from 'moment';
 export default function Referral() {
 	const [tabType, setTabType] = useState(0);  
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
@@ -277,6 +280,47 @@ export default function Referral() {
 			setHarvestTeamRewardLoader(false);
 		})
 	}
+
+
+  const [harvestData,setHarvestData] = useState([])
+  const [harvestListLoader,setHarvestListLoader] = useState(false)
+  const [hrtotalPage, setHrTotalPage] = useState(0);
+  let sdate = new Date(moment().subtract(1, 'year'));
+  let edate = new Date()
+  const [dateRange, setDateRange] = useState([sdate,edate]); 
+  const get_harvest_history = async(page) =>{
+	let authTkn = getAuth()
+    let response = await fetch(process.env.API_URL+"get-harvest-history", {
+      method: 'POST',
+      headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+      body:JSON.stringify({
+        page,
+        sdate:filterdate(dateRange[0],0),
+        edate:filterdate(dateRange[1],1),
+		limit:process.env.EARNLIMIT
+      })
+    });
+    if(response.status == 200){
+      response = await response.json()
+      setHarvestListLoader(false)
+      setHarvestData(response.data.harvestData)
+      setHrTotalPage(response.data.totalPage)
+    }else{
+      response = await response.json()
+      if(response.message == 'Unauthorized'){
+        setIsLogout(true)
+      }
+    }
+  }
+ 
+  const handlePageClick = (event) => {
+	get_harvest_history(event.selected)
+    console.log(event)
+  };
+  const searchdata = () =>{
+    setHarvestListLoader(true)
+    get_harvest_history(0)
+  }
   return (
     <>
 	<Toaster/>
@@ -480,6 +524,9 @@ export default function Referral() {
 					</li>
 					<li className="nav-item">
 					    <a className={"nav-link cursor-pointer "+(tabType == 4 ? 'active' : '')} onClick={()=>{setTabType(4);get_hold_vlp_reward_history(0)}} data-toggle="tab">VLP Holding</a>
+					</li>
+					<li className="nav-item">
+					    <a className={"nav-link cursor-pointer "+(tabType == 5 ? 'active' : '')} onClick={()=>{setTabType(5);get_harvest_history(0)}} data-toggle="tab">Harvest History</a>
 					</li>
 				</ul>
 
@@ -768,6 +815,104 @@ export default function Referral() {
 										onPageChange={handleHoldVlpPageClick}
 										pageRangeDisplayed={process.env.EARNLIMIT}
 										pageCount={holdVlpTotalPage}
+										previousLabel="<"
+										renderOnZeroPageCount={null}
+										containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
+										pageClassName="page-item"
+										pageLinkClassName="page-link"
+										previousLinkClassName="page-link"
+										nextLinkClassName="page-link"
+										activeClassName="active"
+										previousClassName="page-item page-indicator"
+										nextClassName="page-item page-indicator"
+										/>
+								:''}
+					</div>
+					<div className={"container tab-pane "+(tabType == 5 ? 'active' : '')}><br/>
+					    <div className="row">
+							<div className="col-md-3">
+								<div className="form-group">
+									<label className="mb-1"><strong>Date</strong></label>
+									<div>
+									<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+									</div>
+								</div>
+							</div>
+							<div className="col-md-2 mb-3">
+								<button className='btn click-btn btn-common ser-btn' disabled={harvestListLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestListLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+							</div>
+						</div>
+						<div className="project-list-group">
+							{harvestData.map((f,k)=>{
+								return <div className="card table-responsive" key={k}>
+								<div className="d-flex">
+									<div className="my-2 projectrow">
+										<span>Date</span>
+										<div className="text-dark w-maxcontent"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Harvest Amount</span>
+										<div className="d-flex align-items-center">
+											<div className="project-media">
+												<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											</div>
+											<div className="ms-1">
+												<h5 className="mb-0 pt-1 font-w50 text-black">{f.totalAmount} INR</h5>
+											</div>
+										</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Fee</span>
+										<div className="d-flex align-items-center">
+											<div className="project-media">
+												<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											</div>
+											<div className="ms-1">
+												<h5 className="mb-0 pt-1 font-w50 text-black">{f.fee} INR</h5>
+											</div>
+										</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>TDS</span>
+										<div className="d-flex align-items-center">
+											<div className="project-media">
+												<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											</div>
+											<div className="ms-1">
+												<h5 className="mb-0 pt-1 font-w50 text-black">{f.tds} INR</h5>
+											</div>
+										</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Harvested</span>
+										<div className="d-flex align-items-center">
+											<div className="project-media">
+												<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											</div>
+											<div className="ms-1">
+												<h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							})}
+							{harvestData.length <= 0 ?
+								<div className="card">
+									<div className="col-md-12 pb-3 pt-3 text-center">
+										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+										<p><b className="text-black">Harvest History Not Found</b></p>
+									</div>
+								</div>
+							:''}
+						</div>
+						{harvestData.length > 0 ? 
+									<ReactPaginate
+										breakLabel="..."
+										nextLabel=">"
+										onPageChange={handlePageClick}
+										pageRangeDisplayed={process.env.EARNLIMIT}
+										pageCount={hrtotalPage}
 										previousLabel="<"
 										renderOnZeroPageCount={null}
 										containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
