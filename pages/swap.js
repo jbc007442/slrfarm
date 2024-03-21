@@ -287,7 +287,14 @@ export default function Swap() {
 															
 														</tr>
 													})}
-													
+													{marketTradeList.length <= 0 ?
+														<tr>
+															<td colSpan={5} className="text-center bg-white">
+																<img src="/assets/user/images/nodata.jpg" className="pt-5 pb-5 nodataimg"/>
+																<p><b className="text-black">History Not Found</b></p>
+															</td>
+														</tr>
+													:''}
 												</tbody>
 											</table>
 										</div>

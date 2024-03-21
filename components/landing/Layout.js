@@ -21,16 +21,16 @@ const Layout = (props) =>{
       <link href="/assets/landing/owl.theme.default.min.css" rel="stylesheet"/>
       <link href="/assets/landing/style.css" rel="stylesheet"/>
       <link href="/assets/landing/responsive.css" rel="stylesheet"/>
-      <Script src="/assets/landing/jquery-3.5.1.min.js"/>
-      <Script src="/assets/landing/bootstrap.min.js"/>
-      <Script src="/assets/landing/plugins.js"/>
-      <Script src="/assets/landing/wow.min.js"/>
-      <Script src="/assets/landing/main.js"/>
+      
       </Head>
          <Header/>
           {props.children}
           <Footer/>
-     
+      <script src="/assets/landing/jquery-3.5.1.min.js"></script>
+      <script src="/assets/landing/bootstrap.min.js"></script>
+      <script src="/assets/landing/plugins.js"></script>
+      <script src="/assets/landing/wow.min.js"></script>
+      <script src="/assets/landing/main.js"></script>
    </>
      
    

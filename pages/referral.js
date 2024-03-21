@@ -1,6 +1,285 @@
+import { useEffect,useContext, useState } from "react"
+import {ContextData} from "@/context/authcontext"
+import { dateconvert, filterdate,getAuth, toFloat } from "@/utils/comman"
+import toast, { Toaster } from "react-hot-toast"
+import ReactPaginate from 'react-paginate';
+import Swal from 'sweetalert2';
+import Myfriendlist from "@/components/referral/Myfriendlist";
+import Levelfriendlist from "@/components/referral/Levelfriendlist";
 export default function Referral() {
+	const [tabType, setTabType] = useState(0);  
+	const {setPageLoader,setIsLogout} = useContext(ContextData)
+    const [referralData,setReferralData] = useState()
+    const [activeEarning,setActiveEarning] = useState([])
+    const [teamFarmActiveAmt,setTeamFarmActiveAmt] = useState(0)
+    const [fdType,setFdType] = useState(0)
+	
+	const get_referraldata = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-referral-data", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			a:1
+		})
+		});
+		setPageLoader(false)
+		if(response.status == 200){
+			response = await response.json()
+		    setReferralData(response.data.earnData)
+		    setActiveEarning(response.data?.activeEarning || [])
+		    setTeamFarmActiveAmt(response.data?.teamFarmActiveAmt || 0)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}
+		}
+	}
+    useEffect(()=>{
+        get_referraldata()
+	},[])
+	const [swapLoader,setSwapLoader] = useState()
+	const [swapList,setSwapList] = useState([])
+	const [swapPage, setSwapPage] = useState(0);  
+	const [swapTotalPage, setSwapTotalPage] = useState(0);  
+	const get_swapearn_history = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-earn-from-swaphistory", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			page:swapPage,
+			limit:process.env.EARNLIMIT
+		})
+		});
+		setPageLoader(false)
+		if(response.status == 200){
+			response = await response.json()
+			setSwapLoader(false)
+			setSwapList(response.data.swapData)
+		    setSwapTotalPage(response.data.totalPage)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}
+		}
+	}
+	useEffect(()=>{
+		get_swapearn_history()
+	},[swapPage])
+	const handleSwapPageClick = (event) => {
+		setSwapPage(event.selected)
+	};
+
+
+
+	const [vlpLoader,setVlpLoader] = useState()
+	const [vlpList,setVlpList] = useState([])
+	const [vlpTotalPage, setVlpTotalPage] = useState(0);  
+	const get_vlpearn_history = async(p) =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-earn-vlphistory", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			page:p,
+			limit:process.env.EARNLIMIT
+		})
+		});
+		if(response.status == 200){
+			response = await response.json()
+			setVlpLoader(false)
+			setVlpList(response.data.vlpData)
+		    setVlpTotalPage(response.data.totalPage)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}
+		}
+	}
+	const handleVlpPageClick = (event) => {
+		get_vlpearn_history(event.selected)
+	};
+
+	const [earnInrLoader,setEarnInrLoader] = useState()
+	const [earnInrList,setEarnInrList] = useState([])
+	const [earnInrTotalPage, setEarnInrTotalPage] = useState(0);  
+	const get_earninr_history = async(p) =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-earn-from-farmactive-downline", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			page:p,
+			limit:process.env.EARNLIMIT
+		})
+		});
+		if(response.status == 200){
+			response = await response.json()
+			setEarnInrLoader(false)
+			setEarnInrList(response.data.earnData)
+		    setEarnInrTotalPage(response.data.totalPage)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}
+		}
+	}
+	const handleEarnInrPageClick = (event) => {
+		get_earninr_history(event.selected)
+	};
+
+
+	const [ifvLoader,setIfvLoader] = useState()
+	const [ifvList,setIfvList] = useState([])
+	const [ifvTotalPage, setIfvTotalPage] = useState(0);  
+	const get_hold_ifv_reward_history = async(p) =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-earn-from-holdifv", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			page:p,
+			limit:process.env.EARNLIMIT
+		})
+		});
+		if(response.status == 200){
+			response = await response.json()
+			setIfvLoader(false)
+			setIfvList(response.data.earnData)
+		    setIfvTotalPage(response.data.totalPage)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}
+		}
+	}
+	const handleIfvPageClick = (event) => {
+		get_hold_ifv_reward_history(event.selected)
+	};
+
+
+	const [holdVlpLoader,setHoldVlpLoader] = useState()
+	const [holdVlpList,setHoldVlpList] = useState([])
+	const [holdVlpTotalPage, setHoldVlpTotalPage] = useState(0);  
+	const get_hold_vlp_reward_history = async(p) =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-earn-from-holdvlp", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			page:p,
+			limit:process.env.EARNLIMIT
+		})
+		});
+		if(response.status == 200){
+			response = await response.json()
+			setHoldVlpLoader(false)
+			setHoldVlpList(response.data.earnData)
+		    setHoldVlpTotalPage(response.data.totalPage)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}
+		}
+	}
+	const handleHoldVlpPageClick = (event) => {
+		get_hold_vlp_reward_history(event.selected)
+	}
+	const [harvestLoader,setHarvestLoader] = useState()
+	const harvestAmt = () =>{
+		if(harvestLoader || !referralData?.totalAmount){
+			return false
+		}
+		Swal.fire({
+			title: 'Are you sure?',  
+			html: `You want to harvest <b>${referralData?.totalAmount} INR</b>`,  
+			icon: 'warning',  
+			showCancelButton: true,  
+			confirmButtonColor: '#3085d6',  
+			cancelButtonColor: '#d33',  
+			confirmButtonText: 'Yes'  
+		}).then(async(result) => {
+			if (result.isConfirmed) {
+				let authTkn = getAuth()
+		        setHarvestLoader(true)
+				let response = await fetch(process.env.API_URL+"harvest-reward", {
+					method: 'POST',
+					headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+					body:JSON.stringify({
+						a:1
+					})
+					});
+					if(response.status == 200){
+						response = await response.json()
+						get_referraldata()
+						setHarvestLoader(false)
+						toast.success(response.message)
+					}else{
+						response = await response.json()
+						if(response.message == 'Unauthorized'){
+							setIsLogout(true)
+						}else{
+							setHarvestLoader(false)
+							toast.error(response.message)
+						}
+					}
+			}
+			setHarvestLoader(false);
+		})
+	}
+
+	const [harvestTeamRewardLoader,setHarvestTeamRewardLoader] = useState()
+	const harvestTeamrewardAmt = () =>{
+		if(harvestTeamRewardLoader || !teamFarmActiveAmt){
+			return false
+		}
+		Swal.fire({
+			title: 'Are you sure?',  
+			html: `You want to harvest <b>${teamFarmActiveAmt} INR</b>`,  
+			icon: 'warning',  
+			showCancelButton: true,  
+			confirmButtonColor: '#3085d6',  
+			cancelButtonColor: '#d33',  
+			confirmButtonText: 'Yes'  
+		}).then(async(result) => {
+			if (result.isConfirmed) {
+				let authTkn = getAuth()
+		        setHarvestTeamRewardLoader(true)
+				let response = await fetch(process.env.API_URL+"harvest-team-farmactive-reward", {
+					method: 'POST',
+					headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+					body:JSON.stringify({
+						a:1
+					})
+					});
+					if(response.status == 200){
+						response = await response.json()
+						get_referraldata()
+						setHarvestTeamRewardLoader(false)
+						toast.success(response.message)
+					}else{
+						response = await response.json()
+						if(response.message == 'Unauthorized'){
+							setIsLogout(true)
+						}else{
+							setHarvestTeamRewardLoader(false)
+							toast.error(response.message)
+						}
+					}
+			}
+			setHarvestTeamRewardLoader(false);
+		})
+	}
   return (
     <>
+	<Toaster/>
 	<section id="home" className="home-area hero-equal-height section-padding">
 		<div className="container">
 			<div className="row">
@@ -19,13 +298,13 @@ export default function Referral() {
 		</div>
 	</section>
 	<section className="income-area section-padding">
-		<div className="container-fluid">
+		<div className="container">
 		    <div className="col-md-12 mb-5 text-center">
-			    <h4><b>My Passive Earnings</b></h4>
+			    <h2><b>My Passive Earnings</b></h2>
 			</div>
 			<div className="row">
-			    <div className="col-lg-2">
-				    <div className="income-card card">
+			    <div className="col-lg-3">
+				    <div className="income-card card incbox">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
@@ -33,19 +312,14 @@ export default function Referral() {
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To Team Swap</p>
-								<h5 className="mb-0 income-text-data">100 INR</h5>
+								<h5 className="mb-0 income-text-data">{referralData?.totalSwapAmount || 0} INR</h5>
 							</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div className="income-icon">
-					<div className="income-icon-sub">
-						<span className="icone-font-size">+</span>
-					</div>
-				</div>
-				<div className="col-lg-2">
-				    <div className="income-card card">
+				<div className="col-lg-3">
+				    <div className="income-card card incbox">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
@@ -53,19 +327,14 @@ export default function Referral() {
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To IFV Holding</p>
-								<h5 className="mb-0 income-text-data">100 INR</h5>
+								<h5 className="mb-0 income-text-data">{referralData?.totalHoldIfvAmount || 0} INR</h5>
 							</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div className="income-icon">
-					<div className="income-icon-sub">
-						<span className="icone-font-size">+</span>
-					</div>
-				</div>
-				<div className="col-lg-2">
-				    <div className="income-card card">
+				<div className="col-lg-3">
+				    <div className="income-card card incbox">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
@@ -73,19 +342,14 @@ export default function Referral() {
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To VLP Holding</p>
-								<h5 className="mb-0 income-text-data">100 INR</h5>
+								<h5 className="mb-0 income-text-data">{referralData?.totalHoldVlpAmount || 0} INR</h5>
 							</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div className="income-icon">
-					<div className="income-icon-sub">
-						<span className="icone-font-size">=</span>
-					</div>
-				</div>
-				<div className="col-lg-2">
-				    <div className="income-card card">
+				<div className="col-lg-3">
+				    <div className="income-card card incbox">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 								<span className="income-text-heading">
@@ -93,21 +357,15 @@ export default function Referral() {
 								</span>
 								<div className="media-body">
 									<p className="mb-1 income-text-title">Total INR Earn</p>
-									<h5 className="mb-0 income-text-data">100 INR</h5>
+									<h5 className="mb-0 income-text-data">{referralData?.totalAmount} INR</h5>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-2">
-				    <div className="income-card card">
-						<div className="income-text card-body p-2">
-							<div className="ai-icon media p-0 align-items-center">
-								<button className="btn btn-dark">Harvest</button>
-							</div>
-						</div>
-					</div>
-				</div>
+			</div>
+			<div className="row mt-3">
+				<div className="col-md-12 text-center"><button className="income-harvest-btn py-2 px-5" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>harvestAmt()}> {harvestLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button></div>
 			</div>
 		</div>
 	</section>
@@ -115,249 +373,85 @@ export default function Referral() {
         <div className="container">
 			<div className="row">
 				<div className="col-md-12">
-					<div className="section-title">
-						<h2>How it Works</h2>
+					<div className="section-title mb-0">
+						<h2>My Active Earnings</h2>
 					</div>
 				</div>
 			</div>
-            <div className="row">
-                <div className="col-lg-4 col-md-6">
-					<div className="work-process-content">
-						<div className="work-process-icon">
-							<span>1</span>
+			<div className="activeinc-box">
+				<div className="mb-5 row">
+					<div className="col-md-5 m-auto">
+						<div className="row">
+							<div className="col-md-6 text-center self-vlp">
+								<div><span class="activeincome-heading">Self VLPs</span></div>
+								<div><span class="activeincome-data">{activeEarning?.vlpFromSelf} VLP</span></div>
+							</div>
+							<div className="col-md-6 text-center vlpbalbox">
+								<div><span class="activeincome-heading">Balance</span></div>
+								<div><span class="activeincome-data">{activeEarning?.vlpBalance} VLP</span></div>
+							</div>
 						</div>
-						<div className="work-process-dec">
-							<h3>Register</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+					</div>
+				</div>
+				<div className="row activeincome">
+					{activeEarning?.data?.map((e,k)=>{
+                        return <div className="col-md-2 text-center" key={k}>
+									<div>
+										<h5 className="activeincome-heading">{e.name}</h5>
+										<p className="activeincome-data">{e.amount} VLP</p>
+									</div>
+								</div>
+					})}
+					
+				</div>
+			</div>
+			<div className="row mt-5 mb-5">
+				<div className="col-md-12">
+					<div className="section-title mb-0">
+						<h2>To Team Farm Activation</h2>
+					</div>
+				</div>
+			</div>
+			<div className="mb-5 row">
+				<div className="col-md-5 m-auto">
+					<div className="row">
+						<div className="col-md-6 text-center team-farm">
+							<div><span class="activeincome-heading">Earnings</span></div>
+							<div className="mt-2"><span class="activeincome-data"><img className="w-30px" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</span></div>
 						</div>
-                    </div>
-                </div>
-                <div className="col-lg-4 col-md-6">
-                    <div className="work-process-content line-hr">
-						<div className="work-process-icon">
-							<span>2</span>
+						<div className="col-md-6 income-harvest-btn text-center big-harvest-btn">
+							<div onClick={()=>harvestTeamrewardAmt()}>{harvestTeamRewardLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</div>
 						</div>
-						<div className="work-process-dec">
-							<h3>ID Verification</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-						</div>
-                    </div>
-                </div>
-                <div className="col-lg-4 col-md-6">
-                    <div className="work-process-content">
-						<div className="work-process-icon">
-							<span>3</span>
-						</div>
-						<div className="work-process-dec">
-							<h3>Deposit  &amp; Trade</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-						</div>
-                    </div>
-                </div>
-            </div>
+					</div>
+				</div>
+			</div>
         </div>
     </section>
-	<section className="counter-area section-padding">
+	<section className="income-area section-padding">
 		<div className="container">
-			<div className="row">
-				<div className="col-lg-3 col-md-6 counter-item">
-					<div className="single-counter">
-						<div className="counter-contents">
-							<h2>
-								<span className="counter-number">4</span>
-								<span>Years</span>
-							</h2>
-							<h3 className="counter-heading">Reliable Exchange</h3>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-3 col-md-6 counter-item">
-					<div className="single-counter">
-						<div className="counter-contents">
-							<h2>
-								<span className="counter-number">700</span>
-								<span>+</span>
-							</h2>
-							<h3 className="counter-heading">Quality Projects</h3>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-3 col-md-6 counter-item">
-					<div className="single-counter">
-						<div className="counter-contents">
-							<h2>
-								<span className="counter-number">130</span>
-							</h2>
-							<h3 className="counter-heading">Countries with 5 Million Users</h3>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-3 col-md-6 counter-item">
-					<div className="single-counter">
-						<div className="counter-contents">
-							<h2>
-								<span className="counter-number">10</span>
-								<span>Billion</span>
-							</h2>
-							<h3 className="counter-heading">High Liquidity</h3>
-						</div>
-					</div>
-				</div>
+		    <div className="col-md-12 mb-5 text-center">
+			    <h2><b>Refer Friends List</b></h2>
 			</div>
-		</div>
-	</section>
-	<section id="download" className="download-area section-padding">
-		<div className="container">
-			<div className="row d-flex align-items-center">
-				<div className="col-lg-6 col-md-12 col-sm-12">
-					<div className="download-image">
-						<img src="/assets/landing/download.png" alt="download image"/>
-					</div>
-				</div>
-				<div className="col-lg-5 offset-lg-1 col-md-12 col-sm-12">
-					<div className="download-content">
-						<h5>Download The Apps</h5>
-						<h2>Multi-terminal trading, anytime, anywhere</h2>
-						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+			<div className="row">
+				<div className="col-lg-12">
+					<div className="fribox">
+						<div className="col-md-12">
+							<div className="row pt-4 pb-4">
+								<div className={"col-md-2 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>setFdType(0)}>
+									<div><span>My Friends</span></div>
+								</div>
+								<div className={"col-md-2 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>setFdType(1)}>
+									<div><span>Level Friends</span></div>
+								</div>
+							</div>
+						</div>
+						{fdType == 0 ? <Myfriendlist /> : <Levelfriendlist/> }
 						
-                        <div className="download-btn">
-                            <a href="#" className="app-link-btn-1"><img src="/assets/landing/appstore.png" alt="button"/></a>
-                            <a href="#" className="app-link-btn-2"><img src="/assets/landing/playstore.png" alt="button"/></a>
-                        </div>
+						
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
-	<section id="services" className="services-area section-padding">
-		<div className="container">
-            <div className="row">
-                <div className="col-sm-12">
-					<div className="section-title">
-						<h2>Our Features</h2>
-					</div>
-                </div>
-            </div>
-			<div className="row">
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-1.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Assets Security</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-2.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>High Performance</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-3.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Trade with Secure</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-4.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Professional Team</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-5.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Get free Wallet</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-6.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Digital Currencies</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<section className="about-area  section-padding">
-		<div className="container">
-			<div className="row">
-				<div className="col-lg-12 col-md-12">
-					<div className="row">
-						<div className="col-lg-12 col-md-12">
-							<div className="about-info">
-								<h2>Leading the Trend in the Crypto World</h2>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
-							</div>
-						</div>
-						<div className="col-sm-3 col-xs-6">
-							<div className="about-feature-item">
-								<div className="about-feature-icon">
-									<span className="ti-shine"></span>
-								</div>
-								<h6>Global Intelligence</h6>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
-							</div>
-						</div>
-						<div className="col-sm-3 col-xs-6">
-							<div className="about-feature-item">
-								<div className="about-feature-icon">
-									<span className="ti-id-badge"></span>
-								</div>
-								<h6>Strategy Partners</h6>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
-							</div>
-						</div>
-						<div className="col-sm-3 col-xs-6">
-							<div className="about-feature-item">
-								<div className="about-feature-icon">
-									<span className="ti-stats-up"></span>
-								</div>
-								<h6>Significant Performance</h6>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
-							</div>
-						</div>
-						<div className="col-sm-3 col-xs-6">
-							<div className="about-feature-item">
-								<div className="about-feature-icon">
-									<span className="ti-layout-media-center-alt"></span>
-								</div>
-								<h6>Quality Experience</h6>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+			
 		</div>
 	</section>
 	<section id="team" className="team-area section-padding">
@@ -365,74 +459,329 @@ export default function Referral() {
 			<div className="row">
 				<div className="col-md-12">
 					<div className="section-title">
-						<h2>Expert Team</h2>
+						<h2>Earning History</h2>
 					</div>
 				</div>
 			</div>
 			<div className="row">
-				<div className="col-lg-3 col-md-6">
-					<div className="single-team-box">
-						<div className="team-image">
-							<img src="/assets/landing/team-1.jpg" alt="team"/>
+				<div className="col-lg-12">
+				<ul className="nav nav-tabs" role="tablist">
+					<li className="nav-item">
+					    <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>setTabType(0)} data-toggle="tab">Swapping</a>
+					</li>
+					<li className="nav-item">
+					    <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_vlpearn_history(0)}} data-toggle="tab">LP Liquidity</a>
+					</li>
+					<li className="nav-item">
+					    <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_earninr_history(0)}} data-toggle="tab">Farm Activation</a>
+					</li>
+					<li className="nav-item">
+					    <a className={"nav-link cursor-pointer "+(tabType == 3 ? 'active' : '')} onClick={()=>{setTabType(3);get_hold_ifv_reward_history(0)}} data-toggle="tab">IFV Holding</a>
+					</li>
+					<li className="nav-item">
+					    <a className={"nav-link cursor-pointer "+(tabType == 4 ? 'active' : '')} onClick={()=>{setTabType(4);get_hold_vlp_reward_history(0)}} data-toggle="tab">VLP Holding</a>
+					</li>
+				</ul>
+
+				<div className="tab-content">
+					<div className={"container tab-pane "+(tabType == 0 ? 'active' : '')}><br/>
+					    <div className="project-list-group">
+							{swapList.map((s,k)=>{
+                                return <div className="card table-responsive" key={k}>
+								<div className="d-flex">
+									<div className="my-2 projectrow">
+										<span>Date</span>
+										<div className="text-dark w-maxcontent"><b><i className="fa fa-calendar me-2" aria-hidden="true"></i> Date : {dateconvert(s.date)}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Type</span>
+										<div className="text-dark w-maxcontent">{s.type}</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Earn (INR)</span>
+										    <div className="d-flex align-items-center">
+											   <div className="project-media">
+													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+												</div>
+												<div className="ms-1">
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.amount} INR</h5>
+												</div>
+											</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Level</span>
+										<div className="w-maxcontent text-cyan"><b>L{s.level}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Email</span>
+										<div className="text-dark w-maxcontent"><b>{s.email}</b></div>
+									</div>
+								</div>
+							</div>
+							})}
+							{swapList.length <= 0 ?
+								<div className="card">
+									<div className="col-md-12 pb-3 pt-3 text-center">
+										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+										<p><b className="text-black">History Not Found</b></p>
+									</div>
+								</div>
+							:''}
 						</div>
-						<div className="team-info">
-							<h3>Ava Farrington</h3>
-							<span>Founder, ceo</span>
+						{swapList.length > 0 ? 
+									<ReactPaginate
+										breakLabel="..."
+										nextLabel=">"
+										onPageChange={handleSwapPageClick}
+										pageRangeDisplayed={process.env.EARNLIMIT}
+										pageCount={swapTotalPage}
+										previousLabel="<"
+										renderOnZeroPageCount={null}
+										containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
+										pageClassName="page-item"
+										pageLinkClassName="page-link"
+										previousLinkClassName="page-link"
+										nextLinkClassName="page-link"
+										activeClassName="active"
+										previousClassName="page-item page-indicator"
+										nextClassName="page-item page-indicator"
+										/>
+								:''}
+					</div>
+					<div className={"container tab-pane "+(tabType == 1 ? 'active' : '')}><br/>
+					    <div className="project-list-group">
+							{vlpList.map((l,k)=>{
+                                return <div className="card table-responsive" key={k}>
+								<div className="d-flex">
+									<div className="my-2 projectrow">
+										<span>Date</span>
+										<div className="text-dark w-maxcontent"><b><i className="fa fa-calendar me-2" aria-hidden="true"></i> Date : {dateconvert(l.date)}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Type</span>
+										<div className="text-dark w-maxcontent">{l.type == 0 ? 'Self' : 'Friend'}</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Reward (VLP)</span>
+										<div className="w-maxcontent text-cyan"><b>{l.amount} VLP</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Level</span>
+										<div className="w-maxcontent text-cyan"><b>L{l.level}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Email</span>
+										<div className="text-dark w-maxcontent"><b>{l.email}</b></div>
+									</div>
+								</div>
+							</div>
+							})}
+							{vlpList.length <= 0 ?
+								<div className="card">
+									<div className="col-md-12 pb-3 pt-3 text-center">
+										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+										<p><b className="text-black">History Not Found</b></p>
+									</div>
+								</div>
+							:''}
 						</div>
-						<div className="team-social-icon">
-							<a href="#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
+						{vlpList.length > 0 ? 
+									<ReactPaginate
+										breakLabel="..."
+										nextLabel=">"
+										onPageChange={handleVlpPageClick}
+										pageRangeDisplayed={process.env.EARNLIMIT}
+										pageCount={vlpTotalPage}
+										previousLabel="<"
+										renderOnZeroPageCount={null}
+										containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
+										pageClassName="page-item"
+										pageLinkClassName="page-link"
+										previousLinkClassName="page-link"
+										nextLinkClassName="page-link"
+										activeClassName="active"
+										previousClassName="page-item page-indicator"
+										nextClassName="page-item page-indicator"
+										/>
+								:''}
+					</div>
+					<div className={"container tab-pane "+(tabType == 2 ? 'active' : '')}><br/>
+					    <div className="project-list-group">
+							{earnInrList.map((i,k)=>{
+                                return <div className="card table-responsive" key={k}>
+								<div className="d-flex">
+									<div className="my-2 projectrow">
+										<span>Date</span>
+										<div className="text-dark w-maxcontent"><b><i className="fa fa-calendar me-2" aria-hidden="true"></i> Date : {dateconvert(i.date)}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Farm Name</span>
+										<div className="text-dark w-maxcontent">{i.farmName}</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Earn (INR)</span>
+										<div className="d-flex align-items-center">
+											<div className="project-media">
+												<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+											</div>
+											<div className="ms-1">
+												<h5 className="mb-0 pt-1 font-w50 text-black">{i.amount} INR</h5>
+											</div>
+										</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Level</span>
+										<div className="w-maxcontent text-cyan"><b>L{i.level}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Email</span>
+										<div className="text-dark w-maxcontent"><b>{i.email}</b></div>
+									</div>
+								</div>
+							</div>
+							})}
+							{earnInrList.length <= 0 ?
+								<div className="card">
+									<div className="col-md-12 pb-3 pt-3 text-center">
+										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+										<p><b className="text-black">History Not Found</b></p>
+									</div>
+								</div>
+							:''}
 						</div>
+						{earnInrList.length > 0 ? 
+									<ReactPaginate
+										breakLabel="..."
+										nextLabel=">"
+										onPageChange={handleEarnInrPageClick}
+										pageRangeDisplayed={process.env.EARNLIMIT}
+										pageCount={earnInrTotalPage}
+										previousLabel="<"
+										renderOnZeroPageCount={null}
+										containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
+										pageClassName="page-item"
+										pageLinkClassName="page-link"
+										previousLinkClassName="page-link"
+										nextLinkClassName="page-link"
+										activeClassName="active"
+										previousClassName="page-item page-indicator"
+										nextClassName="page-item page-indicator"
+										/>
+								:''}
+					</div>
+					<div className={"container tab-pane "+(tabType == 3 ? 'active' : '')}><br/>
+					    <div className="project-list-group">
+							{ifvList.map((i,k)=>{
+                                return <div className="card table-responsive" key={k}>
+								<div className="d-flex">
+									<div className="my-2 projectrow">
+										<span>Date</span>
+										<div className="text-dark w-maxcontent"><b><i className="fa fa-calendar me-2" aria-hidden="true"></i> Date : {dateconvert(i.date)}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Balance (IFV)</span>
+										<div className="text-dark w-maxcontent">{i.balance} IFV</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Earn (INR)</span>
+										<div className="d-flex align-items-center">
+											<div className="project-media">
+												<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+											</div>
+											<div className="ms-1">
+												<h5 className="mb-0 pt-1 font-w50 text-black">{i.amount} IFV</h5>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							})}
+							{ifvList.length <= 0 ?
+								<div className="card">
+									<div className="col-md-12 pb-3 pt-3 text-center">
+										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+										<p><b className="text-black">History Not Found</b></p>
+									</div>
+								</div>
+							:''}
+						</div>
+						{ifvList.length > 0 ? 
+									<ReactPaginate
+										breakLabel="..."
+										nextLabel=">"
+										onPageChange={handleIfvPageClick}
+										pageRangeDisplayed={process.env.EARNLIMIT}
+										pageCount={ifvTotalPage}
+										previousLabel="<"
+										renderOnZeroPageCount={null}
+										containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
+										pageClassName="page-item"
+										pageLinkClassName="page-link"
+										previousLinkClassName="page-link"
+										nextLinkClassName="page-link"
+										activeClassName="active"
+										previousClassName="page-item page-indicator"
+										nextClassName="page-item page-indicator"
+										/>
+								:''}
+					</div>
+					<div className={"container tab-pane "+(tabType == 4 ? 'active' : '')}><br/>
+					    <div className="project-list-group">
+							{holdVlpList.map((i,k)=>{
+                                return <div className="card table-responsive" key={k}>
+								<div className="d-flex">
+									<div className="my-2 projectrow">
+										<span>Date</span>
+										<div className="text-dark w-maxcontent"><b><i className="fa fa-calendar me-2" aria-hidden="true"></i> Date : {dateconvert(i.date)}</b></div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Balance (VLP)</span>
+										<div className="text-dark w-maxcontent">{i.balance} VLP</div>
+									</div>
+									<div className="my-2 projectrow">
+										<span>Earn (INR)</span>
+										<div className="d-flex align-items-center">
+											<div className="project-media">
+												<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+											</div>
+											<div className="ms-1">
+												<h5 className="mb-0 pt-1 font-w50 text-black">{i.amount} IFV</h5>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							})}
+							{holdVlpList.length <= 0 ?
+								<div className="card">
+									<div className="col-md-12 pb-3 pt-3 text-center">
+										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+										<p><b className="text-black">History Not Found</b></p>
+									</div>
+								</div>
+							:''}
+						</div>
+						{holdVlpList.length > 0 ? 
+									<ReactPaginate
+										breakLabel="..."
+										nextLabel=">"
+										onPageChange={handleHoldVlpPageClick}
+										pageRangeDisplayed={process.env.EARNLIMIT}
+										pageCount={holdVlpTotalPage}
+										previousLabel="<"
+										renderOnZeroPageCount={null}
+										containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
+										pageClassName="page-item"
+										pageLinkClassName="page-link"
+										previousLinkClassName="page-link"
+										nextLinkClassName="page-link"
+										activeClassName="active"
+										previousClassName="page-item page-indicator"
+										nextClassName="page-item page-indicator"
+										/>
+								:''}
 					</div>
 				</div>
-				<div className="col-lg-3 col-md-6">
-					<div className="single-team-box">
-						<div className="team-image">
-							<img src="/assets/landing/team-2.jpg" alt="team"/>
-						</div>
-						<div className="team-info">
-							<h3>Kevin Haley</h3>
-							<span>Co-founder, cto</span>
-						</div>
-						<div className="team-social-icon">
-							<a href="#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-3 col-md-6">
-					<div className="single-team-box">
-						<div className="team-image">
-							<img src="/assets/landing/team-3.jpg" alt="team"/>
-						</div>
-						<div className="team-info">
-							<h3>Alishia Fulton</h3>
-							<span>Chief creative officer</span>
-						</div>
-						<div className="team-social-icon">
-							<a href="#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-3 col-md-6">
-					<div className="single-team-box">
-						<div className="team-image">
-							<img src="/assets/landing/team-4.jpg" alt="team"/>
-						</div>
-						<div className="team-info">
-							<h3>Lucas Martinez</h3>
-							<span>Project Manager</span>
-						</div>
-						<div className="team-social-icon">
-							<a href="#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
-						</div>
-					</div>
 				</div>
 			</div>
 		</div>
@@ -472,65 +821,6 @@ export default function Referral() {
 			</div>
 		</div>
 	</section>
-    <div className="partner-area bg-grey">
-        <div className="container">
-			<div className="row">
-				<div className="col-md-12">
-					<div className="section-title">
-						<h2>Our Partners</h2>
-					</div>
-				</div>
-			</div>
-            <div id="partner-carousel" className="partner-carousel owl-carousel owl-theme owl-loaded owl-drag">
-                
-                
-                
-                
-                
-                
-                
-                
-            <div className="owl-stage-outer"><div className="owl-stage" style={{"transform": "translate3d(-2220px, 0px, 0px)", "transition": "all 0.8s ease 0s","width": "3996px;"}}><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-4.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-5.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-6.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-7.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-8.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-1.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-2.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-3.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-4.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-5.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-6.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-7.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-8.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-1.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-2.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-3.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-4.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-5.jpg" alt="partner-image"/>
-                </div></div></div></div><div className="owl-nav disabled"><button type="button" role="presentation" className="owl-prev"><span aria-label="Previous">‹</span></button><button type="button" role="presentation" className="owl-next"><span aria-label="Next">›</span></button></div><div className="owl-dots disabled"></div></div>
-        </div>
-    </div>
-	
-	
 
     </>
   )

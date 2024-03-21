@@ -1,6 +1,6 @@
 import Head from "next/head"
-import Header from "@/components/landing/Header"
-import Footer from "@/components/landing/Footer"
+import Header from "@/components/referral/Header"
+import Footer from "@/components/referral/Footer"
 import Script from "next/script"
 
 const Layout = (props) =>{
@@ -19,18 +19,18 @@ const Layout = (props) =>{
       <link href="/assets/landing/animate.min.css" rel="stylesheet"/>
       <link href="/assets/landing/owl.carousel.min.css" rel="stylesheet"/>
       <link href="/assets/landing/owl.theme.default.min.css" rel="stylesheet"/>
-      <link href="/assets/landing/style.css" rel="stylesheet"/>
       <link href="/assets/landing/responsive.css" rel="stylesheet"/>
-      <Script src="/assets/landing/jquery-3.5.1.min.js"/>
-      <Script src="/assets/landing/bootstrap.min.js"/>
-      <Script src="/assets/landing/plugins.js"/>
-      <Script src="/assets/landing/wow.min.js"/>
-      <Script src="/assets/landing/main.js"/>
+      <link href="/assets/landing/style.css" rel="stylesheet"/>
+
       </Head>
          <Header/>
           {props.children}
           <Footer/>
-     
+          <script src="/assets/landing/jquery-3.5.1.min.js"></script>
+      <script src="/assets/landing/bootstrap.min.js"></script>
+      <script src="/assets/landing/plugins.js"></script>
+      <script src="/assets/landing/wow.min.js"></script>
+      <script src="/assets/landing/main.js"></script>
    </>
      
    
