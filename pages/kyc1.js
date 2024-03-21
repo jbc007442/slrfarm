@@ -5,6 +5,26 @@ import {ContextData} from "@/context/authcontext"
 var _ = require('lodash');
 
 export default function Kyc() {
+    /* START OF EXCEL */
+    const downloadExcelFile = () => {
+        fetch(process.env.API_URL+'/download')
+          .then(response => {
+            const filename = response.headers.get('Content-Disposition').split('filename=')[1];
+            response.blob().then(blob => {
+              const url = window.URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              window.URL.revokeObjectURL(url);
+            });
+          })
+          .catch(error => console.error('Error downloading Excel file:', error));
+      };
+
+/* END OF EXCEL */
+
     const {setPageLoader,authData} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
 
@@ -67,6 +87,8 @@ export default function Kyc() {
                                 <button type="button" onClick={()=> starOnboarding()}>
                                     Start Onboarding
                                 </button>
+
+                                <button onClick={downloadExcelFile}>Download Excel File</button>
                                 </div>
                             </div>
                         </div>
