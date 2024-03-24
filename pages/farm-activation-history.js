@@ -97,43 +97,53 @@ export default function FarmActivationHistory() {
 						</div>
 					</div>
 				</div>
-				<div className="project-list-group">
-					{farmData.map((f,k)=>{
-						return <div className="card table-responsive" key={k}>
-						<div className="d-flex">
-						    <div className="my-2 projectrow">
-							    <span>Date</span>
-								<div className="text-dark w-maxcontent"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
-							</div>
-							<div className="my-2 projectrow">
-							     <span>Farm Name</span>
-								<div className="text-dark w-maxcontent"><b>{f.name}</b></div>
-							</div>
-							<div className="my-2 projectrow">
-							    <span>Price (INR)</span>
-								<div className="d-flex align-items-center">
-									<div className="project-media">
-										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-									</div>
-									<div className="ms-1">
-										<h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
-									</div>
-								</div>
-							</div>
-							<div className="my-2 projectrow align-items-center justify-content-center d-flex">
-							  <a download={true} href={"/invoices/farm/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>
-							</div>
-						</div>
+				<div className="col-md-12">
+					<div className="table-responsive">
+						<table className="table display mb-4 cus-tbl card-table">
+                            <tbody>
+							    {farmData.map((f,k)=>{
+									return <tr key={k}>
+										<td>
+											<div className="w-maxcontent">
+												<span>Date</span>
+												<div className="text-dark"><b>{dateconvert(f.date)}</b></div>
+											</div>
+										</td>
+										<td>
+											<div className="w-maxcontent">
+												<span>Farm Name</span>
+												<div className="text-dark"><b>{f.name}</b></div>
+											</div>
+										</td>
+										<td>
+											<div className="w-maxcontent">
+												<span>Price (INR)</span>
+												<div className="d-flex align-items-center">
+													<div className="project-media">
+														<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+													</div>
+													<div className="ms-1">
+														<h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
+													</div>
+												</div>
+											</div>
+										</td>
+										<td className="text-right">
+											<a download={true} href={"/invoices/farm/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+										</td>
+								</tr>
+								})}
+								{farmData.length <= 0 ?
+									<tr>
+										<td colSpan={4} className="col-md-12 pb-3 pt-3 text-center">
+											<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+											<p><b className="text-black">Farm History Not Found</b></p>
+										</td>
+									</tr>
+								:''}
+							</tbody>
+						</table>
 					</div>
-					})}
-					{farmData.length <= 0 ?
-						<div className="card">
-							<div className="col-md-12 pb-3 pt-3 text-center">
-								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-								<p><b className="text-black">Farm History Not Found</b></p>
-							</div>
-						</div>
-					:''}
 				</div>
 				{farmData.length > 0 ? 
 						<div className="col-xl-12">

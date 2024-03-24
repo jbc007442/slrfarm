@@ -29708,11 +29708,11 @@ tbody td {
 }
 .stakebox{
   background: #5bcfc512;
-  margin: 10px;
-  border-radius: 3px;
-  border: #5bcfc5 1px solid;
+  margin-top: 10px;
+  border-radius: 5px;
   max-height: 240px;
-  overflow: scroll;
+  overflow-y: scroll;
+  border: #5bcfc5a6 1px solid;
 }
 .stakebox > .farm-card{
   border-bottom: #5bcfc570 1px solid;
@@ -30256,3 +30256,35 @@ margin-bottom: 1px;
 .text-right{
   text-align: right;
 }
+.cus-tbl  tr > td:first-child { border-top-left-radius: 0.35rem;border-bottom-left-radius: 0.35rem; }
+.cus-tbl tr > td:last-child { border-top-right-radius: 0.35rem;border-bottom-right-radius: 0.35rem; }
+
+
+
+.cus-tbl{
+  border-collapse: separate;
+    border-spacing: 0 1em;
+}
+.cus-tbl tr{
+  background: white;
+  
+}
+.cus-tbl td{
+  padding: 15.5px 15px !important;
+}
+.cus-tbl tbody tr td {
+  border-color: transparent;
+}
+.sec-tbl td{
+  padding: 0px !important;
+}
+.stakebox tr{
+  background: #5bcfc512 !important;
+}
+.stakebox td{
+  padding: 15.5px 15px !important;
+}
+.stakebox  tr > td:first-child { border-top-left-radius: 0px;border-bottom-left-radius: 0px; }
+.stakebox tr > td:last-child { border-top-right-radius: 0px;border-bottom-right-radius: 0px; }
+
+

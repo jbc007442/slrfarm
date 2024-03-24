@@ -9,7 +9,7 @@ import Swal from 'sweetalert2';
 import moment from 'moment';
 export default function Liquidity() {
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
-	const LiqType = ['INR-USDT','USDT-INR']
+	const LiqType = ['INR-USDT']
 	const [liqData,setLiqData] = useState({pair:LiqType[0],amount:0,liqAmount:0,lpAmount:0})
 	const [LiqLoader,setLiqLoader] = useState(false)
 	const [liqInfo,setLiqInfo] = useState()
@@ -316,9 +316,9 @@ export default function Liquidity() {
 													<div className="align-items-center d-flex">
 													<img className="w-25px " src={"/assets/user/images/"+liqData?.pair.split('-')[0]+".png"} alt="Icons"/>
 														<img src={"/assets/user/images/"+liqData?.pair.split('-')[1]+".png"} alt="Icons" className="w-25px quisel"/>
-														<h6 className="mb-0 px-2">{liqData?.pair} <i className="fa fa-angle-down"></i></h6></div></div>
+														<h6 className="mb-0 px-2">{liqData?.pair}</h6></div></div>
 												</button>
-												<div className="dropdown-menu dropdown-menu-end">
+												{/* <div className="dropdown-menu dropdown-menu-end">
 													<div className="dropdown-item ai-icon">
 														{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
 															return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
@@ -331,7 +331,7 @@ export default function Liquidity() {
 														})}
 														
 													</div>
-												</div>
+												</div> */}
 											</div>
 										</div>
 										<div className="card-body pt-3">
@@ -420,7 +420,6 @@ export default function Liquidity() {
 									<h4 className="font-w600 title mb-2 me-auto ">Liquidity History</h4>
 								</div>
 							<div className="col-md-12">
-								
 							    <div className="card">
 									<div className="card-header pb-2 d-block border-0">
 										<div className="row">
@@ -452,71 +451,86 @@ export default function Liquidity() {
 								</div>
 							</div>
 						    <div className="col-md-12">
-								
-								<div className="project-list-group">
-									{liquidityHis.map((s,k)=>{
-										return <div className="card" key={k}>
-										<div className="project-info">
-										    <div className="my-3 projectrow">
-												<span>Date</span>
-												<div className="text-dark w-maxcontent"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(s.date)}</b></div>
-											</div>
-											<div className="my-3 projectrow">
-												<span>Mode</span>
-												<div className="text-dark w-maxcontent"><span className={"badge light badge-"+(s.mode == 2 ? 'danger' : 'success')}><b>{s.mode == 2 ? 'Remove' : 'Add'}</b></span></div>
-											</div>
-											<div className="my-3 projectrow">
-												<span>Pair</span>
-												<div className="text-dark w-maxcontent"><b>{s.pair}</b></div>
-											</div>
-											<div className="my-3 projectrow">
-												<span>Volume(LPs)</span>
-												<div className="text-dark w-maxcontent"><b>{s.lpToken} LP</b></div>
-											</div>
-											<div className="my-3 projectrow">
-												<span>Amount(INR)</span>
-												<div className="d-flex align-items-center">
-													<div className="project-media">
-															<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
-														</div>
-														<div className="ms-1">
-															<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.amount1 : s.amount2} INR</h5>
+								<div className="table-responsive">
+									<table className="table display mb-4 cus-tbl  card-table">
+										<tbody>
+										{liquidityHis.map((s,k)=>{
+											return <tr key={k}>
+												<td>
+													<div className="w-maxcontent">
+														<span>Date</span>
+														<div className="text-dark"><b>{dateconvert(s.date)}</b></div>
+													</div>
+												</td>
+												<td>
+													<div className="w-maxcontent">
+														<span>Mode</span>
+														<div className="text-dark"><span className={"badge light badge-"+(s.mode == 2 ? 'danger' : 'success')}><b>{s.mode == 2 ? 'Remove' : 'Add'}</b></span></div>
+													</div>
+												</td>
+												<td>
+													<div className="w-maxcontent">
+														<span>Pair</span>
+														<div className="text-dark"><b>{s.pair}</b></div>
+													</div>
+												</td>
+												<td>
+													<div className="w-maxcontent">
+														<span>Volume(LPs)</span>
+														<div className="text-dark"><b>{s.lpToken} LP</b></div>
+													</div>
+												</td>
+												<td>
+													<div className="w-maxcontent">
+														<span>Amount(INR)</span>
+														<div className="d-flex align-items-center">
+															<div className="project-media">
+																	<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+																</div>
+																<div className="ms-1">
+																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.amount1 : s.amount2} INR</h5>
+																</div>
+															</div>
+													</div>
+												</td>
+												<td>
+													<div className="w-maxcontent">
+														<span>Amount(USDT)</span>
+														<div className="d-flex align-items-center">
+															<div className="project-media">
+																	<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
+																</div>
+																<div className="ms-1">
+																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT</h5>
+																</div>
+															</div>
+													</div>
+												</td>
+												<td>
+													<div className="w-maxcontent">
+														<span>Total (INR)</span>
+														<div className="d-flex align-items-center">
+															<div className="project-media">
+																<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+															</div>
+															<div className="ms-1">
+																<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.totalAmount : s.amount2} INR</h5>
+															</div>
 														</div>
 													</div>
-											</div>
-											<div className="my-3 projectrow">
-												<span>Amount(USDT)</span>
-												<div className="d-flex align-items-center">
-													<div className="project-media">
-															<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
-														</div>
-														<div className="ms-1">
-															<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT</h5>
-														</div>
-													</div>
-											</div>
-											<div className="my-3 projectrow">
-											<span>Total (INR)</span>
-												<div className="d-flex align-items-center">
-													<div className="project-media">
-														<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
-													</div>
-													<div className="ms-1">
-														<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.totalAmount : s.amount2} INR</h5>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									})}
-									{liquidityHis.length <= 0 ?
-										<div className="card">
-											<div className="col-md-12 pb-3 pt-3 text-center">
-												<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-												<p><b className="text-black">Liquidity History Not Found</b></p>
-											</div>
-										</div>
-									:''}
+												</td>
+											</tr>
+										})}
+										{liquidityHis.length <= 0 ?
+											<tr>
+												<td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
+													<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+													<p><b className="text-black">Liquidity History Not Found</b></p>
+												</td>
+											</tr>
+										:''}
+										</tbody>
+									</table>
 								</div>
 								{liquidityHis.length > 0 ? 
 								<div className="col-xl-12">

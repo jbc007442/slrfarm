@@ -80,69 +80,81 @@ export default function HarvestHistory() {
 						</div>
 					</div>
 				</div>
-				<div className="project-list-group">
-					{harvestData.map((f,k)=>{
-						return <div className="card table-responsive" key={k}>
-						<div className="d-flex">
-						    <div className="my-2 projectrow">
-							    <span>Date</span>
-								<div className="text-dark w-maxcontent"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
-							</div>
-							<div className="my-2 projectrow">
-							     <span>Harvest Amount</span>
-								 <div className="d-flex align-items-center">
-									<div className="project-media">
-										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-									</div>
-									<div className="ms-1">
-										<h5 className="mb-0 pt-1 font-w50 text-black">{f.totalAmount} INR</h5>
+				<div className="col-md-12">
+					<div className="table-responsive">
+						<table className="table display mb-4 cus-tbl  card-table">
+						{harvestData.map((f,k)=>{
+						return <tr key={k}>
+							<td>
+								<div className="w-maxcontent">
+									<span>Date</span>
+									<div className="text-dark"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
+								</div>
+							</td>
+							<td>
+								<div className="w-maxcontent">
+									<span>Harvest Amount</span>
+									<div className="d-flex align-items-center">
+										<div className="project-media">
+											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+										</div>
+										<div className="ms-1">
+											<h5 className="mb-0 pt-1 font-w50 text-black">{f.totalAmount} INR</h5>
+										</div>
 									</div>
 								</div>
-							</div>
-							<div className="my-2 projectrow">
-							     <span>Fee</span>
-								 <div className="d-flex align-items-center">
-									<div className="project-media">
-										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-									</div>
-									<div className="ms-1">
-										<h5 className="mb-0 pt-1 font-w50 text-black">{f.fee} INR</h5>
-									</div>
-								</div>
-							</div>
-							<div className="my-2 projectrow">
-							     <span>TDS</span>
-								 <div className="d-flex align-items-center">
-									<div className="project-media">
-										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-									</div>
-									<div className="ms-1">
-										<h5 className="mb-0 pt-1 font-w50 text-black">{f.tds} INR</h5>
+							</td>
+							<td>
+								<div className="w-maxcontent">
+									<span>Fee</span>
+									<div className="d-flex align-items-center">
+										<div className="project-media">
+											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+										</div>
+										<div className="ms-1">
+											<h5 className="mb-0 pt-1 font-w50 text-black">{f.fee} INR</h5>
+										</div>
 									</div>
 								</div>
-							</div>
-							<div className="my-2 projectrow">
-							     <span>Harvested</span>
-								 <div className="d-flex align-items-center">
-									<div className="project-media">
-										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-									</div>
-									<div className="ms-1">
-										<h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
+							</td>
+							<td>
+								<div className="w-maxcontent">
+									<span>TDS</span>
+									<div className="d-flex align-items-center">
+										<div className="project-media">
+											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+										</div>
+										<div className="ms-1">
+											<h5 className="mb-0 pt-1 font-w50 text-black">{f.tds} INR</h5>
+										</div>
 									</div>
 								</div>
-							</div>
-						</div>
-					</div>
+							</td>
+							<td>
+								<div className="w-maxcontent">
+									<span>Harvested</span>
+									<div className="d-flex align-items-center">
+										<div className="project-media">
+											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+										</div>
+										<div className="ms-1">
+											<h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
+										</div>
+									</div>
+								</div>
+							</td>
+					    </tr>
 					})}
 					{harvestData.length <= 0 ?
-						<div className="card">
-							<div className="col-md-12 pb-3 pt-3 text-center">
+						<tr>
+							<td colSpan={5} className="pb-3 pt-3 text-center">
 								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
 								<p><b className="text-black">Harvest History Not Found</b></p>
-							</div>
-						</div>
+							</td>
+						</tr>
 					:''}
+						</table>
+					</div>
 				</div>
 				{harvestData.length > 0 ? 
 						<div className="col-xl-12">

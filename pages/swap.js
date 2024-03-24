@@ -313,13 +313,13 @@ export default function Swap() {
 									<div className="card-body pt-3 pb-4">
 									<div className="row">
 										<div className="col-md-12 mb-2 text-center">
-											<span className="badge me-2 badge-cyan">{swapInfo?.sellTicker} Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
-											<span className="badge badge-cyan">{swapInfo?.buyTicker} Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span></div></div>
+											<span className="badge me-2 badge-cyan">Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
+											<span className="badge badge-cyan">Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span></div></div>
 										<div className="row">
 											<div className="swap-subbox col-md-12">
 												<div className="p-4 p-sm-5 p-md-6">
 												<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
-													<h5>Pay</h5>
+													<h5>From</h5>
 													<div className="d-flex align-items-center gap-2">
 													<i className="fa fa-wallet walleticon"></i>
 													<span className="badge badge-warning badge-sm light">Min Sell: <b>{swapInfo?.minSell} {swapInfo?.sellTicker}</b>
@@ -356,7 +356,7 @@ export default function Swap() {
 											<div className="swap-subbox col-md-12">
 												<div className="p-4 p-sm-5 p-md-6">
 												<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
-													<h5>Receive</h5>
+													<h5>To</h5>
 													<div className="d-flex align-items-center gap-2">
 													<i className="fa fa-wallet walleticon"></i>
 													<span className="badge badge-success badge-sm light">Min Buy: <b>{swapInfo?.minBuy} {swapInfo?.buyTicker}</b>
@@ -431,65 +431,81 @@ export default function Swap() {
 						</div>
 					</div>
 				</div>
-				<div className="project-list-group">
-					{swapList.map((s,k)=>{
-						return <div className="card table-responsive" key={k}>
-						<div className="d-flex">
-						    <div className="my-3 projectrow">
-							    <span>Date</span>
-								<div className="text-dark w-maxcontent"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(s.date)}</b></div>
-							</div>
-							<div className="my-3 projectrow">
-							     <span>Pair</span>
-								<div className="text-dark w-maxcontent"><b>{s.pair}</b></div>
-							</div>
-							<div className="my-3 projectrow">
-							    <span>Amount (USDT)</span>
-								<div className="d-flex align-items-center">
-									<div className="project-media">
-										<img src={"/assets/user/images/USDT.png"} className="w-25px h-25px" alt=""/>
-									</div>
-									<div className="ms-1">
-										<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
-									</div>
-								</div>
-							</div>
-							<div className="my-3 projectrow">
-							    <span>Price (INR)</span>
-								<div className="d-flex align-items-center">
-									<div className="project-media">
-										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-									</div>
-									<div className="ms-1">
-										<h5 className="mb-0 pt-1 font-w50 text-black">{s.inrPrice} INR</h5>
-									</div>
-								</div>
-							</div>
-							<div className="my-3 projectrow">
-							    <span>Total (INR)</span>
-								<div className="d-flex align-items-center">
-									<div className="project-media">
-										<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-									</div>
-									<div className="ms-1">
-										<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.sellAmount : s.buyAmount} INR</h5>
-									</div>
-								</div>
-							</div>
-							<div className="my-3 projectrow align-items-center justify-content-center d-flex">
-							  <button className="btn btn-sm btn-dark" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
-							</div>
-						</div>
+				<div className="col-md-12">
+					<div className="table-responsive">
+						<table className="table display mb-4 cus-tbl  card-table">
+							<tbody>
+							{swapList.map((s,k)=>{
+								return <tr key={k}>
+									<td>
+										<div className="w-maxcontent">
+											<span>Date</span>
+											<div className="text-dark"><b>{dateconvert(s.date)}</b></div>
+										</div>
+									</td>
+									<td>
+										<div className="w-maxcontent">
+											<span>Swap For</span>
+											<div className={s.sellTicker == 'INR' ? 'text-success' : 'text-danger'}><b>{s.sellTicker == 'INR' ? 'Buy' : 'Sell'}</b></div>
+										</div>
+									</td>
+									<td>
+										<div className="w-maxcontent">
+											<span>Amount (USDT)</span>
+											<div className="d-flex align-items-center">
+												<div className="project-media">
+													<img src={"/assets/user/images/USDT.png"} className="w-25px h-25px" alt=""/>
+												</div>
+												<div className="ms-1">
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
+												</div>
+											</div>
+										</div>
+									</td>
+									<td>
+										<div className="w-maxcontent">
+											<span>Price (INR)</span>
+											<div className="d-flex align-items-center">
+												<div className="project-media">
+													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+												</div>
+												<div className="ms-1">
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.inrPrice} INR</h5>
+												</div>
+											</div>
+										</div>
+									</td>
+									<td>
+										<div className="w-maxcontent">
+											<span>Total (INR)</span>
+											<div className="d-flex align-items-center">
+												<div className="project-media">
+													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+												</div>
+												<div className="ms-1">
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.sellAmount : parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.tds)} INR</h5>
+												</div>
+											</div>
+										</div>
+									</td>
+									<td>
+										<div className="text-right">
+										<button className="btn btn-sm btn-dark" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
+										</div>
+									</td>
+							</tr>
+							})}
+							{swapList.length <= 0 ?
+								<tr>
+									<td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
+										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+										<p><b className="text-black">Trade History Not Found</b></p>
+									</td>
+								</tr>
+							:''}
+							</tbody>
+						</table>
 					</div>
-					})}
-					{swapList.length <= 0 ?
-						<div className="card">
-							<div className="col-md-12 pb-3 pt-3 text-center">
-								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-								<p><b className="text-black">Trade History Not Found</b></p>
-							</div>
-						</div>
-					:''}
 				</div>
 				{swapList.length > 0 ? 
 						<div className="col-xl-12">
@@ -539,7 +555,7 @@ export default function Swap() {
 						</tr>
 						<tr>
 							<th>Total</th>
-							<td className="text-end">{orderDetails.buyAmount} {orderDetails.buyTicker}</td>
+							<td className="text-end">{orderDetails.sellTicker == 'INR' ? orderDetails.buyAmount : parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.tds)} {orderDetails.buyTicker}</td>
 						</tr>
 					</table>
 					<hr/>
