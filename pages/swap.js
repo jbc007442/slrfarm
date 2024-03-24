@@ -313,8 +313,8 @@ export default function Swap() {
 									<div className="card-body pt-3 pb-4">
 									<div className="row">
 										<div className="col-md-12 mb-2 text-center">
-											<span className="badge me-2 badge-cyan">Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
-											<span className="badge badge-cyan">Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span></div></div>
+											<span className="badge me-2 badge-cyan mb-1">Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
+											<span className="badge badge-cyan mb-1">Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span></div></div>
 										<div className="row">
 											<div className="swap-subbox col-md-12">
 												<div className="p-4 p-sm-5 p-md-6">
