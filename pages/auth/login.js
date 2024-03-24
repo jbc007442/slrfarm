@@ -204,7 +204,7 @@ export default function SignIn() {
         <Toaster/>
             {signInStep == 1 ? 
                 <>
-                    <h6 className="text-center mb-1">Sign in your account</h6>
+                    <h6 className="text-center mb-1">Login your account</h6>
                     <div className="card-body p-0">
                         <div className="custom-tab-1">
                             <ul className="nav nav-tabs">
@@ -237,14 +237,15 @@ export default function SignIn() {
                         <label className="mb-1"><strong>Password</strong></label>
                         <div className="input-group">
                             <input type={passTlg ? "password" : "text"} className="form-control" value={signInData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignInData({...signInData,password:e.target.value})} placeholder="Password"/>
-                            <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                            <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
                         </div>
                     </div>
+                    <Link className="text-primary" href="/auth/forgotpassword">Forgot password?</Link>
                     <div className="text-center mt-3">
                         <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
                     </div>
                     <div className="new-account mt-2">
-                        <p className="mb-2">Don't have an account? <Link href="/auth/signup"  className="text-primary">Sign up</Link></p>
+                        <p className="mb-2">Don't have an account? <Link href="/auth/register"  className="text-primary"> Register</Link></p>
                     </div>
                 </> :
                 (signInStep == 2 ?

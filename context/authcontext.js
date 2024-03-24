@@ -23,7 +23,7 @@ function Authcontext({ children }) {
         response = await response.json()
         if(response?.message == 'Unauthorized'){
             setAuth('')
-            router.push('/auth/signin')
+            router.push('/auth/login')
         }
       }
     }
@@ -35,7 +35,7 @@ function Authcontext({ children }) {
     useEffect(()=>{
       if(isLogout){
         setAuth('')
-        router.push('/auth/signin')
+        router.push('/auth/login')
       }
     },[isLogout])
     return (

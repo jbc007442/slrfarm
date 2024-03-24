@@ -6,7 +6,7 @@ import {useRouter} from "next/router"
 import Authcontext from "@/context/authcontext"
 export default function App({ Component, pageProps }) {
    let router = useRouter()
-   if(router?.pathname == '/'){
+   if(router?.pathname == '/' || router?.pathname == '/terms-condition'){
    return <Authcontext><LendingLayout><Component {...pageProps} /></LendingLayout></Authcontext>
   }else if(router?.pathname == '/referral'){
     return <Authcontext><ReferralLayout><Component {...pageProps} /></ReferralLayout></Authcontext>

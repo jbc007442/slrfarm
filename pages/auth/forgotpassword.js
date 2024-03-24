@@ -180,7 +180,7 @@ export default function forgotpassword() {
             setAccountVerifyToken('')
             toast.success("Password has been reset successfully")
             setTimeout(()=>{
-                router.push('/auth/signin')
+                router.push('/auth/login')
             },3000)
         }
     }
@@ -197,10 +197,10 @@ export default function forgotpassword() {
                     </div>
                 </div>
                 <div className="text-center mt-4">
-                    <button className="btn btn-primary btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
+                    <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
                 </div>
                 <div className="new-account mt-3">
-                    <p>Don't have an account? <Link href="/auth/signup"  className="text-primary">Sign up</Link></p>
+                    <p>Don't have an account? <Link href="/auth/register"  className="text-primary">Register</Link></p>
                 </div>
                 </>:
                 <>
@@ -217,7 +217,7 @@ export default function forgotpassword() {
                     <label className="mb-1"><strong>New Password</strong></label>
                     <div className="input-group">
                         <input type={passTlg ? "password" : "text"} className="form-control" value={resetdata.newpass} onKeyDown={e => e.key === 'Enter' &&  resetpassword()} onKeyUp={chk_psw} onChange={(e) => setResetdata({...resetdata,newpass:e.target.value})} placeholder="Password"/>
-                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
                     </div>
                     <div className="mt-2">
                         <p>
@@ -229,7 +229,7 @@ export default function forgotpassword() {
                     <label className="mb-1"><strong>Confirm Password</strong></label>
                     <div className="input-group">
                     <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={resetdata.cfmpass} onKeyDown={e => e.key === 'Enter' &&  resetpassword()}  onChange={(e) => setResetdata({...resetdata,cfmpass:e.target.value})} placeholder="Confirm Password"/>
-                    <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-"+(cfmpassTlg ? 'eye': 'eye-slash')+""}></i></div>
+                    <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i></div>
 
                     </div>
                 </div>

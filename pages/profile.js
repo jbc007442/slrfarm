@@ -90,7 +90,7 @@ export default function Profile() {
             setAuth('')
             toast.success("Password has been reset successfully")
             setTimeout(()=>{
-                router.push('/auth/signin')
+                router.push('/auth/login')
             },3000)
         }
      
@@ -210,14 +210,14 @@ export default function Profile() {
 										<label className="mb-1"><strong>Current Password</strong></label>
 										<div className="input-group">
 											<input type={passTlg ? "password" : "text"} className="form-control" value={passData.oldPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,oldPass:e.target.value})} placeholder="Enter Current Password"/>
-											<div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+											<div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
 										</div>
 									</div>
 									<div className="form-group">
 										<label className="mb-1"><strong>New Password</strong></label>
 										<div className="input-group">
 											<input type={newPassTlg ? "password" : "text"} onKeyUp={chk_psw} className="form-control" value={passData.newPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,newPass:e.target.value})} placeholder="Enter New Password"/>
-											<div className="input-group-text" onClick={()=>setNewPassTlg(!newPassTlg)}><i className={"fa fa-"+(newPassTlg ? 'eye': 'eye-slash')+""}></i></div>
+											<div className="input-group-text" onClick={()=>setNewPassTlg(!newPassTlg)}><i className={"fa fa-"+(!newPassTlg ? 'eye': 'eye-slash')+""}></i></div>
 										</div>
 										<div className="mt-2">
 											<p>
@@ -229,7 +229,7 @@ export default function Profile() {
 										<label className="mb-1"><strong>Confirm Password</strong></label>
 										<div className="input-group">
 											<input type={cfmPassTlg ? "password" : "text"} className="form-control" value={passData.cfmPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,cfmPass:e.target.value})} placeholder="Enter Confirm Password"/>
-											<div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
+											<div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(!cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
 										</div>
 									</div>
 									<div className="form-group mb-0 text-center m-auto">

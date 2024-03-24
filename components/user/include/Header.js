@@ -17,11 +17,11 @@ const Header = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
-            router.push('/auth/signin')
+            router.push('/auth/login')
         }
     }
     const copyReferral = () =>{
-        copy(process.env.BASE_URL+"auth/signup?ref="+authData?.referralCode)
+        copy(process.env.BASE_URL+"auth/register?ref="+authData?.referralCode)
         toast.success("Referral code copied")
     }
    return  (
@@ -68,8 +68,8 @@ const Header = () =>{
                         </ul>
                     </div>
                 </nav>
-				<div className="sub-header">
-					<div className="align-items-center">
+				<div className="sub-header table-responsive">
+					<div className="align-items-center d-flex">
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> INR Balance : <b>{authData?.balance?.INR} INR</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> USDT Balance : <b>{authData?.balance?.USDT} USDT</b></span>

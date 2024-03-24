@@ -144,14 +144,14 @@ export default function VerifyAccount() {
             toast.error(response.message)
             if(response.data == 2){
                 setTimeout(()=>{
-                    router.push('/auth/signin')
+                    router.push('/auth/login')
                 },2000)
             }
         }else{
             setAccountVerifyToken('')
             toast.success("Your account has been verified successfully")
             setTimeout(()=>{
-                router.push('/auth/signin')
+                router.push('/auth/login')
             },2000)
         }
     }
@@ -176,7 +176,7 @@ export default function VerifyAccount() {
                     <button className="btn auth-btnsub auth-btn btn-block" disabled={verifyLoader} onClick={()=>verify()}>{verifyLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
                 </div>
                 <div className="new-account mt-3">
-                    <p>Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
+                    <p>Already have an account? <Link href="/auth/login" className="text-primary">Login</Link></p>
                 </div>
             </>	 
     )

@@ -6,7 +6,7 @@ export function middleware(request) {
    if(request.cookies?.get('infivdfweauthck')?.value && request?.nextUrl?.pathname.includes('/auth')){
     return NextResponse.redirect(new URL('/swap', request.url))
    }else if(!request.cookies?.get('infivdfweauthck')?.value && !request?.nextUrl?.pathname.includes('/auth')){
-    return NextResponse.redirect(new URL('/auth/signin', request.url))
+    return NextResponse.redirect(new URL('/auth/login', request.url))
    }
 }
  

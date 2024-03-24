@@ -14,7 +14,7 @@ export default function SignUp() {
     const [signUpLoader,setSignUpLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
-    const [signUpData,setSignUpData] =useState({username:'',email:'',mobile:'',code:'in',password:'',cfmPassword:''})
+    const [signUpData,setSignUpData] =useState({username:'',email:'',mobile:'',code:'in',password:'',cfmPassword:'',terms:false})
     const getphoneData = (e) =>{
         console.log("ee->",e)
         setSignUpData({...signUpData,mobile:e})
@@ -78,6 +78,10 @@ export default function SignUp() {
         }else if(signUpData.password != signUpData.cfmPassword){
             toast.error("Password & Confirm password not match")
             return false
+        
+        }else if(!signUpData.terms){
+            toast.error("Please accept Term and Condition")
+            return false
         }
         setSignUpLoader(true)
         let response = await fetch(process.env.API_URL+"register", {
@@ -103,7 +107,7 @@ export default function SignUp() {
     return (
 		<>
         <Toaster/>
-                <h6 className="text-center mb-1">Sign up your account</h6>
+                <h6 className="text-center mb-1">Register your account</h6>
                 <div className="form-group">
                     <label className="mb-1"><strong>Username</strong></label>
                     <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Username"/>
@@ -121,7 +125,7 @@ export default function SignUp() {
                     <label className="mb-1"><strong>Password</strong></label>
                     <div className="input-group">
                         <input type={passTlg ? "password" : "text"} className="form-control" value={signUpData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onKeyUp={chk_psw} onChange={(e) => setSignUpData({...signUpData,password:e.target.value})} placeholder="Password"/>
-                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
                     </div>
                     <div className="mt-2">
                         <p className="mb-0 font-12">
@@ -134,7 +138,7 @@ export default function SignUp() {
                     <div className="input-group">
                         <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={signUpData.cfmPassword} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()}  onChange={(e) => setSignUpData({...signUpData,cfmPassword:e.target.value})} placeholder="Confirm Password"/>
                         <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}>
-                            <i className={"fa fa-"+(cfmpassTlg ? 'eye': 'eye-slash')+""}></i>
+                            <i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i>
                         </div>
                     </div>
                 </div>
@@ -142,11 +146,17 @@ export default function SignUp() {
                     <label className="mb-1"><strong>Referral code (Optional)</strong></label>
                     <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
                 </div>
+                <div className="form-group">
+                    <div class="form-check custom-checkbox mb-3 checkbox-info">
+                        <input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} class="form-check-input"  id="customCheckBox3" required/>
+                        <label class="form-check-label" for="customCheckBox3"><a target="_blank" href="/terms-condition">Term and Condition</a></label>
+                    </div>
+                </div>
                 <div className="text-center mt-3">
                     <button className="btn auth-btnsub auth-btn btn-block" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
                 </div>
                 <div className="new-account mt-2">
-                <p className="mb-0">Already have an account? <Link href="/auth/signin" className="text-primary">Sign in</Link></p>
+                <p className="mb-0">Already have an account? <Link href="/auth/login" className="text-primary">Login</Link></p>
                 </div>
             </>	 
     )

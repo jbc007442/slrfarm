@@ -16,8 +16,8 @@ const Header = () =>{
        <div className="navbar-collapse collapse justify-content-end" id="navbarDefault">
            <div className="navber-btn-box">
             {!authData?.email ?
-               <><a href="/auth/signin" className="button nav-btn-1">Log In</a>
-               <a href="/auth/signup" className="button nav-btn-2">Register</a></>
+               <><a href="/auth/login" className="button nav-btn-1">Login</a>
+               <a href="/auth/register" className="button nav-btn-2">Register</a></>
             :
             <a href="/dashboard" className="button nav-btn-1">{authData?.username}</a> 
             }
