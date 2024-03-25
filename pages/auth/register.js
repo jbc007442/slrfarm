@@ -3,7 +3,7 @@ import Link from "next/link"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
-import { checkEmail,setAccountVerifyToken } from "@/utils/comman";
+import { checkEmail,checkUserName,setAccountVerifyToken } from "@/utils/comman";
 import { useRouter } from "next/router";
 import {SliderCaptcha} from '@tokensuite/react-slider-captcha-v2-react';
 export default function SignUp() {
@@ -58,6 +58,9 @@ export default function SignUp() {
         }
         if(signUpData.username == ''){
             toast.error("Enter username")
+            return false
+        }else if(!checkUserName(signUpData.username)){
+            toast.error("Username must be 5-15 character contains alphabets number and underscore")
             return false
         }else if(signUpData.email == ''){
             toast.error("Enter email")

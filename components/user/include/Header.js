@@ -51,7 +51,7 @@ const Header = () =>{
                                    <div className="profileimg profileimg-sm"><span>{authData?.username ? authData?.username.substr(0,1).toUpperCase() : ''}</span></div>
 
 									<div className="header-info">
-										<span>{authData?.username ? authData?.username : ''}</span>
+										<span>{(authData?.nickname ? authData.nickname : (authData?.username ? authData?.username : ''))}</span>
 									</div>
                                 </a>
                                 <div className="dropdown-menu dropdown-menu-end">

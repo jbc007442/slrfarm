@@ -1861,3 +1861,21 @@ margin-right: 0.4375rem; }
 	padding: 5px 10px;
     font-size: 13px;
 }
+.reflinkbox{
+	color: #59d8d2;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 16px;
+    width: 100%;
+    display: flex;
+    background: aliceblue;
+    border-radius: 4px;
+    padding: 0px 13px;
+    border: #59d8d2 1px dashed;
+}
+.reflink{
+	width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

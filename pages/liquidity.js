@@ -7,10 +7,11 @@ import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import Swal from 'sweetalert2';
 import moment from 'moment';
+import Modal from 'react-bootstrap/Modal';
 export default function Liquidity() {
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const LiqType = ['INR-USDT']
-	const [liqData,setLiqData] = useState({pair:LiqType[0],amount:0,liqAmount:0,lpAmount:0})
+	const [liqData,setLiqData] = useState({pair:LiqType[0],amount:'',liqAmount:0,lpAmount:0})
 	const [LiqLoader,setLiqLoader] = useState(false)
 	const [liqInfo,setLiqInfo] = useState()
 
@@ -26,7 +27,7 @@ export default function Liquidity() {
 	let sdate = new Date(moment().subtract(1, 'year'));
 	let edate = new Date()
 	const [dateRange, setDateRange] = useState([sdate,edate]);  
-
+	const [showMdl,setShowMdl] = useState(false)
 
 	const getLiquidityHistory = async() =>{
 		let authTkn = getAuth()
@@ -71,7 +72,7 @@ export default function Liquidity() {
 		setLiqInfo(response.data)
 		setInrToUsdt(response?.data?.inrTousdtRate || 0)
 		setLpToInr(response?.data?.lpToinrRate || 0)
-		setLiqData({...liqData,amount:0,liqAmount:0,lpAmount:0})
+		setLiqData({...liqData,amount:'',liqAmount:0,lpAmount:0})
 		setPageLoader(false)
 		}else{
 		response = await response.json()
@@ -95,28 +96,34 @@ export default function Liquidity() {
 	}
 	const addCoinLiq = async() =>{
 		if(LiqLoader){
-            return false
+			setShowMdl(false)
+			return false
 		}
 		if(!liqData.amount || liqData.amount == ''){
-           toast.error("Enter "+liqInfo.ticker+" amount")
+		   toast.error("Enter "+liqInfo.ticker+" amount")
+		   setShowMdl(false)
 		   return false
 		}
 		if(((liqData.amount-10000)/100)  % 1 != 0){ 
-            toast.error('You can set liquidity like 10,000, 10,100, 10,200 and so on');
+			toast.error('You can set liquidity like 10,000, 10,100, 10,200 and so on');
+			setShowMdl(false)
 			return false
-        }
+		}
 		if(parseFloat(liqInfo?.minLiquidityAmount) >  parseFloat(liqData.amount)){
 			toast.error("You must be provide minimum "+liqInfo?.minLiquidityAmount+" "+liqInfo?.ticker)
+			setShowMdl(false)
 			return false
 		}
 		if(parseFloat(liqData.amount / 2) > parseFloat(liqInfo.coinBalance)){
 			toast.error(liqInfo.ticker+" balance is insufficiant")
+			setShowMdl(false)
 			return false
 		 }
 		if(parseFloat(liqData.liqAmount) > parseFloat(liqInfo.LiqCoinBalance)){
 			toast.error(liqInfo.LiqCoinTicker+" balance is insufficiant")
+			setShowMdl(false)
 			return false
-		 }
+		}
 		let authTkn = getAuth()
 		setLiqLoader(true)
 		let response = await fetch(process.env.API_URL+"provide-liquidity", {
@@ -128,24 +135,26 @@ export default function Liquidity() {
 		 })
 		 });
 		 if(response.status == 200){
-		 response = await response.json()
-		 getLiqData()
-		 if(page > 0){
-			setPage(0)
-		 }else{
-			getLiquidityHistory()
-		 }
-		 setLiqData({...liqData,amount:0,toAmount:0})
-		 setLiqLoader(false)
-		 toast.success(response.message)
-		 }else{
-		 response = await response.json()
-		 if(response.message == 'Unauthorized'){
-			 setIsLogout(true)
-		 }else{
+			response = await response.json()
+			getLiqData()
+			if(page > 0){
+				setPage(0)
+			}else{
+				getLiquidityHistory()
+			}
+			setLiqData({...liqData,amount:'',toAmount:0})
 			setLiqLoader(false)
-			toast.error(response.message)
-		 }
+			setShowMdl(false)
+			toast.success(response.message)
+		 }else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}else{
+				setLiqLoader(false)
+				
+				toast.error(response.message)
+			}
 		 }
 	}
 
@@ -217,6 +226,40 @@ export default function Liquidity() {
 			}
 			setRemoveLiqLoader(false);
 		})
+	}
+	const openCfmModal = (t) =>{
+		if(t == 1){
+			if(LiqLoader){
+				return false
+			}
+			if(!liqData.amount || liqData.amount == ''){
+			   toast.error("Enter "+liqInfo.ticker+" amount")
+			   return false
+			}
+			if(((liqData.amount-10000)/100)  % 1 != 0){ 
+				toast.error('You can set liquidity like 10,000, 10,100, 10,200 and so on');
+				return false
+			}
+			if(parseFloat(liqInfo?.minLiquidityAmount) >  parseFloat(liqData.amount)){
+				toast.error("You must be provide minimum "+liqInfo?.minLiquidityAmount+" "+liqInfo?.ticker)
+				return false
+			}
+			if(parseFloat(liqData.amount / 2) > parseFloat(liqInfo.coinBalance)){
+				toast.error(liqInfo.ticker+" balance is insufficiant")
+				return false
+			 }
+			if(parseFloat(liqData.liqAmount) > parseFloat(liqInfo.LiqCoinBalance)){
+				toast.error(liqInfo.LiqCoinTicker+" balance is insufficiant")
+				return false
+			}
+			setShowMdl(true)
+		}else{
+			if(t == 0 && LiqLoader){
+				return false
+			}
+			setShowMdl(false)
+			setLiqLoader(false)
+	    }
 	}
     return (
 		<>
@@ -308,7 +351,10 @@ export default function Liquidity() {
 										<div className="card-header d-sm-flex d-block pb-0 border-0">
 											<div>
 												<h4 className="fs-20 text-black">Liquidity</h4>
-												<p className="mb-0 fs-12"><span className="badge badge-success light">LP Balance : {liqInfo?.LPBalance} LP</span></p>
+												{liqInfo?.isOffer ?
+												   <p className="mb-0 fs-12"><span className="badge badge-success offeranimation"><span className="">Enjoy {liqInfo?.offerPerc}% VLP Offer</span></span></p>
+												: <p className="mb-0 fs-12"><span className="badge badge-success light">LP Balance : {liqInfo?.LPBalance} LP</span></p>
+											}
 											</div>
 											<div className="dropdown">
 												<button className="btn light btn-info p-1" href="#" role="button" data-bs-toggle="dropdown">
@@ -341,40 +387,15 @@ export default function Liquidity() {
 														<div className="input-group-prepend">
 															<span className="input-group-text qui-input">Amount INR</span>
 														</div>
-														<input type="text"  onChange={(e)=>calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="form-control" value={liqData.amount} placeholder="Amount"/>
+														<input type="text"  onChange={(e)=>calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="form-control" value={liqData.amount} placeholder="0"/>
 													</div>
 													<div className="mt-1 text-end"><span>Minimum liquidity amount : <b className="text-black">{liqInfo?.minLiquidityAmount} {liqInfo?.ticker}</b></span></div>
 												</div>
 											</div>
-											<div className="col-md-12">
-												<div className="row mt-4">
-												{liqData?.liqAmount ? 
-													<div className="col-md-4 border-right-warning">
-														<label className="mb-1">Pay {liqInfo?.ticker}</label>
-														<div>
-															<img src={"/assets/user/images/"+liqInfo?.ticker+".png"} alt="Icons" className=" w-25px"/> <b className="text-black">{toFloat(liqData?.amount / 2,0)} {liqInfo?.ticker}</b>
-														</div>
-													</div>:''}
-													{liqData?.liqAmount ? 
-													<div className="col-md-4 border-right-warning">
-														<label className="mb-1">Pay Liquidity Coin</label>
-														<div>
-															<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"} alt="Icons" className="w-25px"/> <b className="text-black">{liqData?.liqAmount} {liqInfo?.LiqCoinTicker}</b>
-														</div>
-													</div>:''}
-													{liqData?.lpAmount ? 
-													<div className="col-md-4">
-														<label className="mb-1">You will Get</label>
-														<div><b className="text-black">{liqData?.lpAmount} LP</b></div>
-												
-													</div>
-													: ''}
-													
-												</div>
-											</div>
+											
 											<div className="row pt-3 align-items-center">
 												<div className="col-sm-12 text-end">
-												<button className='btn  btn-common' disabled={LiqLoader} onClick={()=>addCoinLiq()}><i className={(LiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
+												<button className='btn  btn-common'  onClick={()=>openCfmModal(1)}>Confirm</button>
 
 												</div>
 											</div>
@@ -557,6 +578,43 @@ export default function Liquidity() {
 					</div>
 				</div>
 			</div>
-		</div></>	 
+		</div>
+		<Modal show={showMdl} centered onHide={()=>openCfmModal(0)}>
+			<Modal.Header closeButton>
+                 <h5>Liquidity Confirmation Details</h5>
+			</Modal.Header>
+			<Modal.Body>
+			    <div className="col-md-12 mb-5">
+					<div className="row ">
+					{liqData?.liqAmount ? 
+						<div className="col-md-4 border-right-warning">
+							<label className="mb-1">Pay {liqInfo?.ticker}</label>
+							<div>
+								<img src={"/assets/user/images/"+liqInfo?.ticker+".png"} alt="Icons" className=" w-25px"/> <b className="text-black">{toFloat(liqData?.amount / 2,0)} {liqInfo?.ticker}</b>
+							</div>
+						</div>:''}
+						{liqData?.liqAmount ? 
+						<div className="col-md-4 border-right-warning">
+							<label className="mb-1">Pay Liquidity Coin</label>
+							<div>
+								<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"} alt="Icons" className="w-25px"/> <b className="text-black">{liqData?.liqAmount} {liqInfo?.LiqCoinTicker}</b>
+							</div>
+						</div>:''}
+						{liqData?.lpAmount ? 
+						<div className="col-md-4">
+							<label className="mb-1">You will Get</label>
+							<div><b className="text-black">{liqData?.lpAmount} LP</b></div>
+					
+						</div>
+						: ''}
+						
+					</div>
+				</div>
+			   <div className="col-md-3 m-auto">
+				    <button className='btn btn-block btn-sm btn-success' disabled={LiqLoader} onClick={()=>addCoinLiq()}><i className={(LiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
+				</div>
+			</Modal.Body>
+        </Modal>
+		</>	 
     )
 }

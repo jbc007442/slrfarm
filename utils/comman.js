@@ -4,7 +4,10 @@ export  function checkEmail(str){
     return str.match(/^[a-z_0-9]+(\.[a-z0-9]+)*@[a-z0-9]+(\.[a-z0-9]+)*(\.[a-z]{2,3})$/)
   }
   export  function checkUserName(str){
-    return true
+    return str.match(/^[a-zA-Z0-9_]{5,15}$/)
+  }
+  export  function checkNickname(str){
+    return str.match(/^[a-zA-Z'-]+$/)
   }
   export  function toFloat(amt,decimal = 2){
     const multiplier = Math.pow(10, decimal);

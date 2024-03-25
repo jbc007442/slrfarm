@@ -93,6 +93,9 @@ export default function Farming() {
 					openSubbox[k] = false
 				   setOpenSubbox([...openSubbox])
 				}
+				setTimeout(()=>{
+					$('[data-toggle="tooltip"]').tooltip()
+				},[1000])
 			}else{
 				response = await response.json()
 				if(response.message == 'Unauthorized'){
@@ -253,6 +256,9 @@ export default function Farming() {
             setharvestLoader(false)
         })
     } 
+	useEffect(()=>{
+		$('[data-toggle="tooltip"]').tooltip()
+	},[])
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -293,7 +299,7 @@ export default function Farming() {
 												<div className="w-maxcontent">
 													<div className="d-flex align-items-center w-maxcontent">
 														<div className="ms-2">
-															<h5 className="title font-w600 mb-0">Fee</h5>
+															<span>Fee</span>
 															<div className="text-dark"><span><b>{s.feeAmount} {s.feeTicker} + GST</b></span></div>
 														</div>
 													</div>
@@ -350,7 +356,7 @@ export default function Farming() {
 																<div className="w-maxcontent">
 																	<div className="ms-2">
 																		<p className="title font-w600 mb-0">Create New Farm</p>
-																		<button className="btn btn-sm  btn-success pt-2 pb-2" onClick={()=>handleBuyMdl(1,k)}>Buy Farm</button>
+																		<button className="btn btn-sm  btn-success pt-2 pb-2" onClick={()=>handleBuyMdl(1,k)}>Buy Farm <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Buy Farm"></i></button>
 																	</div>
 																</div>
 															</td>
@@ -370,7 +376,7 @@ export default function Farming() {
 															<td>
 																<div className="w-maxcontent">
 																	<div className="ms-2 text-center">
-																		<span>Total Earned</span>
+																		<span>Total Earned <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Total Earned"></i></span>
 																		<h5 className="mb-0 pt-1 font-w50 text-black">{activeFarmData[k]?.totalRemainHarvestEarn || 0} INR</h5>
 																	</div>
 																</div>
@@ -386,19 +392,20 @@ export default function Farming() {
 																				return <tr key={fk}>
 																				<td>
 																					<div className="w-maxcontent">
+																						{f?.invoiceId ? <small className="text-success font-w600">{f.invoiceId}</small> : ''}
 																						<h5 className="title font-w600 mb-2"><span className="text-black">Farm Enabled</span></h5>
 																						<div className="text-dark">{dateconvert(f.date)}</div>
 																					</div>
 																				</td>
 																				<td>
 																					<div className="w-maxcontent">
-																						<span>Max Limit</span>
+																						<span>Max Limit <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Max Limit"></i></span>
 																						<div className="text-dark"><b>{f.stakeLimit} {f.ticker}</b></div>
 																					</div>
 																				</td>
 																				<td>
 																					<div className="w-maxcontent">
-																						<span>Staked</span>
+																						<span>Staked <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Staked"></i></span>
 																						<div className="text-dark"><b>{f.filledStake} {f.ticker}</b></div>
 																					</div>
 																				</td>

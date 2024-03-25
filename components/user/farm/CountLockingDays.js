@@ -17,7 +17,7 @@ const CountLockingDays = ({lockingEndTime,status,_userfarm,getActiveFarmData,sta
         if(gettime == ''){
             setLockTime('')
         }
-		setLockTime(gettime?.days > 0 ? gettime?.days+' days' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
+		setLockTime(gettime?.days > 0 ? gettime?.days+'D : '+gettime?.hours+'H : '+gettime?.minutes+'M' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
 		 t = setInterval(()=>{
             time = get_currenttime()
 			let gettime = calTimeDiff(time,lockingEndTime)
@@ -25,7 +25,7 @@ const CountLockingDays = ({lockingEndTime,status,_userfarm,getActiveFarmData,sta
                clearInterval(t)
                setLockTime('')
             }else{
-			    setLockTime(gettime?.days > 0 ? gettime?.days+' days' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
+			    setLockTime(gettime?.days > 0 ? gettime?.days+'D : '+gettime?.hours+'H : '+gettime?.minutes+'M' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
             }
 		},1000)
 	}

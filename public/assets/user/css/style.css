@@ -11236,9 +11236,9 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
         color: var(--primary);
         font-weight: 500;
         box-shadow: none; }
-        .deznav .metismenu > li.mm-active > a i {
+        /* .deznav .metismenu > li.mm-active > a i {
           color: var(--primary);
-          font-weight: 100; }
+          font-weight: 100; } */
         .deznav .metismenu > li.mm-active > a g [fill] {
           fill: var(--primary); }
       [data-sidebar-style="compact"] .deznav .metismenu > li.mm-active > a i {
@@ -11605,8 +11605,8 @@ Fixing Order => Base + Typography >> General Layout + Grid >> Page Layout + Comp
 [data-sidebar-style="full"][data-layout="vertical"] .deznav .metismenu > li.mm-active > a:before {
   width: 6px; }
 
-[data-sidebar-style="full"][data-layout="vertical"] .deznav .metismenu > li.mm-active > a i {
-  font-weight: 300; }
+/* [data-sidebar-style="full"][data-layout="vertical"] .deznav .metismenu > li.mm-active > a i {
+  font-weight: 300; } */
 
 [data-sidebar-style="full"][data-layout="vertical"] .deznav .metismenu > li .has-arrow:after {
   right: 1.5rem; }
@@ -30299,4 +30299,31 @@ margin-bottom: 1px;
 }
 .scaptcha-card-container{
   z-index: 1
+}
+.offeranimation{
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.whitelistadd{
+	overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.whitelistbox{
+  background: #f0f8ff75;
+  border-radius: 5px;
+  padding: 9px 6px;
+  border: #47d9cc40 1px solid;
+  color: #34bdb6 !important;
+  box-shadow: 0 0px 30px rgb(201 201 201 / 16%);
 }

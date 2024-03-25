@@ -2,12 +2,14 @@ import { getAuth} from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
+import Modal from 'react-bootstrap/Modal';
 var _ = require('lodash');
 export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
     const [kycst, setKycst] =useState(0)
-    
+    const [showMdl,setShowMdl] = useState(false)
+
 
     function starOnboarding() {
         if(hyperKycConfig){
@@ -43,6 +45,8 @@ export default function Kyc() {
                 let r = await response.json()
                 if(r.message == 'Unauthorized'){
                     setIsLogout(true)
+                }else{
+                   setPageLoader(false)
                 }
             }else{
                 let res=await response.json()
@@ -81,7 +85,7 @@ export default function Kyc() {
                                 </div>
                                 {kycst != 1 ?
                                 <div className="col-sm-6 p-0 text-end">
-                                    <button type="button" className="btn btn-common" disabled={kycst == 2} onClick={()=> starOnboarding()}>
+                                    <button type="button" className="btn btn-common" disabled={kycst == 2} onClick={()=> setShowMdl(true)}>
                                         Apply For KYC
                                     </button>
                                 </div>
@@ -91,6 +95,21 @@ export default function Kyc() {
                     </div>
                 </div>
             </div>
+            <Modal show={showMdl} centered onHide={()=>setShowMdl(false)} >
+			<Modal.Header closeButton>
+                 <h5>KYC Guide</h5>
+			</Modal.Header>
+			<Modal.Body>
+				<div className="col-md-12">
+                     
+			   </div>
+               <div className="text-center">
+                <button className="btn btn-common" onClick={()=> {setShowMdl(false);starOnboarding()}}>
+                    Start KYC
+				</button>
+                </div>
+			</Modal.Body>
+        </Modal>
         </>
     )
 }

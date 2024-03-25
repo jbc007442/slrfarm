@@ -11,7 +11,7 @@ const CountFillingDays = ({fillingEndTime,k}) =>{
         if(gettime == ''){
             setFillingTime('0 day')
          }
-		setFillingTime(gettime?.days > 0 ? gettime?.days+' days' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
+		setFillingTime(gettime?.days > 0 ? gettime?.days+'D : '+gettime?.hours+'H : '+gettime?.minutes+'M' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
 		 t[k] = setInterval(()=>{
             time = get_currenttime()
 			let gettime = calTimeDiff(time,fillingEndTime)
@@ -19,7 +19,7 @@ const CountFillingDays = ({fillingEndTime,k}) =>{
                clearInterval(t[k])
                setFillingTime('0 day')
             }else{
-			    setFillingTime(gettime?.days > 0 ? gettime?.days+' days' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
+			    setFillingTime(gettime?.days > 0 ? gettime?.days+'D : '+gettime?.hours+'H : '+gettime?.minutes+'M' : gettime?.hours+'H : '+gettime?.minutes+'M : '+gettime?.seconds+'S')
             }
 		},1000)
 	}
@@ -30,8 +30,11 @@ const CountFillingDays = ({fillingEndTime,k}) =>{
             setFillingTime('0 day')
         }
     },[fillingEndTime])
+    useEffect(()=>{
+		$('[data-toggle="tooltip"]').tooltip()
+	},[])
     return <>
-         <div><span>Filing Remaining</span></div>
+         <div><span>Filing Remaining <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Filing Remaining"></i></span></div>
         <div className="text-dark"><b>{fillingTime ? fillingTime : ''}</b></div>
     </>
  }

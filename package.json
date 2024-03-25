@@ -21,6 +21,7 @@
     "next": "14.0.4",
     "react": "^18",
     "react-bootstrap": "^2.10.2",
+    "react-copy-to-clipboard": "^5.1.0",
     "react-dom": "^18",
     "react-flatpickr": "^3.10.13",
     "react-hot-toast": "^2.4.1",

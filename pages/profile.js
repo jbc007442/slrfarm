@@ -1,4 +1,4 @@
-import { getAuth, setAuth } from "@/utils/comman";
+import { checkNickname, getAuth, setAuth } from "@/utils/comman";
 import { useRouter } from "next/router";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
@@ -9,6 +9,8 @@ export default function Profile() {
 		setPageLoader(false)
 	},[])
 	const router = useRouter()
+    const [gstno,setGstno] = useState('')
+    const [nickname,setNickname] = useState('')
 	const [passTlg,setPassTlg] = useState(true)
 	const [newPassTlg,setNewPassTlg] = useState(true)
 	const [cfmPassTlg,setCfmPassTlg] = useState(true)
@@ -188,6 +190,76 @@ export default function Profile() {
         document.body.removeChild(el);
         toast.success("Copied to Clipboard")
       };
+    const [gstLoader,setGstLoader] = useState(false)
+    const changeGstno = async() =>{
+        if(!gstLoader ){
+            if(gstno.trim() == ''){
+                toast.error("Enter GST No.")
+                return false
+            }
+            if(gstno.trim().length != 15){
+                toast.error("GST No. length must be 15 digit")
+                return false
+            }
+            setGstLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}change-gstno`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                    gstno:gstno.trim()
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    setGstLoader(false)
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setGstLoader(false)
+                toast.success(response.message)
+            }
+        }
+    }
+    const [nicknameLoader,setNicknameLoader] = useState(false)
+    const addnickname = async() =>{
+        if(!nicknameLoader ){
+            if(nickname.trim() == ''){
+                toast.error("Enter Nickname")
+                return false
+            }
+            if(!checkNickname(nickname.trim())){
+                toast.error("Nickname should contain only letters")
+                return false
+            }
+            setNicknameLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}add-nickname`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                    nickname:nickname.trim()
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    setNicknameLoader(false)
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setNicknameLoader(false)
+                toast.success(response.message)
+            }
+        }
+    }
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -299,6 +371,54 @@ export default function Profile() {
                             </div>
                         </div>
                     </div>
+                    <div className="col-xl-12">
+						<div className="card">
+                            <div className="row">
+                                <div className="col-md-6">
+                                    <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                        <div>
+                                            <h4 className="fs-20 text-black">GST No.</h4>
+                                        </div>
+                                    </div>
+                                    <div className="card-body pt-2">
+                                        <div className="basic-form">
+                                            <div className="row">
+                                                <div className="col-md-8">
+                                                    <div className="form-group">
+                                                        <input type="text" className="form-control" value={gstno} onKeyDown={e => e.key === 'Enter' &&  changeGstno()} onChange={(e) => setGstno(e.target.value)} placeholder="Enter GST No."/>
+                                                    </div>
+                                                </div>
+                                                <div className="col-md-4 text-right">
+                                                    <button className="btn  btn-common" onClick={()=>changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="col-md-6">
+                                    <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                        <div>
+                                            <h4 className="fs-20 text-black">Nickname</h4>
+                                        </div>
+                                    </div>
+                                    <div className="card-body pt-2">
+                                        <div className="basic-form">
+                                            <div className="row">
+                                                <div className="col-md-8">
+                                                    <div className="form-group">
+                                                        <input type="text" className="form-control" value={nickname} onKeyDown={e => e.key === 'Enter' &&  addnickname()} onChange={(e) => setNickname(e.target.value)} placeholder="Enter Nickname"/>
+                                                    </div>
+                                                </div>
+                                                <div className="col-md-4 text-right">
+                                                    <button className="btn  btn-common" onClick={()=>addnickname()} disabled={nicknameLoader}>{nicknameLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div></>	 

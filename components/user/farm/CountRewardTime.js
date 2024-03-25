@@ -11,7 +11,7 @@ const CountRewardTime = ({rewardEndOn}) =>{
         if(gettime == '' || gettime?.hours <= 0){
             setRewardTime('')
         }
-		setRewardTime(gettime?.days > 0 ? gettime?.days+' days' : gettime?.hours+' hours')
+		setRewardTime(gettime?.days > 0 ? gettime?.days+'D : '+gettime?.hours+'H' : gettime?.hours+' hours')
 		 t = setInterval(()=>{
             time = get_currenttime()
 			let gettime = calTimeDiff(time,rewardEndOn)
@@ -19,7 +19,7 @@ const CountRewardTime = ({rewardEndOn}) =>{
                clearInterval(t)
                setRewardTime('')
             }else{
-                setRewardTime(gettime?.days > 0 ? gettime?.days+' days' : gettime?.hours+' hours')
+                setRewardTime(gettime?.days > 0 ? gettime?.days+'D : '+gettime?.hours+'H' : gettime?.hours+' hours')
             }
 		},1000)
 	}
@@ -30,7 +30,10 @@ const CountRewardTime = ({rewardEndOn}) =>{
             setRewardTime('')
         }
     },[rewardEndOn])
-    return <><div><span>Reward till</span></div>
+    useEffect(()=>{
+		$('[data-toggle="tooltip"]').tooltip()
+	},[])
+    return <><div><span>Reward till <i className="fa fa-question-circle" data-toggle="tooltip" data-placement="top" title="Reward till"></i></span></div>
         <div className="text-dark"><b>{rewardTime ? rewardTime : '0 day'}</b></div></>
  }
  export default CountRewardTime
