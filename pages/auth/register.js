@@ -5,6 +5,7 @@ import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
 import { checkEmail,setAccountVerifyToken } from "@/utils/comman";
 import { useRouter } from "next/router";
+import {SliderCaptcha} from '@tokensuite/react-slider-captcha-v2-react';
 export default function SignUp() {
     const router = useRouter()
     const reffer=(router?.query?.ref ? router.query.ref : '');
@@ -14,6 +15,7 @@ export default function SignUp() {
     const [signUpLoader,setSignUpLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
+    const [capchaTkn,setCapchaTkn] =useState('')
     const [signUpData,setSignUpData] =useState({username:'',email:'',mobile:'',code:'in',password:'',cfmPassword:'',terms:false})
     const getphoneData = (e) =>{
         console.log("ee->",e)
@@ -83,6 +85,10 @@ export default function SignUp() {
             toast.error("Please accept Term and Condition")
             return false
         }
+        if(capchaTkn == ''){
+            toast.error("Please verify you are human");
+            return false
+        }
         setSignUpLoader(true)
         let response = await fetch(process.env.API_URL+"register", {
             method: 'POST',
@@ -104,6 +110,10 @@ export default function SignUp() {
             },1000)
         }
     }
+    function verifiedCallback(token) {
+        console.log("token",token)
+        setCapchaTkn(token);
+      }
     return (
 		<>
         <Toaster/>
@@ -152,9 +162,16 @@ export default function SignUp() {
                         <label class="form-check-label" for="customCheckBox3"><a target="_blank" href="/terms-condition">Term and Condition</a></label>
                     </div>
                 </div>
+                <SliderCaptcha
+                    create={process.env.BASE_URL+"api/capcha/create"}
+                    verify={process.env.BASE_URL+"api/capcha/verify"}
+                    callback={verifiedCallback}
+                  />
+
                 <div className="text-center mt-3">
                     <button className="btn auth-btnsub auth-btn btn-block" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
                 </div>
+
                 <div className="new-account mt-2">
                 <p className="mb-0">Already have an account? <Link href="/auth/login" className="text-primary">Login</Link></p>
                 </div>

@@ -513,7 +513,7 @@ export default function Swap() {
 								breakLabel="..."
 								nextLabel=">"
 								onPageChange={handlePageClick}
-								pageRangeDisplayed={process.env.ADM_PAGE_LIMIT}
+								pageRangeDisplayed={process.env.PAGELIMIT}
 								pageCount={totalPage}
 								previousLabel="<"
 								renderOnZeroPageCount={null}
@@ -547,15 +547,15 @@ export default function Swap() {
 						</tr>
 						<tr>
 							<th>Swap Amount</th>
-							<td className="text-end">{orderDetails.sellAmount} {orderDetails.sellTicker}</td>
+							<td className="text-end">{orderDetails.sellTicker == 'INR' ? orderDetails.buyAmount : orderDetails.sellAmount} {orderDetails.sellTicker == 'INR' ? orderDetails.buyTicker : orderDetails.sellTicker}</td>
 						</tr>
 						<tr>
 							<th>Price</th>
-							<td className="text-end">{orderDetails.marketPrice} {orderDetails.buyTicker}</td>
+							<td className="text-end">{orderDetails.inrPrice} INR</td>
 						</tr>
 						<tr>
 							<th>Total</th>
-							<td className="text-end">{orderDetails.sellTicker == 'INR' ? orderDetails.buyAmount : parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.tds)} {orderDetails.buyTicker}</td>
+							<td className="text-end">{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.tds)} {orderDetails.buyTicker}</td>
 						</tr>
 					</table>
 					<hr/>

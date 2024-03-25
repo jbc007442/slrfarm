@@ -1,6 +1,6 @@
 import { useState } from "react"
 import Link from "next/link"
-import PhoneInput from 'react-phone-input-2'
+import {SliderCaptcha} from '@tokensuite/react-slider-captcha-v2-react';
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
 import { checkEmail,setAccountVerifyToken,getAccountVerifyToken, setAuth  } from "@/utils/comman";
@@ -11,51 +11,20 @@ export default function forgotpassword() {
     const [signInLoader,setSignInLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
-
+    const [capchaTkn,setCapchaTkn] =useState('')
+    const [capchaResetTkn,setCapchaResetTkn] =useState('')
+    function verifiedCallback(token) {
+        console.log("token",token)
+        setCapchaTkn(token);
+      }
+    function verifiedResetCallback(token) {
+        console.log("token",token)
+        setCapchaResetTkn(token);
+      }
     const [forgotpass,setforgotpass] =useState({email:''})
     const [otpLoader,setOtpLoader] = useState(false)
     const [otptime,setOtptime] = useState('')
     const [resetdata,setResetdata] = useState({otp:'',newpass:'',cfmpass:''})
-    
-    const signFirstStep = async() =>{
-        if(signInLoader){
-            return false
-        }
-        if(forgotpass.email == ''){
-            toast.error("Enter email")
-            return false
-        }else if(!checkEmail(forgotpass.email)){
-            toast.error("Invalid email")
-            return false
-        }
-        setSignInLoader(true)
-        let response = await fetch(process.env.API_URL+"forgot-password", {
-            method: 'POST',
-            headers:{'content-type': 'application/json'},
-            body:JSON.stringify({
-                email:forgotpass.email
-            })
-        });
-       
-        if(response.status != 200){
-            response = await response.json()
-            setSignInLoader(false)
-            toast.error(response.message)
-            setAccountVerifyToken(response.data?.token)
-            setTimeout(()=>{
-                if(response.data?.verify==false){
-                    router.push('/auth/verifyaccount')
-                }
-            },3000)
-
-        }else{
-            response = await response.json()
-            setAccountVerifyToken(response.data?.token)
-            setSignInLoader(false)
-            setSignInStep(2)
-        }
-    }
-
     const otpDuration = 120;
     let otpstinterval = ''
     const nextResendOtp=()=>{
@@ -79,6 +48,44 @@ export default function forgotpassword() {
         }, 1000);
         
     };
+    const signFirstStep = async() =>{
+        if(signInLoader){
+            return false
+        }
+        if(forgotpass.email == ''){
+            toast.error("Enter email")
+            return false
+        }else if(!checkEmail(forgotpass.email)){
+            toast.error("Invalid email")
+            return false
+        }
+        if(capchaTkn == ''){
+            toast.error("Please verify you are human");
+            return false
+        }
+        setSignInLoader(true)
+        let response = await fetch(process.env.API_URL+"forgot-password", {
+            method: 'POST',
+            headers:{'content-type': 'application/json'},
+            body:JSON.stringify({
+                email:forgotpass.email
+            })
+        });
+       
+        if(response.status != 200){
+            response = await response.json()
+            setSignInLoader(false)
+            toast.error(response.message)
+        }else{
+            response = await response.json()
+            setAccountVerifyToken(response.data?.token)
+            setSignInLoader(false)
+            setSignInStep(2)
+            nextResendOtp()
+        }
+    }
+
+   
     const sendOtp = async() =>{
         console.log('otptime',otptime)
         if(otpLoader || otptime){
@@ -160,7 +167,10 @@ export default function forgotpassword() {
             toast.error("New password & Confirm password not match")
             return false
         }
-     
+        if(capchaResetTkn == ''){
+            toast.error("Please verify you are human");
+            return false
+        }
          setSignInLoader(true)
         let authTkn = getAccountVerifyToken()
         console.log("authTkn",authTkn)
@@ -191,11 +201,17 @@ export default function forgotpassword() {
             {signInStep == 1 ? <>
                 <h4 className="text-center mb-4">Forgot Password</h4>
                 <div class="card-body p-0">
-                    <div className="form-group">
+                    <div className="form-group mb-2">
                         <label className="mb-1"><strong>Email</strong></label>
                         <input type="text" className="form-control" value={forgotpass.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setforgotpass({...forgotpass,email:e.target.value})} placeholder="Email"/>
                     </div>
+                    <SliderCaptcha
+                    create={process.env.BASE_URL+"api/capcha/create"}
+                    verify={process.env.BASE_URL+"api/capcha/verify"}
+                    callback={verifiedCallback}
+                  />
                 </div>
+                
                 <div className="text-center mt-4">
                     <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
                 </div>
@@ -206,12 +222,12 @@ export default function forgotpassword() {
                 <>
                 <h4 className="text-center mb-4">Reset password</h4>
                 <div>
-                   <p>Click 'Send OTP' to receive codes on your {forgotpass.signInBy==1 ? "email" : "mobile"}.</p>
+                   <p>If you haven't received the OTP,Click 'Resend OTP' to receive OTP on your {forgotpass.signInBy==1 ? "email" : "mobile"}.</p>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
                     <input type="text" value={resetdata.otp} onKeyDown={e => e.key === 'Enter' &&  resetpassword()} onChange={(e)=>setResetdata({...resetdata,otp:e.target.value})} maxLength={6} className="form-control" placeholder="Email OTP"/>
-                    <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
+                    <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>New Password</strong></label>
@@ -225,7 +241,7 @@ export default function forgotpassword() {
                         </p>
                     </div>
                 </div>
-                <div className="form-group">
+                <div className="form-group mb-4">
                     <label className="mb-1"><strong>Confirm Password</strong></label>
                     <div className="input-group">
                     <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={resetdata.cfmpass} onKeyDown={e => e.key === 'Enter' &&  resetpassword()}  onChange={(e) => setResetdata({...resetdata,cfmpass:e.target.value})} placeholder="Confirm Password"/>
@@ -233,7 +249,11 @@ export default function forgotpassword() {
 
                     </div>
                 </div>
-                
+                <SliderCaptcha
+                    create={process.env.BASE_URL+"api/capcha/create"}
+                    verify={process.env.BASE_URL+"api/capcha/verify"}
+                    callback={verifiedResetCallback}
+                  />
                 <div className="text-center mt-4">
                     <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>resetpassword()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
                 </div>

@@ -87,8 +87,8 @@ export default function Liquidity() {
 		setPageLoader(false)
 	},[])
 	const calAmount = (amount) =>{
-        let amt = amount > 0 ? toFloat((amount / 2) * liqInfo.marketPrice,2) : 0
-		let lpAmt = amount > 0 ? toFloat(amount * liqInfo.LpMarketPrice,2) : 0
+        let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.marketPrice,2) : 0
+		let lpAmt = amount > 0 && amount != '' ? toFloat(amount * liqInfo.LpMarketPrice,2) : 0
 		console.log('amt',amt,liqInfo.marketPrice,amount)
 		setLiqData({...liqData,amount:amount,liqAmount:amt,lpAmount:lpAmt})
 		
@@ -341,7 +341,7 @@ export default function Liquidity() {
 														<div className="input-group-prepend">
 															<span className="input-group-text qui-input">Amount INR</span>
 														</div>
-														<input type="text" onChange={(e)=>calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="form-control" value={liqData.amount} placeholder="Amount"/>
+														<input type="text"  onChange={(e)=>calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="form-control" value={liqData.amount} placeholder="Amount"/>
 													</div>
 													<div className="mt-1 text-end"><span>Minimum liquidity amount : <b className="text-black">{liqInfo?.minLiquidityAmount} {liqInfo?.ticker}</b></span></div>
 												</div>
@@ -538,7 +538,7 @@ export default function Liquidity() {
 										breakLabel="..."
 										nextLabel=">"
 										onPageChange={handlePageClick}
-										pageRangeDisplayed={process.env.ADM_PAGE_LIMIT}
+										pageRangeDisplayed={process.env.PAGELIMIT}
 										pageCount={totalPage}
 										previousLabel="<"
 										renderOnZeroPageCount={null}

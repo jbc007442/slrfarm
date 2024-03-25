@@ -158,7 +158,7 @@ export default function SwapHis() {
 								breakLabel="..."
 								nextLabel=">"
 								onPageChange={handlePageClick}
-								pageRangeDisplayed={process.env.ADM_PAGE_LIMIT}
+								pageRangeDisplayed={process.env.PAGELIMIT}
 								pageCount={totalPage}
 								previousLabel="<"
 								renderOnZeroPageCount={null}

@@ -1,9 +1,10 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import 'react-phone-input-2/lib/style.css'
 import toast, { Toaster } from 'react-hot-toast';
 import { getAccountVerifyToken, setAccountVerifyToken } from "@/utils/comman";
 import { useRouter } from "next/router";
+import {SliderCaptcha} from '@tokensuite/react-slider-captcha-v2-react';
 export default function VerifyAccount() {
     const router = useRouter()
     const [mobileLoader,setMobileLoader] = useState(false)
@@ -13,6 +14,11 @@ export default function VerifyAccount() {
     const [mobileOtptime,setMobileOtptime] = useState('')
     const [emailOtptime,setEmailOtptime] = useState('')
     const mobileDuration = 120;
+    const [capchaTkn,setCapchaTkn] =useState('')
+    function verifiedCallback(token) {
+        console.log("token",token)
+        setCapchaTkn(token);
+      }
     let stinterval = ''
     const nextMobileResendOtp=()=>{
         let countdown = mobileDuration
@@ -83,6 +89,10 @@ export default function VerifyAccount() {
         }, 1000);
         
     };
+    useEffect(()=>{
+        nextMobileResendOtp()
+        nextEmailResendOtp()
+    },[])
     const sendEmailOtp = async() =>{
         console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
@@ -128,6 +138,10 @@ export default function VerifyAccount() {
             toast.error("Email OTP length must be 6 digit")
             return false
          } 
+         if(capchaTkn == ''){
+            toast.error("Please verify you are human");
+            return false
+        }
         setVerifyLoader(true)
         let authTkn = getAccountVerifyToken()
         console.log("authTkn",authTkn)
@@ -160,21 +174,27 @@ export default function VerifyAccount() {
         <Toaster/>
                 <h4 className="text-center mb-4">OTP Verification</h4>
                 <div>
-                   <p>Click 'Send OTP' to receive codes on your email and mobile. Enter both to verify and activate your account.</p>
+                   <p>Having trouble? Click 'Resend OTP' to get another verification code. Enter both to verify and activate your account.</p>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Mobile OTP</strong></label>
                     <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} maxLength={6} className="form-control" placeholder="Mobile OTP" value={otpData.mobileOtp} onChange={(e)=>setOtpData({...otpData,mobileOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                    <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
+                    <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Resend OTP'} {mobileOtptime}</span></div>
                 </div>
-                <div className="form-group">
+                <div className="form-group mb-3">
                     <label className="mb-1"><strong>Email OTP</strong></label>
                     <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} maxLength={6} className="form-control" placeholder="Email OTP" value={otpData.emailOtp} onChange={(e)=>setOtpData({...otpData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                    <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
+                    <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Resend OTP'} {emailOtptime}</span></div>
                 </div>
+                <SliderCaptcha
+                    create={process.env.BASE_URL+"api/capcha/create"}
+                    verify={process.env.BASE_URL+"api/capcha/verify"}
+                    callback={verifiedCallback}
+                  />
                 <div className="text-center mt-4">
                     <button className="btn auth-btnsub auth-btn btn-block" disabled={verifyLoader} onClick={()=>verify()}>{verifyLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
                 </div>
+               
                 <div className="new-account mt-3">
                     <p>Already have an account? <Link href="/auth/login" className="text-primary">Login</Link></p>
                 </div>

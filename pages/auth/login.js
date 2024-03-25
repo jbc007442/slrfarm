@@ -7,6 +7,7 @@ import { checkEmail,setAccountVerifyToken,getAccountVerifyToken, setAuth  } from
 import { useRouter } from "next/router";
 import { useContext } from "react";
 import {ContextData} from "@/context/authcontext"
+import {SliderCaptcha} from '@tokensuite/react-slider-captcha-v2-react';
 export default function SignIn() {
     const {setAuthData} = useContext(ContextData)
     const router = useRouter()
@@ -18,56 +19,11 @@ export default function SignIn() {
     const [otptime,setOtptime] = useState('')
     const [otp,setOtp] = useState('')
     const [twofaotp,setTwofaotp] = useState('')
+    const [loginCapcha,setLoginCapcha] = useState('')
     const getphoneData = (e) =>{
         console.log("ee->",e)
         setSignInData({...signInData,mobile:e})
     }
-   
-    const signFirstStep = async() =>{
-        if(signInLoader){
-            return false
-        }
-        if(signInData.signInBy==1 && signInData.email == ''){
-            toast.error("Enter email")
-            return false
-        }else if(signInData.signInBy==1 && !checkEmail(signInData.email)){
-            toast.error("Invalid email")
-            return false
-        }else if(signInData.signInBy==2 && signInData.mobile == ''){
-            toast.error("Enter mobile number")
-            return false
-        }else if(signInData.password == ''){
-            toast.error("Enter password")
-            return false
-        }
-        setSignInLoader(true)
-        let response = await fetch(process.env.API_URL+"login", {
-            method: 'POST',
-            headers:{'content-type': 'application/json'},
-            body:JSON.stringify({
-                data:signInData
-            })
-        });
-       
-        if(response.status != 200){
-            response = await response.json()
-            setSignInLoader(false)
-            toast.error(response.message)
-            setAccountVerifyToken(response.data?.token)
-            setTimeout(()=>{
-                if(response.data?.verify==false){
-                    router.push('/auth/verifyaccount')
-                }
-            },3000)
-
-        }else{
-            response = await response.json()
-            setAccountVerifyToken(response.data?.token)
-            setSignInLoader(false)
-            setSignInStep(2)
-        }
-    }
-
     const otpDuration = 120;
     let otpstinterval = ''
     const nextResendOtp=()=>{
@@ -91,6 +47,58 @@ export default function SignIn() {
         }, 1000);
         
     };
+    const signFirstStep = async() =>{
+        if(signInLoader){
+            return false
+        }
+        if(signInData.signInBy==1 && signInData.email == ''){
+            toast.error("Enter email")
+            return false
+        }else if(signInData.signInBy==1 && !checkEmail(signInData.email)){
+            toast.error("Invalid email")
+            return false
+        }else if(signInData.signInBy==2 && signInData.mobile == ''){
+            toast.error("Enter mobile number")
+            return false
+        }else if(signInData.password == ''){
+            toast.error("Enter password")
+            return false
+        }
+        if(loginCapcha == ''){
+            toast.error("Please verify you are human");
+            return false
+        }
+        setSignInLoader(true)
+        let response = await fetch(process.env.API_URL+"login", {
+            method: 'POST',
+            headers:{'content-type': 'application/json'},
+            body:JSON.stringify({
+                data:signInData
+            })
+        });
+       
+        if(response.status != 200){
+            response = await response.json()
+            setSignInLoader(false)
+            toast.error(response.message)
+            setAccountVerifyToken(response.data?.token)
+            setTimeout(()=>{
+                if(response.data?.verify==false){
+                    router.push('/auth/verifyaccount')
+                }
+            },3000)
+            
+
+        }else{
+            response = await response.json()
+            setAccountVerifyToken(response.data?.token)
+            setSignInLoader(false)
+            setSignInStep(2)
+            nextResendOtp()
+        }
+    }
+
+  
     const sendOtp = async() =>{
         console.log('otptime',otptime)
         if(otpLoader || otptime){
@@ -198,7 +206,10 @@ export default function SignIn() {
             },2000)
         }
     }
-
+    function verifiedCallback(token) {
+        console.log("token",token)
+        setLoginCapcha(token);
+      }
     return (
 		<>
         <Toaster/>
@@ -240,10 +251,16 @@ export default function SignIn() {
                             <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
                         </div>
                     </div>
-                    <Link className="text-primary" href="/auth/forgotpassword">Forgot password?</Link>
+                    <div className="mb-3"><Link className="text-primary" href="/auth/forgotpassword">Forgot password?</Link></div>
+                    <SliderCaptcha
+                    create={process.env.BASE_URL+"api/capcha/create"}
+                    verify={process.env.BASE_URL+"api/capcha/verify"}
+                    callback={verifiedCallback}
+                  />
                     <div className="text-center mt-3">
                         <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
                     </div>
+                    
                     <div className="new-account mt-2">
                         <p className="mb-2">Don't have an account? <Link href="/auth/register"  className="text-primary"> Register</Link></p>
                     </div>
@@ -252,17 +269,17 @@ export default function SignIn() {
                     <>
                     <h6 className="text-center">OTP Verification</h6>
                     <div>
-                    <p>Click 'Send OTP' to receive codes on your {signInData.signInBy==1 ? "email" : "mobile"}.</p>
+                    <p>If you haven't received the OTP,Click 'Resend OTP' to receive OTP on your {signInData.signInBy==1 ? "email" : "mobile"}.</p>
                     </div>
                     {signInData.signInBy==1 ? <div className="form-group">
                         <label className="mb-1"><strong>Email OTP</strong></label>
                         <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Email OTP"/>
-                        <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
+                        <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
                     </div> : 
                     <div className="form-group">
                         <label className="mb-1"><strong>Mobile OTP</strong></label>
                         <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Mobile OTP"/>
-                        <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Send OTP'} {otptime}</span></div>
+                        <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
                     </div>
                     }
                     <div className="text-center mt-3 mb-2">

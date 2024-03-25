@@ -30286,5 +30286,17 @@ margin-bottom: 1px;
 }
 .stakebox  tr > td:first-child { border-top-left-radius: 0px;border-bottom-left-radius: 0px; }
 .stakebox tr > td:last-child { border-top-right-radius: 0px;border-bottom-right-radius: 0px; }
-
-
+.scaptcha-anchor-container {
+  box-shadow: none !important;
+  border: 0.0625rem solid #EEEEEE !important;
+  background-color: #ffffff !important;
+  border-radius: 0.5rem !important;
+  height: 45px !important;
+}
+.scaptcha-anchor-checkbox{
+  height: 20px !important;
+    width: 20px !important;
+}
+.scaptcha-card-container{
+  z-index: 1
+}
