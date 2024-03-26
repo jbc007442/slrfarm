@@ -1,5 +1,6 @@
 import moment from "moment"
 import { setCookie,getCookie  } from 'cookies-next';
+var ethereum_address = require("ethereum-address");
 export  function checkEmail(str){
     return str.match(/^[a-z_0-9]+(\.[a-z0-9]+)*@[a-z0-9]+(\.[a-z0-9]+)*(\.[a-z]{2,3})$/)
   }
@@ -62,4 +63,7 @@ export  function checkEmail(str){
   }else{
     return '';
   }
+}
+export function isValidWalletAddress(address){
+  return ethereum_address.isAddress(address) ? true : false
 }

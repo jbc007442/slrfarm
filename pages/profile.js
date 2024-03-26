@@ -1,10 +1,12 @@
-import { checkNickname, getAuth, setAuth } from "@/utils/comman";
+import { checkNickname, getAuth, setAuth,checkEmail } from "@/utils/comman";
 import { useRouter } from "next/router";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
+import PhoneInput from 'react-phone-input-2'
+import 'react-phone-input-2/lib/style.css'
 export default function Profile() {
-    const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
+    const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
     useEffect(()=>{
 		setPageLoader(false)
 	},[])
@@ -16,6 +18,43 @@ export default function Profile() {
 	const [cfmPassTlg,setCfmPassTlg] = useState(true)
 	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:''})
 	const [changeLoader,setChangeLoader] =useState(false)
+	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'in',documentType:'',documentNumber:'',relation:'',dob:''})
+
+    const getProfileData = async() =>{
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}get-profile-data`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                    a:1
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setNickname(response?.nickname || '')
+                setGstno(response?.gstNo || '')
+                if(response?.nomineeData){
+                    setNomineeData({email:response?.nomineeData?.email || '',
+                    fullname:response?.nomineeData?.fullname || '',
+                    mobile:response?.nomineeData?.mobile || '',
+                    code:response?.nomineeData?.countryCode || '',
+                    documentType:response?.nomineeData?.verificationType || '',
+                    documentNumber:response?.nomineeData?.documentNumber || '',
+                    relation:response?.nomineeData?.relation || '',
+                    dob:response?.nomineeData?.dob || ''})
+                }
+            }
+    }
+    useEffect(()=>{
+       getProfileData()
+    },[])
 	let passerror = '';
     const chk_psw = () =>{
         let v = passData.newPass,
@@ -256,8 +295,49 @@ export default function Profile() {
             }else{
                 response = await response.json()
                 setNicknameLoader(false)
+                setAuthData({...authData,nickname:nickname})
                 toast.success(response.message)
             }
+        }
+    }
+    const [nomineeLoader,setNomineeLoaderr] = useState(false)
+    let reletives = JSON.parse(process?.env?.RELATIONTYPE) || []
+    let docType = JSON.parse(process?.env?.VERIFICATIONDOCTYPE) || []
+    const changeNominee = () =>{
+         if(nomineeLoader){
+            return false
+         }
+         if(nomineeData.fullname == ''){
+            toast.error("Enter Fullname")
+            return false
+        }else if(nomineeData.email == ''){
+            toast.error("Enter email")
+            return false
+        }else if(!checkEmail(nomineeData.email)){
+            toast.error("Invalid email")
+            return false
+        }else if(nomineeData.relation == ''){
+            toast.error("Select Relation")
+            return false
+        }else if(nomineeData.mobile == ''){
+            toast.error("Enter Mobile")
+            return false
+        }else if(nomineeData.documentType == ''){
+            toast.error("Select Document Type")
+            return false
+        
+        }else if(nomineeData.documentNumber == ''){
+            toast.error("Select Document Number")
+            return false
+        }else if (nomineeData.documentType == '0' && nomineeData.documentNumber.length!=12) { 
+            toast.error("Enter Valid Adhaarcard Number");
+             return false 
+        }else if (nomineeData.documentType == '1' && nomineeData.documentNumber.length!=10) { 
+            toast.error("Enter Valid Pancard Number");
+             return false 
+        }else if(nomineeData.dob == ''){
+            toast.error("Select Date Of Birth")
+            return false
         }
     }
     return (
@@ -417,6 +497,82 @@ export default function Profile() {
                                     </div>
                                 </div>
                             </div>
+						</div>
+					</div>
+                    <div className="col-xl-6">
+						<div className="card">
+							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+								<div>
+									<h4 className="fs-20 text-black">Nominee Details</h4>
+								</div>
+							</div>
+							<div className="card-body pt-2">
+							    <div className="basic-form">
+                                    <div className="row">
+                                        <div className="col-md-6">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Fullname</strong></label>
+                                                <input type="text" className="form-control" value={nomineeData.fullname} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,fullname:e.target.value})} placeholder="Enter Fullname"/>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-6">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Relation</strong></label>
+                                                <select  className="form-control" value={nomineeData.relation} onChange={(e) => setNomineeData({...nomineeData,relation:e.target.value})}>
+                                                      <option value="">Select...</option>
+                                                      {reletives.map((r,k)=>{
+                                                          return <option key={k} value={k}>{r}</option>
+                                                      })}
+                                                      
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-6">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Email</strong></label>
+                                                <input type="text" className="form-control" value={nomineeData.email} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,email:e.target.value})} placeholder="Enter Email"/>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-6">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Mobile</strong></label>
+                                                <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={nomineeData.mobile} country={nomineeData.code}
+                                                 onChange={(e) => setNomineeData({...nomineeData,mobile:e})} />         
+                                            </div>
+                                        </div>
+                                        <div className="col-md-6">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Document Type</strong></label>
+                                                <select className="form-control" value={nomineeData.documentType} onChange={(e) => setNomineeData({...nomineeData,documentType:e.target.value})}>
+                                                      <option value="">Select...</option>
+                                                      {docType.map((d,k)=>{
+                                                          return <option key={k} value={k}>{d}</option>
+                                                      })}
+                                                      
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-6">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Document Number</strong></label>
+                                                <input type="text" className="form-control" value={nomineeData.documentNumber} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,documentNumber:e.target.value})} placeholder="Enter Document Number"/>
+                                            </div>
+                                        </div>
+                                        
+                                        <div className="col-md-6">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Date Of Birth</strong></label>
+                                                <input type="date" className="form-control" value={nomineeData.dob} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,dob:e.target.value})} placeholder="Select..."/>
+
+                                            </div>
+                                        </div>
+                                    </div>
+									<div className="form-group mb-0 text-center m-auto mt-3">
+									     <button className="btn  btn-common" onClick={()=>changeNominee()} disabled={nomineeLoader}>{nomineeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+									</div>
+                                </div>
+							</div>
+							
 						</div>
 					</div>
 				</div>
