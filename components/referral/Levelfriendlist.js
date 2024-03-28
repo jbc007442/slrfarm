@@ -111,7 +111,7 @@ const Levelfriendlist = () =>{
                             {fdData.map((u,k)=>{
                                 return <tr key={k}>
                                 <td>L{u.level}</td>
-                                <td>{u.username}</td>
+                                <td>{u.nickname || '-'}</td>
                                 <td>{u.email}</td>
                                 <td>{u.mobile}</td>
                                 <td>{dateconvert(u.createdOn)}</td>

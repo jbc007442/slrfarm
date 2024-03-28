@@ -95,7 +95,7 @@ const Myfriendlist = () =>{
                         <tbody>
                             {fdData.map((u,k)=>{
                                 return <tr key={k}>
-                                <td>{u.username}</td>
+                                <td>{u.nickname || '-'}</td>
                                 <td>{u.email}</td>
                                 <td>{u.mobile}</td>
                                 <td>{dateconvert(u.createdOn)}</td>

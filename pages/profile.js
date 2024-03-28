@@ -1,4 +1,4 @@
-import { checkNickname, getAuth, setAuth,checkEmail } from "@/utils/comman";
+import { checkNickname, getAuth, setAuth,checkEmail, checkFullname } from "@/utils/comman";
 import { useRouter } from "next/router";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
@@ -18,7 +18,7 @@ export default function Profile() {
 	const [cfmPassTlg,setCfmPassTlg] = useState(true)
 	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:''})
 	const [changeLoader,setChangeLoader] =useState(false)
-	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'in',documentType:'',documentNumber:'',relation:'',dob:''})
+	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
 
     const getProfileData = async() =>{
             let authTkn = getAuth()
@@ -44,10 +44,11 @@ export default function Profile() {
                     setNomineeData({email:response?.nomineeData?.email || '',
                     fullname:response?.nomineeData?.fullname || '',
                     mobile:response?.nomineeData?.mobile || '',
-                    code:response?.nomineeData?.countryCode || '',
-                    documentType:response?.nomineeData?.verificationType || '',
+                    code:'',
+                    documentType:response?.nomineeData?.verificationType.toString() || '',
                     documentNumber:response?.nomineeData?.documentNumber || '',
-                    relation:response?.nomineeData?.relation || '',
+                    relation:response?.nomineeData?.relation.toString() || '',
+                    countryDialCode:response?.nomineeData?.countryDialCode || '',
                     dob:response?.nomineeData?.dob || ''})
                 }
             }
@@ -300,15 +301,18 @@ export default function Profile() {
             }
         }
     }
-    const [nomineeLoader,setNomineeLoaderr] = useState(false)
+    const [nomineeLoader,setNomineeLoader] = useState(false)
     let reletives = JSON.parse(process?.env?.RELATIONTYPE) || []
     let docType = JSON.parse(process?.env?.VERIFICATIONDOCTYPE) || []
-    const changeNominee = () =>{
-         if(nomineeLoader){
+    const changeNominee = async() =>{
+        if(nomineeLoader){
             return false
-         }
-         if(nomineeData.fullname == ''){
+        }
+        if(nomineeData.fullname == ''){
             toast.error("Enter Fullname")
+            return false
+        }else if(!checkFullname(nomineeData.fullname)){
+            toast.error("Please enter a valid full name (letters, spaces only)")
             return false
         }else if(nomineeData.email == ''){
             toast.error("Enter email")
@@ -320,6 +324,9 @@ export default function Profile() {
             toast.error("Select Relation")
             return false
         }else if(nomineeData.mobile == ''){
+            toast.error("Enter Mobile")
+            return false
+        }else if(nomineeData.mobile == nomineeData.countryDialCode){
             toast.error("Enter Mobile")
             return false
         }else if(nomineeData.documentType == ''){
@@ -339,6 +346,42 @@ export default function Profile() {
             toast.error("Select Date Of Birth")
             return false
         }
+        setNomineeLoader(true)
+        let authTkn = getAuth()
+        let response = await fetch(`${process.env.API_URL}update-nominee`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                    fullname:nomineeData.fullname,
+                    email:nomineeData.email,
+                    relation:parseInt(nomineeData.relation),
+                    documentType:parseInt(nomineeData.documentType),
+                    documentNumber:nomineeData.documentNumber,
+                    dob:nomineeData.dob,
+                    code:nomineeData.code,
+                    countryDialCode:nomineeData.countryDialCode,
+                    mobile:nomineeData.mobile
+                })
+            })
+        if(response.status != 200){
+            response = await response.json()
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }else{
+                setNomineeLoader(false)
+                toast.error(response.message)
+            }
+        }else{
+            response = await response.json()
+            setNomineeLoader(false)
+            toast.success(response.message)
+            getProfileData()
+        }
+    }
+    const handlePhonNumber = (mobile,code) =>{
+        console.log(mobile,code)
+        let n = {...nomineeData,mobile:mobile,code:code?.countryCode,countryDialCode:code?.dialCode}
+        setNomineeData({...n})
     }
     return (
 		<>
@@ -536,8 +579,8 @@ export default function Profile() {
                                         <div className="col-md-6">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Mobile</strong></label>
-                                                <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={nomineeData.mobile} country={nomineeData.code}
-                                                 onChange={(e) => setNomineeData({...nomineeData,mobile:e})} />         
+                                                <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={nomineeData.mobile} 
+                                                 onChange={(value, country) => handlePhonNumber(value, country)} />         
                                             </div>
                                         </div>
                                         <div className="col-md-6">

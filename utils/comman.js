@@ -4,6 +4,9 @@ var ethereum_address = require("ethereum-address");
 export  function checkEmail(str){
     return str.match(/^[a-z_0-9]+(\.[a-z0-9]+)*@[a-z0-9]+(\.[a-z0-9]+)*(\.[a-z]{2,3})$/)
   }
+  export  function checkFullname(str){
+    return str.match(/^[a-zA-Z\s'-]+$/)
+  }
   export  function checkUserName(str){
     return str.match(/^[a-zA-Z0-9_]{5,15}$/)
   }

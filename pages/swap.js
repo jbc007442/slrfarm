@@ -387,7 +387,7 @@ export default function Swap() {
 										</div>
 										{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
 										<div className="col-md-12 mt-3">
-                                             <p className="text-black">You will get <b>{swapData?.totalGet} {swapInfo?.buyTicker}</b> by swapping <b>{swapData?.totalPay} {swapInfo?.sellTicker}</b></p>
+                                             <p className="text-black">You will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> with+ swap fee 0.5% {swapData.pair.split('-')[0] != "USDT" ? 'and +1%TDS' : ''}</p>
 										</div>
 										:''}
 										<div className="col-md-12 text-center mt-3">
@@ -483,7 +483,7 @@ export default function Swap() {
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.sellAmount : parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.tds)} INR</h5>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) - parseFloat(s.fee) : parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.tds)} INR</h5>
 												</div>
 											</div>
 										</div>
