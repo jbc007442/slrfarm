@@ -32,7 +32,10 @@ export default function Swap() {
 		if(response.status == 200){
 			setPairLoader(false)
 			response = await response.json()
-			setSwapInfo(response.data)
+			setSwapInfo({...response.data,
+				sellLimit:toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyUsdt / response.data?.marketPrice : response.data?.maxBuyInr / response.data?.marketPrice),
+				buyLimit:toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyInr * response.data?.marketPrice : response.data?.maxBuyUsdt * response.data?.marketPrice)
+			})
 			setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 			setPageLoader(false)
 		}else{
@@ -48,7 +51,6 @@ export default function Swap() {
 		getSwapdata()
 	},[swapData.pair])
 	const calAmount = (type,amount) =>{
-		amount = amount ? toFloat(amount) : 0
 		let pairArr=swapData.pair.split('-');
         if(type == 1){
 			let sellFee = 0
@@ -172,8 +174,6 @@ export default function Swap() {
 		if(swapLoader){
             return false
 		}
-		
-
 		if(!swapData.fromAmount || swapData.fromAmount == ''){
            toast.error("Enter "+swapInfo.sellTicker+" amount")
 		   return false
@@ -181,7 +181,15 @@ export default function Swap() {
 		if(parseFloat(swapData.fromAmount) < parseFloat(swapInfo.minSell)){
 			toast.error("You must be sell minimum "+swapInfo.minSell+" "+swapInfo.sellTicker)
 			return false
-		 }
+		}
+		if(parseFloat(swapData.fromAmount) > parseFloat(swapInfo.sellLimit)){
+			toast.error("You must be sell maximum "+swapInfo.sellLimit+" "+swapInfo.sellTicker)
+			return false
+		}
+		if(parseFloat(swapData.toAmount) > parseFloat(swapInfo.buyLimit)){
+			toast.error("You must be buy maximum "+swapInfo.buyLimit+" "+swapInfo.buyTicker)
+			return false
+		}
 		 if(parseFloat(swapData.toAmount) < parseFloat(swapInfo.minBuy)){
 			toast.error("You must be buy minimum "+swapInfo.minBuy+" "+swapInfo.buyTicker)
 			return false
@@ -322,7 +330,7 @@ export default function Swap() {
 													<h5>From</h5>
 													<div className="d-flex align-items-center gap-2">
 													<i className="fa fa-wallet walleticon"></i>
-													<span className="badge badge-warning badge-sm light">Min Sell: <b>{swapInfo?.minSell} {swapInfo?.sellTicker}</b>
+													<span className="badge badge-warning badge-sm light">Sell Limit : <b> {swapInfo?.sellLimit} {swapInfo?.sellTicker}</b>
 													</span>
 													</div>
 												</div>
@@ -359,7 +367,7 @@ export default function Swap() {
 													<h5>To</h5>
 													<div className="d-flex align-items-center gap-2">
 													<i className="fa fa-wallet walleticon"></i>
-													<span className="badge badge-success badge-sm light">Min Buy: <b>{swapInfo?.minBuy} {swapInfo?.buyTicker}</b>
+													<span className="badge badge-success badge-sm light">Buy Limit : <b>{swapInfo?.buyLimit} {swapInfo?.buyTicker}</b>
 													</span>
 													</div>
 												</div>
@@ -491,6 +499,8 @@ export default function Swap() {
 									<td>
 										<div className="text-right">
 										<button className="btn btn-sm btn-dark" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
+										<a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn btn-sm light btn-info"><i className="fa fa-download"></i></span></a>	
+
 										</div>
 									</td>
 							</tr>

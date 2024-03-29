@@ -38,6 +38,9 @@ export default function Farming() {
 			response = await response.json()
 			setPlanList(response.data)
 			setGstPerc(response.gstPer)
+			setTimeout(()=>{
+				$('[data-toggle="tooltip"]').tooltip()
+			},[100])
 		}else{
 			response = await response.json()
 			if(response.message == 'Unauthorized'){
@@ -277,7 +280,7 @@ export default function Farming() {
 											<td>
 												<div className="w-maxcontent">
 													<h5 className="title font-w600 mb-2 w-maxcontent"><span><b className="text-black">{s.name}</b></span></h5>
-													<div className="text-dark w-maxcontent">Filling Period <b>{s.fillPeriod} days</b></div>
+													<div className="text-dark w-maxcontent">Filling Period <b>{s.fillPeriod} days</b> <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Filling Period"></i></div>
 												</div>
 											</td>
 											<td>
@@ -291,6 +294,16 @@ export default function Farming() {
 														<div className="ms-2">
 															<span>Maximum Stake</span>
 															<h5 className="mb-0 pt-1 font-w50 text-black">{s.maxStakeLimit} {s.ticker}</h5>
+														</div>
+													</div>
+												</div>
+											</td>
+											<td>
+												<div className="w-maxcontent">
+													<div className="d-flex align-items-center w-maxcontent">
+														<div className="ms-2">
+															<span>APR <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="APR"></i></span>
+															<div className="text-dark"><span><b>{s.aprPerc}%</b></span></div>
 														</div>
 													</div>
 												</div>
@@ -319,7 +332,7 @@ export default function Farming() {
 												<div className="w-maxcontent">
 													<div className="d-flex align-items-center w-maxcontent">
 														<div className="ms-2">
-															<span>Reward till</span>
+															<span>Reward till <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Reward till"></i></span>
 															<h5 className="mb-0 pt-1 font-w50 text-black">{s.rewardPeriod} days</h5>
 														</div>
 													</div>
@@ -331,7 +344,7 @@ export default function Farming() {
 									</tr>
 									{openbox[k] ?
 										<tr>
-											<td colSpan={7} className="sec-tbl">
+											<td colSpan={8} className="sec-tbl">
                                                  <table className="mb-0 table">
 													<tbody>
 														<tr>
