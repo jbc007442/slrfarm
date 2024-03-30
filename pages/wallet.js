@@ -234,25 +234,27 @@ export default function Wallet() {
 					<h3 className="font-w600 title mb-2 me-auto ">Wallet</h3>
 				</div>
 				<div className="row">
-                    <div className="col-xl-12">
+                    <div className="col-xl-5">
 						<div className="card">
                             <div className="card-header pb-2 d-block  flex-wrap border-0">
-                                <div className="row">
-                                    <div className="col-md-8">
+                                <div className="row ">
+                                    <div className="col-md-7">
                                         <h4 className="fs-20 text-black">Whitelist Addresses</h4>
                                     </div>
                                     {whiteAddress.length < 5 ?
-                                    <div className="col-md-4 text-right">
-                                        <button className="btn btn-common" onClick={()=>handleWhiteListMdl(true)}>Add Address</button>
+                                    <div className="col-md-5 text-right">
+                                        <button className="btn btn-common p-2" onClick={()=>handleWhiteListMdl(true)}>Add Address</button>
                                     </div>
                                     :''}
                                 </div>
                             </div>
-                            <div className="card-body pt-2">
+                            <div className="card-body pt-2 mt-3">
                                 <div className="row">
                                     {whiteAddress.map((a,k)=>{
-                                        return <div className="col-md-4 d-flex mb-3" key={k}>
-                                            <span className="whitelistbox"><span className="whitelistadd">{a}</span><CopyToClipboard text={a} onCopy={() => toast.success("Address Copied")}><span><i className="fa fa-copy pl-3 cursor-pointer"></i></span></CopyToClipboard></span>
+                                        return <div className="col-md-12  mb-3" key={k}>
+                                            <span className="whitelistbox d-flex">
+                                                <span className="whitelistadd">{a}</span>
+                                                <CopyToClipboard text={a} onCopy={() => toast.success("Address Copied")}><span className="whitelistcpy"><i className="fa fa-copy pl-3 cursor-pointer"></i></span></CopyToClipboard></span>
                                         </div>
                                     })}
                                     {whiteAddress.length <= 0 ?
@@ -261,6 +263,29 @@ export default function Wallet() {
                                             <p><b className="text-black">Whitelist Addresses Not Found</b></p>
                                         </div>
                                     :''}
+                                </div>
+                            </div>
+						</div>
+					</div>
+                    <div className="col-xl-4">
+						<div className="card">
+                            <div className="card-header pb-2 d-block  flex-wrap border-0">
+                                <div className="row ">
+                                    <div className="col-md-12">
+                                        <h4 className="fs-20 text-black">Set a withdrawal password to continue</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="card-body pt-2">
+                                <div className="row">
+                                    <div className="col-md-12">
+                                       <p>This is required to make your crypto withdrawals more secure.</p>
+                                    </div>
+                                </div>
+                                <div className="row">
+                                    <div className="col-md-12 text-center">
+                                        <button className="btn btn-common" onClick={()=>setWithdrawalPin()}>Set Pin</button>
+                                    </div>
                                 </div>
                             </div>
 						</div>

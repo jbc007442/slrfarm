@@ -81,7 +81,7 @@ export default function DepositHistory() {
 								</div>
 							</div>
 							<div className="col-md-2">
-							<div className="form-group">
+							    <div className="form-group">
 									<label className="mb-1"><strong>Token</strong></label>
 									<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
 										<option value="">All</option>

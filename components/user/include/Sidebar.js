@@ -68,7 +68,16 @@ const Sidebar = () =>{
 						</Link>
 					</li>
                     <li className="nav-label first">History</li>
-                    
+					<li className={router.pathname == "/withdraw-history" ? 'mm-active' : ''}>
+						<Link href="/withdraw-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/withdraw-history" ? 'mm-active' : '')} aria-expanded="false" >
+							<span className="nav-text">Withdraw History</span>
+						</Link>
+					</li>
+                    <li className={router.pathname == "/deposit-history" ? 'mm-active' : ''}>
+						<Link href="/deposit-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/deposit-history" ? 'mm-active' : '')} aria-expanded="false" >
+							<span className="nav-text">Deposit History</span>
+						</Link>
+					</li>
                     <li className={router.pathname == "/farm-activation-history" ? 'mm-active' : ''}>
 						<Link href="/farm-activation-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/farm-activation-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<span className="nav-text">Farm Activation</span>
@@ -86,11 +95,6 @@ const Sidebar = () =>{
                     <li className={router.pathname == "/kyc" ? 'mm-active' : ''}><Link href="/kyc" className={"ai-icon cursor-pointer "+(router.pathname == "/kyc" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-151-check"></i>
 							<span className="nav-text">KYC</span>
-						</Link>
-					</li>
-					<li className={router.pathname == "/wallet" ? 'mm-active' : ''}><Link href="/wallet" className={"ai-icon cursor-pointer "+(router.pathname == "/wallet" ? 'mm-active' : '')} aria-expanded="false" >
-							<i className="fa fa-wallet"></i>
-							<span className="nav-text">Wallet</span>
 						</Link>
 					</li>
                     <li className={router.pathname == "/profile" ? 'mm-active' : ''}><Link href="/profile" className={"ai-icon cursor-pointer "+(router.pathname == "/profile" ? 'mm-active' : '')} aria-expanded="false" >

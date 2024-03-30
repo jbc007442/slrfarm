@@ -5,6 +5,8 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
+import WhitelistAddress from "@/components/user/profile/WhitelistAddress";
+import WithdrawalPin from "@/components/user/profile/WithdrawalPin";
 export default function Profile() {
     const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
     useEffect(()=>{
@@ -16,6 +18,7 @@ export default function Profile() {
 	const [passTlg,setPassTlg] = useState(true)
 	const [newPassTlg,setNewPassTlg] = useState(true)
 	const [cfmPassTlg,setCfmPassTlg] = useState(true)
+	const [withPinSt,setWithPinSt] = useState(false)
 	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:''})
 	const [changeLoader,setChangeLoader] =useState(false)
 	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
@@ -40,6 +43,7 @@ export default function Profile() {
                 response = await response.json()
                 setNickname(response?.nickname || '')
                 setGstno(response?.gstNo || '')
+                setWithPinSt(response?.isWithPinSet || false)
                 if(response?.nomineeData){
                     setNomineeData({email:response?.nomineeData?.email || '',
                     fullname:response?.nomineeData?.fullname || '',
@@ -542,7 +546,7 @@ export default function Profile() {
                             </div>
 						</div>
 					</div>
-                    <div className="col-xl-6">
+                    <div className="col-xl-12">
 						<div className="card">
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
 								<div>
@@ -552,13 +556,13 @@ export default function Profile() {
 							<div className="card-body pt-2">
 							    <div className="basic-form">
                                     <div className="row">
-                                        <div className="col-md-6">
+                                        <div className="col-md-4">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Fullname</strong></label>
                                                 <input type="text" className="form-control" value={nomineeData.fullname} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,fullname:e.target.value})} placeholder="Enter Fullname"/>
                                             </div>
                                         </div>
-                                        <div className="col-md-6">
+                                        <div className="col-md-4">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Relation</strong></label>
                                                 <select  className="form-control" value={nomineeData.relation} onChange={(e) => setNomineeData({...nomineeData,relation:e.target.value})}>
@@ -570,20 +574,20 @@ export default function Profile() {
                                                 </select>
                                             </div>
                                         </div>
-                                        <div className="col-md-6">
+                                        <div className="col-md-4">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Email</strong></label>
                                                 <input type="text" className="form-control" value={nomineeData.email} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,email:e.target.value})} placeholder="Enter Email"/>
                                             </div>
                                         </div>
-                                        <div className="col-md-6">
+                                        <div className="col-md-4">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Mobile</strong></label>
                                                 <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={nomineeData.mobile} 
                                                  onChange={(value, country) => handlePhonNumber(value, country)} />         
                                             </div>
                                         </div>
-                                        <div className="col-md-6">
+                                        <div className="col-md-4">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Document Type</strong></label>
                                                 <select className="form-control" value={nomineeData.documentType} onChange={(e) => setNomineeData({...nomineeData,documentType:e.target.value})}>
@@ -595,14 +599,14 @@ export default function Profile() {
                                                 </select>
                                             </div>
                                         </div>
-                                        <div className="col-md-6">
+                                        <div className="col-md-4">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Document Number</strong></label>
                                                 <input type="text" className="form-control" value={nomineeData.documentNumber} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,documentNumber:e.target.value})} placeholder="Enter Document Number"/>
                                             </div>
                                         </div>
                                         
-                                        <div className="col-md-6">
+                                        <div className="col-md-4">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Date Of Birth</strong></label>
                                                 <input type="date" className="form-control" value={nomineeData.dob} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,dob:e.target.value})} placeholder="Select..."/>
@@ -618,6 +622,12 @@ export default function Profile() {
 							
 						</div>
 					</div>
+                    <div className="col-xl-5">
+                         <WhitelistAddress/>
+                    </div>
+                    <div className="col-xl-4">
+                         <WithdrawalPin isWithPinSet={withPinSt}/>
+                    </div>
 				</div>
 			</div>
 		</div></>	 

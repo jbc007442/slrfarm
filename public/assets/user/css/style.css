@@ -30316,8 +30316,9 @@ margin-bottom: 1px;
 }
 .whitelistadd{
 	overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 90%;
 }
 .whitelistbox{
   background: #f0f8ff75;
@@ -30326,4 +30327,21 @@ margin-bottom: 1px;
   border: #47d9cc40 1px solid;
   color: #34bdb6 !important;
   box-shadow: 0 0px 30px rgb(201 201 201 / 16%);
+  width: 100%;
+}
+.whitelistcpy{
+  width: 10%;
+  text-align: center;
+}
+.withoverlay{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  z-index: 1;
+}
+.withopecity{
+  opacity: 0.2;
+    z-index: 0;
 }
