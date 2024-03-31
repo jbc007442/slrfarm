@@ -98,7 +98,7 @@ export default function WithdrawHistory() {
 							<div className="col-md-2">
 						     	<div className="form-group">
 									<label className="mb-1"><strong>Status</strong></label>
-									<select className='form-control' value={type} onChange={(e)=>setStatus(e.target.value)}>
+									<select className='form-control' value={status} onChange={(e)=>setStatus(e.target.value)}>
 										<option value="">All</option>
 										<option value="0">Pending</option>
 										<option value="1">Approved</option>

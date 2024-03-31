@@ -30345,3 +30345,17 @@ margin-bottom: 1px;
   opacity: 0.2;
     z-index: 0;
 }
+.preDataLoader{
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: #5bcfc5;
+}
+.preDataLoader > i{
+  --bs-spinner-width: 30px;
+  --bs-spinner-height: 30px;
+  color: #5bcfc5;
+}
+.h-300{
+  height: 300px;
+}

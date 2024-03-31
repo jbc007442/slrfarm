@@ -14,42 +14,12 @@ export default function Swap() {
 	const [swapLoader,setSwapLoader] = useState(false)
 	const [swapInfo,setSwapInfo] = useState()
 	const [pairLoader,setPairLoader] = useState(false)
+	const [swapDataLoader,setSwapDataLoader] = useState(true)
+	const [swapMarketLoader,setSwapMarketLoader] = useState(true)
+	const [swapListLoader,setSwapListLoader] = useState(true)
 	const [showMdl,setShowMdl] = useState(false)
 	const [orderDetails,setOrderDetails] = useState({})
-	const getSwapdata = async() =>{
-		if(pairLoader){
-			return false
-		}
-		setPairLoader(true)
-		let authTkn = getAuth()
-       let response = await fetch(process.env.API_URL+"get-swapdata", {
-		method: 'POST',
-		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-		body:JSON.stringify({
-			pair:swapData.pair
-		})
-		});
-		if(response.status == 200){
-			setPairLoader(false)
-			response = await response.json()
-			setSwapInfo({...response.data,
-				sellLimit:toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyUsdt / response.data?.marketPrice : response.data?.maxBuyInr / response.data?.marketPrice),
-				buyLimit:toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyInr * response.data?.marketPrice : response.data?.maxBuyUsdt * response.data?.marketPrice)
-			})
-			setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
-			setPageLoader(false)
-		}else{
-			response = await response.json()
-			if(response.message == 'Unauthorized'){
-				setIsLogout(true)
-			}else{
-				setPairLoader(false)
-			}
-		}
-	}
-	useEffect(()=>{
-		getSwapdata()
-	},[swapData.pair])
+	
 	const calAmount = (type,amount) =>{
 		let pairArr=swapData.pair.split('-');
         if(type == 1){
@@ -94,14 +64,14 @@ export default function Swap() {
 
 	const [swapList,setSwapList] = useState([])
 	const [swapHisLoader,setSwapHisLoader] = useState(false)
-	const [page, setPage] = useState(0);  
 	const [totalPage, setTotalPage] = useState(0);  
 	const [type, setType] = useState(''); 
 	let sdate = new Date(moment().subtract(1, 'year'));
 	let edate = new Date()
 	const [dateRange, setDateRange] = useState([sdate,edate]);  
 	
-	const getSwapHistory = async() =>{
+	 const getSwapHistory = async(page) =>{
+		setSwapListLoader(true)
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"get-swaplist", {
 		  method: 'POST',
@@ -120,6 +90,7 @@ export default function Swap() {
 		  setSwapHisLoader(false)
 		  setSwapList(response.data.swapData)
 		  setTotalPage(response.data.totalPage)
+		  setSwapListLoader(false)
 		}else{
 		  response = await response.json()
 		  if(response.message == 'Unauthorized'){
@@ -127,21 +98,13 @@ export default function Swap() {
 		  }
 		}
 	  }
-	  useEffect(()=>{
-		getSwapHistory()
-	  },[page])
 	 
 	  const handlePageClick = (event) => {
-		setPage(event.selected)
-		console.log(event)
+		getSwapHistory(event.selected)
 	  };
 	  const searchdata = () =>{
 		setSwapHisLoader(true)
-		if(page > 0){
-		  setPage(0)
-		}else{
-		  getSwapHistory()
-		}
+		getSwapHistory(0)
 	  }
 
 
@@ -160,6 +123,8 @@ export default function Swap() {
 		if(response.status == 200){
 		  response = await response.json()
 		  setMarketTradeList(response.data.tradeData)
+		  setSwapMarketLoader(false)
+		  getSwapHistory(0)
 		}else{
 		  response = await response.json()
 		  if(response.message == 'Unauthorized'){
@@ -167,9 +132,42 @@ export default function Swap() {
 		  }
 		}
 	  }
-	  useEffect(()=>{
-		getMarketTradeHis()
-	  },[])
+	  const getSwapdata = async() =>{
+		if(pairLoader){
+			return false
+		}
+		setPairLoader(true)
+		let authTkn = getAuth()
+       let response = await fetch(process.env.API_URL+"get-swapdata", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			pair:swapData.pair
+		})
+		});
+		if(response.status == 200){
+			setPairLoader(false)
+			response = await response.json()
+			setSwapInfo({...response.data,
+				sellLimit:toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyUsdt / response.data?.marketPrice : response.data?.maxBuyInr / response.data?.marketPrice),
+				buyLimit:toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyInr * response.data?.marketPrice : response.data?.maxBuyUsdt * response.data?.marketPrice)
+			})
+			setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
+			setPageLoader(false)
+			setSwapDataLoader(false)
+			getMarketTradeHis()
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}else{
+				setPairLoader(false)
+			}
+		}
+	}
+	useEffect(()=>{
+		getSwapdata()
+	},[swapData.pair])
 	  const swapCoin = async() =>{
 		if(swapLoader){
             return false
@@ -213,11 +211,7 @@ export default function Swap() {
 		 response = await response.json()
 		 getSwapdata()
 		 getMarketTradeHis()
-		 if(page == 0){
-			getSwapHistory()
-		 }else{
-			setPage(0)
-		 }
+		 getSwapHistory(0)
 		 setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 		 setSwapLoader(false)
 		 toast.success(response.message)
@@ -248,15 +242,18 @@ export default function Swap() {
 								    <div className="card-header">
 										<h4 className="mb-0">Market Trade History</h4>
 									</div>
+									{swapMarketLoader ? 
+									    <div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+									: 
 									<div className="card-body tbl-markethis customscroll pt-2 pb-0">
-									    <div className="table-responsive">
+										<div className="table-responsive">
 											<table className="table-striped table shadow-hover card-table border-no tbl-btn short-one mb-0">
-											    <thead>
+												<thead>
 													<tr>
-													    <td className="text-black"><div className="w-maxcontent"><b>Time</b></div></td>
+														<td className="text-black"><div className="w-maxcontent"><b>Time</b></div></td>
 														<td className="text-black"><div className="w-maxcontent"><b>Price</b></div></td>
 														<td className="text-black"><div className="w-maxcontent"><b>Volume</b></div></td>
-													    <td className="text-black"><div className="w-maxcontent"><b>Oder</b></div></td>
+														<td className="text-black"><div className="w-maxcontent"><b>Oder</b></div></td>
 														<td className="text-black"><div className="w-maxcontent"><b>State</b></div></td>
 													</tr>
 												</thead>
@@ -264,7 +261,7 @@ export default function Swap() {
 													{marketTradeList.map((s,k)=>{
 														return <tr key={k}>
 															<td>
-															   <div className="w-maxcontent"><span className="text-black">{dateconverttime(s.date)}</span></div>
+															<div className="w-maxcontent"><span className="text-black">{dateconverttime(s.date)}</span></div>
 															</td>
 															<td>
 																<div className="align-items-center d-flex w-maxcontent">
@@ -277,7 +274,7 @@ export default function Swap() {
 																</div>
 															</td>
 															<td>
-															    <div className="align-items-center d-flex w-maxcontent">
+																<div className="align-items-center d-flex w-maxcontent">
 																	<div>
 																		<img src={"/assets/user/images/"+s.buyTicker+".png"}  className="wp-25" alt=""/>
 																	</div>
@@ -307,6 +304,7 @@ export default function Swap() {
 											</table>
 										</div>
 									</div>
+									}
 								</div>
 							</div>
 						</div>
@@ -318,6 +316,9 @@ export default function Swap() {
 									<div className="card-header">
 										<h4 className="mb-0">Swap {swapInfo?.pair}</h4>
 									</div>
+									{swapDataLoader ? 
+									    <div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+									: 
 									<div className="card-body pt-3 pb-4">
 									<div className="row">
 										<div className="col-md-12 mb-2 text-center">
@@ -402,6 +403,7 @@ export default function Swap() {
 											<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
 										</div>
 									</div>
+                                    }
 								</div>
 							</div>
 						</div>
@@ -440,6 +442,9 @@ export default function Swap() {
 					</div>
 				</div>
 				<div className="col-md-12">
+				    {swapListLoader ? 
+					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+						: 
 					<div className="table-responsive">
 						<table className="table display mb-4 cus-tbl  card-table">
 							<tbody>
@@ -516,6 +521,7 @@ export default function Swap() {
 							</tbody>
 						</table>
 					</div>
+                    }
 				</div>
 				{swapList.length > 0 ? 
 						<div className="col-xl-12">
