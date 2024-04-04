@@ -9,7 +9,7 @@ const WithdrawRequest = (props) =>{
     const [isTwoFaon,setIsTwoFaon] = useState(false)
     const [withPinSt,setWithPinSt] = useState(false)
     const [addWAddLoader,setAddWAddLoader] = useState(false)
-    const [withdata,setWithdata] = useState({address:'',amount:'',pin:'',emailOtp:'',mtOtp:''})
+    const [withdata,setWithdata] = useState({address:'',amount:'',pin:'',emailOtp:'',mtOtp:'',type:''})
     const [mobileOtptime,setMobileOtptime] = useState('')
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
@@ -144,7 +144,7 @@ const WithdrawRequest = (props) =>{
         setMobileOtptime('')
         clearInterval(mobilestinterval)
         setMobilestinterval('')
-        setWithdata({address:'',amount:'',pin:'',emailOtp:'',mtOtp:''})
+        setWithdata({address:'',amount:'',pin:'',emailOtp:'',mtOtp:'',type:''})
         setAddWAddLoader(false)
     }
     useEffect(()=>{
@@ -154,6 +154,11 @@ const WithdrawRequest = (props) =>{
         if(addWAddLoader){
            return false
         }
+        console.log("withdata.type",withdata.type)
+        if(withdata.type == ''){
+            toast.error("Select Token Type")
+            return false
+         }
         if(!withdata.address){
            toast.error("Enter Wallet Address")
            return false
@@ -206,6 +211,7 @@ const WithdrawRequest = (props) =>{
                 pin:withdata.pin,
                 emailOtp:withdata.emailOtp,
                 mtOtp:withdata.mtOtp,
+                type:withdata.type,
                 isTwofa:isTwoFaon
             })
         });
@@ -238,13 +244,23 @@ const WithdrawRequest = (props) =>{
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
                 <div className="col-md-12">
-                    <p className="text-primary">IFV Balance : {authData?.balance?.IFV || 0} IFV</p>
+                    <p><span className="badge badge-cyan">IFV Balance : {authData?.balance?.IFV || 0} IFV</span>  <span className="badge badge-cyan">USDT balance : {authData?.balance?.USDT || 0} USDT</span></p>
                 </div>
                 <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
                     {!withPinSt ? 
                         <div className="withoverlay"></div>
                     : ''}
                     <div className={"row text-start "+(!withPinSt ? "withopecity" : "")}>
+                        <div className="col-md-12">
+                            <div className="form-group mb-3">
+                                <label className="mb-1"><strong>Token Type</strong></label>
+                                <select className="form-control" placeholder="Enter Wallet Address" value={withdata.type} onChange={(e)=>setWithdata({...withdata,type:e.target.value})}>
+                                    <option value="">All</option>
+                                    <option value="1">USDT</option>
+                                    <option value="0">IFV</option>
+                                </select>
+                            </div>
+                        </div>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
                                 <label className="mb-1"><strong>Address</strong></label>
