@@ -30359,3 +30359,15 @@ margin-bottom: 1px;
 .h-300{
   height: 300px;
 }
+.mother-wallet{
+  align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    display: flex;
+}
+.deposit-warning{
+  background: #ffab2d1c;
+    max-width: max-content;
+    border-radius: 6px;
+    padding: 9px 10px;
+}

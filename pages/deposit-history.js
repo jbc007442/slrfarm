@@ -2,6 +2,7 @@ import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
 import { getAuth, toFloat,dateconvert,dateconverttime, filterdate } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
+import copy from 'copy-text-to-clipboard';
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
@@ -61,6 +62,10 @@ export default function DepositHistory() {
 		  getDepositHistory()
 		}
 	  }
+	  const copyAddress = () =>{
+        copy(process.env.MOTHER_WALLET)
+        toast.success("Address copied")
+    }
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -68,6 +73,13 @@ export default function DepositHistory() {
 			<div className="container-fluid">
 				<div className="form-head  mb-3 d-flex flex-wrap align-items-center">
 					<h4 className="font-w600 title mb-2 me-auto">Deposit History</h4>
+				</div>
+				<div className="mb-3">
+					<p className="mb-1 deposit-warning">
+						<span className="text-warning">
+							<i className="fa fa-info-circle"></i> If you don't deposit from the <Link href="/profile"><b className="text-warning">whitelisted</b></Link> address to <b>{process.env.MOTHER_WALLET}</b>, the deposit may not be recognized.
+						</span>
+					</p>
 				</div>
 				<div className="card">
 					<div className="card-header pb-2 d-block border-0">
@@ -92,6 +104,11 @@ export default function DepositHistory() {
 							</div>
 							<div className="col-md-2 mb-3">
 								<button className='btn click-btn btn-common ser-btn' disabled={depositLoader} onClick={()=>searchdata()}><i className={'p-1 '+(depositLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+							</div>
+							<div className="col-md-5 mother-wallet">
+								<div>
+									<span className="badge badge-outline-success">Deposit Address : {process.env.MOTHER_WALLET} <i className="fa fa-copy cursor-pointer pl-3" onClick={()=>copyAddress()}></i></span>
+								</div>
 							</div>
 						</div>
 					</div>
