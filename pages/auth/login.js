@@ -251,7 +251,6 @@ export default function SignIn() {
                             <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
                         </div>
                     </div>
-                    <div className="mb-3"><Link className="text-primary" href="/auth/forgotpassword">Forgot password?</Link></div>
                     <SliderCaptcha
                     create={process.env.BASE_URL+"api/capcha/create"}
                     verify={process.env.BASE_URL+"api/capcha/verify"}
@@ -262,7 +261,7 @@ export default function SignIn() {
                     </div>
                     
                     <div className="new-account mt-2">
-                        <p className="mb-2">Don't have an account? <Link href="/auth/register"  className="text-primary"> Register</Link></p>
+                        <p className="mb-2">Don't have an account? <Link href="/auth/register"  className="text-primary"> Register</Link> <Link className="text-primary float-end" href="/auth/forgotpassword">Forgot password?</Link></p>
                     </div>
                 </> :
                 (signInStep == 2 ?
