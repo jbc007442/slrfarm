@@ -154,7 +154,6 @@ const WithdrawRequest = (props) =>{
         if(addWAddLoader){
            return false
         }
-        console.log("withdata.type",withdata.type)
         if(withdata.type == ''){
             toast.error("Select Token Type")
             return false
@@ -171,8 +170,8 @@ const WithdrawRequest = (props) =>{
             toast.error("Enter Amount")
             return false
         }
-        if(parseFloat(withdata.amount) > parseFloat(authData?.balance?.IFV)){
-            toast.error("Your IFV balance is insufficiant")
+        if(parseFloat(withdata.amount) > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
+            toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
             return false
         }
         if(!withdata.pin){
@@ -226,7 +225,12 @@ const WithdrawRequest = (props) =>{
         }else{
             response = await response.json()
             if(response?.remainIFVBal){
-               setAuthData({...authData,balance:{...authData.balance,IFV:response.remainIFVBal}})
+                if(type == 0){
+                    setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal}})
+                }else{
+                    setAuthData({...authData,balance:{...authData.balance,USDT:response.remainBal}})
+
+                }
             }
             toast.success(response.message)
             props.refreshWithHis()
@@ -269,7 +273,7 @@ const WithdrawRequest = (props) =>{
                         </div>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
-                                <label className="mb-1"><strong>IFV Amount</strong></label>
+                                <label className="mb-1"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount</strong></label>
                                 <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
                             </div>
                         </div>
