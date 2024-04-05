@@ -250,11 +250,13 @@ const WithdrawRequest = (props) =>{
                 <div className="col-md-12">
                     <p><span className="badge badge-cyan">IFV Balance : {authData?.balance?.IFV || 0} IFV</span>  <span className="badge badge-cyan">USDT balance : {authData?.balance?.USDT || 0} USDT</span></p>
                 </div>
+                {!withPinSt ?
                 <p className="mb-1 deposit-warning">
                     <span className="text-warning">
                         <i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure.  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
                     </span>
                 </p>
+                :''}
                 <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
                     {!withPinSt ? 
                         <div className="withoverlay"></div>
