@@ -3,6 +3,7 @@ import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
+import Link from "next/link";
 const WithdrawRequest = (props) =>{
     const {authData,setIsLogout,setAuthData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
