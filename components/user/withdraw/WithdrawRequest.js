@@ -252,7 +252,7 @@ const WithdrawRequest = (props) =>{
                     <p><span className="badge badge-cyan">IFV Balance : {authData?.balance?.IFV || 0} IFV</span>  <span className="badge badge-cyan">USDT balance : {authData?.balance?.USDT || 0} USDT</span></p>
                 </div>
                 {!withPinSt ?
-                <p className="mb-1 deposit-warning">
+                <p className="mb-2 deposit-warning">
                     <span className="text-warning">
                         <i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure.  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
                     </span>
@@ -312,14 +312,16 @@ const WithdrawRequest = (props) =>{
 			</Modal.Body>
             
 			<Modal.Footer className="justify-content-center">
-            {withPinSt ? 
+           
 				<button className="btn btn-dark light btn-sm" onClick={()=>!addWAddLoader ? handleWithMdl(0) : ''}>
 					Cancel
 				</button>
-                :''}
+                
+                {withPinSt ? 
 				<button className="btn btn-success btn-sm" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>
+                :''}
 			</Modal.Footer>
         </Modal>
     </>
