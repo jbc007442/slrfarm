@@ -23,8 +23,10 @@ export default function Referral() {
         const [fdData,setFdData] = useState({total:0,active:0})
         const [fdType,setFdType] = useState(0)
         const [earningAmt,setEarningAmt] = useState(0)
+        const [refLoader,setRefLoader] = useState(true)
         
         const get_referraldata = async() =>{
+            setPageLoader(false)
             let authTkn = getAuth()
             let response = await fetch(process.env.API_URL+"get-referral-data", {
             method: 'POST',
@@ -33,13 +35,14 @@ export default function Referral() {
                 a:1
             })
             });
-            setPageLoader(false)
+            
             if(response.status == 200){
                 response = await response.json()
                 setReferralCode(response.data.referralCode)
                 setEarningAmt(response?.data?.earningAmt)
                 setTeamFarmActiveAmt(response.data?.teamFarmActiveAmt || 0)
                 setFdData({total:response?.data?.getAllFd || 0,active:response?.data?.getTotalActiveFd || 0})
+                setRefLoader(false)
             }else{
                 response = await response.json()
                 if(response.message == 'Unauthorized'){
@@ -175,11 +178,14 @@ export default function Referral() {
                     <div className="col-md-3">
                         <div className="card">
                             <div className="card-body text-center ai-icon  text-primary">
+                            {refLoader ? 
+                                    <div className="preDataLoader h-100"><i class="fa fa-spin spinner-border"></i></div>
+                                :<>
 								<h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
 								<h4 className="my-2 mt-3">To Team Farm Activation</h4>
                                 <div className="col-md-12 mt-3">
                                     <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>harvestTeamrewardAmt()}>{harvestTeamRewardLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button>
-                                </div>				
+                                </div></>}				
                 			</div>
 						</div>
                     </div>
@@ -187,6 +193,9 @@ export default function Referral() {
 						<div className="card">
                             <div className="card-body">
                                  <div className="mb-4"><h4>My Referral Friends</h4></div>
+                                 {refLoader ? 
+                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                :
 								<div className="row text-center">
 									<div className="col-6">
 										<div className="bgl-dark rounded p-3">
@@ -200,7 +209,7 @@ export default function Referral() {
 											<small>Active</small>
 										</div>
 									</div>
-								</div>
+								</div>}
                             </div>
                         </div>
 					</div>
@@ -208,15 +217,18 @@ export default function Referral() {
                         <div className="widget-stat card">
                             <div className="card-body p-4">
                                 <div className="mb-4"><h4>IFV Balance</h4></div>
+                                {refLoader ? 
+                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                :
                                 <div className="ai-icon media mt-2">
-                                <span className="bgl-warning me-3 text-warning">
-                                    <span><i className="fa fa-wallet"></i></span>
-                                </span>
-                                <div className="media-body">
-                                    <p className="mb-1 text-warning">IFV Balance</p>
-                                    <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
-                                </div>
-                                </div>
+                                    <span className="bgl-warning me-3 text-warning">
+                                        <span><i className="fa fa-wallet"></i></span>
+                                    </span>
+                                    <div className="media-body">
+                                        <p className="mb-1 text-warning">IFV Balance</p>
+                                        <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
+                                    </div>
+                                </div>}
                             </div>
                         </div>
                     </div>
@@ -224,18 +236,22 @@ export default function Referral() {
                         <div className="widget-stat card">
                             <div className="card-body p-4">
                             <div className="mb-4"><h4>Earned</h4></div>
-                                <div className="media">
-                                <span className="me-3">
-                                    <img src={"/assets/user/images/INR.png"}/>
-                                </span>
-                                <div className="media-body text-black">
-                                    <p className="mb-1 font-13">Market price</p>
-                                    <h6 className="text-primary">{earningAmt} INR</h6>
-                                    <div className="progress mb-2">
-                                    <div className="progress-bar progress-animated bg-success" style={{"width":"50%"}}></div>
+                            {refLoader ? 
+                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                :
+                                    <div className="media">
+                                        <span className="me-3">
+                                            <img src={"/assets/user/images/INR.png"}/>
+                                        </span>
+                                        <div className="media-body text-black">
+                                            <p className="mb-1 font-13">Total Earned</p>
+                                            <h6 className="text-primary">{earningAmt} INR</h6>
+                                            <div className="progress mb-2">
+                                            <div className="progress-bar progress-animated bg-success" style={{"width":"50%"}}></div>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                </div>
+                                }
                             </div>
                         </div>
                     </div>
