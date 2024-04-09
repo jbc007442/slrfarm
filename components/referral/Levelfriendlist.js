@@ -6,6 +6,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 const Levelfriendlist = () =>{
+    const [fdlistLoader,setFdlistLoader] = useState(true)
     const {setPageLoader,setIsLogout} = useContext(ContextData)
     const [fdData,setFdData] = useState([])
     const [fdLoader,setfdLoader] = useState(false)
@@ -40,6 +41,7 @@ const Levelfriendlist = () =>{
         setfdLoader(false)
         setFdData(response.data.levelferData)
         setTotalPage(response.data.totalPage)
+        setFdlistLoader(false)
       }else{
         response = await response.json()
         if(response.message == 'Unauthorized'){
@@ -64,11 +66,14 @@ const Levelfriendlist = () =>{
       }
     }
     return <div className="col-md-12">
-                <div className="table-responsive p-3">
+      {fdlistLoader ? 
+					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+				:<>
+                <div className="table-responsive p-3 pb-2">
                     <div className="row">
                         <div className="col-md-3">
                             <div className="form-group">
-                                <label className="mb-1"><strong>Date</strong></label>
+                                <label className="mb-1"><strong className="text-primary">Date</strong></label>
                                 <div>
                                 <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
                                 </div>
@@ -76,7 +81,7 @@ const Levelfriendlist = () =>{
                         </div>
                         <div className="col-md-3">
                             <div className="form-group">
-                                <label className="mb-1"><strong>Username</strong></label>
+                                <label className="mb-1"><strong className="text-primary">Username</strong></label>
                                 <input  value={username} onChange={(e)=>setUsername(e.target.value)} className="form-control" placeholder="Enter Username"/>
                             </div>
                         </div>
@@ -96,9 +101,9 @@ const Levelfriendlist = () =>{
                             <button className='btn click-btn btn-common ser-btn' disabled={fdLoader} onClick={()=>searchdata()}><i className={'m-1 '+(fdLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
                         </div>
                     </div>
-                    <table className="table table-borderless table-striped">
+                    <table className="table table-bordered reftbl">
                         <thead>
-                            <tr className="trborder">
+                            <tr className="trborder text-black">
                                 <th>Level</th>
                                 <th>Username</th>
                                 <th>Email</th>
@@ -110,12 +115,12 @@ const Levelfriendlist = () =>{
                         <tbody>
                             {fdData.map((u,k)=>{
                                 return <tr key={k}>
-                                <td>L{u.level}</td>
+                                <td><b className="text-black">L{u.level}</b></td>
                                 <td>{u.nickname || '-'}</td>
                                 <td>{u.email}</td>
                                 <td>{u.mobile}</td>
                                 <td>{dateconvert(u.createdOn)}</td>
-                                <td><span className={"badge badge-"+(u.status == 1 ? 'success' : (u.status == 2 ? 'danger' : 'warning'))}>{u.status == 1 ? 'Active' : (u.status == 2 ? 'Blocked' : 'Deactive')}</span></td>
+                                <td><span className={"badge badge-"+(u.status == 1 ? 'success' : (u.status == 2 ? 'danger' : 'warning'))}><i className={"fa "+(u.status == 1 ? 'fa-check-circle' : 'fa-times-circle')}></i> {u.status == 1 ? 'Active' : (u.status == 2 ? 'Blocked' : 'Deactive')}</span></td>
                             </tr>
                             })}
                             {fdData.length <= 0 ? 
@@ -130,25 +135,25 @@ const Levelfriendlist = () =>{
                     </table>
                 </div>
                 {fdData.length > 0 ? 
-                    <div className="pb-3 col-md-12">
-                        <ReactPaginate
-                            breakLabel="..."
-                            nextLabel=">"
-                            onPageChange={handlePageClick}
-                            pageRangeDisplayed={20}
-                            pageCount={totalPage}
-                            previousLabel="<"
-                            renderOnZeroPageCount={null}
-                            containerClassName="pagination pagination-sm pagination-gutter pagination-primary"
-                            pageClassName="page-item"
-                            pageLinkClassName="page-link"
-                            previousLinkClassName="page-link"
-                            nextLinkClassName="page-link"
-                            activeClassName="active"
-                            previousClassName="page-item page-indicator"
-                            nextClassName="page-item page-indicator"
-                            />
-                    </div>:''}
+                <div className="col-xl-12">
+                  <ReactPaginate
+                    breakLabel="..."
+                    nextLabel=">"
+                    onPageChange={handlePageClick}
+                    pageRangeDisplayed={process.env.PAGELIMIT}
+                    pageCount={totalPage}
+                    previousLabel="<"
+                    renderOnZeroPageCount={null}
+                    containerClassName="float-end mb-1 pagination pagination-sm pagination-gutter pagination-primary"
+                    pageClassName="page-item"
+                    pageLinkClassName="page-link"
+                    previousLinkClassName="page-link"
+                    nextLinkClassName="page-link"
+                    activeClassName="active"
+                    previousClassName="page-item page-indicator"
+                    nextClassName="page-item page-indicator"
+                    />
+                </div>:''}</>}
             </div>
         
 }

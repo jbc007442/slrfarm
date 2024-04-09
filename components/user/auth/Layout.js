@@ -20,7 +20,7 @@ const Layout = (props) =>{
     <script src="/assets/user/js/demo.js"></script>
 
       </Head>
-      <div className="authincation h-100 vh-100">
+      <div className="authincation h-100 vh-100 demo-wrap">
         <div className="container h-100">
             <div className="row justify-content-center h-100 align-items-center">
                 <div className="col-md-5">
