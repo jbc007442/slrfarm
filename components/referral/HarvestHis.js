@@ -82,7 +82,7 @@ const HarvestHis = (props) =>{
                                 <td>
                                     <div className="w-maxcontent">
                                         <span className="earboxhead">Date</span>
-                                        <div className="text-dark">{dateconvert(i.date)}</div>
+                                        <div className="text-dark">{dateconvert(f.date)}</div>
                                     </div>
                                 </td>
                                 <td>
