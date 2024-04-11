@@ -276,7 +276,7 @@ const WhitelistAddress = () =>{
 			<Modal.Body className="pb-1 pt-3">
 				<div className="row text-start">
 					<div className="col-md-12">
-                        <p class="mb-1 deposit-warning"><span class="text-warning font-12"><i class="fa fa-info-circle"></i> You can add persoal web3 wallet addresses only, Exchange wallet addresses are not allowed.</span></p>
+                        <p class="mb-1 deposit-warning"><span class="text-warning font-12"><i class="fa fa-info-circle"></i> You can add personal web3 wallet addresses only, Exchange wallet addresses are not allowed.</span></p>
                         <div className="form-group mb-3">
                             <label className="mb-1"><strong>Name Of Owner</strong></label>
                             <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} className="form-control" placeholder="Enter Name Of Owner" value={whitelistData.name} onChange={(e)=>setWhitelistData({...whitelistData,name:e.target.value})}/>
