@@ -10,7 +10,7 @@ const WhitelistAddress = () =>{
     const [showMdl,setShowMdl] = useState(false)
     const [isTwoFaon,setIsTwoFaon] = useState(false)
     const [addWAddLoader,setAddWAddLoader] = useState(false)
-    const [whitelistData,setWhitelistData] = useState({address:'',emailOtp:'',mtOtp:''})
+    const [whitelistData,setWhitelistData] = useState({name:'', source:'',address:'',emailOtp:'',mtOtp:''})
     const [mobileOtptime,setMobileOtptime] = useState('')
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
@@ -162,7 +162,7 @@ const WhitelistAddress = () =>{
         setMobileOtptime('')
         clearInterval(mobilestinterval)
         setMobilestinterval('')
-        setWhitelistData({address:'',emailOtp:'',mtOtp:''})
+        setWhitelistData({name:'', source:'',address:'',emailOtp:'',mtOtp:''})
         setAddWAddLoader(false)
     }
     useEffect(()=>{
@@ -170,6 +170,14 @@ const WhitelistAddress = () =>{
     },[emailOtptime])
     const SubmitAddress = async() =>{
         if(addWAddLoader){
+           return false
+        }
+        if(!whitelistData.name){
+           toast.error("Enter Name Of Owner")
+           return false
+        }
+        if(!whitelistData.source){
+           toast.error("Enter Source Name")
            return false
         }
         if(!whitelistData.address){
@@ -203,6 +211,8 @@ const WhitelistAddress = () =>{
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
+                name:whitelistData.name,
+                source:whitelistData.source,
                 address:whitelistData.address,
                 emailOtp:whitelistData.emailOtp,
                 mtOtp:whitelistData.mtOtp,
@@ -244,8 +254,8 @@ const WhitelistAddress = () =>{
                     {whiteAddress.map((a,k)=>{
                         return <div className="col-md-12  mb-3" key={k}>
                             <span className="whitelistbox d-flex">
-                                <span className="whitelistadd">{a}</span>
-                                <CopyToClipboard text={a} onCopy={() => toast.success("Address Copied")}><span className="whitelistcpy"><i className="fa fa-copy pl-3 cursor-pointer"></i></span></CopyToClipboard></span>
+                                <span className="whitelistadd">{a.address + " - " + a.name}</span>
+                                <CopyToClipboard text={a.address} onCopy={() => toast.success("Address Copied")}><span className="whitelistcpy"><i className="fa fa-copy pl-3 cursor-pointer"></i></span></CopyToClipboard></span>
                         </div>
                     })}
                     {whiteAddress.length <= 0 ?
@@ -266,10 +276,20 @@ const WhitelistAddress = () =>{
 			<Modal.Body className="pb-1 pt-3">
 				<div className="row text-start">
 					<div className="col-md-12">
+                        <p class="mb-1 deposit-warning"><span class="text-warning font-12"><i class="fa fa-info-circle"></i> You can add persoal web3 wallet addresses only, Exchange wallet addresses are not allowed.</span></p>
+                        <div className="form-group mb-3">
+                            <label className="mb-1"><strong>Name Of Owner</strong></label>
+                            <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} className="form-control" placeholder="Enter Name Of Owner" value={whitelistData.name} onChange={(e)=>setWhitelistData({...whitelistData,name:e.target.value})}/>
+                        </div>
+                        <div className="form-group mb-3">
+                            <label className="mb-1"><strong>Source <small>(Ex. Metamask, Trust wallet, OKX, etc...)</small></strong></label>
+                            <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} className="form-control" placeholder="Enter Source Name" value={whitelistData.source} onChange={(e)=>setWhitelistData({...whitelistData,source:e.target.value})}/>
+                        </div>
                         <div className="form-group mb-3">
                             <label className="mb-1"><strong>Address</strong></label>
                             <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} className="form-control" placeholder="Enter Wallet Address" value={whitelistData.address} onChange={(e)=>setWhitelistData({...whitelistData,address:e.target.value})}/>
                         </div>
+                        
                         <div className="form-group mb-0">
                             <label className="mb-1"><strong>Email OTP</strong></label>
                             <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} maxLength={6} className="form-control" placeholder="Email OTP" value={whitelistData.emailOtp} onChange={(e)=>setWhitelistData({...whitelistData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
