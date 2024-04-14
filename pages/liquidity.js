@@ -1,6 +1,6 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import { dateconvert, filterdate,getAuth, toFloat } from "@/utils/comman"
+import { dateconvert, filterdate,getAuth, setAuth, toFloat } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
@@ -9,11 +9,12 @@ import Swal from 'sweetalert2';
 import moment from 'moment';
 import Modal from 'react-bootstrap/Modal';
 export default function Liquidity() {
-	const {setPageLoader,setIsLogout} = useContext(ContextData)
+	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const LiqType = ['INR-USDT']
 	const [liqData,setLiqData] = useState({pair:LiqType[0],amount:'',liqAmount:0,lpAmount:0})
 	const [LiqLoader,setLiqLoader] = useState(false)
 	const [liqInfo,setLiqInfo] = useState()
+	const [liqTerms,setLiqTerms] = useState(false)
 
 	const [liquidityHis,setLiquidityHis] = useState([])
 	const [liqHisLoader,setLiqHisLoader] = useState(false)
@@ -28,6 +29,7 @@ export default function Liquidity() {
 	let edate = new Date()
 	const [dateRange, setDateRange] = useState([sdate,edate]);  
 	const [showMdl,setShowMdl] = useState(false)
+	const [removelpMdl,setRemovelpMdll] = useState(false)
 
 	const getLiquidityHistory = async() =>{
 		let authTkn = getAuth()
@@ -124,6 +126,10 @@ export default function Liquidity() {
 			setShowMdl(false)
 			return false
 		}
+		if(!liqTerms){
+			toast.error("Please accept liquidity principal")
+			return false
+		}
 		let authTkn = getAuth()
 		setLiqLoader(true)
 		let response = await fetch(process.env.API_URL+"provide-liquidity", {
@@ -143,6 +149,7 @@ export default function Liquidity() {
 				getLiquidityHistory()
 			}
 			setLiqData({...liqData,amount:'',toAmount:0})
+			setLiqTerms(false)
 			setLiqLoader(false)
 			setShowMdl(false)
 			toast.success(response.message)
@@ -178,54 +185,47 @@ export default function Liquidity() {
 		getLiquidityHistory()
 		}
 	}
-    const removelp = () =>{
+    const removelp = async() =>{
 		if(removeLiqLoader || liqInfo?.LPBalance <= 0){
            return false
 		}
-        let totalInr = toFloat(liqInfo?.LPBalance * LpToInr)
-		let getInr = toFloat(totalInr/2)
-		let getUsdt = toFloat(getInr * InrToUsdt)
-		Swal.fire({
-			title: 'Are you sure?',  
-			html: `You will get <b>${getInr} INR</b> & <b>${getUsdt} USDT</b>`,  
-			icon: 'warning',  
-			showCancelButton: true,  
-			confirmButtonColor: '#3085d6',  
-			cancelButtonColor: '#d33',  
-			confirmButtonText: 'Yes'  
-		}).then(async(result) => {
-			if (result.isConfirmed) {
-				let authTkn = getAuth()
-		        setRemoveLiqLoader(true)
-				let response = await fetch(process.env.API_URL+"remove-liquidity", {
-					method: 'POST',
-					headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-					body:JSON.stringify({
-						a:1
-					})
-					});
-					if(response.status == 200){
-						response = await response.json()
-						getLiqData()
-						if(page > 0){
-						    setPage(0)
-						}else{
-						    getLiquidityHistory()
-						}
-						setRemoveLiqLoader(false)
-						toast.success(response.message)
-					}else{
-						response = await response.json()
-						if(response.message == 'Unauthorized'){
-							setIsLogout(true)
-						}else{
-							setRemoveLiqLoader(false)
-							toast.error(response.message)
-						}
-					}
+		if(!removeLpAmt || removeLpAmt == ''){
+			toast.error("Enter LP Amount")
+           return false
+		}
+		if(liqInfo?.LPBalance < parseFloat(removeLpAmt)){
+			toast.error("Your LP balance is insufficiant")
+           return false
+		}
+		let authTkn = getAuth()
+		setRemoveLiqLoader(true)
+		let response = await fetch(process.env.API_URL+"remove-liquidity", {
+			method: 'POST',
+			headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+			body:JSON.stringify({
+				amt:removeLpAmt
+			})
+			});
+		if(response.status == 200){
+			response = await response.json()
+			getLiqData()
+			if(page > 0){
+				setPage(0)
+			}else{
+				getLiquidityHistory()
 			}
-			setRemoveLiqLoader(false);
-		})
+			setAuthData({...authData,balance:{...authData.balance,INR:response?.inrBal,USDT:response?.usdtBal,LP:response?.lpBal}})
+			setRemoveLiqLoader(false)
+			toast.success(response.message)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}else{
+				setRemoveLiqLoader(false)
+				toast.error(response.message)
+			}
+		}
 	}
 	const openCfmModal = (t) =>{
 		if(t == 1){
@@ -260,6 +260,31 @@ export default function Liquidity() {
 			setShowMdl(false)
 			setLiqLoader(false)
 	    }
+	}
+    const [removeLpAmt,setRemoveLpAmt] = useState('')
+	const openRemoveLpCfmModal = (t) =>{
+		if(t == 1){
+			if(removeLiqLoader){
+				return false
+			}
+			setRemovelpMdll(true)
+		}else{
+			if(t == 0 && LiqLoader){
+				return false
+			}
+			setRemovelpMdll(false)
+			setRemoveLiqLoader(false)
+	    }
+	}
+	const [removeLpData,setRemoveLpData] = useState({INR:0,USDT:0})
+	const countRemoveLpAmt = (amt) =>{
+		if(amt > 0){
+			let totalInr = toFloat(amt * LpToInr)
+			let getInr = toFloat(totalInr/2)
+			let getUsdt = toFloat(getInr * InrToUsdt)
+			setRemoveLpData({INR:getInr,USDT:getUsdt})
+			setRemoveLpAmt(amt)
+		}
 	}
     return (
 		<>
@@ -321,7 +346,7 @@ export default function Liquidity() {
 												</span>
 												<div className="media-body">
 													<p className="mb-1">{liqInfo?.ticker} Balance</p>
-													<h5 className="mb-0">{liqInfo?.coinBalance} {liqInfo?.ticker}</h5>
+													<h5 className="mb-0">{liqInfo?.ticker == 'INR' ? '₹' : ''}{liqInfo?.coinBalance} {liqInfo?.ticker != 'INR' ? liqInfo?.ticker : ''}</h5>
 												</div>
 												</div>
 											</div>
@@ -385,11 +410,11 @@ export default function Liquidity() {
 												<div className="form-group">
 													<div className="input-group">
 														<div className="input-group-prepend">
-															<span className="input-group-text qui-input">Amount INR</span>
+															<span className="input-group-text qui-input">Value of INR-USDT</span>
 														</div>
 														<input type="text"  onChange={(e)=>calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="form-control" value={liqData.amount} placeholder="0"/>
 													</div>
-													<div className="mt-1 text-end"><span>Minimum liquidity amount : <b className="text-black">{liqInfo?.minLiquidityAmount} {liqInfo?.ticker}</b></span></div>
+													<div className="mt-1 text-end"><span>Minimum Liquidity Value : <b className="text-black">{liqInfo?.minLiquidityAmount} {liqInfo?.ticker}</b></span></div>
 												</div>
 											</div>
 											
@@ -426,7 +451,7 @@ export default function Liquidity() {
 												 </div>
 											 </div>
 											 <div className="col-md-3 text-center border-right-warning">
-                                                 <div><button className="btn btn-sm btn-dark mt-1" disabled={liqInfo?.LPBalance == 0 || removeLiqLoader} onClick={()=>{liqInfo?.LPBalance > 0 ? removelp() : ''}}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-wallet mx-2')}></i>Redeem</button></div>
+                                                 <div><button className="btn btn-sm btn-dark mt-1" disabled={liqInfo?.LPBalance == 0} onClick={()=>{liqInfo?.LPBalance > 0 ? openRemoveLpCfmModal(1) : ''}}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-wallet mx-2')}></i>Redeem</button></div>
 											 </div>
 											 <div className="col-md-3 text-center">
 											    <div><a href="/farming"><button className="btn btn-sm btn-linkedin mt-1" disabled={removeLiqLoader}><i className="fa fa-wallet mx-2"></i>Farming</button></a></div>
@@ -522,7 +547,7 @@ export default function Liquidity() {
 																	<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
 																</div>
 																<div className="ms-1">
-																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT</h5>
+																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT (₹{s.inrPrice} Each)</h5>
 																</div>
 															</div>
 													</div>
@@ -535,7 +560,7 @@ export default function Liquidity() {
 																<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
 															</div>
 															<div className="ms-1">
-																<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.totalAmount : s.amount2} INR</h5>
+																<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.totalAmount : s.amount2}</h5>
 															</div>
 														</div>
 													</div>
@@ -584,7 +609,7 @@ export default function Liquidity() {
                  <h5>Liquidity Confirmation Details</h5>
 			</Modal.Header>
 			<Modal.Body>
-			    <div className="col-md-12 mb-5">
+			    <div className="col-md-12 mb-1">
 					<div className="row ">
 					{liqData?.liqAmount ? 
 						<div className="col-md-4 border-right-warning">
@@ -600,18 +625,75 @@ export default function Liquidity() {
 								<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"} alt="Icons" className="w-25px"/> <b className="text-black">{liqData?.liqAmount} {liqInfo?.LiqCoinTicker}</b>
 							</div>
 						</div>:''}
-						{liqData?.lpAmount ? 
+						{liqData?.amount ? 
 						<div className="col-md-4">
-							<label className="mb-1">You will Get</label>
-							<div><b className="text-black">{liqData?.lpAmount} LP</b></div>
+							<label className="mb-1">Total ₹Value</label>
+							<div><b className="text-black">{liqData?.amount} {liqInfo?.ticker}</b></div>
 					
 						</div>
 						: ''}
+						</div>
+						<hr/>
+						{liqData?.lpAmount ? 
+						<><div className="row ">
+							<div className="col-md-4 ml-auto">
+								<div className="border-bottom pb-3">
+									<label className="mb-1">You will Get</label>
+									<div><b className="text-black">{liqData?.lpAmount} LP</b></div>
+								</div>
+							</div>
+						</div></>
+						: ''}
 						
+					    <div className="col-md-12">
+						<div className="form-group">
+							<div className="form-check custom-checkbox mt-3 checkbox-info">
+								<input type="checkbox" checked={liqTerms ? true : false} onChange={(e)=>setLiqTerms(e.target.checked)} class="form-check-input"  id="customCheckBox3" required/>
+								<label className="form-check-label cursor-pointer" for="customCheckBox3">I understand my principal is safe but NO GUARANTEED APR.</label>
+							</div>
+						</div>
+						</div>
+				</div>
+			   <div className="col-md-4 m-auto">
+				    <button className='btn btn-block btn-sm btn-success' disabled={LiqLoader} onClick={()=>addCoinLiq()}><i className={(LiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> ADD LIQUIDITY</button>
+				</div>
+			</Modal.Body>
+        </Modal>
+		<Modal show={removelpMdl} centered onHide={()=>openRemoveLpCfmModal(0)}>
+			<Modal.Header closeButton>
+                 <h5>Remove Liquidity LPs</h5>
+			</Modal.Header>
+			<Modal.Body>
+			    <div className="col-md-12 mb-1">
+					<div className="col-md-12">
+						 <div className="form-group">
+							<label><strong>Available Lp : {liqInfo?.LPBalance} LP</strong></label>
+							<input onChange={(e)=>countRemoveLpAmt(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} type="text" placeholder="0" value={removeLpAmt} className="form-control"/>
+						</div>
+					</div>
+					<div className="row ">
+						<div className="col-md-4 border-right-warning">
+							<label className="mb-1">Recieve INR</label>
+							<div>
+								<img src={"/assets/user/images/INR.png"} alt="Icons" className=" w-25px"/> <b className="text-black">{toFloat(removeLpData?.INR)} INR</b>
+							</div>
+						</div>
+						<div className="col-md-4 border-right-warning">
+							<label className="mb-1">Recieve USDT</label>
+							<div className="border-bottom pb-1">
+								<img src={"/assets/user/images/USDT.png"} alt="Icons" className="w-25px"/> <b className="text-black">{toFloat(removeLpData?.USDT)} USDT</b>
+							</div>
+							<div><p className="mb-0"><small>Value : ₹{toFloat(removeLpData?.INR)}</small></p></div>
+						</div>
+						<div className="col-md-4">
+							<label className="mb-1">Net ₹Value</label>
+							<div><b className="text-black">₹{removeLpAmt > 0 ? toFloat(removeLpAmt * LpToInr) : 0}</b></div>
+						</div>
 					</div>
 				</div>
-			   <div className="col-md-3 m-auto">
-				    <button className='btn btn-block btn-sm btn-success' disabled={LiqLoader} onClick={()=>addCoinLiq()}><i className={(LiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
+			   <div className="col-md-12 text-center mt-4">
+				    <button className='btn btn-dark light btn-sm me-1' disabled={removeLiqLoader} onClick={()=>openRemoveLpCfmModal(0)}>Cancel</button>
+				    <button className='btn  btn-sm btn-success' disabled={removeLiqLoader} onClick={()=>removelp()}><i className={(removeLiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Remove</button>
 				</div>
 			</Modal.Body>
         </Modal>

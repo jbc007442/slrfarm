@@ -6047,7 +6047,7 @@ textarea.form-control-lg {
   border-right: 0 !important; }
 
 .border-bottom {
-  border-bottom: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important; }
+  border-bottom: var(--bs-border-width) var(--bs-border-style) #cecece !important; }
 
 .border-bottom-0 {
   border-bottom: 0 !important; }
@@ -29447,14 +29447,14 @@ tbody td {
 }
 .swap-icon{
   text-align: center;
-						margin-top: -15px;
-						margin-bottom: -15px;
-						z-index: 9;
-						display: flex;
-						height: 55px;
-						justify-content: center;
-						align-items: center;
-						cursor: pointer;
+  margin-top: -15px;
+  margin-bottom: -15px;
+  z-index: 1;
+  display: flex;
+  height: 55px;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
 }
 .swapinner{
   background: black;
@@ -30419,6 +30419,7 @@ margin-bottom: 1px;
 }
 .ref-image{
   width:400px;
+  max-width: 100%;
 }
 .income-area{
 	background: #f7f7f7 !important;
@@ -30733,4 +30734,22 @@ background: #59d8d20f;
 }
 .pl-0{
   padding-left: 0px !important;
+}
+.swaptobox{
+  border-right: none !important;
+  width: 160px !important;
+}
+.swaptomax{
+  border: #5bcfc5 1px solid !important;
+  border-left: none !important;
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  background: white !important;
+  height: 44px;
+}
+.font-11{
+  font-size: 11px;
+}
+.font-17{
+  font-size: 17px;
 }

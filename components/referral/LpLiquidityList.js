@@ -1,6 +1,6 @@
 
 import { useEffect,useContext, useState } from "react"
-import { dateconvert,getAuth } from "@/utils/comman"
+import { dateconvert,getAuth,truncEmail } from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 
@@ -77,7 +77,7 @@ const LpLiquidityList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Email</span>
-											<div className="text-dark"><b>{l.email}</b></div>
+											<div className="text-dark"><b>{truncEmail(l.email)}</b></div>
 										</div>
 									</td>
 							</tr>

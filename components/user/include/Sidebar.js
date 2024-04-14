@@ -31,12 +31,6 @@ const Sidebar = () =>{
 				</div>
 				<ul className="metismenu" id="menu">
 					<li className="nav-label first">Main Menu</li>
-                   
-                    <li className={router.pathname == "/dashboard" ? 'mm-active' : ''}><Link href="/dashboard"  className={"ai-icon cursor-pointer "+(router.pathname == "/dashboard" ? 'mm-active' : '')} aria-expanded="false" >
-							<i className="flaticon-144-layout"></i>
-							<span className="nav-text">Dashboard</span>
-						</Link>
-					</li>
                     <li className={router.pathname == "/swap" ? 'mm-active' : ''}><Link href="/swap"  className={"ai-icon cursor-pointer "+(router.pathname == "/swap" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-381-repeat-1"></i>
 							<span className="nav-text">Swap</span>
@@ -57,14 +51,15 @@ const Sidebar = () =>{
 							<span className="nav-text">Farming</span>
 						</Link>
 					</li>
-					<li className={router.pathname == "/downline" ? 'mm-active' : ''}><Link href="/downline"  className={"ai-icon cursor-pointer "+(router.pathname == "/downline" ? 'mm-active' : '')} aria-expanded="false" >
-							<i className="flaticon-149-diagram"></i>
-							<span className="nav-text">Downline</span>
+					
+					<li className={router.pathname == "/referral" ? 'mm-active' : ''}><Link href="/referral"  className={"ai-icon cursor-pointer "+(router.pathname == "/referral" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="fa fa-user-friends"></i>
+							<span className="nav-text">Referral</span>
 						</Link>
 					</li>
-					<li className={router.pathname == "/referral" ? 'mm-active' : ''}><Link href="/referral"  className={"ai-icon cursor-pointer "+(router.pathname == "/referral" ? 'mm-active' : '')} aria-expanded="false" >
+					<li className={router.pathname == "/downline" ? 'mm-active' : ''}><Link href="/downline"  className={"ai-icon cursor-pointer "+(router.pathname == "/downline" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-149-diagram"></i>
-							<span className="nav-text">Referral</span>
+							<span className="nav-text">Level View</span>
 						</Link>
 					</li>
                     <li className="nav-label first">History</li>
@@ -100,6 +95,11 @@ const Sidebar = () =>{
                     <li className={router.pathname == "/profile" ? 'mm-active' : ''}><Link href="/profile" className={"ai-icon cursor-pointer "+(router.pathname == "/profile" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-028-user-1"></i>
 							<span className="nav-text">Profile</span>
+						</Link>
+					</li>
+					<li className={router.pathname == "/wallet" ? 'mm-active' : ''}><Link href="/profile" className={"ai-icon cursor-pointer "+(router.pathname == "/wallet" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="fa fa-wallet"></i>
+							<span className="nav-text">Wallet</span>
 						</Link>
 					</li>
                     <li><a  className="ai-icon cursor-pointer" aria-expanded="false" onClick={()=>logout()}>

@@ -59,6 +59,10 @@ const Header = () =>{
                                         <svg id="icon-user1" xmlns="http://www.w3.org/2000/svg" className="text-primary" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                         <span className="ms-2">Profile </span>
                                     </Link>
+                                    <Link href="/wallet" className="dropdown-item ai-icon">
+                                        <i className="fa fa-wallet text-primary"></i>
+                                        <span className="ms-2">Wallet </span>
+                                    </Link>
                                     <a onClick={()=>logout()} className="dropdown-item ai-icon">
                                         <svg id="icon-logout" xmlns="http://www.w3.org/2000/svg" className="text-primary" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                                         <span className="ms-2">Logout </span>
@@ -74,7 +78,7 @@ const Header = () =>{
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> USDT Balance : <b>{authData?.balance?.USDT} USDT</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> LP Balance : <b>{authData?.balance?.LP} LP</b></span>
-						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> RLP Balance : <b>{authData?.balance?.RLP} RLP</b></span>
+						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> VLP Balance : <b>{authData?.balance?.VLP} VLP</b></span>
 						
 					</div>
 				</div>

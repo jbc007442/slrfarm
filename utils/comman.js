@@ -70,3 +70,11 @@ export  function checkEmail(str){
 export function isValidWalletAddress(address){
   return ethereum_address.isAddress(address) ? true : false
 }
+export function truncEmail(email){
+  if(email != '-'){
+     let e = email.split("@")
+     return e[0].substr(0,3)+'....@'+e[1]
+  }else{
+    return '-'
+  }
+}

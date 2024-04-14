@@ -23,8 +23,9 @@ export default function Farming() {
 	const [activeFarmData,setActiveFarmData] = useState({})
 	const [fillStakeMdl,setFillStakeMdl] = useState(false)
 	const [fillStakeLoader,setFillStakeLoader] = useState(false)
+	const [farmTerms,setFarmTerms] = useState(false)
 	const [cfmStakeData,setCfmStakeData] = useState({remainStake:0,farmName:'',userfarmId:'',farmKey:-1})
-	const [stakeAmt,setStakeAmt] = useState(0)
+	const [stakeAmt,setStakeAmt] = useState('')
 	const getPlanList = async() =>{
         let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"get-farmPlanList", {
@@ -123,6 +124,10 @@ export default function Farming() {
 		if(stakeLoader || !cfmData.farmId){
 			return false
 		}
+		if(!farmTerms){
+			toast.error("Please accept purchase fam terms")
+           return false
+		}
 		setStakeLoader(true)
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"add-to-stake", {
@@ -141,6 +146,7 @@ export default function Farming() {
 			if(response.data){
 			   setAuthData({...authData,balance:{...authData.balance,INR:response.data?.INR}})
 			}
+			setFarmTerms(false)
 			setTimeout(()=>{
                Router.push('/farm-activation-history')
 			},2000)
@@ -175,6 +181,10 @@ export default function Farming() {
 			toast.error("Enter Amount")
 			return false
 		}
+		if(parseFloat(stakeAmt) < 0.01){
+			toast.error("Enter Minimum 0.01 LP")
+			return false
+		}
 		if(toFloat(stakeAmt) > toFloat(cfmStakeData.remainStake)){
 			toast.error("Your remain amount is "+toFloat(cfmStakeData.remainStake)+" LP")
 			return false
@@ -199,7 +209,7 @@ export default function Farming() {
 			setActiveFarmLoader(false)
 			getActiveFarmData(cfmStakeData.farmKey,1)
 			handleFillStakeMdl(0)
-			setStakeAmt(0)
+			setStakeAmt('')
 			setAuthData({...authData,balance:{...authData.balance,LP:response?.data?.LP}})
 			toast.success(response.message)
 		}else{
@@ -262,6 +272,17 @@ export default function Farming() {
 	useEffect(()=>{
 		$('[data-toggle="tooltip"]').tooltip()
 	},[])
+	const calStakeAmt = (amt) =>{
+        let dAmt = amt.split('.')
+		let nAmt = 0
+		if(dAmt[1] && dAmt[1].length > 2){
+			nAmt = dAmt[0]+'.'+dAmt[1].substr(0,2)
+		}else{
+			nAmt = amt
+		}
+		setStakeAmt(nAmt)
+		
+	}
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -280,7 +301,7 @@ export default function Farming() {
 											<td>
 												<div className="w-maxcontent">
 													<h5 className="title font-w600 mb-2 w-maxcontent"><span><b className="text-black">{s.name}</b></span></h5>
-													<div className="text-dark w-maxcontent">Filling Period <b>{s.fillPeriod} days</b> <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Filling Period"></i></div>
+													<div className="text-dark w-maxcontent">Filling Period <b>{s.fillPeriod} days</b> <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Max LP limit filling day’s in Farm"></i></div>
 												</div>
 											</td>
 											<td>
@@ -302,8 +323,8 @@ export default function Farming() {
 												<div className="w-maxcontent">
 													<div className="d-flex align-items-center w-maxcontent">
 														<div className="ms-2">
-															<span>APR <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="APR"></i></span>
-															<div className="text-dark"><span><b>{s.aprPerc}%</b></span></div>
+															<span>APR <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on a fee & distribution basis"></i></span>
+															<div className="text-success font-17"><span><b>{s.aprPerc}%</b></span></div>
 														</div>
 													</div>
 												</div>
@@ -313,7 +334,7 @@ export default function Farming() {
 													<div className="d-flex align-items-center w-maxcontent">
 														<div className="ms-2">
 															<span>Fee</span>
-															<div className="text-dark"><span><b>{s.feeAmount} {s.feeTicker} + GST</b></span></div>
+															<div className="text-blue"><span><b>₹{s.feeAmount} + GST</b></span></div>
 														</div>
 													</div>
 												</div>
@@ -332,7 +353,7 @@ export default function Farming() {
 												<div className="w-maxcontent">
 													<div className="d-flex align-items-center w-maxcontent">
 														<div className="ms-2">
-															<span>Reward till <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Reward till"></i></span>
+															<span>Reward till <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Farm valid days for reward"></i></span>
 															<h5 className="mb-0 pt-1 font-w50 text-black">{s.rewardPeriod} days</h5>
 														</div>
 													</div>
@@ -369,7 +390,7 @@ export default function Farming() {
 																<div className="w-maxcontent">
 																	<div className="ms-2">
 																		<p className="title font-w600 mb-0">Create New Farm</p>
-																		<button className="btn btn-sm  btn-success pt-2 pb-2" onClick={()=>handleBuyMdl(1,k)}>Buy Farm <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Buy Farm"></i></button>
+																		<button className="btn btn-sm  btn-success pt-2 pb-2" onClick={()=>handleBuyMdl(1,k)}>Buy Farm <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Action to purchase a LP farm space"></i></button>
 																	</div>
 																</div>
 															</td>
@@ -389,7 +410,7 @@ export default function Farming() {
 															<td>
 																<div className="w-maxcontent">
 																	<div className="ms-2 text-center">
-																		<span>Total Earned <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Total Earned"></i></span>
+																		<span>Total Earned <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Sum of all earning of the same farm plan"></i></span>
 																		<h5 className="mb-0 pt-1 font-w50 text-black">{activeFarmData[k]?.totalRemainHarvestEarn || 0} INR</h5>
 																	</div>
 																</div>
@@ -403,26 +424,26 @@ export default function Farming() {
 																		<tbody>
 																			{activeFarmData[k].list.map((f,fk)=>{
 																				return <tr key={fk}>
-																				<td>
+																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
 																						{f?.invoiceId ? <small className="text-success font-w600">{f.invoiceId}</small> : ''}
 																						<h5 className="title font-w600 mb-2"><span className="text-black">Farm Enabled</span></h5>
 																						<div className="text-dark">{dateconvert(f.date)}</div>
 																					</div>
 																				</td>
-																				<td>
+																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
-																						<span>Max Limit <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Max Limit"></i></span>
+																						<span>Max Limit <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Max limit of LP staking"></i></span>
 																						<div className="text-dark"><b>{f.stakeLimit} {f.ticker}</b></div>
 																					</div>
 																				</td>
-																				<td>
+																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
-																						<span>Staked <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Staked"></i></span>
+																						<span>Staked <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="LP staked on this farm of max limit"></i></span>
 																						<div className="text-dark"><b>{f.filledStake} {f.ticker}</b></div>
 																					</div>
 																				</td>
-																				<td>
+																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
 																						{f.remainStake > 0 ? 
 																						<CountFillingDays fillingEndTime={f.fillPeriodEndOn} k={k+''+fk}/>
@@ -432,18 +453,18 @@ export default function Farming() {
 																						
 																					</div>
 																				</td>
-																				<td>
+																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
 																						<span>Remaining LP</span>
 																						<div className="text-dark"><b>{f.remainStake} {f.ticker}</b></div>
 																					</div>
 																				</td>
-																				<td>
+																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
 																					<CountLockingDays stakeLimit = {f.stakeLimit} getActiveFarmData={()=>getActiveFarmData(k,1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status}  k={k+''+fk}/>
 																					</div>
 																				</td>
-																				<td>
+																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
 																						{f.remainStake > 0 && f.fillPeriodEndOn > get_currenttime() ? 
 																							<button className="btn btn-warning light mt-1 btn-sm pt-2 pb-2" onClick={()=>handleFillStakeMdl(1,s.name,f.remainStake,f._userfarm,k)} >Stake {f.ticker}</button>
@@ -478,30 +499,39 @@ export default function Farming() {
 			</div>
 		</div>
 		<Modal show={showMdl} centered>
-			<Modal.Body><div className="text-center">
-				<h6 className="mb-0 text-black-50">Are you sure,You want to stake in <span className="text-black">{cfmData?.farmName}</span> farm with <span className="text-black">{cfmData?.totalFee} INR</span> fee with GST?</h6>
-			</div></Modal.Body>
+			<Modal.Body className="pb-0"><div className="text-center">
+				<h6 className="mb-0 text-black-50">Are you sure,You want to purchase <span className="text-black">{cfmData?.farmName}</span> Farm!<br/> <span className="text-black">You will pay ₹{cfmData?.totalFee}</span>(incl.GST)  which is not canceled or refundable further</h6>
+			</div>
+			<div className="col-md-12 text-center">
+				<div className="form-group">
+					<div class="custom-checkbox mt-3 checkbox-info">
+						<input type="checkbox" checked={farmTerms ? true : false} onChange={(e)=>setFarmTerms(e.target.checked)} class="form-check-input"  id="customCheckBox3" required/>
+						<label class="form-check-label text-black cursor-pointer" for="customCheckBox3"><b>I Agree to purchase</b></label>
+					</div>
+				</div>
+			</div>
+			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
 				<button className="btn btn-dark light btn-sm" onClick={()=>handleBuyMdl(0)}>
-					No
+					Cancel
 				</button>
 				<button className="btn btn-success btn-sm" disabled={stakeLoader}  onClick={()=>stakeInFarm()}>
-				<i className={(stakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Yes
+				<i className={(stakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Purchase
 				</button>
 			</Modal.Footer>
         </Modal>
 		<Modal show={fillStakeMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50">Are you sure,You want to fillup in <span className="text-black">{cfmStakeData?.farmName}</span> farm?</h6>
+				    <h6 className="mb-0 text-black-50"><span className="text-black">{cfmStakeData?.farmName}</span> Farm Filling</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body>
 				<div className="row text-start">
 					<div className="col-md-12">
 						<div className="form-group">
-							<label><strong>Amount (LP Balance : {authData?.balance?.LP} LP)</strong></label>
-							<input onChange={(e)=>setStakeAmt(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} type="text" placeholder="Enter Amount" value={stakeAmt} className="form-control"/>
+							<label>Available LP Balance :<strong> {authData?.balance?.LP} LP</strong></label>
+							<input onChange={(e)=>calStakeAmt(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} type="text" placeholder="0" value={stakeAmt} className="form-control"/>
 						    <div className="mt-1"><span className="text-black">Remaining Stake LP : <b>{cfmStakeData.remainStake} LP</b></span></div>
 						</div>
 					</div>

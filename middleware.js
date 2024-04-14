@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server'
 export function middleware(request) {
    console.log('ck',request?.nextUrl?.pathname)
    if(request.cookies?.get('infivdfweauthck')?.value && request?.nextUrl?.pathname.includes('/auth')){
-    return NextResponse.redirect(new URL('/swap', request.url))
+    return NextResponse.redirect(new URL('/profile', request.url))
    }else if(!request.cookies?.get('infivdfweauthck')?.value && !request?.nextUrl?.pathname.includes('/auth')){
     return NextResponse.redirect(new URL('/auth/login', request.url))
    }
@@ -12,5 +12,5 @@ export function middleware(request) {
  
 // See "Matching Paths" below to learn more
 export const config = {
-  matcher: ['/auth/:path*','/dashboard','/swap','/profile','/transaction-history','/farming'],
+  matcher: ['/auth/:path*','/swap','/profile','/transaction-history','/farming'],
 }

@@ -147,16 +147,18 @@ export default function Referral() {
                     <div className="col-md-12">
                         <div className="card">
                             <div className="row card-body">
-                                <div className="col-md-6 d-flex align-items-center">
-                                    <div className="home-content z-index position-relative ml-11">
-                                        <h1><span className="text-primary">Invite your friends.</span> Earn passive and active income together</h1>
-                                        <p className="mt-4">Multi-type referral program Invite your friends & earn an active income of up to 70% as a reward every time with a flexible stake & premium farm</p>
-                                        <p className="mt-4">
-                                            <span className="reflinkbox">
-                                                <span className="reflink">Referral Link : {process.env.BASE_URL+"auth/register?ref="+referralCode}</span>
-                                                <CopyToClipboard text={process.env.BASE_URL+"auth/register?ref="+referralCode} onCopy={() => toast.success("Referral Link Copied")}><span className="text-center cursor-pointer"><i className="fa fa-copy"></i></span></CopyToClipboard>
-                                            </span>
-                                        </p>
+                                <div className="col-md-6 align-items-center">
+                                    <div className="home-content mt-5 z-index position-relative ml-11">
+                                        <div>
+                                            <h1><span className="text-primary">Invite your friends.</span> Earn passive and active income together</h1>
+                                            <p className="mt-4">Multi-type referral program Invite your friends & earn an active income of up to 70% as a reward every time with a flexible stake & premium farm</p>
+                                            <p className="mt-4">
+                                                <span className="reflinkbox">
+                                                    <span className="reflink">Referral Link : {process.env.BASE_URL+"auth/register?ref="+referralCode}</span>
+                                                    <CopyToClipboard text={process.env.BASE_URL+"auth/register?ref="+referralCode} onCopy={() => toast.success("Referral Link Copied")}><span className="text-center cursor-pointer"><i className="fa fa-copy"></i></span></CopyToClipboard>
+                                                </span>
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="col-md-6 text-center">

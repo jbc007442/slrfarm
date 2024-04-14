@@ -848,6 +848,12 @@ ul {
     padding: 0px 15px;
 	text-align: center;
 	margin-top: 30px;
+	background: white;
+    box-shadow: rgb(19 24 31 / 6%) 0px 20px 40px;
+    border: #59d8d2 2px dashed;
+    padding: 30px;
+    padding-top: 0px;
+    border-radius: 6px;
 }
 .work-process-content.line-hr:after {
     content: '';
@@ -860,7 +866,7 @@ ul {
 }
 
 .work-process-icon span {
-    color: #59d8d2;
+    color: #ebf2f1;
     font-size: 35px;
     font-weight: 700;
     width: 100px;
@@ -873,7 +879,8 @@ ul {
     align-items: center;
     margin: 0 auto;
     margin-bottom: 30px;
-    background: rgb(255, 255, 255);
+    background: rgb(89 216 210);
+    border: #ffffff 1.7px dotted;
     box-shadow: rgb(19 24 31 / 6%) 0px 20px 40px;
 }
 .work-process-content h3 {
@@ -1879,3 +1886,178 @@ margin-right: 0.4375rem; }
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+.text-warning{
+	color: #ff8d3e !important;
+}
+.home-area .home-btn-1 {
+    background: #ff8d3e !important;
+}
+.work-process-icon{
+	margin-top: -51px;
+}
+  @keyframes spin {
+	100% {
+		transform: rotate(1turn);
+	}
+}
+
+
+.box{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 100%;
+	height: 100%;
+	background: #ecedf014;
+	box-sizing: border-box;
+	overflow: hidden;
+	box-shadow: 0 20px 50px rgb(89 216 210 / 13%);
+	border: 2px solid #59d8d2;
+	color: white;
+	padding: 20px;
+  }
+  
+  .box:before{
+	content: '';
+	position:absolute;
+	top:0;
+	left:-100%;
+	width:100%;
+	height:100%;
+	background:rgba(255,255,255,0.1);
+	transition:0.5s;
+	pointer-events: none;
+  }
+  
+  .box:hover:before{
+	left:-50%;
+	transform: skewX(-5deg);
+  }
+  
+  
+  .box .content{
+	position:absolute;
+	top:15px;
+	left:15px;
+	right:15px;
+	bottom:15px;
+	border:1px dashed #ff9d07;
+	padding:20px;
+	text-align:center;
+	box-shadow:0 5px 10px rgb(89 216 210 / 22%);
+	
+  }
+  
+  .box span{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	box-sizing: border-box;
+	
+  }
+  
+  .box span:nth-child(1)
+  {
+	transform:rotate(0deg);
+  }
+  
+  .box span:nth-child(2)
+  {
+	transform:rotate(90deg);
+  }
+  
+  .box span:nth-child(3)
+  {
+	transform:rotate(180deg);
+  }
+  
+  .box span:nth-child(4)
+  {
+	transform:rotate(270deg);
+  }
+  
+  .box span:before
+  {
+	content: '';
+	position: absolute;
+	width:100%;
+	height: 2px;
+	background: #ff9d07;
+	animation: animate 4s linear infinite;
+  }
+  
+  @keyframes animate {
+	0% {
+	transform:scaleX(0);
+	transform-origin: left;
+	}
+	50%
+	{
+	  transform:scaleX(1);
+	transform-origin: left;
+	}
+	50.1%
+	{
+	  transform:scaleX(1);
+	transform-origin: right;
+	  
+	}
+	
+	100%
+	{
+	  transform:scaleX(0);
+	transform-origin: right;
+	  
+	}
+	
+	
+  } 
+
+  .bb::before, .bb::after, .bb {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+  }
+  
+  .bb {
+	width: 200px;
+	height: 200px;
+	margin: auto;
+	background: url("//blog.codepen.io/wp-content/uploads/2012/06/Button-White-Large.png") no-repeat 50%/70% rgba(0, 0, 0, 0.1);
+	color: #69ca62;
+	box-shadow: inset 0 0 0 1px rgba(105, 202, 98, 0.5);
+  }
+  .bb::before, .bb::after {
+	content: "";
+	z-index: -1;
+	margin: -5%;
+	box-shadow: inset 0 0 0 2px;
+	animation: clipMe 8s linear infinite;
+  }
+  .bb::before {
+	animation-delay: -4s;
+  }
+  .bb:hover::after, .bb:hover::before {
+	background-color: rgba(255, 0, 0, 0.3);
+  }
+  
+  @keyframes clipMe {
+	0%, 100% {
+	  clip: rect(0px, 220px, 2px, 0px);
+	}
+	25% {
+	  clip: rect(0px, 2px, 220px, 0px);
+	}
+	50% {
+	  clip: rect(218px, 220px, 220px, 0px);
+	}
+	75% {
+	  clip: rect(0px, 220px, 220px, 218px);
+	}
+  }

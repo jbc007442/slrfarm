@@ -2,6 +2,7 @@
 import { useEffect,useContext, useState } from "react"
 import {getAuth} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
+import Swal from 'sweetalert2';
 const MyPassiveEarning = () =>{
 	const [referralData,setReferralData] = useState()
 	const [passiveDataLoader,setPassiveDataLoader] = useState(true)
@@ -31,7 +32,9 @@ const MyPassiveEarning = () =>{
 	},[])
 	const [harvestLoader,setHarvestLoader] = useState()
 	const harvestAmt = () =>{
-		if(harvestLoader || !referralData?.totalAmount){
+		console.log("aaaaa",referralData?.totalAmount)
+		if(harvestLoader || (!referralData?.totalAmount && !referralData?.totalHoldIfvAmount && !referralData?.totalHoldVlpAmount && !referralData?.totalAmount)){
+			console.log("aaaaa -- ")
 			return false
 		}
 		Swal.fire({
@@ -87,7 +90,7 @@ const MyPassiveEarning = () =>{
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To Team Swap</p>
-								<h5 className="mb-0 income-text-data">{referralData?.totalSwapAmount || 0} INR</h5>
+								<h5 className="mb-0 income-text-data">₹{referralData?.totalSwapAmount || 0}</h5>
 							</div>
 							</div>
 						</div>
@@ -102,7 +105,7 @@ const MyPassiveEarning = () =>{
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To IFV Holding</p>
-								<h5 className="mb-0 income-text-data">{referralData?.totalHoldIfvAmount || 0} INR</h5>
+								<h5 className="mb-0 income-text-data">₹{referralData?.totalHoldIfvAmount || 0}</h5>
 							</div>
 							</div>
 						</div>
@@ -117,7 +120,7 @@ const MyPassiveEarning = () =>{
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To VLP Holding</p>
-								<h5 className="mb-0 income-text-data">{referralData?.totalHoldVlpAmount || 0} INR</h5>
+								<h5 className="mb-0 income-text-data">₹{referralData?.totalHoldVlpAmount || 0}</h5>
 							</div>
 							</div>
 						</div>
@@ -132,7 +135,7 @@ const MyPassiveEarning = () =>{
 								</span>
 								<div className="media-body">
 									<p className="mb-1 income-text-title">Total INR Earn</p>
-									<h5 className="mb-0 income-text-data">{referralData?.totalAmount} INR</h5>
+									<h5 className="mb-0 income-text-data">₹{referralData?.totalAmount}</h5>
 								</div>
 							</div>
 						</div>
@@ -140,7 +143,7 @@ const MyPassiveEarning = () =>{
 				</div>
 			</div>
 			<div className="row mt-3">
-				<div className="col-md-12 text-center"><button className="income-harvest-btn py-2 px-5" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>harvestAmt()}> {harvestLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button></div>
+				<div className="col-md-12 text-right"><button className="income-harvest-btn py-2 px-5" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>harvestAmt()}> {harvestLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button></div>
 			</div></>}
 		</div>
     </>

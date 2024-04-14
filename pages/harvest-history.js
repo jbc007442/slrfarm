@@ -93,6 +93,12 @@ export default function HarvestHistory() {
 							</td>
 							<td>
 								<div className="w-maxcontent">
+									<span className="earboxhead">Type</span>
+									<div className="text-dark">{f.type == 2 ? "Farm Level Earning Harvest" : (f.type == 1 ? "Passive Earning Harvest" : (f.type == 0 ? "Farm Earning Harvest" : "-"))}</div>
+								</div>
+							</td>
+							<td>
+								<div className="w-maxcontent">
 									<span>Harvest Amount</span>
 									<div className="d-flex align-items-center">
 										<div className="project-media">
@@ -147,7 +153,7 @@ export default function HarvestHistory() {
 					})}
 					{harvestData.length <= 0 ?
 						<tr>
-							<td colSpan={5} className="pb-3 pt-3 text-center">
+							<td colSpan={6} className="pb-3 pt-3 text-center">
 								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
 								<p><b className="text-black">Harvest History Not Found</b></p>
 							</td>

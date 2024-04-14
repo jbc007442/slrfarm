@@ -19,7 +19,7 @@ const Header = () =>{
                <><a href="/auth/login" className="button nav-btn-1">Log In</a>
                <a href="/auth/register" className="button nav-btn-2">Register</a></>
             :
-            <a href="/dashboard" className="button nav-btn-1">{authData?.username}</a> 
+            <a href="/profile" className="button nav-btn-1">{authData?.username}</a> 
             }
            </div>
        </div>

@@ -3,7 +3,7 @@ import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
-import { dateconvert, filterdate, getAuth } from "@/utils/comman";
+import { dateconvert, filterdate, getAuth,truncEmail } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 const Levelfriendlist = () =>{
     const [fdlistLoader,setFdlistLoader] = useState(true)
@@ -107,8 +107,8 @@ const Levelfriendlist = () =>{
                                 <th>Level</th>
                                 <th>Username</th>
                                 <th>Email</th>
-                                <th>Mobile</th>
-                                <th>Date</th>
+                                {/* <th>Mobile</th> */}
+                                <th>Register Date</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
@@ -117,8 +117,8 @@ const Levelfriendlist = () =>{
                                 return <tr key={k}>
                                 <td><b className="text-black">L{u.level}</b></td>
                                 <td>{u.nickname || '-'}</td>
-                                <td>{u.email}</td>
-                                <td>{u.mobile}</td>
+                                <td>{truncEmail(u.email)}</td>
+                                {/* <td>{u.mobile}</td> */}
                                 <td>{dateconvert(u.createdOn)}</td>
                                 <td><span className={"badge badge-"+(u.status == 1 ? 'success' : (u.status == 2 ? 'danger' : 'warning'))}><i className={"fa "+(u.status == 1 ? 'fa-check-circle' : 'fa-times-circle')}></i> {u.status == 1 ? 'Active' : (u.status == 2 ? 'Blocked' : 'Deactive')}</span></td>
                             </tr>

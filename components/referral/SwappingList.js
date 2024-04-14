@@ -1,6 +1,6 @@
 
 import { useEffect,useContext, useState } from "react"
-import { dateconvert,getAuth} from "@/utils/comman"
+import { dateconvert,getAuth, truncEmail} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 
@@ -93,7 +93,7 @@ const SwappingList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span>Email</span>
-											<div className="text-dark w-maxcontent"><b>{s.email}</b></div>
+											<div className="text-dark w-maxcontent"><b>{truncEmail(s.email)}</b></div>
 										</div>
 									</td>
 								</tr>

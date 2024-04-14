@@ -8,9 +8,9 @@ import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import Modal from 'react-bootstrap/Modal';
 export default function Swap() {
-	const {setPageLoader,setIsLogout} = useContext(ContextData)
+	const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
 	const swapTypes = ['INR-USDT','USDT-INR']
-	const [swapData,setSwapData] = useState({pair:swapTypes[0],fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
+	const [swapData,setSwapData] = useState({pair:swapTypes[0],fromAmount:'',toAmount:'',buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 	const [swapLoader,setSwapLoader] = useState(false)
 	const [swapInfo,setSwapInfo] = useState()
 	const [pairLoader,setPairLoader] = useState(false)
@@ -148,11 +148,14 @@ export default function Swap() {
 		if(response.status == 200){
 			setPairLoader(false)
 			response = await response.json()
+			let sellLmt = toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyUsdt / response.data?.marketPrice : response.data?.maxBuyInr / response.data?.marketPrice)
+			let buyLmt = toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyInr * response.data?.marketPrice : response.data?.maxBuyUsdt * response.data?.marketPrice)
+			
 			setSwapInfo({...response.data,
-				sellLimit:toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyUsdt / response.data?.marketPrice : response.data?.maxBuyInr / response.data?.marketPrice),
-				buyLimit:toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyInr * response.data?.marketPrice : response.data?.maxBuyUsdt * response.data?.marketPrice)
+				sellLimit:sellLmt,
+				buyLimit:buyLmt
 			})
-			setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
+			setSwapData({...swapData,fromAmount:'',toAmount:'',buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 			setPageLoader(false)
 			setSwapDataLoader(false)
 			getMarketTradeHis()
@@ -165,6 +168,12 @@ export default function Swap() {
 			}
 		}
 	}
+	useEffect(()=>{
+		let limitBal = swapInfo?.sellTicker == 'INR' ? authData?.balance?.INR : authData?.balance?.USDT
+		console.log("limitBal",limitBal)
+		console.log("sellLmt",swapInfo?.sellLimit)
+		setSwapInfo({...swapInfo,sellLimit:parseFloat(limitBal) < parseFloat(swapInfo?.sellLimit) ? limitBal : swapInfo?.sellLimit})
+	},[authData?.balance])
 	useEffect(()=>{
 		getSwapdata()
 	},[swapData.pair])
@@ -327,32 +336,34 @@ export default function Swap() {
 										<div className="row">
 											<div className="swap-subbox col-md-12">
 												<div className="p-4 p-sm-5 p-md-6">
-												<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
-													<h5>From</h5>
-													<div className="d-flex align-items-center gap-2">
-													<i className="fa fa-wallet walleticon"></i>
-													<span className="badge badge-warning badge-sm light">Sell Limit : <b> {swapInfo?.sellLimit} {swapInfo?.sellTicker}</b>
-													</span>
-													</div>
-												</div>
-												<div className="d-flex align-items-center justify-content-between gap-3">
-													<div className="text-end">
-													<p className="me-2">
-														<span>
-														<img src={"/assets/user/images/"+swapInfo?.sellTicker+".png"} className="w-30"/>
-														<span> {swapInfo?.sellTicker}</span>
+													<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
+														<h5>From</h5>
+														<div className="d-flex align-items-center gap-2">
+														<i className="fa fa-wallet walleticon"></i>
+														<span className="badge badge-warning badge-sm light">Limit : <b> {swapInfo?.sellLimit} {swapInfo?.sellTicker}</b>
 														</span>
-													</p>
-													</div>
-													<div className="form-group">
-														<div className="input-group">
-															<input type="text" className="form-control" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount" />
 														</div>
-														{swapData?.sellFee > 0 ?
-														<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.sellFee} {swapInfo?.sellTicker}</b></div>
-														:''}
 													</div>
-												</div>
+													<div className="d-flex align-items-center justify-content-between gap-3">
+														<div className="text-end">
+														<p className="me-2">
+															<span>
+															<img src={"/assets/user/images/"+swapInfo?.sellTicker+".png"} className="w-30"/>
+															<span> {swapInfo?.sellTicker}</span>
+															</span>
+														</p>
+														</div>
+														<div className="form-group">
+															<div className="input-group">
+																<input type="text" className="form-control swaptobox" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0" />
+																<div className="input-group-text swaptomax cursor-pointer text-primary" onClick={()=>calAmount(1,swapInfo.sellLimit)}><b>Max</b></div>
+
+															</div>
+															{swapData?.sellFee > 0 ?
+															<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.sellFee} {swapInfo?.sellTicker}</b></div>
+															:''}
+														</div>
+													</div>
 												</div>
 											</div>
 											<div className="swap-icon">
@@ -364,41 +375,49 @@ export default function Swap() {
 											</div>
 											<div className="swap-subbox col-md-12">
 												<div className="p-4 p-sm-5 p-md-6">
-												<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
-													<h5>To</h5>
-													<div className="d-flex align-items-center gap-2">
-													<i className="fa fa-wallet walleticon"></i>
-													<span className="badge badge-success badge-sm light">Buy Limit : <b>{swapInfo?.buyLimit} {swapInfo?.buyTicker}</b>
-													</span>
-													</div>
-												</div>
-												<div className="d-flex align-items-center justify-content-between gap-3">
-													<div className="text-end">
-													<p className="me-2">
-														<span>
-														<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"} className="w-30"/>
-														<span> {swapInfo?.buyTicker}</span>
-														</span>
-													</p>
-													</div>
-													<div className="form-group">
-														<div className="input-group">
-															<input type="text" className="form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Amount"/>
+													<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
+														<h5>To</h5>
+														<div className="d-flex align-items-center gap-2">
+															<i className="fa fa-wallet walleticon"></i>
+															<span className="badge badge-success badge-sm light">Buy Limit : <b>{swapInfo?.buyLimit} {swapInfo?.buyTicker}</b>
+															</span>
 														</div>
-														{swapData?.buyFee > 0 ?
-														<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></div>
-														:''}
-														<div className="mt-1"><span className="text-dark">Market Price : <b className="text-black">1 {swapInfo?.sellTicker} = {swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span></div>
 													</div>
-												</div>
+													<div className="d-flex  justify-content-between gap-3">
+														<div className="mt-2 text-end">
+														<p className="mb-1">
+															<span>
+															<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"} className="w-30"/>
+															<span> {swapInfo?.buyTicker}</span>
+															</span>
+														</p>
+														</div>
+														<div className="form-group mb-1">
+															<div className="input-group">
+																<input type="text" className=" form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0"/>
+															</div>
+															{swapData?.buyFee > 0 ?
+															<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></div>
+															:''}
+														</div>
+													</div>
+													<div className="row">
+													    <div className="col-md-7">
+														    <span className="text-dark">Market Price : <b className="text-black">1 {swapInfo?.sellTicker} = {swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span>
+														</div>
+														<div className="col-md-5 text-right">
+															<p className="text-black">Swap fee : <b>0.5%+GST</b></p>
+														</div>
+													</div>
+													{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
+														<div className="col-md-12">
+															<p className="text-black font-12  mb-0">Here you will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
+														</div>
+														:''}
 												</div>
 											</div>
 										</div>
-										{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
-										<div className="col-md-12 mt-3">
-                                             <p className="text-black">You will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> with+ swap fee 0.5% {swapData.pair.split('-')[0] != "USDT" ? 'and +1%TDS' : ''}</p>
-										</div>
-										:''}
+										
 										<div className="col-md-12 text-center mt-3">
 											<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
 										</div>
@@ -490,7 +509,7 @@ export default function Swap() {
 									</td>
 									<td>
 										<div className="w-maxcontent">
-											<span>Total (INR)</span>
+											<span>Trade Total</span>
 											<div className="d-flex align-items-center">
 												<div className="project-media">
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
@@ -567,23 +586,23 @@ export default function Swap() {
 						</tr>
 						<tr>
 							<th>Price</th>
-							<td className="text-end">{orderDetails.inrPrice} INR</td>
+							<td className="text-end">₹{orderDetails.inrPrice}</td>
 						</tr>
 						<tr>
-							<th>Total</th>
-							<td className="text-end">{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.tds)} {orderDetails.buyTicker}</td>
+							<th>Trade Total</th>
+							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.tds)}</td>
 						</tr>
 					</table>
 					<hr/>
 					<table className="table orderdetail mb-0">
 						<tr>
 							<th>Fee</th>
-							<td className="text-end">{orderDetails.fee} INR</td>
+							<td className="text-end">₹{orderDetails.fee}</td>
 						</tr>
 						{orderDetails.tds ?
 						<tr>
 							<th>TDS</th>
-							<td  className="text-end">{orderDetails.tds} INR</td>
+							<td  className="text-end">₹{orderDetails.tds}</td>
 						</tr>:''}
 					</table>
 			   </div>

@@ -232,7 +232,7 @@ const WithdrawalPin = (props) =>{
             <div className="card-body pt-2">
                 <div className="row">
                     <div className="col-md-12">
-                        <p>This is required to make your crypto withdrawals more secure.</p>
+                        <p>This is required to make your inr and crypto withdrawals more secure.</p>
                     </div>
                 </div>
                 <div className="row">

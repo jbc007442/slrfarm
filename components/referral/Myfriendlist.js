@@ -3,7 +3,7 @@ import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
-import { dateconvert, filterdate, getAuth } from "@/utils/comman";
+import { dateconvert, filterdate, getAuth, truncEmail } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 const Myfriendlist = () =>{
     const {setPageLoader,setIsLogout} = useContext(ContextData)
@@ -94,7 +94,7 @@ const Myfriendlist = () =>{
                                 <th>Username</th>
                                 <th>Email</th>
                                 <th>Mobile</th>
-                                <th>Date</th>
+                                <th>Register Date</th>
                                 <th>Status</th>
                             </tr>
                         </thead>

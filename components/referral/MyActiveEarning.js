@@ -32,7 +32,7 @@ const MyActiveEarning = () =>{
 	},[])
     return <>
         <div className="card-body">
-			<div className="mb-4"><h3>My Active Earnings</h3></div>
+			<div className="mb-4"><h3>My Active VLPs</h3></div>
 			<div className="activeinc-box pt-3">
 			{activeDataLoader ? 
 					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>

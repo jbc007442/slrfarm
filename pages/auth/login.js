@@ -174,11 +174,11 @@ export default function SignIn() {
             return false
         }
         if(!twofaotp){
-           toast.error("Enter Two Fector Authentication OTP")
+           toast.error("Enter Two Fector Authentication Code")
            return false
         } 
         if(twofaotp.length != 6){
-            toast.error("OTP length must be 6 digit")
+            toast.error("Code length must be 6 digit")
             return false
          } 
          setSignInLoader(true)
@@ -289,11 +289,11 @@ export default function SignIn() {
                 <>
                     <h6 className="text-center"></h6>
                     <div>
-                        <p>Verify Two-Fector Authentication</p>
+                        <p>Enter the code generated in your Authenticator App</p>
                     </div>
                     <div className="form-group">
-                        <label className="mb-1"><strong>OTP</strong></label>
-                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify_twofa()} value={twofaotp} onChange={(e)=>setTwofaotp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Enter OTP"/>
+                        <label className="mb-1"><strong>Two-Factor Authentication</strong></label>
+                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify_twofa()} value={twofaotp} onChange={(e)=>setTwofaotp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Enter 2Fa Code"/>
                     </div>
                     <div className="text-center mt-3 mb-2">
                         <button className="btn auth-btnsub auth-btn btn-block" onClick={()=>verify_twofa()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>

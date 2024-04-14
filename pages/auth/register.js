@@ -57,11 +57,11 @@ export default function SignUp() {
             return false
         }
         if(signUpData.username == ''){
-            toast.error("Enter username")
+            toast.error("Enter Full Name")
             return false
-        }else if(!checkUserName(signUpData.username)){
-            toast.error("Username must be 5-15 character contains alphabets number and underscore")
-            return false
+        // }else if(!checkUserName(signUpData.username)){
+        //     toast.error("Username must be 5-15 character contains alphabets number and underscore")
+        //     return false
         }else if(signUpData.email == ''){
             toast.error("Enter email")
             return false
@@ -122,8 +122,8 @@ export default function SignUp() {
         <Toaster/>
                 <h6 className="text-center mb-1">Register your account</h6>
                 <div className="form-group">
-                    <label className="mb-1"><strong>Username</strong></label>
-                    <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Username"/>
+                    <label className="mb-1"><strong>Full Name (Inter full name as PAN card)</strong></label>
+                    <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Full Name"/>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Email</strong></label>
@@ -160,9 +160,9 @@ export default function SignUp() {
                     <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
                 </div>
                 <div className="form-group">
-                    <div class="form-check custom-checkbox mb-3 checkbox-info">
+                    <div className="form-check custom-checkbox mb-3 checkbox-info">
                         <input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} class="form-check-input"  id="customCheckBox3" required/>
-                        <label class="form-check-label" for="customCheckBox3"><a target="_blank" href="/terms-condition">Term and Condition</a></label>
+                        <label className="form-check-label" for="customCheckBox3"><a target="_blank" href="/terms-condition">I agree term of use & privacy, KYC policy</a></label>
                     </div>
                 </div>
                 <SliderCaptcha
