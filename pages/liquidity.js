@@ -148,6 +148,8 @@ export default function Liquidity() {
 			}else{
 				getLiquidityHistory()
 			}
+			setAuthData({...authData,balance:{...authData.balance,INR:response?.inrBal,USDT:response?.usdtBal,LP:response?.lpBal,VLP:response?.vlpBal}})
+
 			setLiqData({...liqData,amount:'',toAmount:0})
 			setLiqTerms(false)
 			setLiqLoader(false)
