@@ -855,7 +855,7 @@ ul {
     padding-top: 0px;
     border-radius: 6px;
 }
-.work-process-content.line-hr:after {
+/* .work-process-content.line-hr:after {
     content: '';
     position: absolute;
     top: 50px;
@@ -863,10 +863,10 @@ ul {
     width: 100%;
     z-index: -1;
     border-top: 1px dashed #59d8d2;
-}
+} */
 
-.work-process-icon span {
-    color: #ebf2f1;
+.work-process-icon {
+	color: #ebf2f1;
     font-size: 35px;
     font-weight: 700;
     width: 100px;
@@ -879,9 +879,21 @@ ul {
     align-items: center;
     margin: 0 auto;
     margin-bottom: 30px;
-    background: rgb(89 216 210);
-    border: #ffffff 1.7px dotted;
+    background: rgb(255 255 255);
+    border: #59d8d2 3px dotted;
     box-shadow: rgb(19 24 31 / 6%) 0px 20px 40px;
+    animation: spin 10s infinite linear;
+}
+.work-process-icon > span{
+	animation: spin 10s infinite reverse linear;
+	width: 90px;
+    height: 90px;
+    background: #59d8d2;
+    border-radius: 50%;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: flex;
 }
 .work-process-content h3 {
 	color: #333;
@@ -2029,7 +2041,6 @@ margin-right: 0.4375rem; }
 	width: 200px;
 	height: 200px;
 	margin: auto;
-	background: url("//blog.codepen.io/wp-content/uploads/2012/06/Button-White-Large.png") no-repeat 50%/70% rgba(0, 0, 0, 0.1);
 	color: #69ca62;
 	box-shadow: inset 0 0 0 1px rgba(105, 202, 98, 0.5);
   }
@@ -2060,4 +2071,9 @@ margin-right: 0.4375rem; }
 	75% {
 	  clip: rect(0px, 220px, 220px, 218px);
 	}
+  }
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
   }

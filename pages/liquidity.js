@@ -195,7 +195,11 @@ export default function Liquidity() {
 		}
 		if(liqInfo?.LPBalance < parseFloat(removeLpAmt)){
 			toast.error("Your LP balance is insufficiant")
-           return false
+            return false
+		}
+		if(parseFloat(removeLpAmt) < 0.1){
+			toast.error("You can redeem minimum 0.1 LP")
+            return false
 		}
 		let authTkn = getAuth()
 		setRemoveLiqLoader(true)
@@ -214,8 +218,9 @@ export default function Liquidity() {
 			}else{
 				getLiquidityHistory()
 			}
-			setAuthData({...authData,balance:{...authData.balance,INR:response?.inrBal,USDT:response?.usdtBal,LP:response?.lpBal}})
+			setAuthData({...authData,balance:{...authData.balance,INR:response?.inrBal,USDT:response?.usdtBal,LP:response?.lpBal,VLP:response?.vlpBal}})
 			setRemoveLiqLoader(false)
+			openRemoveLpCfmModal(0)
 			toast.success(response.message)
 		}else{
 			response = await response.json()
@@ -278,13 +283,21 @@ export default function Liquidity() {
 	}
 	const [removeLpData,setRemoveLpData] = useState({INR:0,USDT:0})
 	const countRemoveLpAmt = (amt) =>{
+		console.log("amt",amt)
 		if(amt > 0){
 			let totalInr = toFloat(amt * LpToInr)
 			let getInr = toFloat(totalInr/2)
 			let getUsdt = toFloat(getInr * InrToUsdt)
 			setRemoveLpData({INR:getInr,USDT:getUsdt})
-			setRemoveLpAmt(amt)
 		}
+		let dAmt = amt.split('.')
+		let nAmt = 0
+		if(dAmt[1] && dAmt[1].length > 2){
+			nAmt = dAmt[0]+'.'+dAmt[1].substr(0,2)
+		}else{
+			nAmt = amt
+		}
+		setRemoveLpAmt(nAmt)
 	}
     return (
 		<>
