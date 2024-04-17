@@ -24,6 +24,7 @@ export default function Referral() {
         const [fdType,setFdType] = useState(0)
         const [earningAmt,setEarningAmt] = useState(0)
         const [refLoader,setRefLoader] = useState(true)
+        const [earnStatus,setEarnStatus] = useState(true)
         
         const get_referraldata = async() =>{
             setPageLoader(false)
@@ -39,6 +40,7 @@ export default function Referral() {
             if(response.status == 200){
                 response = await response.json()
                 setReferralCode(response.data.referralCode)
+                setEarnStatus(response?.data?.farmStatus || 0)
                 setEarningAmt(response?.data?.earningAmt)
                 setTeamFarmActiveAmt(response.data?.teamFarmActiveAmt || 0)
                 setFdData({total:response?.data?.getAllFd || 0,active:response?.data?.getTotalActiveFd || 0})
@@ -237,7 +239,17 @@ export default function Referral() {
                     <div className="col-xl-3">
                         <div className="widget-stat card">
                             <div className="card-body p-4">
-                            <div className="mb-4"><h4>Earned</h4></div>
+                            <div className="mb-4">
+                                <div className="row">
+                                     <div className="col-md-5">
+                                         <h4>Earned</h4>
+                                     </div>
+                                     <div className="col-md-7 text-right">
+                                        <h5 className={(earnStatus == 1 ? "text-success" : "text-danger")+" d-flex align-items-center justify-content-end"}><i className="fa spinner-grow mx-1"></i> {earnStatus == 1 ? "Active" : "Inactive"}</h5>
+                                     </div>
+                                </div>
+                                
+                            </div>
                             {refLoader ? 
                                     <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
                                 :

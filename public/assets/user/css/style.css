@@ -30753,3 +30753,7 @@ background: #59d8d20f;
 .font-17{
   font-size: 17px;
 }
+.spinner-grow{
+  width: 10px;
+  height: 10px;
+}

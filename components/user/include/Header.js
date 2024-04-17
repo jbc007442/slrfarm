@@ -21,7 +21,7 @@ const Header = () =>{
         }
     }
     const copyReferral = () =>{
-        copy(process.env.BASE_URL+"auth/register?ref="+authData?.referralCode)
+        copy(authData?.referralCode)
         toast.success("Referral code copied")
     }
    return  (
@@ -42,8 +42,11 @@ const Header = () =>{
             <div className="header-content">
                 <nav className="navbar navbar-expand">
                     <div className="collapse navbar-collapse justify-content-between">
+                       
                         <div className="header-left">
-							<div className="badge badge-info light">Referral Code : {authData?.referralCode} <i className="cursor-pointer fa fa-copy ml-11" onClick={()=>copyReferral()}></i></div>
+                        {authData?.kycStatus == 1 ?
+                            <div className="badge badge-info light">Referral Code : {authData?.referralCode} <i className="cursor-pointer fa fa-copy ml-11" onClick={()=>copyReferral()}></i></div>
+                            : ''}
                         </div>
                         <ul className="navbar-nav header-right main-notification">
                             <li className="nav-item dropdown header-profile">
@@ -62,6 +65,10 @@ const Header = () =>{
                                     <Link href="/wallet" className="dropdown-item ai-icon">
                                         <i className="fa fa-wallet text-primary"></i>
                                         <span className="ms-2">Wallet </span>
+                                    </Link>
+                                    <Link href="/security" className="dropdown-item ai-icon">
+                                        <i className="fa fa-lock text-primary"></i>
+                                        <span className="ms-2">Security </span>
                                     </Link>
                                     <a onClick={()=>logout()} className="dropdown-item ai-icon">
                                         <svg id="icon-logout" xmlns="http://www.w3.org/2000/svg" className="text-primary" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>

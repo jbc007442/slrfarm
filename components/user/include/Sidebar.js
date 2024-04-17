@@ -42,12 +42,12 @@ const Sidebar = () =>{
 						</Link>
 					</li> */}
                     <li className={router.pathname == "/liquidity" ? 'mm-active' : ''}><Link href="/liquidity"  className={"ai-icon cursor-pointer "+(router.pathname == "/liquidity" ? 'mm-active' : '')} aria-expanded="false" >
-							<i className="flaticon-381-repeat-1"></i>
+							<i className="fa fa-align-left"></i>
 							<span className="nav-text">Liquidity</span>
 						</Link>
 					</li>
 					<li className={router.pathname == "/farming" ? 'mm-active' : ''}><Link href="/farming"  className={"ai-icon cursor-pointer "+(router.pathname == "/farming" ? 'mm-active' : '')} aria-expanded="false" >
-							<i className="flaticon-381-repeat-1"></i>
+							<i className="fa fa-box"></i>
 							<span className="nav-text">Farming</span>
 						</Link>
 					</li>
@@ -97,9 +97,14 @@ const Sidebar = () =>{
 							<span className="nav-text">Profile</span>
 						</Link>
 					</li>
-					<li className={router.pathname == "/wallet" ? 'mm-active' : ''}><Link href="/profile" className={"ai-icon cursor-pointer "+(router.pathname == "/wallet" ? 'mm-active' : '')} aria-expanded="false" >
+					<li className={router.pathname == "/wallet" ? 'mm-active' : ''}><Link href="/wallet" className={"ai-icon cursor-pointer "+(router.pathname == "/wallet" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="fa fa-wallet"></i>
 							<span className="nav-text">Wallet</span>
+						</Link>
+					</li>
+					<li className={router.pathname == "/security" ? 'mm-active' : ''}><Link href="/security" className={"ai-icon cursor-pointer "+(router.pathname == "/security" ? 'mm-active' : '')} aria-expanded="false" >
+							<i className="fa fa-lock"></i>
+							<span className="nav-text">Security</span>
 						</Link>
 					</li>
                     <li><a  className="ai-icon cursor-pointer" aria-expanded="false" onClick={()=>logout()}>

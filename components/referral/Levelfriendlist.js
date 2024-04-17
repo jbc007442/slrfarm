@@ -120,7 +120,7 @@ const Levelfriendlist = () =>{
                                 <td>{truncEmail(u.email)}</td>
                                 {/* <td>{u.mobile}</td> */}
                                 <td>{dateconvert(u.createdOn)}</td>
-                                <td><span className={"badge badge-"+(u.status == 1 ? 'success' : (u.status == 2 ? 'danger' : 'warning'))}><i className={"fa "+(u.status == 1 ? 'fa-check-circle' : 'fa-times-circle')}></i> {u.status == 1 ? 'Active' : (u.status == 2 ? 'Blocked' : 'Deactive')}</span></td>
+                                <td><span className={"badge badge-"+(u.status == 1 ? 'success' : 'danger')}><i className={"fa "+(u.status == 1 ? 'fa-check-circle' : 'fa-times-circle')}></i> {u.status == 1 ? 'Active' : 'Inactive'}</span></td>
                             </tr>
                             })}
                             {fdData.length <= 0 ? 

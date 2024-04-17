@@ -7,11 +7,12 @@ const nextConfig = {
     TESTNET:process.env.TESTNET,
     PAGELIMIT:"10",
     EARNLIMIT:"100",
-    TRANSACTIONTYPE:'[{"type":0,"text":"Withdraw"},{"type":1,"text":"Deposit"},{"type":2,"text":"Swap"},{"type":3,"text":"Liquidity"},{"type":4,"text":"Remove liquidity"},{"type":5,"text":"Farm Purchase"},{"type":6,"text":"Stake LP In Farm"},{"type":7,"text":"Get VLP From Team Farm Activation"},{"type":8,"text":"Unstake LP from farm"},{"type":9,"text":"Return VLP because of unstake Lp by team"},{"type":10,"text":"Harvest"}]',
+    TRANSACTIONTYPE:'[{"type":0,"text":"Withdraw"},{"type":1,"text":"Deposit"},{"type":2,"text":"Swap"},{"type":3,"text":"Liquidity"},{"type":4,"text":"Remove liquidity"},{"type":5,"text":"Farm Purchase"},{"type":6,"text":"Stake LP In Farm"},{"type":7,"text":"Get VLP From Team Farm Activation"},{"type":8,"text":"Unstake LP from farm"},{"type":9,"text":"Return VLP because of unstake Lp by team"},{"type":10,"text":"Harvest"},{"type":11,"text":"Return VLP because of Redeem LP"}]',
     RELATIONTYPE:'["Mother","Father","Husband","Spouse","Son","Daughter","Other"]',
     VERIFICATIONDOCTYPE:'["Adhaarcard","Pancard"]',
     EXPURL:process.env.EXPURL,
-    MOTHER_WALLET:process.env.MOTHER_WALLET
+    MOTHER_WALLET:process.env.MOTHER_WALLET,
+    MIGRATEIFV:process.env.MIGRATEIFV
   }
 }
 

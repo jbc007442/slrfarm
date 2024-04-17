@@ -15,7 +15,8 @@ export  function checkEmail(str){
   }
   export  function toFloat(amt,decimal = 2){
     const multiplier = Math.pow(10, decimal);
-    return Math.floor(amt * multiplier) / multiplier
+    // return Math.floor(amt * multiplier) / multiplier
+    return parseFloat(parseFloat(amt).toFixed(decimal))
   }
   export function dateconvert(date){
      return moment(new Date(date*1000).getTime()).format("Do MMM YYYY, h:mm a");

@@ -97,7 +97,7 @@ export default function SignUp() {
             method: 'POST',
             headers:{'content-type': 'application/json'},
             body:JSON.stringify({
-                data:{...signUpData,refCode:ref}
+                data:{...signUpData,refCode:reffer ? reffer : ref}
             })
         });
         if(response.status != 200){
@@ -157,7 +157,7 @@ export default function SignUp() {
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Referral code (Optional)</strong></label>
-                    <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
+                    <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} readOnly={reffer ? true : false} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
                 </div>
                 <div className="form-group">
                     <div className="form-check custom-checkbox mb-3 checkbox-info">

@@ -282,6 +282,7 @@ export default function Liquidity() {
 			setRemovelpMdll(false)
 			setRemoveLiqLoader(false)
 	    }
+		setRemoveLpAmt('')
 	}
 	const [removeLpData,setRemoveLpData] = useState({INR:0,USDT:0})
 	const countRemoveLpAmt = (amt) =>{
@@ -290,6 +291,7 @@ export default function Liquidity() {
 			let totalInr = toFloat(amt * LpToInr)
 			let getInr = toFloat(totalInr/2)
 			let getUsdt = toFloat(getInr * InrToUsdt)
+			console.log({getInr,InrToUsdt})
 			setRemoveLpData({INR:getInr,USDT:getUsdt})
 		}
 		let dAmt = amt.split('.')
