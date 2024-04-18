@@ -74,13 +74,7 @@ export default function DepositHistory() {
 				<div className="form-head  mb-3 d-flex flex-wrap align-items-center">
 					<h4 className="font-w600 title mb-2 me-auto">Deposit History</h4>
 				</div>
-				<div className="mb-3">
-					<p className="mb-1 deposit-warning">
-						<span className="text-warning">
-							<i className="fa fa-info-circle"></i> If you don't deposit from the <Link href="/profile"><b className="text-warning">whitelisted</b></Link> address to <b>{process.env.MOTHER_WALLET}</b>, the deposit may not be recognized.
-						</span>
-					</p>
-				</div>
+				
 				<div className="card">
 					<div className="card-header pb-2 d-block border-0">
 						<div className="row">

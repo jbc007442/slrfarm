@@ -30757,3 +30757,19 @@ background: #59d8d20f;
   width: 10px;
   height: 10px;
 }
+.btn-light {
+     background: #eeeeee;
+}
+.btn-light:active, .btn-light:focus, .btn-light:hover {
+  background: #f3f3f3;
+}
+.dep-padd{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 80%;
+  display: block;
+}
+.dep-cpy{
+  width: 20%;
+  text-align: right;
+}
