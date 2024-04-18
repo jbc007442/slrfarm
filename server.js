@@ -1,6 +1,6 @@
 const express = require("express");
 const next = require("next");
-
+require("dotenv").config()
 const port = parseInt(process.env.PORT, 10) || 2001;
 const dev = process.env.NODE_ENV !== "production";
 const app = next({ dev });
