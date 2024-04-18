@@ -1,20 +1,31 @@
-import Head from 'next/head'
+import { useEffect } from "react"
+import $ from 'jquery'
 
 export default function Home() {
+  useEffect(()=>{
+	$('.accordion').find('.accordion-title').on('click', function(){
+		// Adds Active Class
+		$(this).toggleClass('active');
+		// Expand or Collapse This Panel
+		$(this).next().slideToggle('slow');
+		// Hide The Other Panels
+		$('.accordion-content').not($(this).next()).slideUp('slow');
+		// Removes Active Class From Other Titles
+		$('.accordion-title').not($(this)).removeClass('active');		
+	});
+  })
   return (
-    <>
-      
-
 	
+    <>
 	<section id="home" className="home-area hero-equal-height section-padding">
 		<div className="container">
 			<div className="row">
 				<div className="col-lg-6 col-md-12">
 					<div className="home-content z-index position-relative">
-						<h1>The world’s most popular way to buy, sell, and trade crypto</h1>
-						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+						<h1 className="text-primary"><span className="text-warning">भारत का</span> World 1st Peer Liquid <span className="text-warning">USDT Exchange</span></h1>
+						<p>India's leading crypto exchange that makes crypto buying-selling easiest and secure with transparent liquidity.</p>
 						<div className="home-button-box">
-							<a href="https://barakahit.net/html/currency/index.html#0" className="button home-btn-1">Get Started</a>
+							<a href="#" className="button home-btn-1">Get Started</a>
 						</div>
 					</div>
 				</div>
@@ -31,12 +42,12 @@ export default function Home() {
 			<div className="row">
 				<div className="col-lg-7 col-md-12">
 					<div className="hire-content-dec">
-						<h2>From zero to crypto in minutes</h2>
+						<h2>From USDT/CRYPTO(animated) to INR to your Bank in Minute</h2>
 					</div>
 				</div>
 				<div className="col-lg-5 col-md-12">
 					<div className="hire-content-btn">
-						<a className="button" href="https://barakahit.net/html/currency/index.html#">Register Now</a>
+						<a className="button" href="#">Register Now</a>
 					</div>
 				</div>
 			</div>
@@ -45,9 +56,10 @@ export default function Home() {
     <section className="work-process section-padding">
         <div className="container">
 			<div className="row">
-				<div className="col-md-12">
+				<div className="col-md-8 m-auto">
 					<div className="section-title">
-						<h2>How it Works</h2>
+						<h2>How to Start</h2>
+						<h5 className="text-muted">It is very simple and safe to start your cryptocurrency trading journey. Follow these simple steps to get started</h5>
 					</div>
 				</div>
 			</div>
@@ -59,7 +71,7 @@ export default function Home() {
 						</div>
 						<div className="work-process-dec">
 							<h3>Register</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+							<p className="text-justify">Lets begin start by simply clicking "Register" button look in the top right corner of the header, Fill in your basic information such as your full name, email address phone number and set a strong password.  make sure to use accurate information for a smooth verification process, then click next to verify received OTP,  Congratulations you have successfully registered.</p>
 						</div>
                     </div>
                 </div>
@@ -69,8 +81,8 @@ export default function Home() {
 							<span>2</span>
 						</div>
 						<div className="work-process-dec">
-							<h3>ID Verification</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+							<h3>ID Verification (KYC Process)</h3>
+							<p className="text-justify">Once your account is activated, you will need to complete the Know Your Customer (KYC) process. This is an important step to verify your identity and ensure the security of your transaction. Here your account (KYC) will be authenticated immediately, you just need an Aadhaar number, PAN number and a live Selfie to be verified. all this may take you 5-10 minutes.</p>
 						</div>
                     </div>
                 </div>
@@ -81,7 +93,7 @@ export default function Home() {
 						</div>
 						<div className="work-process-dec">
 							<h3>Deposit  &amp; Trade</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+							<p className="text-justify">Before deposit funds to your wallet you need to verify your bank account once it done now your account ready to deposit and trade, Navigate to the deposit section of your account wallet, select your preferred method of deposit INR or USDT,  after deposit you feel ready, go to the swap and buy sell USDT smoothly like never before in indian crypto ecosystem.</p>
 						</div>
                     </div>
                 </div>
@@ -132,29 +144,6 @@ export default function Home() {
 							</h2>
 							<h3 className="counter-heading">High Liquidity</h3>
 						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<section id="download" className="download-area section-padding">
-		<div className="container">
-			<div className="row d-flex align-items-center">
-				<div className="col-lg-6 col-md-12 col-sm-12">
-					<div className="download-image">
-						<img src="/assets/landing/download.png" alt="download image"/>
-					</div>
-				</div>
-				<div className="col-lg-5 offset-lg-1 col-md-12 col-sm-12">
-					<div className="download-content">
-						<h5>Download The Apps</h5>
-						<h2>Multi-terminal trading, anytime, anywhere</h2>
-						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-						
-                        <div className="download-btn">
-                            <a href="https://barakahit.net/html/currency/index.html#" className="app-link-btn-1"><img src="/assets/landing/appstore.png" alt="button"/></a>
-                            <a href="https://barakahit.net/html/currency/index.html#" className="app-link-btn-2"><img src="/assets/landing/playstore.png" alt="button"/></a>
-                        </div>
 					</div>
 				</div>
 			</div>
@@ -291,83 +280,6 @@ export default function Home() {
 			</div>
 		</div>
 	</section>
-	<section id="team" className="team-area section-padding">
-		<div className="container">
-			<div className="row">
-				<div className="col-md-12">
-					<div className="section-title">
-						<h2>Expert Team</h2>
-					</div>
-				</div>
-			</div>
-			<div className="row">
-				<div className="col-lg-3 col-md-6">
-					<div className="single-team-box">
-						<div className="team-image">
-							<img src="/assets/landing/team-1.jpg" alt="team"/>
-						</div>
-						<div className="team-info">
-							<h3>Ava Farrington</h3>
-							<span>Founder, ceo</span>
-						</div>
-						<div className="team-social-icon">
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-3 col-md-6">
-					<div className="single-team-box">
-						<div className="team-image">
-							<img src="/assets/landing/team-2.jpg" alt="team"/>
-						</div>
-						<div className="team-info">
-							<h3>Kevin Haley</h3>
-							<span>Co-founder, cto</span>
-						</div>
-						<div className="team-social-icon">
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-3 col-md-6">
-					<div className="single-team-box">
-						<div className="team-image">
-							<img src="/assets/landing/team-3.jpg" alt="team"/>
-						</div>
-						<div className="team-info">
-							<h3>Alishia Fulton</h3>
-							<span>Chief creative officer</span>
-						</div>
-						<div className="team-social-icon">
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-3 col-md-6">
-					<div className="single-team-box">
-						<div className="team-image">
-							<img src="/assets/landing/team-4.jpg" alt="team"/>
-						</div>
-						<div className="team-info">
-							<h3>Lucas Martinez</h3>
-							<span>Project Manager</span>
-						</div>
-						<div className="team-social-icon">
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-1"><i className="fa fa-facebook-f"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-2"><i className="fa fa-twitter"></i></a>
-							<a href="https://barakahit.net/html/currency/index.html#" className="social-color-3"><i className="fa fa-linkedin"></i></a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
 	<section id="faq" className="faq-area section-padding">
 		<div className="container">
 			<div className="row">
@@ -403,64 +315,6 @@ export default function Home() {
 			</div>
 		</div>
 	</section>
-    <div className="partner-area bg-grey">
-        <div className="container">
-			<div className="row">
-				<div className="col-md-12">
-					<div className="section-title">
-						<h2>Our Partners</h2>
-					</div>
-				</div>
-			</div>
-            <div id="partner-carousel" className="partner-carousel owl-carousel owl-theme owl-loaded owl-drag">
-                
-                
-                
-                
-                
-                
-                
-                
-            <div className="owl-stage-outer"><div className="owl-stage" style={{"transform": "translate3d(-2220px, 0px, 0px)", "transition": "all 0.8s ease 0s","width": "3996px;"}}><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-4.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-5.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-6.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-7.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-8.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-1.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-2.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-3.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-4.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-5.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-6.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-7.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-8.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-1.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned active" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-2.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-3.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-4.jpg" alt="partner-image"/>
-                </div></div><div className="owl-item cloned" style={{"width": "222px;"}}><div className="partner-item">
-                    <img src="/assets/landing/client-5.jpg" alt="partner-image"/>
-                </div></div></div></div><div className="owl-nav disabled"><button type="button" role="presentation" className="owl-prev"><span aria-label="Previous">‹</span></button><button type="button" role="presentation" className="owl-next"><span aria-label="Next">›</span></button></div><div className="owl-dots disabled"></div></div>
-        </div>
-    </div>
-	
 	
 
     </>

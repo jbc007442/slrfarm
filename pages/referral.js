@@ -1,0 +1,353 @@
+import { useEffect,useContext, useState } from "react"
+import {ContextData} from "@/context/authcontext"
+import {getAuth} from "@/utils/comman"
+import toast, { Toaster } from "react-hot-toast"
+import Swal from 'sweetalert2';
+import Myfriendlist from "@/components/referral/Myfriendlist";
+import Levelfriendlist from "@/components/referral/Levelfriendlist";
+
+import {CopyToClipboard} from 'react-copy-to-clipboard';
+import MyPassiveEarning from "@/components/referral/MyPassiveEarning";
+import MyActiveEarning from "@/components/referral/MyActiveEarning";
+import SwappingList from "@/components/referral/SwappingList";
+import LpLiquidityList from "@/components/referral/LpLiquidityList";
+import FarmActivationList from "@/components/referral/FarmActivationList";
+import IfvHolding from "@/components/referral/IfvHolding";
+import VlpHolding from "@/components/referral/VlpHolding";
+import HarvestHis from "@/components/referral/HarvestHis";
+export default function Referral() {
+        const [tabType, setTabType] = useState(0);  
+        const {setPageLoader,setIsLogout,authData } = useContext(ContextData)
+        const [teamFarmActiveAmt,setTeamFarmActiveAmt] = useState(0)
+        const [referralCode,setReferralCode] = useState('')
+        const [fdData,setFdData] = useState({total:0,active:0})
+        const [fdType,setFdType] = useState(0)
+        const [earningAmt,setEarningAmt] = useState(0)
+        const [refLoader,setRefLoader] = useState(true)
+        const [earnStatus,setEarnStatus] = useState(true)
+        
+        const get_referraldata = async() =>{
+            setPageLoader(false)
+            let authTkn = getAuth()
+            let response = await fetch(process.env.API_URL+"get-referral-data", {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                a:1
+            })
+            });
+            
+            if(response.status == 200){
+                response = await response.json()
+                setReferralCode(response.data.referralCode)
+                setEarnStatus(response?.data?.farmStatus || 0)
+                setEarningAmt(response?.data?.earningAmt)
+                setTeamFarmActiveAmt(response.data?.teamFarmActiveAmt || 0)
+                setFdData({total:response?.data?.getAllFd || 0,active:response?.data?.getTotalActiveFd || 0})
+                setRefLoader(false)
+            }else{
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }
+            }
+        }
+        useEffect(()=>{
+            get_referraldata()
+        },[])
+        const [getSwaplist,setGetSwaplist] = useState(false)
+        const get_swap_history = async() =>{
+            setGetSwaplist(true)
+            setTimeout(()=>{
+                setGetSwaplist(false)
+            },[1000])
+        }
+        const [getVlpEarn,setGetVlpEarn] = useState(false)
+        const get_vlpearn_history = async() =>{
+            setGetVlpEarn(true)
+            setTimeout(()=>{
+                setGetVlpEarn(false)
+            },[1000])
+        }
+        const [getEarnInr,setGetEarnInr] = useState(false)
+        const get_earninr_history = async() =>{
+            setGetEarnInr(true)
+            setTimeout(()=>{
+                setGetEarnInr(false)
+            },[1000])
+        }
+        const [getHoldIfv,setGetHoldIfv] = useState(false)
+        const get_hold_ifv_reward_history = async(p) =>{
+            setGetHoldIfv(true)
+            setTimeout(()=>{
+                setGetHoldIfv(false)
+            },[1000])
+        }
+        const [getHoldVlp,setGetHoldVlp] = useState(false)
+        const get_hold_vlp_reward_history = async(p) =>{
+            setGetHoldVlp(true)
+            setTimeout(()=>{
+                setGetHoldVlp(false)
+            },[1000])
+        }
+        const [harvestTeamRewardLoader,setHarvestTeamRewardLoader] = useState()
+        const harvestTeamrewardAmt = () =>{
+            if(harvestTeamRewardLoader || !teamFarmActiveAmt){
+                return false
+            }
+            Swal.fire({
+                title: 'Are you sure?',  
+                html: `You want to harvest <b>${teamFarmActiveAmt} INR</b>`,  
+                icon: 'warning',  
+                showCancelButton: true,  
+                confirmButtonColor: '#3085d6',  
+                cancelButtonColor: '#d33',  
+                confirmButtonText: 'Yes'  
+            }).then(async(result) => {
+                if (result.isConfirmed) {
+                    let authTkn = getAuth()
+                    setHarvestTeamRewardLoader(true)
+                    let response = await fetch(process.env.API_URL+"harvest-team-farmactive-reward", {
+                        method: 'POST',
+                        headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                        body:JSON.stringify({
+                            a:1
+                        })
+                        });
+                        if(response.status == 200){
+                            response = await response.json()
+                            get_referraldata()
+                            setHarvestTeamRewardLoader(false)
+                            toast.success(response.message)
+                        }else{
+                            response = await response.json()
+                            if(response.message == 'Unauthorized'){
+                                setIsLogout(true)
+                            }else{
+                                setHarvestTeamRewardLoader(false)
+                                toast.error(response.message)
+                            }
+                        }
+                }
+                setHarvestTeamRewardLoader(false);
+            })
+        }
+        const [getHarList,setGetHarList] = useState(false)
+        const get_harvest_history = async() =>{
+            setGetHarList(true)
+            setTimeout(()=>{
+                setGetHarList(false)
+            },[1000])
+        }
+    
+    return (
+		<>
+		<Toaster position="top-right"/>
+        <div className="content-body">
+			<div className="container-fluid">
+                <div className="row">
+                    <div className="col-md-12">
+                        <div className="card">
+                            <div className="row card-body">
+                                <div className="col-md-6 align-items-center">
+                                    <div className="home-content mt-5 z-index position-relative ml-11">
+                                        <div>
+                                            <h1><span className="text-primary">Invite your friends.</span> Earn passive and active income together</h1>
+                                            <p className="mt-4">Multi-type referral program Invite your friends & earn an active income of up to 70% as a reward every time with a flexible stake & premium farm</p>
+                                            <p className="mt-4">
+                                                <span className="reflinkbox">
+                                                    <span className="reflink">Referral Link : {process.env.BASE_URL+"auth/register?ref="+referralCode}</span>
+                                                    <CopyToClipboard text={process.env.BASE_URL+"auth/register?ref="+referralCode} onCopy={() => toast.success("Referral Link Copied")}><span className="text-center cursor-pointer"><i className="fa fa-copy"></i></span></CopyToClipboard>
+                                                </span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="col-md-6 text-center">
+                                    <img className="ref-image" src="/assets/user/images/referral.png"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-md-12">
+                        <div className="card">
+                           <MyPassiveEarning/>
+                        </div>
+                    </div>
+                    <div className="col-md-12">
+                        <div className="card">
+                            <MyActiveEarning/>
+                        </div>
+                    </div>
+                    <div className="col-md-3">
+                        <div className="card">
+                            <div className="card-body text-center ai-icon  text-primary">
+                            {refLoader ? 
+                                    <div className="preDataLoader h-100"><i class="fa fa-spin spinner-border"></i></div>
+                                :<>
+								<h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
+								<h4 className="my-2 mt-3">To Team Farm Activation</h4>
+                                <div className="col-md-12 mt-3">
+                                    <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>harvestTeamrewardAmt()}>{harvestTeamRewardLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button>
+                                </div></>}				
+                			</div>
+						</div>
+                    </div>
+                    <div className="col-md-3">
+						<div className="card">
+                            <div className="card-body">
+                                 <div className="mb-4"><h4>My Referral Friends</h4></div>
+                                 {refLoader ? 
+                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                :
+								<div className="row text-center">
+									<div className="col-6">
+										<div className="bgl-dark rounded p-3">
+											<h4 className="mb-0"><i className="fa fa-user-friends px-2"></i>{fdData?.total}</h4>
+											<small>Total</small>
+										</div>
+									</div>
+									<div className="col-6">
+										<div className="bgl-success rounded p-3">
+											<h4 className="mb-0 text-success"><i className="fa fa-user-friends px-2"></i>{fdData?.active}</h4>
+											<small>Active</small>
+										</div>
+									</div>
+								</div>}
+                            </div>
+                        </div>
+					</div>
+                    <div className="col-xl-3">
+                        <div className="widget-stat card">
+                            <div className="card-body p-4">
+                                <div className="mb-4"><h4>IFV Balance</h4></div>
+                                {refLoader ? 
+                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                :
+                                <div className="ai-icon media mt-2">
+                                    <span className="bgl-warning me-3 text-warning">
+                                        <span><i className="fa fa-wallet"></i></span>
+                                    </span>
+                                    <div className="media-body">
+                                        <p className="mb-1 text-warning">IFV Balance</p>
+                                        <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
+                                    </div>
+                                </div>}
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-xl-3">
+                        <div className="widget-stat card">
+                            <div className="card-body p-4">
+                            <div className="mb-4">
+                                <div className="row">
+                                     <div className="col-md-5">
+                                         <h4>Earned</h4>
+                                     </div>
+                                     <div className="col-md-7 text-right">
+                                        <h5 className={(earnStatus == 1 ? "text-success" : "text-danger")+" d-flex align-items-center justify-content-end"}><i className="fa spinner-grow mx-1"></i> {earnStatus == 1 ? "Active" : "Inactive"}</h5>
+                                     </div>
+                                </div>
+                                
+                            </div>
+                            {refLoader ? 
+                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                :
+                                    <div className="media">
+                                        <span className="me-3">
+                                            <img src={"/assets/user/images/INR.png"}/>
+                                        </span>
+                                        <div className="media-body text-black">
+                                            <p className="mb-1 font-13">Total Earned</p>
+                                            <h6 className="text-primary">{earningAmt} INR</h6>
+                                            <div className="progress mb-2">
+                                            <div className="progress-bar progress-animated bg-success" style={{"width":"50%"}}></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-md-12">
+                        <div className="card">
+                            <div className="card-body">
+                                <div className="mb-4"><h3>Refer Friends List</h3></div>
+                                <div className="row">
+                                    <div className="col-lg-12">
+                                        <div className="fribox">
+                                            <div className="col-md-12">
+                                                <div className="row pb-4">
+                                                    <div className={"col-md-2 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>setFdType(0)}>
+                                                        <div><span>My Friends</span></div>
+                                                    </div>
+                                                    <div className={"col-md-2 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>setFdType(1)}>
+                                                        <div><span>Level Friends</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {fdType == 0 ? <Myfriendlist /> : <Levelfriendlist/> }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-md-12">
+                        <div className="card">
+                            <div className="card-body">
+                                <div className="mb-4"><h3>Earning History</h3></div>
+                                <div className="row">
+                                    <div className="col-lg-12">
+                                        <ul className="nav nav-tabs" role="tablist">
+                                            <li className="nav-item">
+                                                <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_swap_history()}} data-toggle="tab"><span className="text-black">Swapping</span></a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_vlpearn_history()}} data-toggle="tab"><span className="text-black">LP Liquidity</span></a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_earninr_history()}} data-toggle="tab"><span className="text-black">Farm Activation</span></a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className={"nav-link cursor-pointer "+(tabType == 3 ? 'active' : '')} onClick={()=>{setTabType(3);get_hold_ifv_reward_history()}} data-toggle="tab"><span className="text-black">IFV Holding</span></a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className={"nav-link cursor-pointer "+(tabType == 4 ? 'active' : '')} onClick={()=>{setTabType(4);get_hold_vlp_reward_history()}} data-toggle="tab"><span className="text-black">VLP Holding</span></a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className={"nav-link cursor-pointer "+(tabType == 5 ? 'active' : '')} onClick={()=>{setTabType(5);get_harvest_history()}} data-toggle="tab"><span className="text-black">Harvest History</span></a>
+                                            </li>
+                                        </ul>
+
+                                        <div className="tab-content">
+                                            <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
+                                                <SwappingList getSwaplist={getSwaplist}/>
+                                            </div>
+                                            <div className={"container-fluid mb-4 tab-pane "+(tabType == 1 ? 'active' : '')}>
+                                                <LpLiquidityList getVlpEarn={getVlpEarn}/>
+                                            </div>
+                                            <div className={"container-fluid tab-pane mb-4 "+(tabType == 2 ? 'active' : '')}>
+                                                <FarmActivationList getEarnInr={getEarnInr}/>
+                                            </div>
+                                            <div className={"container-fluid tab-pane mb-4 "+(tabType == 3 ? 'active' : '')}>
+                                                <IfvHolding getHoldIfv={getHoldIfv}/>
+                                            </div>
+                                            <div className={"container-fluid tab-pane mb-4 "+(tabType == 4 ? 'active' : '')}>
+                                                <VlpHolding getHoldVlp={getHoldVlp}/>
+                                            </div>
+                                            <div className={"container-fluid mb-4 tab-pane "+(tabType == 5 ? 'active' : '')}>
+                                                <HarvestHis getHarList={getHarList}/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>   
+                        </div> 
+                    </div>
+                </div>
+			</div>
+		</div>
+        </>	 
+    )
+}

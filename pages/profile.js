@@ -1,0 +1,635 @@
+import { checkNickname, getAuth, setAuth,checkEmail, checkFullname } from "@/utils/comman";
+import { useRouter } from "next/router";
+import { useState,useContext,useEffect  } from "react"
+import toast, { Toaster } from 'react-hot-toast';
+import {ContextData} from "@/context/authcontext"
+import PhoneInput from 'react-phone-input-2'
+import 'react-phone-input-2/lib/style.css'
+import WhitelistAddress from "@/components/user/profile/WhitelistAddress";
+import WithdrawalPin from "@/components/user/profile/WithdrawalPin";
+export default function Profile() {
+    const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
+    useEffect(()=>{
+		setPageLoader(false)
+	},[])
+	const router = useRouter()
+    const [gstno,setGstno] = useState('')
+    const [nickname,setNickname] = useState('')
+	const [passTlg,setPassTlg] = useState(true)
+	const [newPassTlg,setNewPassTlg] = useState(true)
+	const [cfmPassTlg,setCfmPassTlg] = useState(true)
+	const [withPinSt,setWithPinSt] = useState(false)
+	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:''})
+	const [changeLoader,setChangeLoader] =useState(false)
+	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
+
+    const getProfileData = async() =>{
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}get-profile-data`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                    a:1
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setNickname(response?.nickname || '')
+                setGstno(response?.gstNo || '')
+                setWithPinSt(response?.isWithPinSet || false)
+                if(response?.nomineeData){
+                    setNomineeData({email:response?.nomineeData?.email || '',
+                    fullname:response?.nomineeData?.fullname || '',
+                    mobile:response?.nomineeData?.mobile || '',
+                    code:'',
+                    documentType:response?.nomineeData?.verificationType.toString() || '',
+                    documentNumber:response?.nomineeData?.documentNumber || '',
+                    relation:response?.nomineeData?.relation.toString() || '',
+                    countryDialCode:response?.nomineeData?.countryDialCode || '',
+                    dob:response?.nomineeData?.dob || ''})
+                }
+            }
+    }
+    useEffect(()=>{
+       getProfileData()
+    },[])
+	let passerror = '';
+    const chk_psw = () =>{
+        let v = passData.newPass,
+            cap = /[A-Z]/,
+            lower = /[a-z]/,
+            digit = /[0-9]/,
+            spchar = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
+            console.log('v',v)
+            if(v == '' || v == undefined){
+                $("#er1").addClass('text-danger').removeClass('text-success');
+                $("#er2").addClass('text-danger').removeClass('text-success');
+                $("#er3").addClass('text-danger').removeClass('text-success');
+                $("#er4").addClass('text-danger').removeClass('text-success');
+                $("#er5").addClass('text-danger').removeClass('text-success');
+                
+            }else {
+                var c = v.length;
+                $("#er1").addClass(v.match(digit) ? 'text-success' : 'text-danger').removeClass(v.match(digit) ? 'text-danger' : 'text-success');
+                $("#er2").addClass(v.match(lower) ? 'text-success' : 'text-danger').removeClass(v.match(lower) ? 'text-danger' : 'text-success');
+                $("#er3").addClass(v.match(spchar) ? 'text-success' : 'text-danger').removeClass(v.match(spchar) ? 'text-danger' : 'text-success');
+                $("#er4").addClass(c < 8 || c > 32 ? 'text-danger' : 'text-success').removeClass(c < 8 || c > 32 ? 'text-success' : 'text-danger');
+                $("#er5").addClass(v.match(cap) ? 'text-success' : 'text-danger').removeClass(v.match(cap) ? 'text-danger' : 'text-success');
+                if ($("#er1").hasClass('text-success') && $("#er2").hasClass('text-success') && $("#er3").hasClass('text-success') && $("#er4").hasClass('text-success') && $("#er5").hasClass('text-success')) {
+                    passerror = '';
+                } else {
+                  passerror = "Password should contain 8 - 32 character,contains capital, lowercase, number and special character";
+                }
+            }
+        }
+	const changePass = async() =>{
+		if(changeLoader){
+			return true
+		}
+		if(passData.oldPass == ''){
+            toast.error("Enter current password")
+            return false
+        }
+		if(passData.newPass == ''){
+            toast.error("Enter new password")
+            return false
+        }
+        if(passerror != ''){
+            toast.error(passerror)
+            return false
+        }
+        if(passData.cfmPass == ''){
+            toast.error("Enter confirm password")
+            return false
+        }
+        if(passData.newPass != passData.cfmPass){
+            toast.error("New password & Confirm password not match")
+            return false
+        }
+		setChangeLoader(true)
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"change-password", {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                currentPass:passData.oldPass,
+                newPass:passData.newPass,
+            })
+        });
+        if(response.status != 200){
+            response = await response.json()
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }else{
+                setChangeLoader(false)
+                toast.error(response.message)
+            }
+        }else{
+            response = await response.json()
+            setAuth('')
+            toast.success("Password has been reset successfully")
+            setTimeout(()=>{
+                router.push('/auth/login')
+            },3000)
+        }
+     
+	}
+    
+    const [isOnOff,setIsonoff] = useState(false)
+    const [isUserOnOff,setIsUseronoff] = useState(false)
+    const [qrLoader,setQrLoader] = useState(false)
+    const [submitLoader,setSubmitLoader] = useState(false)
+    const [qrc,setQrc] = useState()
+    const [skey,setskey] = useState()
+    const [qrcbox,setQrcbox] = useState(false)
+    const [otp,setOtp] = useState('')
+    useEffect(()=>{
+        console.log("authData",authData)
+        setIsonoff(authData?.istwofa ? true : false)
+        setIsUseronoff(authData?.istwofa ? true : false)
+    },[authData])
+    const getQrcode = async(e) =>{
+        if(!qrLoader){
+            setIsonoff(e.target.checked)
+            setQrLoader(true)
+            if(e.target.checked){
+                let authTkn = getAuth()
+                let response = await fetch(`${process.env.API_URL}getuser-twofa-code`,{
+                    method:"POST",
+                    headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                    body: JSON.stringify({
+                      a:1
+                    })
+                  })
+                if(response.status != 200){
+                    response = await response.json()
+                    if(response.message == 'Unauthorized'){
+                        setIsLogout(true)
+                    }else{
+                        setQrLoader(false)
+                        toast.error(response.message)
+                    }
+                }else{
+                    response = await response.json()
+                    setQrLoader(false)
+                    setQrcbox(!qrcbox)
+                    setQrc(response.data.qrcode);
+                    setskey(response.data.key);
+                }
+            }else{
+                setQrLoader(false)
+                setQrcbox(!qrcbox)
+            }
+            
+        }
+    }
+    const verifyOTP = async() =>{
+        if(!submitLoader){
+            if(otp == '' || typeof otp === undefined){
+                toast.error("Enter OTP")
+                return false
+            }
+            setSubmitLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}verify-twofa`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                  otp:otp,
+                  status:isOnOff
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    setSubmitLoader(false)
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setSubmitLoader(false)
+                setQrc(false);
+                setQrcbox(false);
+                setOtp('');
+                setIsUseronoff(response.data)
+                toast.success(response.message)
+            }
+        }
+    }
+    function copyToClipboard(str) {
+        let el = document.createElement('textarea');
+        el.value = str;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        toast.success("Copied to Clipboard")
+      };
+    const [gstLoader,setGstLoader] = useState(false)
+    const changeGstno = async() =>{
+        if(!gstLoader ){
+            if(gstno.trim() == ''){
+                toast.error("Enter GST No.")
+                return false
+            }
+            if(gstno.trim().length != 15){
+                toast.error("GST No. length must be 15 digit")
+                return false
+            }
+            setGstLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}change-gstno`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                    gstno:gstno.trim()
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    setGstLoader(false)
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setGstLoader(false)
+                toast.success(response.message)
+            }
+        }
+    }
+    const [nicknameLoader,setNicknameLoader] = useState(false)
+    const addnickname = async() =>{
+        if(!nicknameLoader ){
+            if(nickname.trim() == ''){
+                toast.error("Enter Nickname")
+                return false
+            }
+            if(!checkNickname(nickname.trim())){
+                toast.error("Nickname should contain only letters")
+                return false
+            }
+            setNicknameLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}add-nickname`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                    nickname:nickname.trim()
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    setNicknameLoader(false)
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setNicknameLoader(false)
+                setAuthData({...authData,nickname:nickname})
+                toast.success(response.message)
+            }
+        }
+    }
+    const [nomineeLoader,setNomineeLoader] = useState(false)
+    let reletives = JSON.parse(process?.env?.RELATIONTYPE) || []
+    let docType = JSON.parse(process?.env?.VERIFICATIONDOCTYPE) || []
+    const changeNominee = async() =>{
+        if(nomineeLoader){
+            return false
+        }
+        if(nomineeData.fullname == ''){
+            toast.error("Enter Fullname")
+            return false
+        }else if(!checkFullname(nomineeData.fullname)){
+            toast.error("Please enter a valid full name (letters, spaces only)")
+            return false
+        }else if(nomineeData.email == ''){
+            toast.error("Enter email")
+            return false
+        }else if(!checkEmail(nomineeData.email)){
+            toast.error("Invalid email")
+            return false
+        }else if(nomineeData.relation == ''){
+            toast.error("Select Relation")
+            return false
+        }else if(nomineeData.mobile == ''){
+            toast.error("Enter Mobile")
+            return false
+        }else if(nomineeData.mobile == nomineeData.countryDialCode){
+            toast.error("Enter Mobile")
+            return false
+        }else if(nomineeData.documentType == ''){
+            toast.error("Select Document Type")
+            return false
+        
+        }else if(nomineeData.documentNumber == ''){
+            toast.error("Select Document Number")
+            return false
+        }else if (nomineeData.documentType == '0' && nomineeData.documentNumber.length!=12) { 
+            toast.error("Enter Valid Adhaarcard Number");
+             return false 
+        }else if (nomineeData.documentType == '1' && nomineeData.documentNumber.length!=10) { 
+            toast.error("Enter Valid Pancard Number");
+             return false 
+        }else if(nomineeData.dob == ''){
+            toast.error("Select Date Of Birth")
+            return false
+        }
+        setNomineeLoader(true)
+        let authTkn = getAuth()
+        let response = await fetch(`${process.env.API_URL}update-nominee`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                    fullname:nomineeData.fullname,
+                    email:nomineeData.email,
+                    relation:parseInt(nomineeData.relation),
+                    documentType:parseInt(nomineeData.documentType),
+                    documentNumber:nomineeData.documentNumber,
+                    dob:nomineeData.dob,
+                    code:nomineeData.code,
+                    countryDialCode:nomineeData.countryDialCode,
+                    mobile:nomineeData.mobile
+                })
+            })
+        if(response.status != 200){
+            response = await response.json()
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }else{
+                setNomineeLoader(false)
+                toast.error(response.message)
+            }
+        }else{
+            response = await response.json()
+            setNomineeLoader(false)
+            toast.success(response.message)
+            getProfileData()
+        }
+    }
+    const handlePhonNumber = (mobile,code) =>{
+        console.log(mobile,code)
+        let n = {...nomineeData,mobile:mobile,code:code?.countryCode,countryDialCode:code?.dialCode}
+        setNomineeData({...n})
+    }
+    return (
+		<>
+		<Toaster position="top-right"/>
+        <div className="content-body">
+			<div className="container-fluid">
+			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
+					<h3 className="font-w600 title mb-2 me-auto ">Profile</h3>
+				</div>
+				<div className="row">
+					<div className="col-xl-6">
+						<div className="card">
+							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+								<div>
+									<h4 className="fs-20 text-black">Change Password</h4>
+								</div>
+							</div>
+							<div className="card-body pt-2">
+							    <div className="basic-form">
+								    <div className="form-group">
+										<label className="mb-1"><strong>Current Password</strong></label>
+										<div className="input-group">
+											<input type={passTlg ? "password" : "text"} className="form-control" value={passData.oldPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,oldPass:e.target.value})} placeholder="Enter Current Password"/>
+											<div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
+										</div>
+									</div>
+									<div className="form-group">
+										<label className="mb-1"><strong>New Password</strong></label>
+										<div className="input-group">
+											<input type={newPassTlg ? "password" : "text"} onKeyUp={chk_psw} className="form-control" value={passData.newPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,newPass:e.target.value})} placeholder="Enter New Password"/>
+											<div className="input-group-text" onClick={()=>setNewPassTlg(!newPassTlg)}><i className={"fa fa-"+(!newPassTlg ? 'eye': 'eye-slash')+""}></i></div>
+										</div>
+										<div className="mt-2">
+											<p>
+											At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
+											</p>
+										</div>
+									</div>
+									<div className="form-group">
+										<label className="mb-1"><strong>Confirm Password</strong></label>
+										<div className="input-group">
+											<input type={cfmPassTlg ? "password" : "text"} className="form-control" value={passData.cfmPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,cfmPass:e.target.value})} placeholder="Enter Confirm Password"/>
+											<div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(!cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
+										</div>
+									</div>
+									<div className="form-group mb-0 text-center m-auto">
+									     <button className="btn  btn-common" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+									</div>
+                                </div>
+							</div>
+							
+						</div>
+					</div>
+                    <div className="col-xl-6">
+						<div className="card">
+                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                <div className="col-md-12">
+                                    <div className="row">
+                                        <div className="col-md-10">
+                                            <h4 className="fs-20 text-black">Two Fector Authentication</h4>
+                                        </div>
+                                        <div className="col-md-2 text-right">
+                                            <div className="custom-control custom-switch">
+                                                <input type="checkbox" className="custom-control-input" checked={isOnOff} id="customSwitch1" onChange={(e) => getQrcode(e)}/>
+                                                <label className="custom-control-label" htmlFor="customSwitch1"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+							</div>
+                            <div className="card-body">
+                                <div className="col-md-12">
+                                    
+                                    {qrcbox &&
+                                    <div className="row">
+                                        {qrcbox && !isUserOnOff ? 
+                                        <div className="col-md-12 text-center">
+                                        <img src={qrc} width="140" alt="" />
+                                        </div>
+                                        : ''}
+                                        <div className="col-md-12">
+                                        {skey ? 
+                                            <div class="text-center mb-4">
+                                                <p class="font-weight-bold mb-3 text-content">
+                                                    Save this below key, This will useful in future if you loss 2FA
+                                                </p>
+                                                <div className="col-md-12 m-auto">
+                                                    <span className="g-secret"><span className="twof-eli">{skey}</span> <span className="cursor-pointer" onClick={()=>copyToClipboard(skey)}><i className="fa fa-copy pl-3 font-weight-bold font-15"></i></span></span>
+                                                    
+                                                </div>
+                                            </div>
+                                            : ''}
+                                            <div className="row form-group">
+                                                <div className="col-md-2 col-sm-2"></div>
+                                                <div className="col-md-6 col-sm-6 col-8">
+                                                    <input type="text" maxLength="6" value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Enter OTP" onKeyDown={e => e.key === 'Enter' &&  verifyOTP()} className="form-control font-weight-bold text-muted"/>
+                                                </div>
+                                                <div className="col-md-4 col-sm-4  col-4 ">
+                                                    <button className="btn  btn-common" disabled={submitLoader} onClick={()=>verifyOTP()}>{submitLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                                </div>
+                                                <div className="col-md-2 col-sm-2 "></div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    }
+                                    <p className="text-muted mt-3">Download Two-fector authentication app in your device, this is to help keep your account secure.</p>
+                                    <p className="text-muted">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-xl-12">
+						<div className="card">
+                            <div className="row">
+                                <div className="col-md-6">
+                                    <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                        <div>
+                                            <h4 className="fs-20 text-black">GST No.</h4>
+                                        </div>
+                                    </div>
+                                    <div className="card-body pt-2">
+                                        <div className="basic-form">
+                                            <div className="row">
+                                                <div className="col-md-8">
+                                                    <div className="form-group">
+                                                        <input type="text" className="form-control" value={gstno} onKeyDown={e => e.key === 'Enter' &&  changeGstno()} onChange={(e) => setGstno(e.target.value)} placeholder="Enter GST No."/>
+                                                    </div>
+                                                </div>
+                                                <div className="col-md-4 text-right">
+                                                    <button className="btn  btn-common" onClick={()=>changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="col-md-6">
+                                    <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                        <div>
+                                            <h4 className="fs-20 text-black">Nickname</h4>
+                                        </div>
+                                    </div>
+                                    <div className="card-body pt-2">
+                                        <div className="basic-form">
+                                            <div className="row">
+                                                <div className="col-md-8">
+                                                    <div className="form-group">
+                                                        <input type="text" className="form-control" value={nickname} onKeyDown={e => e.key === 'Enter' &&  addnickname()} onChange={(e) => setNickname(e.target.value)} placeholder="Enter Nickname"/>
+                                                    </div>
+                                                </div>
+                                                <div className="col-md-4 text-right">
+                                                    <button className="btn  btn-common" onClick={()=>addnickname()} disabled={nicknameLoader}>{nicknameLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+						</div>
+					</div>
+                    <div className="col-xl-12">
+						<div className="card">
+							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+								<div>
+									<h4 className="fs-20 text-black">Nominee Details</h4>
+								</div>
+							</div>
+							<div className="card-body pt-2">
+							    <div className="basic-form">
+                                    <div className="row">
+                                        <div className="col-md-4">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Fullname</strong></label>
+                                                <input type="text" className="form-control" value={nomineeData.fullname} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,fullname:e.target.value})} placeholder="Enter Fullname"/>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-4">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Relation</strong></label>
+                                                <select  className="form-control" value={nomineeData.relation} onChange={(e) => setNomineeData({...nomineeData,relation:e.target.value})}>
+                                                      <option value="">Select...</option>
+                                                      {reletives.map((r,k)=>{
+                                                          return <option key={k} value={k}>{r}</option>
+                                                      })}
+                                                      
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-4">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Email</strong></label>
+                                                <input type="text" className="form-control" value={nomineeData.email} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,email:e.target.value})} placeholder="Enter Email"/>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-4">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Mobile</strong></label>
+                                                <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={nomineeData.mobile} 
+                                                 onChange={(value, country) => handlePhonNumber(value, country)} />         
+                                            </div>
+                                        </div>
+                                        <div className="col-md-4">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Document Type</strong></label>
+                                                <select className="form-control" value={nomineeData.documentType} onChange={(e) => setNomineeData({...nomineeData,documentType:e.target.value})}>
+                                                      <option value="">Select...</option>
+                                                      {docType.map((d,k)=>{
+                                                          return <option key={k} value={k}>{d}</option>
+                                                      })}
+                                                      
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-4">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Document Number</strong></label>
+                                                <input type="text" className="form-control" value={nomineeData.documentNumber} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,documentNumber:e.target.value})} placeholder="Enter Document Number"/>
+                                            </div>
+                                        </div>
+                                        
+                                        <div className="col-md-4">
+                                            <div className="form-group">
+                                                <label className="mb-1"><strong>Date Of Birth</strong></label>
+                                                <input type="date" className="form-control" value={nomineeData.dob} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,dob:e.target.value})} placeholder="Select..."/>
+
+                                            </div>
+                                        </div>
+                                    </div>
+									<div className="form-group mb-0 text-center m-auto mt-3">
+									     <button className="btn  btn-common" onClick={()=>changeNominee()} disabled={nomineeLoader}>{nomineeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+									</div>
+                                </div>
+							</div>
+							
+						</div>
+					</div>
+                    <div className="col-xl-5">
+                         <WhitelistAddress/>
+                    </div>
+                    <div className="col-xl-4">
+                         <WithdrawalPin isWithPinSet={withPinSt}/>
+                    </div>
+				</div>
+			</div>
+		</div></>	 
+    )
+}
