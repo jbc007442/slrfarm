@@ -22,7 +22,16 @@ export default function Home() {
 			<div className="row">
 				<div className="col-lg-6 col-md-12">
 					<div className="home-content z-index position-relative">
-						<h1 className="text-primary"><span className="text-warning">भारत का</span> World 1st Peer Liquid <span className="text-warning">USDT Exchange</span></h1>
+						<h1 className="text-primary"><span className="text-warning">भारत का</span> World 1st Peer Liquid <span className="text-warning">
+						<div class="codinfox-changing-keywords" id="change">
+							<strong>
+								<b class="loophidden">USDT</b><br/>
+								<b class="loophidden">Crypto</b><br/>
+								<b class="loophidden">USDT</b><br/>
+								<b class="loophidden">Crypto</b>
+							</strong>
+						</div>
+						 Exchange</span></h1>
 						<p>India's leading crypto exchange that makes crypto buying-selling easiest and secure with transparent liquidity.</p>
 						<div className="home-button-box">
 							<a href="#" className="button home-btn-1">Get Started</a>
