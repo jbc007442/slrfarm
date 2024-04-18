@@ -30773,3 +30773,8 @@ background: #59d8d20f;
   width: 20%;
   text-align: right;
 }
+@media (min-width: 1200px){
+  .modal-xl {
+      --bs-modal-width: 1035px;
+  }
+}
