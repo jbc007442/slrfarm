@@ -89,9 +89,6 @@ const IfvWithdrawHistory = (props) =>{
                     <div className="col-md-2 mb-3">
                         <button className='btn click-btn btn-common ser-btn' disabled={withdrawHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(withdrawHisLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
                     </div>
-                    <div className="col-md-3 text-right mb-3">
-                        {/* <WithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>searchdata()}/> */}
-                    </div>
 				</div>
                 <div className="earbox">
                     <div className="table-responsive">

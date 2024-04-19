@@ -183,7 +183,7 @@ const WithdrawRequest = (props) =>{
            return false
         }
         if(!withdata.address){
-           toast.error("Enter Wallet Address")
+           toast.error("Select Wallet Address")
            return false
         }
         if(!isValidWalletAddress(withdata.address)){
@@ -264,11 +264,11 @@ const WithdrawRequest = (props) =>{
     }
     
     return <>
-        <button className="btn btn-sm btn-light" onClick={()=>handleWithMdl(true)}>Withdraw {props?.token == '0' ? 'IFV' : 'USDT'}</button>
+        <button className="btn btn-sm btn-light" onClick={()=>handleWithMdl(true)}>Withdraw {withdata.type == '0' ? 'IFV' : 'USDT'}</button>
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50">Send Withdraw Request</h6>
+				    <h6 className="mb-0 text-black-50">Send {withdata.type == '0' ? 'IFV' : 'USDT'} Withdraw Request</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
