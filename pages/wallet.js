@@ -7,6 +7,7 @@ import UsdtDepositHistory from "@/components/user/deposit/UsdtDepositHistory";
 import IfvDepositHistory from "@/components/user/deposit/IfvDepositHistory";
 import IfvWithdrawHistory from "@/components/user/withdraw/IfvWithdrawHistory";
 import UsdtWithdrawHistory from "@/components/user/withdraw/UsdtWithdrawHistory";
+import WithdrawRequest from "@/components/user/withdraw/WithdrawRequest";
 
 export default function Wallet() {
     const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
@@ -62,6 +63,7 @@ export default function Wallet() {
             setGetInrWithlist(false)
         },[1000])
     }
+    const [withPinSt,setWithPinSt] = useState(true)
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -113,7 +115,7 @@ export default function Wallet() {
                                     <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>USDT Balance <span className="float-end">{authData?.balance.USDT} USDT</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
-                                    <button className="btn btn-sm btn-light">Withdraw USDT</button>
+                                    <WithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()} tokenType="1"/>
                                     <button className="btn btn-sm btn-success ml-11" onClick={()=>setShowMdl(true)}>Deposit USDT</button>
                                 </div>
                             </div>

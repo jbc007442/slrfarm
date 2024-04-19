@@ -30778,3 +30778,6 @@ background: #59d8d20f;
       --bs-modal-width: 1035px;
   }
 }
+.form-control{
+  appearance: auto;
+}

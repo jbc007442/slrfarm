@@ -15,6 +15,33 @@ const WithdrawRequest = (props) =>{
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
     const [emailLoader,setEmailLoader] = useState(false)
+    const [whiteAddressList,setWhiteAddressList] = useState([])
+    const getWhiteListAddress = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-whitelist-address", {
+		  method: 'POST',
+		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		  body:JSON.stringify({
+			a:1
+		  })
+		});
+	   
+		if(response.status == 200){
+		  response = await response.json()
+		  setWhiteAddressList(response.data)
+		}else{
+		  response = await response.json()
+		  if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		  }
+		}
+	}
+    useEffect(()=>{
+        getWhiteListAddress()
+    },[])
+    useEffect(()=>{
+        setWithdata({...withdata,type:props?.tokenType})
+    },[props?.tokenType])
     useEffect(()=>{
         console.log("props",props)
         if(props.isWithPinSet){
@@ -145,7 +172,7 @@ const WithdrawRequest = (props) =>{
         setMobileOtptime('')
         clearInterval(mobilestinterval)
         setMobilestinterval('')
-        setWithdata({address:'',amount:'',pin:'',emailOtp:'',mtOtp:'',type:''})
+        setWithdata({...withdata,address:'',amount:'',pin:'',emailOtp:'',mtOtp:''})
         setAddWAddLoader(false)
     }
     useEffect(()=>{
@@ -155,10 +182,6 @@ const WithdrawRequest = (props) =>{
         if(addWAddLoader){
            return false
         }
-        if(withdata.type == ''){
-            toast.error("Select Token Type")
-            return false
-         }
         if(!withdata.address){
            toast.error("Enter Wallet Address")
            return false
@@ -239,8 +262,9 @@ const WithdrawRequest = (props) =>{
             
         }
     }
+    
     return <>
-        <button className="btn btn-success p-2 mt-4" onClick={()=>handleWithMdl(true)}>Withdraw Request</button>
+        <button className="btn btn-sm btn-light" onClick={()=>handleWithMdl(true)}>Withdraw {props?.token == '0' ? 'IFV' : 'USDT'}</button>
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
@@ -248,9 +272,6 @@ const WithdrawRequest = (props) =>{
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-                <div className="col-md-12">
-                    <p><span className="badge badge-cyan">IFV Balance : {authData?.balance?.IFV || 0} IFV</span>  <span className="badge badge-cyan">USDT balance : {authData?.balance?.USDT || 0} USDT</span></p>
-                </div>
                 {!withPinSt ?
                 <p className="mb-2 deposit-warning">
                     <span className="text-warning">
@@ -265,18 +286,13 @@ const WithdrawRequest = (props) =>{
                     <div className={"row text-start "+(!withPinSt ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
-                                <label className="mb-1"><strong>Token Type</strong></label>
-                                <select className="form-control" placeholder="Enter Wallet Address" value={withdata.type} onChange={(e)=>setWithdata({...withdata,type:e.target.value})}>
-                                    <option value="">All</option>
-                                    <option value="1">USDT</option>
-                                    <option value="0">IFV</option>
+                                <label className="mb-1"><strong>Select Withdraw Address</strong></label>
+                                <select className="form-control" value={withdata.address} onChange={(e)=>setWithdata({...withdata,address:e.target.value})}>
+                                     <option value="">Whitelisted Withdraw Address</option>
+                                     {whiteAddressList.map((a,k)=>{
+                                         return <option key={k} value={a.address}>{a.address}</option>
+                                     })}
                                 </select>
-                            </div>
-                        </div>
-                        <div className="col-md-12">
-                            <div className="form-group mb-3">
-                                <label className="mb-1"><strong>Address</strong></label>
-                                <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()} className="form-control" placeholder="Enter Wallet Address" value={withdata.address} onChange={(e)=>setWithdata({...withdata,address:e.target.value})}/>
                             </div>
                         </div>
                         <div className="col-md-12">
