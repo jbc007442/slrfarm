@@ -8,14 +8,18 @@ import IfvDepositHistory from "@/components/user/deposit/IfvDepositHistory";
 import IfvWithdrawHistory from "@/components/user/withdraw/IfvWithdrawHistory";
 import UsdtWithdrawHistory from "@/components/user/withdraw/UsdtWithdrawHistory";
 import WithdrawRequest from "@/components/user/withdraw/WithdrawRequest";
+import InrDepositHistory from "@/components/user/deposit/InrDepositHistory";
+import InrWithdrawHistory from "@/components/user/withdraw/InrWithdrawHistory";
 
 export default function Wallet() {
     const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
     const [tabType,setTabType] = useState(0)
     const [fdType,setFdType] = useState(0)
+   
     useEffect(()=>{
         setPageLoader(false)
+        get_inr_with_history()
     },[])
     const copyAddress = () =>{
         copy(process.env.MOTHER_WALLET)
@@ -63,7 +67,14 @@ export default function Wallet() {
             setGetInrWithlist(false)
         },[1000])
     }
-    const [withPinSt,setWithPinSt] = useState(true)
+    const [withPinSt,setWithPinSt] = useState(false)
+    useEffect(()=>{
+        if(authData?.isSetWithPin){
+            setWithPinSt(authData?.isSetWithPin)
+        }else{
+            setWithPinSt(false)
+        }
+    },[authData])
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -143,10 +154,10 @@ export default function Wallet() {
                                     <div className="fribox">
                                         <div className="col-md-12">
                                             <div className="row pb-4">
-                                                <div className={"col-md-2 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>{setFdType(0);setTabType(0)}}>
+                                                <div className={"col-md-2 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>{setFdType(0);setTabType(0);get_inr_with_history()}}>
                                                     <div><span>Withdraw History</span></div>
                                                 </div>
-                                                <div className={"col-md-2 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>{setFdType(1);setTabType(0)}}>
+                                                <div className={"col-md-2 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>{setFdType(1);setTabType(0);get_inr_dep_history()}}>
                                                     <div><span>Deposit History</span></div>
                                                 </div>
                                             </div>
@@ -165,6 +176,9 @@ export default function Wallet() {
                                                 </li>
                                             </ul>
                                             <div className="tab-content">
+                                               <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
+                                                    <InrWithdrawHistory getInrWithlist={getInrWithlist}/>
+                                                </div>
                                                 <div className={"container-fluid  mb-4 tab-pane"+(tabType == 1 ? 'active' : '')}>
                                                     <UsdtWithdrawHistory getUsdtWithlist={getUsdtWithlist}/>
                                                 </div>
@@ -187,6 +201,9 @@ export default function Wallet() {
                                                 </li>
                                             </ul>
                                             <div className="tab-content">
+                                               <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
+                                                    <InrDepositHistory getInrDeplist={getInrDeplist}/>
+                                                </div>
                                                 <div className={"container-fluid  mb-4 tab-pane"+(tabType == 1 ? 'active' : '')}>
                                                     <UsdtDepositHistory getUsdtDeplist={getUsdtDeplist}/>
                                                 </div>

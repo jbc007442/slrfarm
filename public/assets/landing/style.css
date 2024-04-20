@@ -2129,3 +2129,21 @@ margin-right: 0.4375rem; }
 	  top: 20px;
 	}
   }
+  .services-des{
+	background: rgb(255, 255, 255);
+    box-shadow: rgb(19 24 31 / 6%) 0px 20px 40px;
+    padding: 25px;
+	border-radius: 10px;
+    
+  }
+  .ser-img{
+	width: 400px;
+    height: auto;
+    max-width: 100%;
+  }
+  .serdes-br-right{
+	border-right: #59d8d2 2px solid;
+  }
+  .serdes-br-left{
+	border-left: #59d8d2 2px solid;
+  }

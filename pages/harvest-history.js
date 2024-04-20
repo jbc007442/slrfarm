@@ -149,11 +149,16 @@ export default function HarvestHistory() {
 									</div>
 								</div>
 							</td>
+							<td className="text-right">
+							{f.invoiceUrl ?
+								<a download={true} href={"/invoices/harvest/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+							:''}
+								</td>
 					    </tr>
 					})}
 					{harvestData.length <= 0 ?
 						<tr>
-							<td colSpan={6} className="pb-3 pt-3 text-center">
+							<td colSpan={7} className="pb-3 pt-3 text-center">
 								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
 								<p><b className="text-black">Harvest History Not Found</b></p>
 							</td>

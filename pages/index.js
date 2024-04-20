@@ -164,76 +164,81 @@ export default function Home() {
                 <div className="col-sm-12">
 					<div className="section-title">
 						<h2>Our Features</h2>
+						<h5 className="text-muted">At InflivExchange, we are committed to providing our users with a platform that is not only advanced and user-friendly but also secure and reliable. Here’s a closer look at the core features that make InflivExchange stand out in the crowded landscape of cryptocurrency exchanges:</h5>
 					</div>
                 </div>
             </div>
 			<div className="row">
-				<div className="col-lg-6 col-md-6">
+				<div className="col-lg-12">
 					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-1.png" alt="services icon"/>
+						<div className="row">
+                            <div className="col-lg-5">
+								<div className="align-items-center d-flex h-100 justify-content-center text-center">
+									<img src="/assets/landing/img/assets-security.png" className="ser-img" alt="services icon"/>
+								</div>
+							</div>
+                            <div className="col-lg-7 services-des serdes-br-right">
+								<div>
+									<h3 class="text-primary">Assets Security</h3>
+									<p><b>Robust Protection:</b> We employ state-of-the-art security measures to safeguard your digital assets. Our platform integrates advanced encryption technologies, ensuring that your funds and personal information are protected against unauthorized access.</p>
+									<p><b>Cold Storage:</b> A significant portion of our users' digital assets is stored in cold storage wallets. This offline storage method greatly reduces the risk of hacking and theft, as assets are not accessible via the internet.</p>
+									<p><b>Two-Factor Authentication (2FA):</b> For an added layer of security, we require two-factor authentication for all accounts. This means that in addition to your password, a second form of verification is needed to access your account, providing double the protection.</p>
+								</div>
+							</div>
 						</div>
-						<div className="services-des">
-							<h3>Assets Security</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
+					</div>
+					<div className="single-services-item">
+						<div className="row">
+                            <div className="col-lg-7 services-des serdes-br-left">
+								<div>
+									<h3 class="text-primary">High Performance</h3>
+									<p><b>Speed and Reliability:</b> Infliv Exchange is engineered for speed, handling millions of transactions seamlessly. Our platform ensures that your trades are executed in real-time, without lag, allowing you to take advantage of market movements as they happen.</p>
+									<p><b>Scalability:</b> As the crypto market grows, so does our platform. We are designed to scale with increasing demand, ensuring that performance remains smooth and uninterrupted, even during peak trading hours.</p>
+								</div>
+							</div>
+							<div className="col-lg-5">
+								<div className="align-items-center d-flex h-100 justify-content-center text-center">
+									<img src="/assets/landing/img/high-performance.png" className="ser-img" alt="services icon"/>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className="single-services-item">
+						<div className="row">
+                            <div className="col-lg-5">
+								<div className="align-items-center d-flex h-100 justify-content-center text-center">
+									<img src="/assets/landing/img/trading.png" className="ser-img" alt="services icon"/>
+								</div>
+							</div>
+                            <div className="col-lg-7 services-des serdes-br-right">
+								<div>
+									<h3 class="text-primary">Trade with Secure</h3>
+									<p><b>Secure Trading Environment:</b> Beyond safeguarding your assets, we ensure that every trade you make is secure. Our trading engine is built with industry-leading security protocols to prevent fraudulent activities and ensure fair trading practices.</p>
+									<p><b>Continuous Monitoring:</b> Our security team continuously monitors the platform for suspicious activity. We employ sophisticated detection techniques to identify and mitigate risks promptly, ensuring a secure trading environment for all users.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className="single-services-item">
+						<div className="row">
+                            <div className="col-lg-7 services-des serdes-br-left">
+								<div>
+									<h3 class="text-primary">Professional Team</h3>
+									<p><b>Expertise and Experience:</b> InflivExchangeis backed by a team of professionals with deep expertise in blockchain technology, cybersecurity, and financial markets. Our team's extensive experience ensures that the platform remains at the forefront of the cryptocurrency exchange industry.</p>
+									<p><b>Dedicated Support:</b> Our professional team is not just about managing the platform; we're also here to support you. Whether you have a query about a transaction or need guidance on navigating the platform, our dedicated customer support team is available 24/7 to assist you.</p>
+									<p><b>Continuous Innovation:</b> We believe in constant improvement and innovation. Our team is always working on new features and enhancements to ensure that InflivExchange remains a leader in the cryptocurrency exchange space, providing our users with the best possible buy experience.</p>
+								</div>
+							</div>
+							<div className="col-lg-5">
+								<div className="align-items-center d-flex h-100 justify-content-center text-center">
+									<img src="/assets/landing/img/team.png" className="ser-img" alt="services icon"/>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-2.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>High Performance</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-3.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Trade with Secure</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-4.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Professional Team</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-5.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Get free Wallet</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
-				<div className="col-lg-6 col-md-6">
-					<div className="single-services-item">
-						<div className="services-images">
-							<img src="/assets/landing/services-icon-6.png" alt="services icon"/>
-						</div>
-						<div className="services-des">
-							<h3>Digital Currencies</h3>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore</p>
-						</div>
-					</div>
-				</div>
+				<div className="col-md-12 mt-4"><p>At Infliv Exchange, we are more than just a cryptocurrency exchange; we are a comprehensive ecosystem designed to meet the needs of today’s digital asset traders. Our commitment to security, performance, and support is what makes us a trusted partner in your cryptocurrency trading journey.
+</p></div>
 			</div>
 		</div>
 	</section>
@@ -244,8 +249,8 @@ export default function Home() {
 					<div className="row">
 						<div className="col-lg-12 col-md-12">
 							<div className="about-info">
-								<h2>Leading the Trend in the Crypto World</h2>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
+								<h2>Community Rewards</h2>
+								<h5 className="text-white">Unlocking Potential with IFV Token and Earn Passive and Active Incomes</h5>
 							</div>
 						</div>
 						<div className="col-sm-3 col-xs-6">

@@ -106,7 +106,7 @@ const IfvWithdrawHistory = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span>Amount</span>
-											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.amount} {d.type == 0 ? 'IFV' : 'USDT'}</h5></div>
+											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.amount} IFV</h5></div>
 										</div>
 									</td>
 									<td>

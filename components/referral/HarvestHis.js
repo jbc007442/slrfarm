@@ -143,6 +143,11 @@ const HarvestHis = (props) =>{
                                         </div>
                                     </div>
                                 </td>
+                                <td className="text-right">
+                                    {f.invoiceUrl ?
+                                    <a download={true} href={"/invoices/harvest/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+                                    :''}
+                                </td>
                         </tr>
                         })}
                         </tbody>
