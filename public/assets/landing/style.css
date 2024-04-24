@@ -995,7 +995,7 @@ ul {
     justify-content: flex-start;
     -webkit-box-align: center;
     align-items: center;
-    margin-top: 35px;
+    margin-top: 40px;
 }
 
 .single-services-item .services-images {
@@ -1017,7 +1017,7 @@ ul {
 }
 
 .single-services-item .services-des {
-    width: calc(100% - 135px);
+    /* width: calc(100% - 135px); */
     float: left;
     padding-left: 20px;
 }
@@ -2131,7 +2131,7 @@ margin-right: 0.4375rem; }
   }
   .services-des{
 	background: rgb(255, 255, 255);
-    box-shadow: rgb(19 24 31 / 6%) 0px 20px 40px;
+    box-shadow: rgb(0 89 215 / 13%) 0px 20px 40px;
     padding: 25px;
 	border-radius: 10px;
     
@@ -2146,4 +2146,82 @@ margin-right: 0.4375rem; }
   }
   .serdes-br-left{
 	border-left: #59d8d2 2px solid;
+  }
+  .card-container {
+	flex: 300px;
+	margin: 30px;
+  }
+  .card-container .card {
+	font-weight: bold;
+	position: relative;
+	width: 100%;
+	border: 2px solid rgb(0 0 0);
+  }
+  .card-container .card a {
+	padding: 20px;
+    width: 100%;
+    height: auto;
+	border: 2px solid black;
+	background: white;
+	text-decoration: none;
+	color: black;
+	display: block;
+	/* transition: 0.25s ease; */
+	transform: translate(-20px, -20px);
+    border-color: #5bc0eb;
+	border-radius: 6px;
+  }
+  .card-container .card a:hover {
+	transform: translate(-25px, -25px);
+	border-color: #5bc0eb;
+  }
+ 
+  .card-container .card a:hover .card--hover {
+	display: block;
+  }
+  .card-container .card a .card--display i {
+	font-size: 60px;
+	margin-top: 200px;
+  }
+  .card-container .card a .card--display h2 {
+	margin: 20px 0 0;
+  }
+  .card-container .card a .card--hover {
+	display: none;
+  }
+  .card-container .card a .card--hover h2 {
+	margin: 20px 0;
+  }
+  .card-container .card a .card--hover p {
+	font-weight: normal;
+	line-height: 1.5;
+  }
+  .card-container .card a .card--hover p.link {
+	margin: 20px 0 0;
+	font-weight: bold;
+	color: #5bc0eb;
+  }
+  .card-container .card .card--border {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+	border: 1.5px solid black;
+	z-index: -1;
+	border-radius: 6px;
+  }
+  .card-container .card.card--dark a {
+	color: white;
+	background-color: black;
+	border-color: black;
+  }
+  .card-container .card.card--dark a .card--hover .link {
+	color: #fde74c;
+  }
+  .comm-rew{
+	background: #f2f2f270;
+    border-radius: 6px;
+    padding: 25px 10px;
+    box-shadow: rgb(0 89 215 / 6%) 0px 20px 40px;
   }

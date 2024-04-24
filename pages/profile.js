@@ -622,9 +622,7 @@ export default function Profile() {
 							
 						</div>
 					</div>
-                    <div className="col-xl-5">
-                         <WhitelistAddress/>
-                    </div>
+                    <WhitelistAddress/>
                     <div className="col-xl-4">
                          <WithdrawalPin isWithPinSet={withPinSt}/>
                     </div>

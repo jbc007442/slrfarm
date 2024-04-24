@@ -20,15 +20,16 @@ export default function Home() {
 	<section id="home" className="home-area hero-equal-height section-padding">
 		<div className="container">
 			<div className="row">
-				<div className="col-lg-6 col-md-12">
+				<div className="col-lg-7 col-md-12">
 					<div className="home-content z-index position-relative">
-						<h1 className="text-primary"><span className="text-warning">भारत का</span> World 1st Peer Liquid <span className="text-warning">
-						<div class="codinfox-changing-keywords" id="change">
+						<h1 className="text-primary"><span className="text-warning">भारत का</span> 1st Live <br/><span> Proof Of Asset Reserves</span> <span className="text-warning">
+						<span>Transparent </span>
+						<div className="codinfox-changing-keywords" id="change">
 							<strong>
-								<b class="loophidden">USDT</b><br/>
-								<b class="loophidden">Crypto</b><br/>
-								<b class="loophidden">USDT</b><br/>
-								<b class="loophidden">Crypto</b>
+								<b className="loophidden">USDT</b><br/>
+								<b className="loophidden">Crypto</b><br/>
+								<b className="loophidden">USDT</b><br/>
+								<b className="loophidden">Crypto</b>
 							</strong>
 						</div>
 						 Exchange</span></h1>
@@ -38,7 +39,7 @@ export default function Home() {
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-6 col-md-12">
+				<div className="col-lg-5 col-md-12">
 					<div className="home-content-image">
 						<img src="/assets/landing/home-front.png" alt="home images"/>
 					</div>
@@ -172,14 +173,14 @@ export default function Home() {
 				<div className="col-lg-12">
 					<div className="single-services-item">
 						<div className="row">
-                            <div className="col-lg-5">
+                            <div className="col-lg-5 mt-3">
 								<div className="align-items-center d-flex h-100 justify-content-center text-center">
 									<img src="/assets/landing/img/assets-security.png" className="ser-img" alt="services icon"/>
 								</div>
 							</div>
-                            <div className="col-lg-7 services-des serdes-br-right">
+                            <div className="col-lg-7 services-des mt-3 ml-auto mr-auto serdes-br-right">
 								<div>
-									<h3 class="text-primary">Assets Security</h3>
+									<h3 className="text-primary">Assets Security</h3>
 									<p><b>Robust Protection:</b> We employ state-of-the-art security measures to safeguard your digital assets. Our platform integrates advanced encryption technologies, ensuring that your funds and personal information are protected against unauthorized access.</p>
 									<p><b>Cold Storage:</b> A significant portion of our users' digital assets is stored in cold storage wallets. This offline storage method greatly reduces the risk of hacking and theft, as assets are not accessible via the internet.</p>
 									<p><b>Two-Factor Authentication (2FA):</b> For an added layer of security, we require two-factor authentication for all accounts. This means that in addition to your password, a second form of verification is needed to access your account, providing double the protection.</p>
@@ -191,7 +192,7 @@ export default function Home() {
 						<div className="row">
                             <div className="col-lg-7 services-des serdes-br-left">
 								<div>
-									<h3 class="text-primary">High Performance</h3>
+									<h3 className="text-primary">High Performance</h3>
 									<p><b>Speed and Reliability:</b> Infliv Exchange is engineered for speed, handling millions of transactions seamlessly. Our platform ensures that your trades are executed in real-time, without lag, allowing you to take advantage of market movements as they happen.</p>
 									<p><b>Scalability:</b> As the crypto market grows, so does our platform. We are designed to scale with increasing demand, ensuring that performance remains smooth and uninterrupted, even during peak trading hours.</p>
 								</div>
@@ -212,7 +213,7 @@ export default function Home() {
 							</div>
                             <div className="col-lg-7 services-des serdes-br-right">
 								<div>
-									<h3 class="text-primary">Trade with Secure</h3>
+									<h3 className="text-primary">Trade with Secure</h3>
 									<p><b>Secure Trading Environment:</b> Beyond safeguarding your assets, we ensure that every trade you make is secure. Our trading engine is built with industry-leading security protocols to prevent fraudulent activities and ensure fair trading practices.</p>
 									<p><b>Continuous Monitoring:</b> Our security team continuously monitors the platform for suspicious activity. We employ sophisticated detection techniques to identify and mitigate risks promptly, ensuring a secure trading environment for all users.</p>
 								</div>
@@ -223,7 +224,7 @@ export default function Home() {
 						<div className="row">
                             <div className="col-lg-7 services-des serdes-br-left">
 								<div>
-									<h3 class="text-primary">Professional Team</h3>
+									<h3 className="text-primary">Professional Team</h3>
 									<p><b>Expertise and Experience:</b> InflivExchangeis backed by a team of professionals with deep expertise in blockchain technology, cybersecurity, and financial markets. Our team's extensive experience ensures that the platform remains at the forefront of the cryptocurrency exchange industry.</p>
 									<p><b>Dedicated Support:</b> Our professional team is not just about managing the platform; we're also here to support you. Whether you have a query about a transaction or need guidance on navigating the platform, our dedicated customer support team is available 24/7 to assist you.</p>
 									<p><b>Continuous Innovation:</b> We believe in constant improvement and innovation. Our team is always working on new features and enhancements to ensure that InflivExchange remains a leader in the cryptocurrency exchange space, providing our users with the best possible buy experience.</p>
@@ -238,58 +239,100 @@ export default function Home() {
 					</div>
 				</div>
 				<div className="col-md-12 mt-4"><p>At Infliv Exchange, we are more than just a cryptocurrency exchange; we are a comprehensive ecosystem designed to meet the needs of today’s digital asset traders. Our commitment to security, performance, and support is what makes us a trusted partner in your cryptocurrency trading journey.
-</p></div>
+              </p></div>
 			</div>
 		</div>
 	</section>
-	<section className="about-area  section-padding">
+	<section className="section-padding">
 		<div className="container">
-			<div className="row">
-				<div className="col-lg-12 col-md-12">
-					<div className="row">
-						<div className="col-lg-12 col-md-12">
-							<div className="about-info">
-								<h2>Community Rewards</h2>
-								<h5 className="text-white">Unlocking Potential with IFV Token and Earn Passive and Active Incomes</h5>
-							</div>
-						</div>
-						<div className="col-sm-3 col-xs-6">
-							<div className="about-feature-item">
-								<div className="about-feature-icon">
-									<span className="ti-shine"></span>
+		    <div className="row">
+                <div className="col-sm-12">
+					<div className="section-title">
+						<h2>Community Rewards</h2>
+						<h5 className="text-muted">Unlocking Potential with IFV Token and Earn Passive and Active Incomes </h5>
+					</div>
+                </div>
+            </div>
+			<div className="row comm-rew">
+			    <div className="col-md-4">
+					<div className="card-container">
+						<div className="card">
+							<a href="hottub">
+								<div className="card--display">
+								    <h6 className="font-w50 text-black">Multi-Type Referral Program</h6>
+									<p className="mt-2">Earn by Referring Others: Our Multi-Type Referral Program is structured to reward users who refer new traders to our platform. When your referrals register and trade, or participate in specific activities on InflivExchange, you receive a commission upto 70% of their trade or other activities in Indian Rupees.</p>
+									<p className="link text-primary "><b>Refer Friend</b></p>
 								</div>
-								<h6>Global Intelligence</h6>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
-							</div>
-						</div>
-						<div className="col-sm-3 col-xs-6">
-							<div className="about-feature-item">
-								<div className="about-feature-icon">
-									<span className="ti-id-badge"></span>
-								</div>
-								<h6>Strategy Partners</h6>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
-							</div>
-						</div>
-						<div className="col-sm-3 col-xs-6">
-							<div className="about-feature-item">
-								<div className="about-feature-icon">
-									<span className="ti-stats-up"></span>
-								</div>
-								<h6>Significant Performance</h6>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
-							</div>
-						</div>
-						<div className="col-sm-3 col-xs-6">
-							<div className="about-feature-item">
-								<div className="about-feature-icon">
-									<span className="ti-layout-media-center-alt"></span>
-								</div>
-								<h6>Quality Experience</h6>
-								<p>We ensure quality and commitment throughout the development life-cycle</p>
+							</a>
+							<div className="card--border">
 							</div>
 						</div>
 					</div>
+				</div>
+				<div className="col-md-4">
+					<div className="card-container">
+						<div className="card">
+							<a href="hottub">
+								<div className="card--display">
+								    <h6 className="font-w50 text-black">IFV Holding Rewards</h6>
+									<p className="mt-2">Hold and Earn: Users have the opportunity to hod their IFV Tokens directly on our platform. Hoding not involves locking any portion of token . In return without any term, holder receive IFV Hold Reward every 60 minutes, which is your passive income.</p>
+									<p className="link text-primary "><b>Buy IFV</b></p>
+								</div>
+							</a>
+							<div className="card--border">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div className="col-md-4">
+					<div className="card-container">
+						<div className="card">
+							<a href="hottub">
+								<div className="card--display">
+								    <h6 className="font-w50 text-black"> Virtual VLP (Volume Liquidity Provider) Reward</h6>
+									<p className="mt-2">Volume-Based Rewards: The VLP Reward system is designed to reward users based on their refer liquid amount volume. This passive income stream benefits active users by giving virtual VLP amount upto 70% of their refer liquid amount volume and .</p>
+									<p className="link text-primary "><b>Get VLP</b></p>
+								</div>
+							</a>
+							<div className="card--border">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div className="col-md-2"></div>
+				<div className="col-md-4">
+					<div className="card-container">
+						<div className="card">
+							<a href="hottub">
+								<div className="card--display">
+								    <h6 className="font-w50 text-black"> High LP (Liquidity Provider) Reward</h6>
+									<p className="mt-2">Boost Your Earnings by Providing Liquidity: Users who contribute to the liquidity pools of selected trading pairs on our platform will earn LP Rewards. By adding your assets to these pools, you help facilitate smoother trades and, in return, earn a portion of the trading fees generated every 60 minutes.</p>
+									<p className="link text-primary "><b>Provide Liquidity</b></p>
+								</div>
+							</a>
+							<div className="card--border">
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<div className="col-md-4">
+					<div className="card-container">
+						<div className="card">
+							<a href="hottub">
+								<div className="card--display">
+								    <h6 className="font-w50 text-black">Join the InflivExchange Community</h6>
+									<p className="mt-2">Our Community Rewards program is more than just an incentive system; it's a way for us to give back to our users and empower them to grow with us. By participating in these reward schemes, you're not only enhancing your own financial portfolio but also contributing to the strength and liquidity of the InflivExchange ecosystem.</p>
+								</div>
+							</a>
+							<div className="card--border">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div className="col-md-2"></div>
+				<div className="col-md-12">
+					<p>Dive into the world of cryptocurrency trading with InflivExchange, and take advantage of these rewarding opportunities today. Whether you're earning through Liquidity Provision, Holding, Trading, or Referrals, there's a place for you in our community.</p>
 				</div>
 			</div>
 		</div>
