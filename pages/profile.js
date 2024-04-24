@@ -9,9 +9,7 @@ import WhitelistAddress from "@/components/user/profile/WhitelistAddress";
 import WithdrawalPin from "@/components/user/profile/WithdrawalPin";
 export default function Profile() {
     const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
-    useEffect(()=>{
-		setPageLoader(false)
-	},[])
+   
 	const router = useRouter()
     const [gstno,setGstno] = useState('')
     const [nickname,setNickname] = useState('')
@@ -22,7 +20,7 @@ export default function Profile() {
 	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:''})
 	const [changeLoader,setChangeLoader] =useState(false)
 	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
-
+    const [userData,setUserData] =useState()
     const getProfileData = async() =>{
             let authTkn = getAuth()
             let response = await fetch(`${process.env.API_URL}get-profile-data`,{
@@ -40,7 +38,9 @@ export default function Profile() {
                     toast.error(response.message)
                 }
             }else{
+                setPageLoader(false)
                 response = await response.json()
+                setUserData({username:response?.username,mobile:response?.mobile})
                 setNickname(response?.nickname || '')
                 setGstno(response?.gstNo || '')
                 setWithPinSt(response?.isWithPinSet || false)
@@ -622,7 +622,7 @@ export default function Profile() {
 							
 						</div>
 					</div>
-                    <WhitelistAddress/>
+                    <WhitelistAddress userData={userData}/>
                     <div className="col-xl-4">
                          <WithdrawalPin isWithPinSet={withPinSt}/>
                     </div>

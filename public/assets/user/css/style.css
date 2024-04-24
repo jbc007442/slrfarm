@@ -30781,3 +30781,29 @@ background: #59d8d20f;
 .form-control{
   appearance: auto;
 }
+.paybox{
+  border: #eeeeee 1px solid;
+  border-radius: 4px;
+  padding: 7px 12px;
+}
+.wardi{
+  background: #55c8c273;
+    padding: 30px 27px;
+    border-radius: 50%;
+}
+.font-23{
+  font-size: 23px;
+}
+.bankda{
+  background: aliceblue;
+    padding: 10px;
+    border-radius: 7px;
+}
+.lp-3{
+  letter-spacing: 3px;
+}
+@media (min-width: 992px) {
+  .modal-dialog {
+      --bs-modal-width: 700px;
+  }
+}

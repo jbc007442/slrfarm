@@ -248,7 +248,7 @@ const WithdrawRequest = (props) =>{
             }
         }else{
             response = await response.json()
-            if(response?.remainIFVBal){
+            if(response?.remainBal){
                 if(type == 0){
                     setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal}})
                 }else{
