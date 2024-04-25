@@ -124,7 +124,7 @@ export default function SignUp() {
                 <div className="row mt-3">
                     <div className="col-md-6">
                         <div className="form-group">
-                            <label className="mb-1"><strong>Full Name (Inter full name as PAN card)</strong></label>
+                            <label className="mb-1"><strong>Full Name (Enter full name as PAN card)</strong></label>
                             <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Full Name"/>
                         </div>
                     </div>

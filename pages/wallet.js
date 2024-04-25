@@ -24,6 +24,7 @@ export default function Wallet() {
     const [inrDepData,setInrDepData] = useState({modeOfPayment:'',amount:0,utr_transactionId:'',transactionOn:''})
     const [akApp,setAkApp] = useState(false)
     const [walletData,setWalletData] = useState()
+    const [whiteAddressList,setWhiteAddressList] = useState([])
     const getWalletData = async() =>{
         let authTkn = getAuth()
         let response = await fetch(`${process.env.API_URL}get-wallet-data`,{
@@ -50,6 +51,29 @@ export default function Wallet() {
     useEffect(()=>{
         getWalletData()
         get_inr_with_history()
+    },[])
+    const getWhiteListAddress = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-whitelist-address", {
+		  method: 'POST',
+		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		  body:JSON.stringify({
+			a:1
+		  })
+		});
+	   
+		if(response.status == 200){
+		  response = await response.json()
+		  setWhiteAddressList(response.data)
+		}else{
+		  response = await response.json()
+		  if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		  }
+		}
+	}
+    useEffect(()=>{
+        getWhiteListAddress()
     },[])
     const copyAddress = () =>{
         copy(process.env.MOTHER_WALLET)
@@ -156,7 +180,7 @@ export default function Wallet() {
                                     <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>USDT Balance <span className="float-end">{authData?.balance.USDT} USDT</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
-                                    <WithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()} tokenType="1"/>
+                                    <WithdrawRequest whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()} tokenType="1"/>
                                     <button className="btn btn-sm btn-success ml-11" onClick={()=>{setDepCoin('USDT');setShowMdl(true)}}>Deposit USDT</button>
                                 </div>
                             </div>
@@ -169,7 +193,7 @@ export default function Wallet() {
                                     <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>IFV Balance <span className="float-end">{authData?.balance.IFV} IFV</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
-                                <WithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()} tokenType="0"/>
+                                <WithdrawRequest whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()} tokenType="0"/>
                                     <button className="btn btn-sm btn-success ml-11" onClick={()=>{setDepCoin('IFV');setShowMdl(true)}}>Deposit IFV</button>
                                 </div>
                             </div>
@@ -276,7 +300,7 @@ export default function Wallet() {
                     <div className="col-md-12 mt-3">
                         <h6 className="text-danger"><i className="fa fa-info-circle"></i> Disclaimer </h6>
                         <ul className="text-black">
-                            <li>• Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)}</b> deposit wallet address</li>
+                            <li>• Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address</li>
                             <li>• If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET.substr(0,8)+'.....'+process.env.MOTHER_WALLET.substr(-6)}</b>, the deposit may not be recognized.</li>
                             <li>• Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
                             <li>• Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>

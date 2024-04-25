@@ -30803,7 +30803,7 @@ background: #59d8d20f;
   letter-spacing: 3px;
 }
 @media (min-width: 992px) {
-  .modal-dialog {
+  .cusmdl {
       --bs-modal-width: 700px;
   }
 }

@@ -16,29 +16,10 @@ const WithdrawRequest = (props) =>{
     const [mobileLoader,setMobileLoader] = useState(false)
     const [emailLoader,setEmailLoader] = useState(false)
     const [whiteAddressList,setWhiteAddressList] = useState([])
-    const getWhiteListAddress = async() =>{
-		let authTkn = getAuth()
-		let response = await fetch(process.env.API_URL+"get-whitelist-address", {
-		  method: 'POST',
-		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-		  body:JSON.stringify({
-			a:1
-		  })
-		});
-	   
-		if(response.status == 200){
-		  response = await response.json()
-		  setWhiteAddressList(response.data)
-		}else{
-		  response = await response.json()
-		  if(response.message == 'Unauthorized'){
-			setIsLogout(true)
-		  }
-		}
-	}
+   
     useEffect(()=>{
-        getWhiteListAddress()
-    },[])
+        setWhiteAddressList(props.whiteAddressList ? props.whiteAddressList : [])
+    },[props.whiteAddressList])
     useEffect(()=>{
         setWithdata({...withdata,type:props?.tokenType})
     },[props?.tokenType])

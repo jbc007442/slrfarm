@@ -7,9 +7,9 @@ import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import WhitelistAddress from "@/components/user/profile/WhitelistAddress";
 import WithdrawalPin from "@/components/user/profile/WithdrawalPin";
+import BankDetails from "@/components/user/profile/Bankdetails";
 export default function Profile() {
     const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
-   
 	const router = useRouter()
     const [gstno,setGstno] = useState('')
     const [nickname,setNickname] = useState('')
@@ -21,6 +21,7 @@ export default function Profile() {
 	const [changeLoader,setChangeLoader] =useState(false)
 	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
     const [userData,setUserData] =useState()
+    const [bankData,setBankData] =useState()
     const getProfileData = async() =>{
             let authTkn = getAuth()
             let response = await fetch(`${process.env.API_URL}get-profile-data`,{
@@ -42,6 +43,7 @@ export default function Profile() {
                 response = await response.json()
                 setUserData({username:response?.username,mobile:response?.mobile})
                 setNickname(response?.nickname || '')
+                setBankData(response?.bankData || {})
                 setGstno(response?.gstNo || '')
                 setWithPinSt(response?.isWithPinSet || false)
                 if(response?.nomineeData){
@@ -623,6 +625,9 @@ export default function Profile() {
 						</div>
 					</div>
                     <WhitelistAddress userData={userData}/>
+                    <div className="col-xl-6">
+                        <BankDetails bankData={bankData} getProfileData={()=>getProfileData()}/>
+                    </div>
                     <div className="col-xl-4">
                          <WithdrawalPin isWithPinSet={withPinSt}/>
                     </div>

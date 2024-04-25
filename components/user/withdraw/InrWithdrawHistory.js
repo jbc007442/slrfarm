@@ -138,6 +138,11 @@ const InrWithdrawHistory = (props) =>{
 											<div><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
 										</div>
 									</td>
+                                    <td className="text-right">
+                                    {d.invoiceUrl ?
+                                    <a download={true} href={"/invoices/withdraw/"+d.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+                                    :''}
+                                </td>
 									
 							</tr>
 							})}
