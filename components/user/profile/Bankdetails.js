@@ -201,6 +201,7 @@ const BankDetails = (props) =>{
                 type:bankData.accountType,
                 mtOtp:bankData.mtOtp,
                 emailOtp:bankData.emailOtp,
+                isTwofa:isTwoFaon
             })
         });
         if(response.status != 200){

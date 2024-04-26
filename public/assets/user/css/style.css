@@ -9521,6 +9521,7 @@ textarea.form-control {
   .nav-header .svg-logo-rect {
     fill: var(--primary); }
   .nav-header .brand-logo {
+    background: #5bcfc5;
     display: flex;
     height: 100%;
     width: 100%;
@@ -9689,6 +9690,7 @@ textarea.form-control {
   .header .header-content {
     height: 100%; }
   .header .navbar {
+    background: #5bcfc5;
     height: 4.5rem;
     padding: 0 40px;
     width: 100%; }
@@ -10042,8 +10044,8 @@ svg.pulse-svg {
         .header-right .header-profile > a.nav-link .header-info {
           display: none; } }
       .header-right .header-profile > a.nav-link .header-info span {
+        color: #fff;
         font-size: 16px;
-        color: #000;
         display: block;
         font-weight: 600; }
       .header-right .header-profile > a.nav-link .header-info strong {
@@ -29496,7 +29498,7 @@ tbody td {
   box-shadow: 0 0.625rem 1.25rem 0rem rgb(236 244 243);
 }
 .hamburger .line {
-  background: #5bcfc5;
+  background: #ffffff;
 }
 .profileimg{
   background: #5bcfc5;
@@ -30806,4 +30808,14 @@ background: #59d8d20f;
   .cusmdl {
       --bs-modal-width: 700px;
   }
+}
+.profile-head{
+  background: #ffffff !important;
+  color: #5bcfc5 !important;
+}
+.active-er{
+  background: white;
+    border-radius: 5px;
+    padding: 5px;
+    border: #59d8d233 1px solid;
 }

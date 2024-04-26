@@ -97,7 +97,7 @@ const InrDepositHistory = (props) =>{
                                             <td>
                                                 <div className="w-maxcontent">
                                                     <span>Date</span>
-                                                    <div className="text-dark"><b>{dateconvert(d.createdOn)}</b></div>
+                                                    <div className="text-dark"><b>{dateconvert(d.date)}</b></div>
                                                 </div>
                                             </td>
                                             <td>
@@ -118,12 +118,12 @@ const InrDepositHistory = (props) =>{
                                                     <div><h5 className="mb-0 pt-1 font-w50 text-black">{d.modeOfPayment}</h5></div>
                                                 </div>
                                             </td>
-                                            <td>
+                                            {/* <td>
                                                 <div className="w-maxcontent">
                                                     <span>Remark</span>
                                                     <div><h5 className="mb-0 pt-1 font-w50 text-black">{d.remark}</h5></div>
                                                 </div>
-                                            </td>
+                                            </td> */}
                                             <td>
                                                 <div className="w-maxcontent">
                                                     <span>System Remark</span>
@@ -139,7 +139,7 @@ const InrDepositHistory = (props) =>{
                                             <td>
                                                 <div className="w-maxcontent">
                                                     <span>Transaction On</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50 text-black"><b>{d.transactionOn ? dateconvert(d.transactionOn) : '-'}</b></h5></div>
+                                                    <div className="text-dark"><b>{d.transactionOn ? dateconvert(d.transactionOn) : '-'}</b></div>
                                                 </div>
                                             </td>
                                             
@@ -154,7 +154,7 @@ const InrDepositHistory = (props) =>{
                                         <th>Transaction Id</th>
                                         <th>Amount</th>
                                         <th>Payment Mode</th>
-                                        <th>Remark</th>
+                                        {/* <th>Remark</th> */}
                                         <th>System Remark</th>
                                         <th>Status</th>
                                         <th>Transaction On</th>

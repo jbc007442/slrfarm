@@ -51,7 +51,7 @@ const Header = () =>{
                         <ul className="navbar-nav header-right main-notification">
                             <li className="nav-item dropdown header-profile">
                                 <a className="nav-link" href="#" role="button" data-bs-toggle="dropdown">
-                                   <div className="profileimg profileimg-sm"><span>{authData?.username ? authData?.username.substr(0,1).toUpperCase() : ''}</span></div>
+                                   <div className="profileimg profile-head profileimg-sm"><span>{authData?.username ? authData?.username.substr(0,1).toUpperCase() : ''}</span></div>
 
 									<div className="header-info">
 										<span>{(authData?.nickname ? authData.nickname : (authData?.username ? authData?.username : ''))}</span>

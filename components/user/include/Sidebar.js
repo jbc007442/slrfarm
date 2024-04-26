@@ -63,7 +63,7 @@ const Sidebar = () =>{
 						</Link>
 					</li>
                     <li className="nav-label first">History</li>
-					<li className={router.pathname == "/withdraw-history" ? 'mm-active' : ''}>
+					{/* <li className={router.pathname == "/withdraw-history" ? 'mm-active' : ''}>
 						<Link href="/withdraw-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/withdraw-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<span className="nav-text">Withdraw History</span>
 						</Link>
@@ -72,7 +72,7 @@ const Sidebar = () =>{
 						<Link href="/deposit-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/deposit-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<span className="nav-text">Deposit History</span>
 						</Link>
-					</li>
+					</li> */}
                     <li className={router.pathname == "/farm-activation-history" ? 'mm-active' : ''}>
 						<Link href="/farm-activation-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/farm-activation-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<span className="nav-text">Farm Activation</span>

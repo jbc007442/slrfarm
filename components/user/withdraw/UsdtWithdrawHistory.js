@@ -109,6 +109,18 @@ const UsdtWithdrawHistory = (props) =>{
 											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.amount} USDT</h5></div>
 										</div>
 									</td>
+                                    <td>
+										<div className="w-maxcontent">
+											<span>Fee</span>
+											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.fee} USDT</h5></div>
+										</div>
+									</td>
+                                    <td>
+										<div className="w-maxcontent">
+											<span>Total Amount</span>
+											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.totalAmount} USDT</h5></div>
+										</div>
+									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span>Address</span>
@@ -127,6 +139,11 @@ const UsdtWithdrawHistory = (props) =>{
 											<div><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
 										</div>
 									</td>
+                                    <td className="text-right">
+                                        {d.invoiceUrl ?
+                                        <a download={true} href={"/invoices/withdraw/"+d.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+                                        :''}
+                                    </td>
 									
 							</tr>
 							})}
@@ -137,6 +154,8 @@ const UsdtWithdrawHistory = (props) =>{
                                     <tr className="text-center">
                                         <th>Date</th>
                                         <th>Amount</th>
+                                        <th>Fee</th>
+                                        <th>Total Amount</th>
                                         <th>Address</th>
                                         <th>Hash</th>
                                         <th>Status</th>
@@ -144,7 +163,7 @@ const UsdtWithdrawHistory = (props) =>{
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td colSpan={5} className="col-md-12 pb-3 pt-3 text-center">
+                                        <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
                                             <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
                                             <p><b className="text-black">History Not Found</b></p>
                                         </td>

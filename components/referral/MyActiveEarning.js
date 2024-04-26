@@ -38,13 +38,25 @@ const MyActiveEarning = () =>{
 					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
 				:<>
 				<div className="mb-5 row">
-					<div className="col-md-5 m-auto">
+					<div className="col-md-7 m-auto">
 						<div className="row">
-							<div className="col-md-6 text-center self-vlp">
-								<div><span class="activeincome-heading">Self VLPs</span></div>
-								<div><span class="activeincome-data">{activeEarning?.vlpFromSelf} VLP</span></div>
+							<div className="col-md-7 text-center self-vlp">
+								<div className="row">
+                                     <div className="col-md-6">
+										<div className="active-er">
+											<div><span class="activeincome-heading">Team Liquid VLP</span></div>
+											<div><span class="activeincome-data">{activeEarning?.totalAcEar} VLP</span></div>
+										</div>
+									 </div>
+									 <div className="col-md-6">
+									    <div className="active-er">
+											<div><span class="activeincome-heading">Self VLPs</span></div>
+											<div><span class="activeincome-data">{activeEarning?.vlpFromSelf} VLP</span></div>
+										</div>
+									 </div>
+								</div>
 							</div>
-							<div className="col-md-6 text-center vlpbalbox">
+							<div className="col-md-4 text-center vlpbalbox">
 								<div><span class="activeincome-heading">Balance</span></div>
 								<div><span class="activeincome-data">{activeEarning?.vlpBalance} VLP</span></div>
 							</div>

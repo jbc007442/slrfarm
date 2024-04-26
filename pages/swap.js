@@ -515,7 +515,7 @@ export default function Swap() {
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) - parseFloat(s.fee) : parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.tds)} INR</h5>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) : parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.tds)} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -597,7 +597,11 @@ export default function Swap() {
 					<table className="table orderdetail mb-0">
 						<tr>
 							<th>Fee</th>
-							<td className="text-end">₹{orderDetails.fee}</td>
+							<td className="text-end">₹{orderDetails.feeWithOutGst}</td>
+						</tr>
+						<tr>
+							<th>GST</th>
+							<td className="text-end">₹{orderDetails.gst}</td>
 						</tr>
 						{orderDetails.tds ?
 						<tr>

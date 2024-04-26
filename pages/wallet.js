@@ -12,19 +12,17 @@ import InrDepositHistory from "@/components/user/deposit/InrDepositHistory";
 import InrWithdrawHistory from "@/components/user/withdraw/InrWithdrawHistory";
 import InrWithdrawRequest from "@/components/user/withdraw/InrWithdrawRequest";
 import { getAuth } from "@/utils/comman";
+import IndDepositRequest from "@/components/user/deposit/IndDepositRequest";
 
 export default function Wallet() {
     const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
     const [tabType,setTabType] = useState(0)
     const [fdType,setFdType] = useState(0)
-    const [inrDepMdl,setInrDepMdl] = useState(false)
-    const [aknDepMdl,setAknDepMdl] = useState(false)
     const [depCoin,setDepCoin] = useState()
-    const [inrDepData,setInrDepData] = useState({modeOfPayment:'',amount:0,utr_transactionId:'',transactionOn:''})
-    const [akApp,setAkApp] = useState(false)
     const [walletData,setWalletData] = useState()
     const [whiteAddressList,setWhiteAddressList] = useState([])
+    const [bankData,setBankData] = useState([])
     const getWalletData = async() =>{
         let authTkn = getAuth()
         let response = await fetch(`${process.env.API_URL}get-wallet-data`,{
@@ -45,6 +43,7 @@ export default function Wallet() {
             setPageLoader(false)
             response = await response.json()
             setWalletData({depositPrimaryAdd:response?.data?.depositPrimaryAdd})
+            setBankData(response?.data?.bankData)
             
         }
     }
@@ -168,7 +167,7 @@ export default function Wallet() {
                                 </div>
                                 <div className="col-md-12  text-center">
                                     <InrWithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>get_inr_with_history()}/>
-                                    <button className="btn btn-sm btn-success ml-11" onClick={()=>{setDepCoin('INR');setInrDepMdl(true);(!akApp ? setAknDepMdl(true) : '')}}>Deposit INR</button>
+                                    <IndDepositRequest bankData={bankData} getInrdepData={()=>get_inr_dep_history()}/>
                                 </div>
                             </div>
 						</div>
@@ -311,100 +310,7 @@ export default function Wallet() {
 			<Modal.Footer className="justify-content-center">
 			</Modal.Footer>
         </Modal>
-        <Modal show={inrDepMdl} size="xl" centered onHide={()=>setInrDepMdl(false)}>
-			<Modal.Header closeButton>
-			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50 text-primary">Standard Deposits</h6>
-			    </div>
-			</Modal.Header>
-			<Modal.Body className="pb-1 pt-3">
-				<div className={"row "+(aknDepMdl ? 'op2' : '')}>
-					<div className="col-md-6">
-                        <p class="mb-1 deposit-warning"><span class="text-warning font-12"><i class="fa fa-bullhorn"></i> Please deposit funds only from your own account. Third party deposits will be rejected and refunded back after 15 days.</span></p>
-                        <div className="form-group mt-3">
-                            <label className="mb-1 text-black">MODE OF PAYMENT</label>
-                            <select className="form-control" value={inrDepData.modeOfPayment} onChange={(e)=>setInrDepData({...inrDepData,modeOfPayment:e.target.value})}>
-                                <option value="IMPS">IMPS</option>
-                                <option value="NEFT">NEFT</option>
-                                <option value="RTGS">RTGS</option>
-                            </select>
-                        </div>
-                        <div className="form-group mt-3">
-                            <label className="mb-1 text-black">TRANSFERRED FROM BANK ACCOUNT</label>
-                            <input type="text" readOnly className="form-control"/>
-                        </div>
-                        <p>Once you make the payment to the payee details mentioned above, fill the below form with the correct details to complete the deposit process.</p>
-                        <div className="form-group mt-3">
-                            <label className="mb-1 text-black">AMOUNT DEPOSITED</label>
-                            <input type="text" readOnly className="form-control" placeholder="Enter Deposited Amount"/>
-                        </div>
-                        <div className="form-group mt-3">
-                            <label className="mb-1 text-black">UTR / TRANSACTION ID</label>
-                            <input type="text" readOnly className="form-control" placeholder="Enter Utr / Transaction Id"/>
-                        </div>
-                        <div className="form-group mt-3">
-                            <label className="mb-1 text-black">TRANSACTION DATE</label>
-                            <input type="date" className="form-control"/>
-                        </div>
-                    </div>
-                    <div className="col-md-6">
-                        <p className="mb-2 text-info">PAY TO</p>
-                        <div className="paybox">
-                            <div>
-                                <label>Beneficiary Name</label>
-                                <p className="text-black font-w600 mb-2">INFLIV TECHNOLOGY PRIVATE LIMITED</p>
-                            </div>
-                            <div>
-                                <label>Bank Name</label>
-                                <p className="text-black font-w600 mb-2">STATE BANK OF INDIA</p>
-                            </div>
-                            <div>
-                                <label>Account Number</label>
-                                <p className="text-black font-w600 mb-2">20521410369</p>
-                            </div>
-                            <div>
-                                <label>IFSC Code</label>
-                                <p className="text-black font-w600 mb-2">SBIN0005721</p>
-                            </div>
-                            <div>
-                                <label>Account Type</label>
-                                <p className="text-black font-w600 mb-2">Current Account</p>
-                            </div>
-                        </div>
-                        <div className="form-group mb-2">
-							<div className="form-check custom-checkbox mt-3 checkbox-info">
-								<input type="checkbox" checked={true}  class="form-check-input"  id="customCheckBox3" required/>
-								<label className="form-check-label cursor-pointer" for="customCheckBox3">I have transferred funds from my own account held in my name and verified on Infliv. These funds have been acquired by me through legitimate sources.</label>
-							</div>
-						</div>
-                        <div className="col-md-8 m-auto">
-                            <button className="btn btn-success btn-sm btn-block">Submit</button>
-                        </div>
-                        <p className="mt-2">Please submit the exact amount, and the Transaction ID from the bank statement to complete the deposit process.</p>
-                        <p className="alert alert-info pt-2 pb-2">Add your Infliv registered phone no in transaction remarks for faster verification.</p>
-                    </div>
-				</div>
-			</Modal.Body>
-			<Modal.Footer className="justify-content-center">
-			</Modal.Footer>
-        </Modal>
-        <Modal show={aknDepMdl} centered>
-			<Modal.Body className="pb-1 pt-3">
-				<div className="row">
-					<div className="col-md-12 text-center">
-                        <div class="mb-5 mt-5">
-                            <span className="wardi"><i class="fa-exclamation-triangle fas text-black font-23"></i></span>
-                        </div>
-                        <h3>Do not pay via UPI for this deposit</h3>
-                        <p className="font-17 mt-3">Please deposit funds only via NEFT, RTGS or IMPS. DO NOT use UPI apps such as GooglePay, PhonePe, Paytm, BHIM, etc.</p>
-                        <p className="font-17 mt-3">Note: UPI deposits will be rejected and refunded within 15 days.  Infliv will not be responsible for any loss of funds sent via UPI.</p>
-                    </div>
-                    <div className="col-md-8 m-auto mb-3">
-                        <button className="btn btn-success btn-sm btn-block" onClick={()=>{setAknDepMdl(false);setAkApp(true)}}>I ACKNOWLEDGE THIS</button>
-                    </div>
-				</div>
-			</Modal.Body>
-        </Modal>
+       
         </>	 
     )
 }
