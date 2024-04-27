@@ -23,7 +23,7 @@ export default function Home() {
 				<div className="col-lg-7 col-md-12">
 					<div className="home-content z-index position-relative">
 						<h1 className="text-primary"><span className="text-warning">भारत का</span> 1st Live <br/><span> Proof Of Asset Reserves</span> <span className="text-warning">
-						<span>Transparent </span>
+						<span className="text-primary">Transparent </span>
 						<div className="codinfox-changing-keywords" id="change">
 							<strong>
 								<b className="loophidden">USDT</b><br/>

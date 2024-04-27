@@ -70,12 +70,15 @@ export default function Liquidity() {
 		})
 		});
 		if(response.status == 200){
-		response = await response.json()
-		setLiqInfo(response.data)
-		setInrToUsdt(response?.data?.inrTousdtRate || 0)
-		setLpToInr(response?.data?.lpToinrRate || 0)
-		setLiqData({...liqData,amount:'',liqAmount:0,lpAmount:0})
-		setPageLoader(false)
+			response = await response.json()
+			setLiqInfo(response.data)
+			setInrToUsdt(response?.data?.inrTousdtRate || 0)
+			setLpToInr(response?.data?.lpToinrRate || 0)
+			setLiqData({...liqData,amount:'',liqAmount:0,lpAmount:0})
+			setPageLoader(false)
+			setTimeout(()=>{
+				$('[data-toggle="tooltip"]').tooltip()
+			},[100])
 		}else{
 		response = await response.json()
 		if(response.message == 'Unauthorized'){
@@ -396,7 +399,7 @@ export default function Liquidity() {
 													<div className="media">
 														<span className="me-3 aprbx">VLP</span>
 														<div className="media-body text-white">
-															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle"></i></b></p>
+															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on a fee & distribution basis"></i></b></p>
 															<h4 className="text-success mb-0">{liqInfo?.vlpApr || 0}%</h4>
 														</div>
 													</div>
@@ -409,7 +412,7 @@ export default function Liquidity() {
 													<div className="media">
 														<span className="me-3 aprbxlp">LP</span>
 														<div className="media-body text-white">
-															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle"></i></b></p>
+															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on a fee & distribution basis"></i></b></p>
 															<h4 className="text-success mb-0">{liqInfo?.lpApr || 0}%</h4>
 														</div>
 													</div>
