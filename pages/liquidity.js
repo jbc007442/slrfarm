@@ -389,7 +389,35 @@ export default function Liquidity() {
 							<div className="col-md-6">
 								<div className="row">
 								<div className="col-md-12">
-								<div className="card">
+									<div className="row">
+                                        <div className="col-md-6">
+										    <div className="card h-auto mb-2">
+												<div className="card-body p-2 m-auto text-center">
+													<div className="media">
+														<span className="me-3 aprbx">VLP</span>
+														<div className="media-body text-white">
+															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle"></i></b></p>
+															<h4 className="text-success mb-0">{liqInfo?.vlpApr || 0}%</h4>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div className="col-md-6">
+										    <div className="card h-auto mb-2">
+												<div className="card-body p-2 m-auto text-center">
+													<div className="media">
+														<span className="me-3 aprbxlp">LP</span>
+														<div className="media-body text-white">
+															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle"></i></b></p>
+															<h4 className="text-success mb-0">{liqInfo?.lpApr || 0}%</h4>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								    <div className="card h-auto">
 										<div className="card-header d-sm-flex d-block pb-0 border-0">
 											<div>
 												<h4 className="fs-20 text-black">Liquidity</h4>

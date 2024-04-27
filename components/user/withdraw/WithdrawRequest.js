@@ -16,6 +16,8 @@ const WithdrawRequest = (props) =>{
     const [mobileLoader,setMobileLoader] = useState(false)
     const [emailLoader,setEmailLoader] = useState(false)
     const [whiteAddressList,setWhiteAddressList] = useState([])
+    const [withFee,setWithFee] = useState(0)
+    const [minWithAmt,setMinWithAmt] = useState(0)
    
     useEffect(()=>{
         setWhiteAddressList(props.whiteAddressList ? props.whiteAddressList : [])
@@ -28,6 +30,8 @@ const WithdrawRequest = (props) =>{
         if(props.isWithPinSet){
             setWithPinSt(props.isWithPinSet)
         }
+        setWithFee(props?.withFee || 0)
+        setMinWithAmt(props?.minWithAmt || 0)
     },[props])
     useEffect(()=>{
         setIsTwoFaon(authData?.istwofa ? true : false)
@@ -175,8 +179,16 @@ const WithdrawRequest = (props) =>{
             toast.error("Enter Amount")
             return false
         }
-        if(parseFloat(withdata.amount) > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
+        if(parseFloat(withdata.amount) < parseFloat(minWithAmt)){
+            toast.error("You can withdraw Min "+((withdata.type == '1' ? '$' : '')+minWithAmt+(withdata.type == '0' ? ' IFV' :'' ))+" per transaction")
+            return false
+        }
+        if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
+            return false
+        }
+        if(withdata.type == '0' && parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
+            toast.error("Your USDT balance is insufficiant for fee")
             return false
         }
         if(!withdata.pin){
@@ -231,7 +243,7 @@ const WithdrawRequest = (props) =>{
             response = await response.json()
             if(response?.remainBal){
                 if(withdata.type == 0){
-                    setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal}})
+                    setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal,USDT:response.remainUsdt}})
                 }else{
                     setAuthData({...authData,balance:{...authData.balance,USDT:response.remainBal}})
 
@@ -278,8 +290,9 @@ const WithdrawRequest = (props) =>{
                         </div>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
-                                <label className="mb-1"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount</strong></label>
+                                <label className="mb-1 w-100"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount <span className="float-end text-success"><b>Min {withdata.type == '0' ? minWithAmt+' IFV' : '₹'+minWithAmt}</b></span></strong></label>
                                 <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                <p className="float-end mb-0">Fee : ${withFee}</p>
                             </div>
                         </div>
                         <div className="col-md-12">

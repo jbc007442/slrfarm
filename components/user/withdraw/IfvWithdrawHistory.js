@@ -109,6 +109,12 @@ const IfvWithdrawHistory = (props) =>{
 											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.amount} IFV</h5></div>
 										</div>
 									</td>
+                                    <td>
+										<div className="w-maxcontent">
+											<span>Fee</span>
+											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.fee} USDT</h5></div>
+										</div>
+									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span>Address</span>
@@ -137,6 +143,7 @@ const IfvWithdrawHistory = (props) =>{
                                     <tr className="text-center">
                                         <th>Date</th>
                                         <th>Amount</th>
+                                        <th>Fee</th>
                                         <th>Address</th>
                                         <th>Hash</th>
                                         <th>Status</th>
@@ -144,7 +151,7 @@ const IfvWithdrawHistory = (props) =>{
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td colSpan={5} className="col-md-12 pb-3 pt-3 text-center">
+                                        <td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
                                             <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
                                             <p><b className="text-black">History Not Found</b></p>
                                         </td>

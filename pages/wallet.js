@@ -12,7 +12,7 @@ import InrDepositHistory from "@/components/user/deposit/InrDepositHistory";
 import InrWithdrawHistory from "@/components/user/withdraw/InrWithdrawHistory";
 import InrWithdrawRequest from "@/components/user/withdraw/InrWithdrawRequest";
 import { getAuth } from "@/utils/comman";
-import IndDepositRequest from "@/components/user/deposit/IndDepositRequest";
+import InrDepositRequest from "@/components/user/deposit/InrDepositRequest";
 
 export default function Wallet() {
     const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
@@ -42,7 +42,11 @@ export default function Wallet() {
         }else{
             setPageLoader(false)
             response = await response.json()
-            setWalletData({depositPrimaryAdd:response?.data?.depositPrimaryAdd})
+            setWalletData({depositPrimaryAdd:response?.data?.depositPrimaryAdd,
+                usdtWithFee:response?.data?.usdtWithFee,
+                minUsdtWithAmt:response?.data?.minUsdtWithAmt,
+                minIfvWithAmt:response?.data?.minIfvWithAmt,
+                ifvWithFee:response?.data?.ifvWithFee})
             setBankData(response?.data?.bankData)
             
         }
@@ -167,7 +171,7 @@ export default function Wallet() {
                                 </div>
                                 <div className="col-md-12  text-center">
                                     <InrWithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>get_inr_with_history()}/>
-                                    <IndDepositRequest bankData={bankData} getInrdepData={()=>get_inr_dep_history()}/>
+                                    <InrDepositRequest bankData={bankData} getInrdepData={()=>get_inr_dep_history()}/>
                                 </div>
                             </div>
 						</div>
@@ -179,7 +183,7 @@ export default function Wallet() {
                                     <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>USDT Balance <span className="float-end">{authData?.balance.USDT} USDT</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
-                                    <WithdrawRequest whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()} tokenType="1"/>
+                                    <WithdrawRequest withFee = {walletData?.usdtWithFee} minWithAmt = {walletData?.minUsdtWithAmt} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()} tokenType="1"/>
                                     <button className="btn btn-sm btn-success ml-11" onClick={()=>{setDepCoin('USDT');setShowMdl(true)}}>Deposit USDT</button>
                                 </div>
                             </div>
@@ -192,7 +196,7 @@ export default function Wallet() {
                                     <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>IFV Balance <span className="float-end">{authData?.balance.IFV} IFV</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
-                                <WithdrawRequest whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()} tokenType="0"/>
+                                <WithdrawRequest withFee = {walletData?.ifvWithFee} minWithAmt = {walletData?.minIfvWithAmt} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()} tokenType="0"/>
                                     <button className="btn btn-sm btn-success ml-11" onClick={()=>{setDepCoin('IFV');setShowMdl(true)}}>Deposit IFV</button>
                                 </div>
                             </div>

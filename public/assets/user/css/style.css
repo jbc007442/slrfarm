@@ -30819,3 +30819,29 @@ background: #59d8d20f;
     padding: 5px;
     border: #59d8d233 1px solid;
 }
+.aprbx{
+  height: 50px;
+    width: 50px;
+    border-radius: 50px;
+    padding: 10px 12px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 50px;
+    background: #fff0da;
+    color: #ffab2d;
+}
+.aprbxlp{
+  height: 50px;
+  width: 50px;
+  border-radius: 50px;
+  padding: 10px 12px;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 50px;
+  background: #68cf29;
+  color: #fff;
+}

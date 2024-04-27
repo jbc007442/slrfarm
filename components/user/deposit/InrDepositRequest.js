@@ -4,11 +4,11 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Flatpickr from "react-flatpickr";
-const IndDepositRequest = (props) =>{
+const InrDepositRequest = (props) =>{
     const {authData,setIsLogout} = useContext(ContextData)
     const [isTwoFaon,setIsTwoFaon] = useState(false)
     const [depReqLoader,setDepReqLoader] = useState(false)
-    const [bankData,setBankData] = useState({account:'', accountName:'',payAccountData:{}})
+    const [bankData,setBankData] = useState({account:'', accountName:'',payAccountData:{},mindeposit:0})
     const [mobileOtptime,setMobileOtptime] = useState('')
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
@@ -23,7 +23,8 @@ const IndDepositRequest = (props) =>{
         setBankData({
             account:props?.bankData?.account, 
             accountName:props?.bankData?.accountName,
-            payAccountData:props?.bankData?.payAccountData
+            payAccountData:props?.bankData?.payAccountData,
+            mindeposit:props?.bankData?.mindeposit
         })
     },[props?.bankData])
     useEffect(()=>{
@@ -171,6 +172,10 @@ const IndDepositRequest = (props) =>{
             toast.error("Enter Deposited Amount")
             return false
         }
+        if(parseFloat(inrDepData.amount) < parseFloat(bankData.mindeposit)){
+            toast.error("You can deposit Min ₹"+bankData.mindeposit+" per transaction")
+            return false
+        }
         if(!inrDepData.utr_transactionId){
             toast.error("Enter Transaction Id")
             return false
@@ -261,7 +266,7 @@ const IndDepositRequest = (props) =>{
                         </div>
                         <p>Once you make the payment to the payee details mentioned above, fill the below form with the correct details to complete the deposit process.</p>
                         <div className="form-group mt-3">
-                            <label className="mb-1 text-black">AMOUNT DEPOSITED</label>
+                            <label className="mb-1 text-black w-100">AMOUNT DEPOSITED <span className="float-end text-success"><b>Min ₹{bankData?.mindeposit}</b></span></label>
                             <input type="text" className="form-control" placeholder="Enter Deposited Amount" onKeyDown={e => e.key === 'Enter' &&  submitDepositReq()} value={inrDepData.amount} onChange={(e)=>setInrDepData({...inrDepData,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
                         </div>
                         <div className="form-group mt-3">
@@ -352,4 +357,4 @@ const IndDepositRequest = (props) =>{
         </Modal>
     </>
  }
- export default IndDepositRequest
+ export default InrDepositRequest

@@ -41,7 +41,7 @@ export default function Profile() {
             }else{
                 setPageLoader(false)
                 response = await response.json()
-                setUserData({username:response?.username,mobile:response?.mobile})
+                setUserData({username:response?.username,mobile:response?.mobile,email:response?.email})
                 setNickname(response?.nickname || '')
                 setBankData(response?.bankData || {})
                 setGstno(response?.gstNo || '')
@@ -399,42 +399,26 @@ export default function Profile() {
 				</div>
 				<div className="row">
 					<div className="col-xl-6">
-						<div className="card">
+						<div className="card h-auto">
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
 								<div>
-									<h4 className="fs-20 text-black">Change Password</h4>
+									<h4 className="fs-20 text-black">Personal Details</h4>
 								</div>
 							</div>
 							<div className="card-body pt-2">
 							    <div className="basic-form">
 								    <div className="form-group">
-										<label className="mb-1"><strong>Current Password</strong></label>
-										<div className="input-group">
-											<input type={passTlg ? "password" : "text"} className="form-control" value={passData.oldPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,oldPass:e.target.value})} placeholder="Enter Current Password"/>
-											<div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
+										<label className="mb-1"><strong>Full Name</strong></label>
+                                        <input type="text" className="form-control" value={userData?.username} readOnly/>
 									</div>
-									<div className="form-group">
-										<label className="mb-1"><strong>New Password</strong></label>
-										<div className="input-group">
-											<input type={newPassTlg ? "password" : "text"} onKeyUp={chk_psw} className="form-control" value={passData.newPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,newPass:e.target.value})} placeholder="Enter New Password"/>
-											<div className="input-group-text" onClick={()=>setNewPassTlg(!newPassTlg)}><i className={"fa fa-"+(!newPassTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
-										<div className="mt-2">
-											<p>
-											At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
-											</p>
-										</div>
+                                    
+                                    <div className="form-group">
+										<label className="mb-1"><strong>Email</strong></label>
+                                        <input type="text" className="form-control" value={userData?.email} readOnly/>
 									</div>
-									<div className="form-group">
-										<label className="mb-1"><strong>Confirm Password</strong></label>
-										<div className="input-group">
-											<input type={cfmPassTlg ? "password" : "text"} className="form-control" value={passData.cfmPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,cfmPass:e.target.value})} placeholder="Enter Confirm Password"/>
-											<div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(!cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
-									</div>
-									<div className="form-group mb-0 text-center m-auto">
-									     <button className="btn  btn-common" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+                                    <div className="form-group">
+										<label className="mb-1"><strong>Mobile No.</strong></label>
+                                        <input type="text" className="form-control" value={'+'+userData?.mobile} readOnly/>
 									</div>
                                 </div>
 							</div>
@@ -544,36 +528,36 @@ export default function Profile() {
 						</div>
 					</div>
                     <div className="col-xl-6">
-						<div className="card">
+						<div className="card h-auto">
                             <div className="row">
                                 <div className="col-md-12">
-                                    <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                    <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
                                         <div>
-                                            <h4 className="fs-20 text-black">GST No.</h4>
+                                            <h4 className="fs-20 text-black mb-0">GST No.</h4>
                                         </div>
                                     </div>
-                                    <div className="card-body pt-2">
+                                    <div className="card-body pt-2 pb-0">
                                         <div className="basic-form">
                                             <div className="row">
                                                 <div className="col-md-8">
-                                                    <div className="form-group">
+                                                    <div className="form-group mb-2">
                                                         <input type="text" className="form-control" value={gstno} onKeyDown={e => e.key === 'Enter' &&  changeGstno()} onChange={(e) => setGstno(e.target.value)} placeholder="Enter GST No."/>
                                                     </div>
                                                 </div>
                                                 <div className="col-md-4 text-right">
-                                                    <button className="btn  btn-common" onClick={()=>changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+                                                    <button className="btn  btn-common" onClick={()=>changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div className="col-md-12">
-                                    <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                    <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
                                         <div>
-                                            <h4 className="fs-20 text-black">Nickname</h4>
+                                            <h4 className="fs-20 text-black mb-0">Nickname</h4>
                                         </div>
                                     </div>
-                                    <div className="card-body pt-2">
+                                    <div className="card-body pt-2 ">
                                         <div className="basic-form">
                                             <div className="row">
                                                 <div className="col-md-8">
@@ -590,6 +574,7 @@ export default function Profile() {
                                 </div>
                             </div>
 						</div>
+                        <WithdrawalPin isWithPinSet={withPinSt}/>
 					</div>
                     <div className="col-xl-12">
 						<div className="card">
@@ -670,9 +655,6 @@ export default function Profile() {
                     <WhitelistAddress userData={userData}/>
                     <div className="col-xl-6">
                         <BankDetails bankData={bankData} getProfileData={()=>getProfileData()}/>
-                    </div>
-                    <div className="col-xl-4">
-                         <WithdrawalPin isWithPinSet={withPinSt}/>
                     </div>
 				</div>
 			</div>
