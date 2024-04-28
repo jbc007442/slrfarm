@@ -6,7 +6,6 @@ import Modal from 'react-bootstrap/Modal';
 import CountFillingDays from "@/components/user/farm/CountFillingDays";
 import CountLockingDays from "@/components/user/farm/CountLockingDays";
 import CountRewardTime from "@/components/user/farm/CountRewardTime";
-import Swal from 'sweetalert2';
 import {useRouter } from "next/router";
 import Link from "next/link";
 export default function Farming() {
@@ -228,46 +227,52 @@ export default function Farming() {
 		setOpenSubbox([...openSubbox])
 	}
 	const [harvestLoader,setharvestLoader] = useState()
-	const handleHarvest = async(k) =>{
-        if(harvestLoader || activeFarmData[k]?.totalRemainHarvestEarn <= 0){
+	const [harMdl,setHarMdl] = useState(false)
+	const [harKey,setHarKey] = useState(-1)
+	const [harvestDetail,setHarvestDetail] = useState({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
+	const handleHarMdl = (t,key=-1) =>{
+		setHarMdl(t == 1 ? true : false)
+		setharvestLoader(false)
+		setHarKey(t == 1 ? key : -1)
+		let service = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 15) / 100,2)
+		let tds = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 5) / 100,2)
+		let remainAmt = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 80) / 100,2)
+		if(t == 1){
+		   setHarvestDetail({totalAmt:activeFarmData[key]?.totalRemainHarvestEarn,serviceFee:service,tds,remainAmt})
+		}else{
+			setHarvestDetail({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
+		}
+	}
+	const handleHarvest = async() =>{
+		let k = harKey
+        if(harvestLoader || k < 0 || activeFarmData[k]?.totalRemainHarvestEarn <= 0){
            return false
         }
-        Swal.fire({
-			title: 'Are you sure?',  
-			html: `You want to harvest <b>${activeFarmData[k]?.totalRemainHarvestEarn} INR</b>`,  
-			icon: 'warning',  
-			showCancelButton: true,  
-			confirmButtonColor: '#3085d6',  
-			cancelButtonColor: '#d33',  
-			confirmButtonText: 'Yes'  
-		}).then(async(result) => {
-			if (result.isConfirmed) {
-                setharvestLoader(true)
-                let authTkn = getAuth()
-                let response = await fetch(process.env.API_URL+"harvest-farm-reward", {
-                    method: 'POST',
-                    headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-                    body:JSON.stringify({
-                        userFarmIds:activeFarmData[k]?.userFarmIds
-                    })
-                });
-                if(response.status == 200){
-                    setharvestLoader(false)
-                    response = await response.json()
-                    toast.success(response.message)
-                    getActiveFarmData(k,1)
-                }else{
-                    response = await response.json()
-                    if(response.message == 'Unauthorized'){
-                        setIsLogout(true)
-                    }else{
-                        setharvestLoader(false)
-                        toast.error(response.message)
-                    }
-                }
-            }
-            setharvestLoader(false)
-        })
+		setharvestLoader(true)
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"harvest-farm-reward", {
+			method: 'POST',
+			headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+			body:JSON.stringify({
+				userFarmIds:activeFarmData[k]?.userFarmIds
+			})
+		});
+		if(response.status == 200){
+			setharvestLoader(false)
+			response = await response.json()
+			toast.success(response.message)
+			getActiveFarmData(k,1)
+			handleHarMdl(0)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}else{
+				setharvestLoader(false)
+				toast.error(response.message)
+			}
+		}
+            
     } 
 	useEffect(()=>{
 		$('[data-toggle="tooltip"]').tooltip()
@@ -283,6 +288,7 @@ export default function Farming() {
 		setStakeAmt(nAmt)
 		
 	}
+	
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -404,7 +410,7 @@ export default function Farming() {
 															</td>
 															<td>
 																<div className="w-maxcontent">
-																	<button className="btn btn-outline-success btn-sm pt-2 pb-2" disabled={harvestLoader || !activeFarmData[k]?.totalRemainHarvestEarn} onClick={()=>handleHarvest(k,1)}> {harvestLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button>
+																	<button className="btn btn-outline-success btn-sm pt-2 pb-2" disabled={harvestLoader || !activeFarmData[k]?.totalRemainHarvestEarn} onClick={()=>{!harvestLoader && activeFarmData[k]?.totalRemainHarvestEarn ? handleHarMdl(1,k) : ''}}>Harvest</button>
 																</div>
 															</td>
 															<td>
@@ -498,7 +504,7 @@ export default function Farming() {
 				</div>
 			</div>
 		</div>
-		<Modal show={showMdl} centered>
+		<Modal show={showMdl} centered backdrop="static">
 			<Modal.Body className="pb-0"><div className="text-center">
 				<h6 className="mb-0 text-black-50">Are you sure,You want to purchase <span className="text-black">{cfmData?.farmName}</span> Farm!<br/> <span className="text-black">You will pay ₹{cfmData?.totalFee}</span>(incl.GST)  which is not canceled or refundable further</h6>
 			</div>
@@ -520,7 +526,7 @@ export default function Farming() {
 				</button>
 			</Modal.Footer>
         </Modal>
-		<Modal show={fillStakeMdl} centered>
+		<Modal show={fillStakeMdl} backdrop="static" centered>
 			<Modal.Header>
 			    <div className="text-center">
 				    <h6 className="mb-0 text-black-50"><span className="text-black">{cfmStakeData?.farmName}</span> Farm Filling</h6>
@@ -546,6 +552,34 @@ export default function Farming() {
 				<i className={(fillStakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>
 			</Modal.Footer>
+        </Modal>
+		<Modal show={harMdl} centered backdrop="static">
+			<Modal.Header>
+                 <h5>Farm Earning Harvest</h5>
+			</Modal.Header>
+			<Modal.Body className="pt-4">
+			    <div className="col-md-12 mb-1">
+					<div className="col-md-12">	
+						 <div>
+							<p><label className="w-100"><strong>Harvest Total </strong><span className="float-end">₹{harvestDetail?.totalAmt || 0}</span></label></p>
+						</div>
+						<div>
+						   <p><label className="w-100"><strong>Service Fee </strong><span className="float-end">₹{harvestDetail?.serviceFee || 0}</span></label></p>
+						</div>
+						<div>
+						    <p><label className="w-100"><strong>TDS </strong><span className="float-end">₹{harvestDetail?.tds || 0}</span></label></p>
+						</div>
+						<hr/>
+						<div>
+						   <p><label className="w-100"><strong>PAID TOTAL </strong><span className="float-end">₹{harvestDetail?.remainAmt || 0}</span></label></p>
+						</div>
+					</div>
+				</div>
+			   <div className="col-md-12 text-center mt-4">
+				    <button className='btn btn-dark light btn-sm me-1' disabled={harvestLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
+				    <button className='btn  btn-sm btn-success' disabled={harvestLoader} onClick={()=>handleHarvest()}><i className={(harvestLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
+				</div>
+			</Modal.Body>
         </Modal>
 		</>	 
     )

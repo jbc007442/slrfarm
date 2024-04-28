@@ -2,7 +2,7 @@ import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
 import {getAuth} from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
-import Swal from 'sweetalert2';
+import Modal from 'react-bootstrap/Modal';
 import Myfriendlist from "@/components/referral/Myfriendlist";
 import Levelfriendlist from "@/components/referral/Levelfriendlist";
 
@@ -91,46 +91,48 @@ export default function Referral() {
             },[1000])
         }
         const [harvestTeamRewardLoader,setHarvestTeamRewardLoader] = useState()
-        const harvestTeamrewardAmt = () =>{
+        const [harMdl,setHarMdl] = useState(false)
+        const [harvestDetail,setHarvestDetail] = useState({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
+        const handleHarMdl = (t) =>{
+            setHarMdl(t == 1 ? true : false)
+            setHarvestTeamRewardLoader(false)
+            let service = toFloat((teamFarmActiveAmt * 15) / 100,2)
+            let tds = toFloat((teamFarmActiveAmt * 5) / 100,2)
+            let remainAmt = toFloat((teamFarmActiveAmt * 80) / 100,2)
+            if(t == 1){
+            setHarvestDetail({totalAmt:teamFarmActiveAmt,serviceFee:service,tds,remainAmt})
+            }else{
+                setHarvestDetail({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
+            }
+        }
+        const harvestTeamrewardAmt = async() =>{
             if(harvestTeamRewardLoader || !teamFarmActiveAmt){
                 return false
             }
-            Swal.fire({
-                title: 'Are you sure?',  
-                html: `You want to harvest <b>${teamFarmActiveAmt} INR</b>`,  
-                icon: 'warning',  
-                showCancelButton: true,  
-                confirmButtonColor: '#3085d6',  
-                cancelButtonColor: '#d33',  
-                confirmButtonText: 'Yes'  
-            }).then(async(result) => {
-                if (result.isConfirmed) {
-                    let authTkn = getAuth()
-                    setHarvestTeamRewardLoader(true)
-                    let response = await fetch(process.env.API_URL+"harvest-team-farmactive-reward", {
-                        method: 'POST',
-                        headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-                        body:JSON.stringify({
-                            a:1
-                        })
-                        });
-                        if(response.status == 200){
-                            response = await response.json()
-                            get_referraldata()
-                            setHarvestTeamRewardLoader(false)
-                            toast.success(response.message)
-                        }else{
-                            response = await response.json()
-                            if(response.message == 'Unauthorized'){
-                                setIsLogout(true)
-                            }else{
-                                setHarvestTeamRewardLoader(false)
-                                toast.error(response.message)
-                            }
-                        }
+            let authTkn = getAuth()
+            setHarvestTeamRewardLoader(true)
+            let response = await fetch(process.env.API_URL+"harvest-team-farmactive-reward", {
+                method: 'POST',
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body:JSON.stringify({
+                    a:1
+                })
+                });
+                if(response.status == 200){
+                    response = await response.json()
+                    get_referraldata()
+                    setHarvestTeamRewardLoader(false)
+                    toast.success(response.message)
+                }else{
+                    response = await response.json()
+                    if(response.message == 'Unauthorized'){
+                        setIsLogout(true)
+                    }else{
+                        setHarvestTeamRewardLoader(false)
+                        toast.error(response.message)
+                    }
                 }
-                setHarvestTeamRewardLoader(false);
-            })
+                
         }
         const [getHarList,setGetHarList] = useState(false)
         const get_harvest_history = async() =>{
@@ -188,7 +190,7 @@ export default function Referral() {
 								<h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
 								<h4 className="my-2 mt-3">To Team Farm Activation</h4>
                                 <div className="col-md-12 mt-3">
-                                    <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>harvestTeamrewardAmt()}>{harvestTeamRewardLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button>
+                                    <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>{!harvestTeamRewardLoader || teamFarmActiveAmt ? harvestTeamrewardAmt() : ''}}>Harvest</button>
                                 </div></>}				
                 			</div>
 						</div>
@@ -348,6 +350,34 @@ export default function Referral() {
                 </div>
 			</div>
 		</div>
+        <Modal show={harMdl} centered backdrop="static">
+			<Modal.Header>
+                 <h5>Passive Earnings Harvest</h5>
+			</Modal.Header>
+			<Modal.Body className="pt-4">
+			    <div className="col-md-12 mb-1">
+					<div className="col-md-12">	
+						 <div>
+							<p><label className="w-100"><strong>Harvest Total </strong><span className="float-end">₹{harvestDetail?.totalAmt || 0}</span></label></p>
+						</div>
+						<div>
+						   <p><label className="w-100"><strong>Service Fee </strong><span className="float-end">₹{harvestDetail?.serviceFee || 0}</span></label></p>
+						</div>
+						<div>
+						    <p><label className="w-100"><strong>TDS </strong><span className="float-end">₹{harvestDetail?.tds || 0}</span></label></p>
+						</div>
+						<hr/>
+						<div>
+						   <p><label className="w-100"><strong>PAID TOTAL </strong><span className="float-end">₹{harvestDetail?.remainAmt || 0}</span></label></p>
+						</div>
+					</div>
+				</div>
+			   <div className="col-md-12 text-center mt-4">
+				    <button className='btn btn-dark light btn-sm me-1' disabled={harvestTeamRewardLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
+				    <button className='btn  btn-sm btn-success' disabled={harvestTeamRewardLoader} onClick={()=>harvestTeamrewardAmt()}><i className={(harvestTeamRewardLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
+				</div>
+			</Modal.Body>
+        </Modal>
         </>	 
     )
 }

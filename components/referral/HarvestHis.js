@@ -99,7 +99,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black">{f.totalAmount} INR</h5>
+                                                <span className="mb-0 pt-1 text-black px-1">{f.totalAmount} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -112,7 +112,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black">{f.fee} INR</h5>
+                                                <span className="mb-0 pt-1 text-black px-1">{f.fee} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -125,7 +125,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black">{f.tds} INR</h5>
+                                                <span className="mb-0 pt-1 text-black px-1">{f.tds} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -138,7 +138,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
+                                                <h5 className="mb-0 pt-1 font-w50 text-black px-1">{f.amount} INR</h5>
                                             </div>
                                         </div>
                                     </div>

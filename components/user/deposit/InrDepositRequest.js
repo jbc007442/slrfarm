@@ -241,7 +241,7 @@ const InrDepositRequest = (props) =>{
     return <>
            <button className="btn btn-sm btn-success ml-11" onClick={()=>{handleDepData();setInrDepMdl(true);(!akApp ? setAknDepMdl(true) : '')}}>Deposit INR</button>
 
-        <Modal show={inrDepMdl} size="xl" centered onHide={()=>{handleDepData();setInrDepMdl(false)}}>
+        <Modal show={inrDepMdl} size="xl" backdrop="static" centered onHide={()=>{handleDepData();setInrDepMdl(false)}}>
 			<Modal.Header closeButton>
 			    <div className="text-center">
 				    <h6 className="mb-0 text-black-50 text-primary">Standard Deposits</h6>

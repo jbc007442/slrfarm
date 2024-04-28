@@ -277,7 +277,7 @@ export default function Wallet() {
                 </div>
 			</div>
 		</div>
-        <Modal show={showMdl} size="xl" centered onHide={()=>setShowMdl(false)}>
+        <Modal show={showMdl} className="cusmdl" centered  backdrop="static" onHide={()=>setShowMdl(false)}>
 			<Modal.Header closeButton>
 			    <div className="text-center">
 				    <h6 className="mb-0 text-black-50 text-primary">BEP20</h6>
