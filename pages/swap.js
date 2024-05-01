@@ -110,7 +110,7 @@ export default function Swap() {
 
 	  // market trade history
 	  const [marketTradeList,setMarketTradeList] = useState([])
-	  const getMarketTradeHis = async() =>{
+	  const getMarketTradeHis = async(t=0) =>{
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"get-markettrade-history", {
 		  method: 'POST',
@@ -124,13 +124,24 @@ export default function Swap() {
 		  response = await response.json()
 		  setMarketTradeList(response.data.tradeData)
 		  setSwapMarketLoader(false)
-		  getSwapHistory(0)
+		  if(t==0){
+		      getSwapHistory(0)
+		  }
 		}else{
 		  response = await response.json()
 		  if(response.message == 'Unauthorized'){
 			setIsLogout(true)
 		  }
 		}
+	  }
+	  let inter;
+	  const getLiveMarketPlace = () =>{
+		if(inter){
+			clearInterval(inter)
+		}
+		inter = setInterval(()=>{
+			getMarketTradeHis(1)
+		  },5000)
 	  }
 	  const getSwapdata = async() =>{
 		if(pairLoader){
@@ -159,6 +170,7 @@ export default function Swap() {
 			setPageLoader(false)
 			setSwapDataLoader(false)
 			getMarketTradeHis()
+			getLiveMarketPlace()
 		}else{
 			response = await response.json()
 			if(response.message == 'Unauthorized'){
@@ -219,7 +231,6 @@ export default function Swap() {
 		 if(response.status == 200){
 		 response = await response.json()
 		 getSwapdata()
-		 getMarketTradeHis()
 		 getSwapHistory(0)
 		 setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 		 setSwapLoader(false)
