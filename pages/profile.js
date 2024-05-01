@@ -22,6 +22,8 @@ export default function Profile() {
 	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
     const [userData,setUserData] =useState()
     const [bankData,setBankData] =useState()
+    const [stateList,setStateList] =useState()
+    const [stateName,setStateName] =useState()
     const getProfileData = async() =>{
             let authTkn = getAuth()
             let response = await fetch(`${process.env.API_URL}get-profile-data`,{
@@ -41,7 +43,9 @@ export default function Profile() {
             }else{
                 setPageLoader(false)
                 response = await response.json()
-                setUserData({username:response?.username,mobile:response?.mobile,email:response?.email})
+                setUserData({username:response?.username,mobile:response?.mobile,email:response?.email,state:response?.state})
+                setStateName(response?.state)
+                setStateList(response?.stateList || [])
                 setNickname(response?.nickname || '')
                 setBankData(response?.bankData || {})
                 setGstno(response?.gstNo || '')
@@ -148,6 +152,7 @@ export default function Profile() {
     const [isUserOnOff,setIsUseronoff] = useState(false)
     const [qrLoader,setQrLoader] = useState(false)
     const [submitLoader,setSubmitLoader] = useState(false)
+    const [submitStateLoader,setSubmitStateLoader] = useState(false)
     const [qrc,setQrc] = useState()
     const [skey,setskey] = useState()
     const [qrcbox,setQrcbox] = useState(false)
@@ -157,6 +162,38 @@ export default function Profile() {
         setIsonoff(authData?.istwofa ? true : false)
         setIsUseronoff(authData?.istwofa ? true : false)
     },[authData])
+
+    const updateState = async() =>{
+        if(!submitStateLoader){
+            if(stateName == '' || typeof stateName === undefined){
+                toast.error("Select State Name")
+                return false
+            }
+            setSubmitStateLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}update-user-state`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                  stateName:stateName
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    setSubmitStateLoader(false)
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setSubmitStateLoader(false)
+                toast.success(response.message)
+            }
+        }
+    }
+
     const getQrcode = async(e) =>{
         if(!qrLoader){
             setIsonoff(e.target.checked)
@@ -409,17 +446,36 @@ export default function Profile() {
 							    <div className="basic-form">
 								    <div className="form-group">
 										<label className="mb-1"><strong>Full Name</strong></label>
-                                        <input type="text" className="form-control" value={userData?.username} readOnly/>
+                                        <input type="text" className="form-control" value={userData?.username} readOnly disabled />
 									</div>
                                     
                                     <div className="form-group">
 										<label className="mb-1"><strong>Email</strong></label>
-                                        <input type="text" className="form-control" value={userData?.email} readOnly/>
+                                        <input type="text" className="form-control" value={userData?.email} readOnly disabled />
 									</div>
                                     <div className="form-group">
 										<label className="mb-1"><strong>Mobile No.</strong></label>
-                                        <input type="text" className="form-control" value={'+'+userData?.mobile} readOnly/>
+                                        <input type="text" className="form-control" value={'+'+userData?.mobile} readOnly disabled />
 									</div>
+                                    {userData?.state=='' ? <div className="form-group">
+                                        <label className="mb-1"><strong>State</strong></label>
+                                        <div className="row">
+                                            <div className="col-md-9 col-sm-9  col-9">
+                                                <select  className="form-control" value={stateName} onChange={(e) => setStateName(e.target.value)}>
+                                                    <option value="">Select...</option>
+                                                    {stateList?.map((r,k)=>{
+                                                        return <option key={k} value={r}>{r}</option>
+                                                    })}
+                                                </select>
+                                            </div>
+                                            <div className="col-md-3 col-sm-3  col-3">
+                                                <button className="btn  btn-common" disabled={submitStateLoader} onClick={()=>updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                            </div>
+                                        </div>
+                                    </div> : <div className="form-group">
+										<label className="mb-1"><strong>State</strong></label>
+                                        <input type="text" className="form-control" value={userData?.stateName} readOnly disabled />
+									</div>}
                                 </div>
 							</div>
 							
@@ -588,7 +644,7 @@ export default function Profile() {
                                     <div className="row">
                                         <div className="col-md-4">
                                             <div className="form-group">
-                                                <label className="mb-1"><strong>Fullname</strong></label>
+                                                <label className="mb-1"><strong>Full Name</strong></label>
                                                 <input type="text" className="form-control" value={nomineeData.fullname} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,fullname:e.target.value})} placeholder="Enter Fullname"/>
                                             </div>
                                         </div>
