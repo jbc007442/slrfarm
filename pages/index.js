@@ -70,7 +70,19 @@ useEffect(()=>{
 			<div className="row">
 				<div className="col-lg-7 col-md-12">
 					<div className="hire-content-dec">
-						<h2>From USDT/CRYPTO(animated) to INR to your Bank in Minute</h2>
+						<div className="home-content z-index position-relative">
+							<h1 className="text-light font-weight-bold">
+							<span>From </span>
+							<div className="codinfox-changing-keywords" id="change">
+								<strong>
+									<b className="loophidden">USDT</b><br/>
+									<b className="loophidden">Crypto</b><br/>
+									<b className="loophidden">USDT</b><br/>
+									<b className="loophidden">Crypto</b>
+								</strong>
+							</div>
+							to INR to your Bank in Minute</h1>
+						</div>
 					</div>
 				</div>
 				<div className="col-lg-5 col-md-12">
