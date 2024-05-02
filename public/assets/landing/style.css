@@ -2156,7 +2156,7 @@ margin-right: 0.4375rem; }
 	width: 100%;
 	border: 2px solid rgb(0 0 0);
   }
-  .card-container .card .subdiv {
+  .card-container .card a {
 	padding: 20px;
     width: 100%;
     height: auto;
@@ -2170,32 +2170,32 @@ margin-right: 0.4375rem; }
     border-color: #5bc0eb;
 	border-radius: 6px;
   }
-  .card-container .card .subdiv:hover {
+  .card-container .card a:hover {
 	transform: translate(-25px, -25px);
 	border-color: #5bc0eb;
   }
  
-  .card-container .card .subdiv:hover .card--hover {
+  .card-container .card a:hover .card--hover {
 	display: block;
   }
-  .card-container .card .subdiv .card--display i {
+  .card-container .card a .card--display i {
 	font-size: 60px;
 	margin-top: 200px;
   }
-  .card-container .card .subdiv .card--display h2 {
+  .card-container .card a .card--display h2 {
 	margin: 20px 0 0;
   }
-  .card-container .card .subdiv .card--hover {
+  .card-container .card a .card--hover {
 	display: none;
   }
-  .card-container .card .subdiv .card--hover h2 {
+  .card-container .card a .card--hover h2 {
 	margin: 20px 0;
   }
-  .card-container .card .subdiv .card--hover p {
+  .card-container .card a .card--hover p {
 	font-weight: normal;
 	line-height: 1.5;
   }
-  .card-container .card .subdiv .card--hover p.link {
+  .card-container .card a .card--hover p.link {
 	margin: 20px 0 0;
 	font-weight: bold;
 	color: #5bc0eb;
