@@ -53,7 +53,7 @@ useEffect(()=>{
 						 Exchange</span></h1>
 						<p>India's leading crypto exchange that makes crypto buying-selling easiest and secure with transparent liquidity.</p>
 						<div className="home-button-box">
-							<a href="#" className="button home-btn-1">Get Started</a>
+							<a href="/auth/register" className="button home-btn-1">Get Started</a>
 						</div>
 					</div>
 				</div>
@@ -253,7 +253,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-md-12 mt-4"><p>At Infliv Exchange, we are more than just a cryptocurrency exchange; we are a comprehensive ecosystem designed to meet the needs of today’s digital asset traders. Our commitment to security, performance, and support is what makes us a trusted partner in your cryptocurrency trading journey.
+				<div className="col-md-12 mt-4"><p className="text-center">At Infliv Exchange, we are more than just a cryptocurrency exchange; we are a comprehensive ecosystem designed to meet the needs of today’s digital asset traders. Our commitment to security, performance, and support is what makes us a trusted partner in your cryptocurrency trading journey.
               </p></div>
 			</div>
 		</div>
@@ -347,7 +347,7 @@ useEffect(()=>{
 				</div>
 				<div className="col-md-2"></div>
 				<div className="col-md-12">
-					<p>Dive into the world of cryptocurrency trading with InflivExchange, and take advantage of these rewarding opportunities today. Whether you're earning through Liquidity Provision, Holding, Trading, or Referrals, there's a place for you in our community.</p>
+					<p className="text-center">Dive into the world of cryptocurrency trading with InflivExchange, and take advantage of these rewarding opportunities today. Whether you're earning through Liquidity Provision, Holding, Trading, or Referrals, there's a place for you in our community.</p>
 				</div>
 			</div>
 		</div>
