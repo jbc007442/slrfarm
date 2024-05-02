@@ -22,6 +22,7 @@ export default function Kyc() {
                     body:JSON.stringify(HyperKycResult)
                 });
                 let res=await response.json()
+                setKycst(res.status)
                 if(res.status==1){
                     toast.success(res.message)
                 }else{
