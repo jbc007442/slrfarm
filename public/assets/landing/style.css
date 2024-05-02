@@ -2089,7 +2089,8 @@ margin-right: 0.4375rem; }
 	position:absolute;
 	top: 20px;
 	display:inline-block;
-	width:250px;
+	/*width:250px;*/
+	left: 0;
 	opacity:0;
 	animation: slideme 8s infinite;
   }
