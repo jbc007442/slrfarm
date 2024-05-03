@@ -1,6 +1,6 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import {getAuth} from "@/utils/comman"
+import {getAuth, toFloat} from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import Modal from 'react-bootstrap/Modal';
 import Myfriendlist from "@/components/referral/Myfriendlist";
