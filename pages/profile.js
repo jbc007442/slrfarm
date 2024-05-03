@@ -43,7 +43,7 @@ export default function Profile() {
             }else{
                 setPageLoader(false)
                 response = await response.json()
-                setUserData({username:response?.username,mobile:response?.mobile,email:response?.email,state:response?.state})
+                setUserData({username:response?.username,mobile:response?.mobile,email:response?.email,stateName:response?.state})
                 setStateName(response?.state)
                 setStateList(response?.stateList || [])
                 setNickname(response?.nickname || '')
@@ -460,7 +460,7 @@ export default function Profile() {
                                     {userData?.state=='' ? <div className="form-group">
                                         <label className="mb-1"><strong>State</strong></label>
                                         <div className="row">
-                                            <div className="col-md-9 col-sm-9  col-9">
+                                            <div className="col-md-8 col-sm-8  col-8">
                                                 <select  className="form-control" value={stateName} onChange={(e) => setStateName(e.target.value)}>
                                                     <option value="">Select...</option>
                                                     {stateList?.map((r,k)=>{
@@ -468,7 +468,7 @@ export default function Profile() {
                                                     })}
                                                 </select>
                                             </div>
-                                            <div className="col-md-3 col-sm-3  col-3">
+                                            <div className="col-md-4 col-sm-4  col-4">
                                                 <button className="btn  btn-common" disabled={submitStateLoader} onClick={()=>updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
                                             </div>
                                         </div>

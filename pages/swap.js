@@ -20,41 +20,47 @@ export default function Swap() {
 	const [showMdl,setShowMdl] = useState(false)
 	const [orderDetails,setOrderDetails] = useState({})
 	
-	const calAmount = (type,amount) =>{
+	const calAmount = (type,amount,ct=0) =>{
 		let pairArr=swapData.pair.split('-');
         if(type == 1){
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amount > 0){ // Buy with INR (fee will deduct from INR wallet)
-				sellFee = toFloat(amount * 0.005); // 1% fees with 18% GST
+				sellFee = toFloat(amount * 0.0059); // 1% fees with 18% GST
 			}else{
 				sellFee = 0
 			}
 			let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice) : 0
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amt > 0){
-				buyFee = toFloat((amt * 0.005) + (amt * 0.01)); // 1% fees with 18% GST // 1% TDS
+				buyFee = toFloat((amt * 0.0059) + (amt * 0.01)); // 1% fees with 18% GST // 1% TDS
 			}else{
 				buyFee = 0
 			}
 			let totalPay = toFloat(amount + sellFee)
 			let totalGet = toFloat(amt - buyFee)
+			if(ct == 1){
+				return {totalPay,totalGet}
+			}
 		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:sellFee,buyFee:buyFee,totalGet:totalGet,totalPay:totalPay})
 		}else{
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amount > 0){
-				buyFee = toFloat((amount * 0.005) + (amount * 0.01)); // 1% fees with 18% GST  // 1% TDS
+				buyFee = toFloat((amount * 0.0059) + (amount * 0.01)); // 1% fees with 18% GST  // 1% TDS
 			}else{
 				buyFee = 0
 			}
 			let amt = amount > 0 ? toFloat(amount / swapInfo.marketPrice) : 0
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amt > 0){ // Buy with INR (fee will deduct from INR wallet)
-				sellFee = toFloat(amt * 0.005); // 1% fees with 18% GST
+				sellFee = toFloat(amt * 0.0059); // 1% fees with 18% GST
 			}else{
 				sellFee = 0
 			}
 			let totalPay = toFloat(amt + sellFee)
 			let totalGet = toFloat(amount - buyFee)
+			if(ct == 1){
+				return {totalPay,totalGet}
+			}
 		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,sellFee:sellFee,buyFee:buyFee,totalGet:totalGet,totalPay:totalPay})
 		}
 	}
@@ -184,7 +190,9 @@ export default function Swap() {
 		let limitBal = swapInfo?.sellTicker == 'INR' ? authData?.balance?.INR : authData?.balance?.USDT
 		console.log("limitBal",limitBal)
 		console.log("sellLmt",swapInfo?.sellLimit)
-		setSwapInfo({...swapInfo,sellLimit:parseFloat(limitBal) < parseFloat(swapInfo?.sellLimit) ? limitBal : swapInfo?.sellLimit})
+		// let sl = parseFloat(limitBal) < parseFloat(swapInfo?.sellLimit) ? calAmount(1,limitBal,1) : calAmount(1,swapInfo?.sellLimit,1)
+		let sl = parseFloat(limitBal) < parseFloat(swapInfo?.sellLimit) ? limitBal : swapInfo?.sellLimit
+		setSwapInfo({...swapInfo,sellLimit:sl})
 	},[authData?.balance])
 	useEffect(()=>{
 		getSwapdata()
