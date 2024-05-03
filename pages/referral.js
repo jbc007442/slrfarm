@@ -127,6 +127,7 @@ export default function Referral() {
                     response = await response.json()
                     get_referraldata()
                     setHarvestTeamRewardLoader(false)
+                    handleHarMdl(0)
                     toast.success(response.message)
                 }else{
                     response = await response.json()
