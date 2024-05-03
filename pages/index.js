@@ -284,13 +284,13 @@ useEffect(()=>{
 			    <div className="col-md-4">
 					<div className="card-container">
 						<div className="card">
-							<div className="subdiv">
+							<Link href="/referral">
 								<div className="card--display">
 								    <h6 className="font-w50 text-black">Multi-Type Referral Program</h6>
 									<p className="mt-2">Earn by Referring Others: Our Multi-Type Referral Program is structured to reward users who refer new traders to our platform. When your referrals register and trade, or participate in specific activities on InflivExchange, you receive a commission upto 70% of their trade or other activities in Indian Rupees.</p>
-									<p className="link text-primary "><Link href="/referral"><b>Refer Friend</b></Link></p>
+									<p className="link text-primary "><b>Refer Friend</b></p>
 								</div>
-							</div>
+							</Link>
 							<div className="card--border">
 							</div>
 						</div>
@@ -299,13 +299,13 @@ useEffect(()=>{
 				<div className="col-md-4">
 					<div className="card-container">
 						<div className="card">
-							<div className="subdiv">
+						    <Link href="https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&outputCurrency=0x198958753988228c100556B5C38e784862687219"  target="_blank">
 								<div className="card--display">
 								    <h6 className="font-w50 text-black">IFV Holding Rewards</h6>
 									<p className="mt-2">Hold and Earn: Users have the opportunity to hod their IFV Tokens directly on our platform. Hoding not involves locking any portion of token . In return without any term, holder receive IFV Hold Reward every 60 minutes, which is your passive income.</p>
-									<p className="link text-primary "><Link href="https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&outputCurrency=0x198958753988228c100556B5C38e784862687219"  target="_blank"><b>Buy IFV</b></Link></p>
+									<p className="link text-primary "><b>Buy IFV</b></p>
 								</div>
-							</div>
+							</Link>
 							<div className="card--border">
 							</div>
 						</div>
@@ -314,13 +314,13 @@ useEffect(()=>{
 				<div className="col-md-4">
 					<div className="card-container">
 						<div className="card">
-						     <div className="subdiv">
+						    <Link href="/farming">
 								<div className="card--display">
 								    <h6 className="font-w50 text-black"> Virtual VLP (Volume Liquidity Provider) Reward</h6>
 									<p className="mt-2">Volume-Based Rewards: The VLP Reward system is designed to reward users based on their refer liquid amount volume. This passive income stream benefits active users by giving virtual VLP amount upto 70% of their refer liquid amount volume and .</p>
-									<p className="link text-primary "><Link href="/farming"><b>Get VLP</b></Link></p>
+									<p className="link text-primary "><b>Get VLP</b></p>
 								</div>
-							</div>
+							</Link>
 							<div className="card--border">
 							</div>
 						</div>
@@ -330,13 +330,13 @@ useEffect(()=>{
 				<div className="col-md-4">
 					<div className="card-container">
 						<div className="card">
-							<div className="subdiv">
+						    <Link href="/liquidity">
 								<div className="card--display">
 								    <h6 className="font-w50 text-black"> High LP (Liquidity Provider) Reward</h6>
 									<p className="mt-2">Boost Your Earnings by Providing Liquidity: Users who contribute to the liquidity pools of selected trading pairs on our platform will earn LP Rewards. By adding your assets to these pools, you help facilitate smoother trades and, in return, earn a portion of the trading fees generated every 60 minutes.</p>
-									<p className="link text-primary "><Link href="/liquidity"><b>Provide Liquidity</b></Link></p>
+									<p className="link text-primary "><b>Provide Liquidity</b></p>
 								</div>
-							</div>
+							</Link>
 							<div className="card--border">
 							</div>
 						</div>
@@ -346,12 +346,12 @@ useEffect(()=>{
 				<div className="col-md-4">
 					<div className="card-container">
 						<div className="card">
-						    <div className="subdiv">
+						    <Link href="/">
 								<div className="card--display">
 								    <h6 className="font-w50 text-black">Join the InflivExchange Community</h6>
 									<p className="mt-2">Our Community Rewards program is more than just an incentive system; it's a way for us to give back to our users and empower them to grow with us. By participating in these reward schemes, you're not only enhancing your own financial portfolio but also contributing to the strength and liquidity of the InflivExchange ecosystem.</p>
 								</div>
-							</div>
+							</Link>
 							<div className="card--border">
 							</div>
 						</div>
