@@ -34,36 +34,40 @@ export default function Kyc() {
     }
     
 	useEffect(()=>{
-        let token
-        let transactionId
-        (async()=>{
-           let authTkn = getAuth()
-           let response= await fetch(process.env.API_URL+"get-kyc-auth-token", {
-                method: 'POST',
-                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-            });
-            if(response.status != 200){
-                let r = await response.json()
-                if(r.message == 'Unauthorized'){
-                    setIsLogout(true)
+        if(authData?.email){
+            let token
+            let transactionId
+            (async()=>{
+            let authTkn = getAuth()
+            let response= await fetch(process.env.API_URL+"get-kyc-auth-token", {
+                    method: 'POST',
+                    headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                });
+                if(response.status != 200){
+                    let r = await response.json()
+                    if(r.message == 'Unauthorized'){
+                        setIsLogout(true)
+                    }else{
+                    setPageLoader(false)
+                    }
                 }else{
-                   setPageLoader(false)
-                }
-            }else{
-                let res=await response.json()
-                if(res?.data?.token){
-                    token= res?.data?.token ?? ''
-                    transactionId= res?.data?.transactionId ?? ''
-                    setKycst(res?.data?.status ?? 0)
-                }
-                const accessToken = token
-                const workflowId="workflow_jsstRQr"
+                    let res=await response.json()
+                    if(res?.data?.token){
+                        token= res?.data?.token ?? ''
+                        transactionId= res?.data?.transactionId ?? ''
+                        setKycst(res?.data?.status ?? 0)
+                    }
+                    if(res?.data?.status==0 || res?.data?.status==3){
+                        const accessToken = token
+                        const workflowId="workflow_jsstRQr"
 
-                const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
-                setHyperKycConfig(_hyperKycConfig)
-                setPageLoader(false)
-            }
-        })()
+                        const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
+                        setHyperKycConfig(_hyperKycConfig)
+                    }
+                    setPageLoader(false)
+                }
+            })()
+        }
 	},[authData])
 	
     return ( <>
