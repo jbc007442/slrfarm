@@ -190,7 +190,7 @@ export default function Referral() {
 								<h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
 								<h4 className="my-2 mt-3">To Team Farm Activation</h4>
                                 <div className="col-md-12 mt-3">
-                                    <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>{!harvestTeamRewardLoader || teamFarmActiveAmt ? harvestTeamrewardAmt() : ''}}>Harvest</button>
+                                    <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>{!harvestTeamRewardLoader || teamFarmActiveAmt ? handleHarMdl() : ''}}>Harvest</button>
                                 </div></>}				
                 			</div>
 						</div>
