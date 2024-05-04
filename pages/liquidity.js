@@ -317,9 +317,9 @@ export default function Liquidity() {
 				<div className="row">
 					<div className="col-xl-12">
 						<div className="row">
-							<div className="col-md-6">
+							<div className="col-xl-6 col-md-12">
 								<div className="row">
-									<div className="col-xl-6">
+									<div className="col-xl-6 col-sm-6">
 										<div className="widget-stat card bg-blue-light">
 											<div className="card-body p-4">
 												<div className="media">
@@ -338,7 +338,7 @@ export default function Liquidity() {
 											</div>
 										</div>
 									</div>
-									<div className="col-xl-6">
+									<div className="col-xl-6 col-sm-6">
 										<div className="widget-stat card bg-black">
 										<div className="card-body p-4">
 											<div className="media">
@@ -357,7 +357,7 @@ export default function Liquidity() {
 										</div>
 										</div>
 									</div>
-									<div className="col-xl-6">
+									<div className="col-xl-6 col-sm-6">
 										<div className="widget-stat card">
 											<div className="card-body p-4">
 												<div className="ai-icon media mt-2">
@@ -372,7 +372,7 @@ export default function Liquidity() {
 											</div>
 										</div>
 									</div>
-									<div className="col-xl-6">
+									<div className="col-xl-6 col-sm-6">
 										<div className="widget-stat card">
 										<div className="card-body p-4">
 											<div className="ai-icon media mt-2">
@@ -389,11 +389,11 @@ export default function Liquidity() {
 									</div>
 								</div>
 							</div>
-							<div className="col-md-6">
+							<div className="col-xl-6 col-md-12">
 								<div className="row">
 								<div className="col-md-12">
 									<div className="row">
-                                        <div className="col-md-6">
+                                        <div className="col-md-6 col-sm-6">
 										    <div className="card h-auto mb-2">
 												<div className="card-body p-2 m-auto text-center">
 													<div className="media">
@@ -406,7 +406,7 @@ export default function Liquidity() {
 												</div>
 											</div>
 										</div>
-										<div className="col-md-6">
+										<div className="col-md-6 col-sm-6">
 										    <div className="card h-auto mb-2">
 												<div className="card-body p-2 m-auto text-center">
 													<div className="media">
@@ -421,37 +421,44 @@ export default function Liquidity() {
 										</div>
 									</div>
 								    <div className="card h-auto">
-										<div className="card-header d-sm-flex d-block pb-0 border-0">
-											<div>
-												<h4 className="fs-20 text-black">Liquidity</h4>
-												{liqInfo?.isOffer ?
-												   <p className="mb-0 fs-12"><span className="badge badge-success offeranimation"><span className="">Enjoy {liqInfo?.offerPerc}% VLP Offer</span></span></p>
-												: <p className="mb-0 fs-12"><span className="badge badge-success light">LP Balance : {liqInfo?.LPBalance} LP</span></p>
-											}
-											</div>
-											<div className="dropdown">
-												<button className="btn light btn-info p-1" href="#" role="button" data-bs-toggle="dropdown">
-												<div className="header-info">
-													<div className="align-items-center d-flex">
-													<img className="w-25px " src={"/assets/user/images/"+liqData?.pair.split('-')[0]+".png"} alt="Icons"/>
-														<img src={"/assets/user/images/"+liqData?.pair.split('-')[1]+".png"} alt="Icons" className="w-25px quisel"/>
-														<h6 className="mb-0 px-2">{liqData?.pair}</h6></div></div>
-												</button>
-												{/* <div className="dropdown-menu dropdown-menu-end">
-													<div className="dropdown-item ai-icon">
-														{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
-															return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
+										<div className="card-header d-block pb-0 border-0">
+											<div className="row">
+												<div className="col-md-5 col-5">
+												    <h4 className="fs-20 text-black">Liquidity</h4>
+												</div>
+												<div className="col-md-7 col-7 text-end">
+													<div className="dropdown">
+														<button className="btn light btn-info p-1" href="#" role="button" data-bs-toggle="dropdown">
+														<div className="header-info">
 															<div className="align-items-center d-flex">
-																<img src={"/assets/user/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
-																<img className="w-25px quisel" src={"/assets/user/images/"+l.split('-')[1]+".png"} alt="Icons"/>
-																<h6 className="mb-0 px-2">{l}</h6>
+															<img className="w-25px " src={"/assets/user/images/"+liqData?.pair.split('-')[0]+".png"} alt="Icons"/>
+																<img src={"/assets/user/images/"+liqData?.pair.split('-')[1]+".png"} alt="Icons" className="w-25px quisel"/>
+																<h6 className="mb-0 px-2 font-14">{liqData?.pair}</h6></div></div>
+														</button>
+														{/* <div className="dropdown-menu dropdown-menu-end">
+															<div className="dropdown-item ai-icon">
+																{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
+																	return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
+																	<div className="align-items-center d-flex">
+																		<img src={"/assets/user/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
+																		<img className="w-25px quisel" src={"/assets/user/images/"+l.split('-')[1]+".png"} alt="Icons"/>
+																		<h6 className="mb-0 px-2">{l}</h6>
+																	</div>
+																</div>
+																})}
+																
 															</div>
-														</div>
-														})}
-														
+														</div> */}
 													</div>
-												</div> */}
+												</div>
+												<div className="col-md-12 mt-2">
+													{liqInfo?.isOffer ?
+													<p className="mb-0 fs-12"><span className="badge badge-success offeranimation"><span className="">Enjoy {liqInfo?.offerPerc}% VLP Offer</span></span></p>
+													: <p className="mb-0 fs-12"><span className="badge badge-success light">LP Balance : {liqInfo?.LPBalance} LP</span></p>
+													}
+												</div>
 											</div>
+											
 										</div>
 										<div className="card-body pt-3">
 											<div className="form-wrapper">
@@ -486,22 +493,22 @@ export default function Liquidity() {
 									</div>
 									<div className="card-body">
                                          <div className="row">
-											 <div className="col-md-3 text-center border-right-warning">
+											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center border-right-warning">
                                                  <div>
 													<span>Total LPs</span>
 													<h5 className="mt-1"><b>{liqInfo?.LPBalance} LP</b></h5>
 												 </div>
 											 </div>
-											 <div className="col-md-3 text-center border-right-warning">
+											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center border-right-warning brm">
 											    <div>
 													<span>Value (INR)</span>
 													<h5 className="mt-1"><img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/> <b>{liqInfo?.LPBalance > 0 ? toFloat(liqInfo?.LPBalance * LpToInr) : 0} INR</b></h5>
 												 </div>
 											 </div>
-											 <div className="col-md-3 text-center border-right-warning">
+											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center border-right-warning">
                                                  <div><button className="btn btn-sm btn-dark mt-1" disabled={liqInfo?.LPBalance == 0} onClick={()=>{liqInfo?.LPBalance > 0 ? openRemoveLpCfmModal(1) : ''}}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-wallet mx-2')}></i>Redeem</button></div>
 											 </div>
-											 <div className="col-md-3 text-center">
+											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center">
 											    <div><a href="/farming"><button className="btn btn-sm btn-linkedin mt-1" disabled={removeLiqLoader}><i className="fa fa-wallet mx-2"></i>Farming</button></a></div>
 											 </div>
 										 </div>
@@ -517,7 +524,7 @@ export default function Liquidity() {
 							    <div className="card">
 									<div className="card-header pb-2 d-block border-0">
 										<div className="row">
-											<div className="col-md-3">
+											<div className="col-xl-3 col-md-4 col-sm-5">
 												<div className="form-group">
 													<label className="mb-1"><strong>Date</strong></label>
 													<div>
@@ -525,7 +532,7 @@ export default function Liquidity() {
 													</div>
 												</div>
 											</div>
-											<div className="col-md-2">
+											<div className="col-xl-2 col-md-3 col-sm-4">
 											<div className="form-group">
 													<label className="mb-1"><strong>Type</strong></label>
 													<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
@@ -537,7 +544,7 @@ export default function Liquidity() {
 													</select>
 												</div>
 											</div>
-											<div className="col-md-2 mb-3">
+											<div className="col-xl-2 col-md-3 col-sm-3 mb-3">
 												<button className='btn click-btn btn-common ser-btn' disabled={liqHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(liqHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 											</div>
 										</div>

@@ -402,7 +402,7 @@ export default function Swap() {
 															</span>
 														</div>
 													</div>
-													<div className="d-flex  justify-content-between gap-3">
+													<div className="d-flex  justify-content-between ">
 														<div className="mt-2 text-end">
 														<p className="mb-1">
 															<span>

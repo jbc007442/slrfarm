@@ -126,7 +126,7 @@ const BankDetails = (props) =>{
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:"BANK_DETAILS"
             })
         });
         if(response.status != 200){

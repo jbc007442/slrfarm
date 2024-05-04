@@ -122,7 +122,7 @@ const WithdrawalPin = (props) =>{
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:"WIITHDRAWAL_PIN"
             })
         });
         if(response.status != 200){

@@ -133,7 +133,7 @@ const WithdrawRequest = (props) =>{
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:withdata.type == '1' ? "USDT_WITHDRAW" : "IFV_WITHDRAW"
             })
         });
         if(response.status != 200){

@@ -29,7 +29,9 @@ const Header = () =>{
    <Toaster position="top-right"/>
    <div className="nav-header">
    <a href="/" className="brand-logo">
-       <img src="/assets/logo/logo.png" className="sidelogo"/>
+       <img src="/assets/logo/small-logo.png" className="sidelogo"/>
+       <img src="/assets/logo/header-logo.png" className="brand-title"/>
+
    </a>
 
    <div className="nav-control">
@@ -43,9 +45,9 @@ const Header = () =>{
                 <nav className="navbar navbar-expand">
                     <div className="collapse navbar-collapse justify-content-between">
                        
-                        <div className="header-left">
+                        <div className="header-left ">
                         {authData?.kycStatus == 1 ?
-                            <div className="badge badge-info light">Referral Code : {authData?.referralCode} <i className="cursor-pointer fa fa-copy ml-11" onClick={()=>copyReferral()}></i></div>
+                            <div className="badge badge-info light sm-ref">Referral Code : {authData?.referralCode} <i className="cursor-pointer fa fa-copy ml-11" onClick={()=>copyReferral()}></i></div>
                             : ''}
                         </div>
                         <ul className="navbar-nav header-right main-notification">
@@ -80,6 +82,24 @@ const Header = () =>{
                     </div>
                 </nav>
 				<div className="sub-header table-responsive">
+                {/* <div class="scroll">
+  <div class="m-scroll">
+    <div>
+      <h1>
+        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
+      </h1>
+      <h1>
+        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
+      </h1>
+      <h1>
+        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
+      </h1>
+      <h1>
+        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
+      </h1>
+    </div>
+  </div>
+</div> */}
 					<div className="align-items-center d-flex">
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> INR Balance : <b>{authData?.balance?.INR} INR</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>

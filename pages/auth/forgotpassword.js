@@ -98,7 +98,7 @@ export default function forgotpassword() {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:"FORGOT-PASSWORD"
             })
         });
         if(response.status != 200){

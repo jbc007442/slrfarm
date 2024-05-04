@@ -75,19 +75,23 @@ const Sidebar = () =>{
 					</li> */}
 					<li className={router.pathname == "/trade-history" ? 'mm-active' : ''}>
 						<Link href="/trade-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/trade-history" ? 'mm-active' : '')} aria-expanded="false" >
+						    <i className="fa fa-exchange-alt showicon"></i>
 							<span className="nav-text">Trade History</span>
 						</Link>
 					</li>
                     <li className={router.pathname == "/farm-activation-history" ? 'mm-active' : ''}>
 						<Link href="/farm-activation-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/farm-activation-history" ? 'mm-active' : '')} aria-expanded="false" >
+						    <i className="fa fa-list-alt showicon"></i>
 							<span className="nav-text">Farm Activation</span>
 						</Link>
 					</li>
 					<li className={router.pathname == "/harvest-history" ? 'mm-active' : ''}><Link href="/harvest-history" className={"ai-icon cursor-pointer "+(router.pathname == "/harvest-history" ? 'mm-active' : '')} aria-expanded="false" >
+				          	<i className="fa fa-gift showicon"></i>
 							<span className="nav-text">Harvest History</span>
 						</Link>
 					</li>
 					<li className={router.pathname == "/transaction-history" ? 'mm-active' : ''}><Link href="/transaction-history" className={"ai-icon cursor-pointer "+(router.pathname == "/transaction-history" ? 'mm-active' : '')} aria-expanded="false" >
+					        <i className="fa fa-history showicon"></i>
 							<span className="nav-text">All Transactions</span>
 						</Link>
 					</li>

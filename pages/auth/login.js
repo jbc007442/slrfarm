@@ -111,7 +111,7 @@ export default function SignIn() {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:"LOGIN"
             })
         });
         if(response.status != 200){
