@@ -94,7 +94,7 @@ export default function Liquidity() {
 	},[])
 	const calAmount = (amount) =>{
         let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.addLiqRate,2) : 0
-		let lpAmt = amount > 0 && amount != '' ? toFloat(amount * liqInfo.addLiqRate,2) : 0
+		let lpAmt = amount > 0 && amount != '' ? toFloat(amount * liqInfo.LpMarketPrice,2) : 0
 		console.log('amt',amt,liqInfo.addLiqRate,amount)
 		setLiqData({...liqData,amount:amount,liqAmount:amt,lpAmount:lpAmt})
 		

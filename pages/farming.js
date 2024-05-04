@@ -234,9 +234,15 @@ export default function Farming() {
 		setHarMdl(t == 1 ? true : false)
 		setharvestLoader(false)
 		setHarKey(t == 1 ? key : -1)
+		console.log("t amt",activeFarmData[key]?.totalRemainHarvestEarn)
 		let service = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 15) / 100,2)
-		let tds = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 5) / 100,2)
-		let remainAmt = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 80) / 100,2)
+		console.log({service})
+		let afterFeeAmt = toFloat(activeFarmData[key]?.totalRemainHarvestEarn - service)
+		console.log({afterFeeAmt})
+		let tds = toFloat((afterFeeAmt * 5) / 100,2)
+		console.log({tds})
+		let remainAmt = toFloat(afterFeeAmt - tds,2)
+		console.log({remainAmt})
 		if(t == 1){
 		   setHarvestDetail({totalAmt:activeFarmData[key]?.totalRemainHarvestEarn,serviceFee:service,tds,remainAmt})
 		}else{

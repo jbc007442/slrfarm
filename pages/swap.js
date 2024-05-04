@@ -8,7 +8,7 @@ import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import Modal from 'react-bootstrap/Modal';
 export default function Swap() {
-	const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
+	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const swapTypes = ['INR-USDT','USDT-INR']
 	const [swapData,setSwapData] = useState({pair:swapTypes[0],fromAmount:'',toAmount:'',buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 	const [swapLoader,setSwapLoader] = useState(false)
@@ -32,7 +32,8 @@ export default function Swap() {
 			let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice) : 0
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amt > 0){
-				buyFee = toFloat((amt * 0.0059) + (amt * 0.01)); // 1% fees with 18% GST // 1% TDS
+				buyFee = toFloat(amt * 0.0059); // 1% fees with 18% GST // 1% TDS
+				buyFee += toFloat((amt - buyFee) * 0.01);
 			}else{
 				buyFee = 0
 			}
@@ -45,7 +46,8 @@ export default function Swap() {
 		}else{
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amount > 0){
-				buyFee = toFloat((amount * 0.0059) + (amount * 0.01)); // 1% fees with 18% GST  // 1% TDS
+				buyFee = toFloat(amount * 0.0059); // 1% fees with 18% GST  // 1% TDS
+				buyFee += toFloat((amount - buyFee) * 0.01);
 			}else{
 				buyFee = 0
 			}
@@ -166,11 +168,9 @@ export default function Swap() {
 			setPairLoader(false)
 			response = await response.json()
 			let sellLmt = toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyUsdt / response.data?.marketPrice : response.data?.maxBuyInr / response.data?.marketPrice)
-			let buyLmt = toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyInr * response.data?.marketPrice : response.data?.maxBuyUsdt * response.data?.marketPrice)
 			
 			setSwapInfo({...response.data,
-				sellLimit:sellLmt,
-				buyLimit:buyLmt
+				sellLmt:sellLmt
 			})
 			setSwapData({...swapData,fromAmount:'',toAmount:'',buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 			setPageLoader(false)
@@ -187,20 +187,23 @@ export default function Swap() {
 		}
 	}
 	useEffect(()=>{
-		let limitBal = swapInfo?.sellTicker == 'INR' ? authData?.balance?.INR : authData?.balance?.USDT
-		console.log("limitBal",limitBal)
-		console.log("sellLmt",swapInfo?.sellLimit)
-		// let sl = parseFloat(limitBal) < parseFloat(swapInfo?.sellLimit) ? calAmount(1,limitBal,1) : calAmount(1,swapInfo?.sellLimit,1)
-		let sl = parseFloat(limitBal) < parseFloat(swapInfo?.sellLimit) ? limitBal : swapInfo?.sellLimit
-		console.log("sl",sl)
-		console.log("limitBal",limitBal)
-		console.log("swapInfo?.sellLimit",swapInfo?.sellLimit)
-		setSwapInfo({...swapInfo,sellLimit:sl})
-	},[authData?.balance,swapInfo?.sellLimit])
+		if(parseFloat(swapInfo?.sellLmt) > 0){
+			let limitBal = swapInfo?.sellTicker == 'INR' ? authData?.balance?.INR : authData?.balance?.USDT
+			console.log("limitBal",limitBal)
+			console.log("orginal sellimit",parseFloat(swapInfo?.sellLmt))
+			let sl = parseFloat(limitBal) < parseFloat(swapInfo?.sellLmt) ? limitBal : swapInfo?.sellLmt
+			console.log("cal sellimit",parseFloat(sl))
+			console.log("sellimit",parseFloat(swapInfo?.sellLmt))
+			let buyLmt = sl > 0 ? (parseFloat(sl) == parseFloat(swapInfo?.sellLmt) ? (swapInfo?.sellTicker == 'INR' ? parseFloat(swapInfo?.maxBuyUsdt) : parseFloat(swapInfo?.maxBuyInr)) : toFloat(sl * swapInfo?.marketPrice)) : 0
+			setSwapInfo({...swapInfo,sellLimit:sl,buyLimit:buyLmt})
+		}else{
+			setSwapInfo({...swapInfo,sellLimit:0,buyLimit:0})
+		}
+	},[authData?.balance,swapInfo?.sellTicker,swapInfo?.sellLmt])
 	useEffect(()=>{
 		getSwapdata()
 	},[swapData.pair])
-	  const swapCoin = async() =>{
+	const swapCoin = async() =>{
 		if(swapLoader){
             return false
 		}
@@ -208,8 +211,8 @@ export default function Swap() {
            toast.error("Enter "+swapInfo.sellTicker+" amount")
 		   return false
 		}
-		if(parseFloat(swapData.fromAmount) < parseFloat(swapInfo.minSell)){
-			toast.error("You must be sell minimum "+swapInfo.minSell+" "+swapInfo.sellTicker)
+		if(parseFloat(swapData.fromAmount) < parseFloat(swapInfo.sellTicker == 'USDT' ? swapInfo.minSell : swapInfo.minBuy)){
+			toast.error("You must be sell minimum "+ parseFloat(swapInfo.sellTicker == 'USDT' ? swapInfo.minSell : swapInfo.minBuy)+" "+swapInfo.sellTicker)
 			return false
 		}
 		if(parseFloat(swapData.fromAmount) > parseFloat(swapInfo.sellLimit)){
@@ -220,10 +223,6 @@ export default function Swap() {
 			toast.error("You must be buy maximum "+swapInfo.buyLimit+" "+swapInfo.buyTicker)
 			return false
 		}
-		 if(parseFloat(swapData.toAmount) < parseFloat(swapInfo.minBuy)){
-			toast.error("You must be buy minimum "+swapInfo.minBuy+" "+swapInfo.buyTicker)
-			return false
-		 }
 		 if(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0) > parseFloat(swapInfo.sellCoinBalance)){
 			toast.error(swapInfo.sellTicker+" balance is insufficiant")
 			return false
@@ -241,11 +240,16 @@ export default function Swap() {
 		 });
 		 if(response.status == 200){
 		 response = await response.json()
-		 getSwapdata()
-		 getSwapHistory(0)
-		 setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
-		 setSwapLoader(false)
-		 toast.success(response.message)
+		    console.log({response})
+		    setAuthData({...authData,balance:{...authData.balance,
+				INR:(swapInfo.sellTicker == 'INR' ? response?.remainFromBal : response?.remainToBal),
+				USDT:(swapInfo.sellTicker == 'USDT' ? response?.remainFromBal : response?.remainToBal)
+			}})
+			getSwapdata()
+			getSwapHistory(0)
+			setSwapData({...swapData,fromAmount:0,toAmount:0,buyFee:0,sellFee:0,totalGet:0,totalPay:0})
+			setSwapLoader(false)
+			toast.success(response.message)
 		 }else{
 		 response = await response.json()
 		 if(response.message == 'Unauthorized'){
@@ -537,7 +541,7 @@ export default function Swap() {
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) : parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.tds)} INR</h5>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) : parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.gst) + parseFloat(s.tds)} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -612,14 +616,14 @@ export default function Swap() {
 						</tr>
 						<tr>
 							<th>Trade Total</th>
-							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.tds)}</td>
+							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.gst) + parseFloat(orderDetails.tds)}</td>
 						</tr>
 					</table>
 					<hr/>
 					<table className="table orderdetail mb-0">
 						<tr>
 							<th>Fee</th>
-							<td className="text-end">₹{orderDetails.feeWithOutGst}</td>
+							<td className="text-end">₹{orderDetails.fee}</td>
 						</tr>
 						<tr>
 							<th>GST</th>
