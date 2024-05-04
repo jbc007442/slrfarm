@@ -457,7 +457,7 @@ export default function Profile() {
 										<label className="mb-1"><strong>Mobile No.</strong></label>
                                         <input type="text" className="form-control" value={'+'+userData?.mobile} readOnly disabled />
 									</div>
-                                    {userData?.state=='' ? <div className="form-group">
+                                    {!userData?.stateName ? <div className="form-group">
                                         <label className="mb-1"><strong>State</strong></label>
                                         <div className="row">
                                             <div className="col-md-8 col-sm-8  col-8">

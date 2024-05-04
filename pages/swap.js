@@ -7,6 +7,7 @@ import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import Modal from 'react-bootstrap/Modal';
+import Link from "next/link";
 export default function Swap() {
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const swapTypes = ['INR-USDT','USDT-INR']
@@ -204,7 +205,7 @@ export default function Swap() {
 		getSwapdata()
 	},[swapData.pair])
 	const swapCoin = async() =>{
-		if(swapLoader){
+		if(swapLoader || !swapInfo?.userState){
             return false
 		}
 		if(!swapData.fromAmount || swapData.fromAmount == ''){
@@ -355,97 +356,110 @@ export default function Swap() {
 									    <div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
 									: 
 									<div className="card-body pt-3 pb-4">
-									<div className="row">
-										<div className="col-md-12 mb-2 text-center">
-											<span className="badge me-2 badge-cyan mb-1">Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
-											<span className="badge badge-cyan mb-1">Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span></div></div>
-										<div className="row">
-											<div className="swap-subbox col-md-12">
-												<div className="p-4 p-sm-5 p-md-6">
-													<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
-														<h5>From</h5>
-														<div className="d-flex align-items-center gap-2">
-														<i className="fa fa-wallet walleticon"></i>
-														<span className="badge badge-warning badge-sm light">Limit : <b> {swapInfo?.sellLimit} {swapInfo?.sellTicker}</b>
-														</span>
-														</div>
-													</div>
-													<div className="d-flex align-items-center justify-content-between gap-3">
-														<div className="text-end">
-														<p className="me-2">
-															<span>
-															<img src={"/assets/user/images/"+swapInfo?.sellTicker+".png"} className="w-30"/>
-															<span> {swapInfo?.sellTicker}</span>
-															</span>
-														</p>
-														</div>
-														<div className="form-group">
-															<div className="input-group">
-																<input type="text" className="form-control swaptobox" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0" />
-																<div className="input-group-text swaptomax cursor-pointer text-primary" onClick={()=>calAmount(1,swapInfo.sellLimit)}><b>Max</b></div>
-
-															</div>
-															{swapData?.sellFee > 0 ?
-															<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.sellFee} {swapInfo?.sellTicker}</b></div>
-															:''}
-														</div>
-													</div>
-												</div>
-											</div>
-											<div className="swap-icon">
-												<div className="px-2 py-3 rounded-5">
-												<span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}>
-													{pairLoader ? <i className="fa fa-spin spinner-border"></i> : <img className="swapicon" src="/assets/user/images/swap.png"/>}
+										{!swapInfo?.userState ?
+												<p className="deposit-warning">
+													<span className="text-warning">
+														<i className="fa fa-info-circle"></i> Please fillup your state in profile section. <Link href="/profile"><b className="text-warning">Click Here</b></Link>
 													</span>
+												</p>
+												:''}
+											<div className={!swapInfo?.userState ? "position-relative" : ""}>
+											{!swapInfo?.userState ?
+											<div className="swapover"></div>
+											:''}
+											<div className="row">
+												<div className="col-md-12 mb-2 text-center">
+													<span className="badge me-2 badge-cyan mb-1">Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
+													<span className="badge badge-cyan mb-1">Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span>
 												</div>
 											</div>
-											<div className="swap-subbox col-md-12">
-												<div className="p-4 p-sm-5 p-md-6">
-													<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
-														<h5>To</h5>
-														<div className="d-flex align-items-center gap-2">
+											<div className="row">
+												<div className="swap-subbox col-md-12">
+													<div className="p-4 p-sm-5 p-md-6">
+														<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
+															<h5>From</h5>
+															<div className="d-flex align-items-center gap-2">
 															<i className="fa fa-wallet walleticon"></i>
-															<span className="badge badge-success badge-sm light">Buy Limit : <b>{swapInfo?.buyLimit} {swapInfo?.buyTicker}</b>
+															<span className="badge badge-warning badge-sm light">Limit : <b> {swapInfo?.sellLimit} {swapInfo?.sellTicker}</b>
 															</span>
-														</div>
-													</div>
-													<div className="d-flex  justify-content-between ">
-														<div className="mt-2 text-end">
-														<p className="mb-1">
-															<span>
-															<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"} className="w-30"/>
-															<span> {swapInfo?.buyTicker}</span>
-															</span>
-														</p>
-														</div>
-														<div className="form-group mb-1">
-															<div className="input-group">
-																<input type="text" className=" form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0"/>
 															</div>
-															{swapData?.buyFee > 0 ?
-															<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></div>
+														</div>
+														<div className="d-flex align-items-center justify-content-between gap-3">
+															<div className="text-end">
+															<p className="me-2">
+																<span>
+																<img src={"/assets/user/images/"+swapInfo?.sellTicker+".png"} className="w-30"/>
+																<span> {swapInfo?.sellTicker}</span>
+																</span>
+															</p>
+															</div>
+															<div className="form-group">
+																<div className="input-group">
+																	<input type="text" className="form-control swaptobox" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0" />
+																	<div className="input-group-text swaptomax cursor-pointer text-primary" onClick={()=>calAmount(1,swapInfo.sellLimit)}><b>Max</b></div>
+
+																</div>
+																{swapData?.sellFee > 0 ?
+																<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.sellFee} {swapInfo?.sellTicker}</b></div>
+																:''}
+															</div>
+														</div>
+													</div>
+												</div>
+												<div className="swap-icon">
+													<div className="px-2 py-3 rounded-5">
+													<span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}>
+														{pairLoader ? <i className="fa fa-spin spinner-border"></i> : <img className="swapicon" src="/assets/user/images/swap.png"/>}
+														</span>
+													</div>
+												</div>
+												<div className="swap-subbox col-md-12">
+													<div className="p-4 p-sm-5 p-md-6">
+														<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
+															<h5>To</h5>
+															<div className="d-flex align-items-center gap-2">
+																<i className="fa fa-wallet walleticon"></i>
+																<span className="badge badge-success badge-sm light">Buy Limit : <b>{swapInfo?.buyLimit} {swapInfo?.buyTicker}</b>
+																</span>
+															</div>
+														</div>
+														<div className="d-flex  justify-content-between ">
+															<div className="mt-2 text-end">
+															<p className="mb-1">
+																<span>
+																<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"} className="w-30"/>
+																<span> {swapInfo?.buyTicker}</span>
+																</span>
+															</p>
+															</div>
+															<div className="form-group mb-1">
+																<div className="input-group">
+																	<input type="text" className=" form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0"/>
+																</div>
+																{swapData?.buyFee > 0 ?
+																<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></div>
+																:''}
+															</div>
+														</div>
+														<div className="row">
+															<div className="col-md-7">
+																<span className="text-dark">Market Price : <b className="text-black">1 {swapInfo?.sellTicker} = {swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span>
+															</div>
+															<div className="col-md-5 text-right">
+																<p className="text-black">Swap fee : <b>0.5%+GST</b></p>
+															</div>
+														</div>
+														{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
+															<div className="col-md-12">
+																<p className="text-black font-12  mb-0">Here you will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
+															</div>
 															:''}
-														</div>
 													</div>
-													<div className="row">
-													    <div className="col-md-7">
-														    <span className="text-dark">Market Price : <b className="text-black">1 {swapInfo?.sellTicker} = {swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span>
-														</div>
-														<div className="col-md-5 text-right">
-															<p className="text-black">Swap fee : <b>0.5%+GST</b></p>
-														</div>
-													</div>
-													{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
-														<div className="col-md-12">
-															<p className="text-black font-12  mb-0">Here you will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
-														</div>
-														:''}
 												</div>
 											</div>
-										</div>
-										
-										<div className="col-md-12 text-center mt-3">
-											<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
+											<div className="col-md-12 text-center mt-3">
+												<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
+											</div>
 										</div>
 									</div>
                                     }
