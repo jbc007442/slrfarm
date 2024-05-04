@@ -21,7 +21,7 @@ export default function Liquidity() {
 	const [page, setPage] = useState(0);  
 	const [totalPage, setTotalPage] = useState(0);  
 	const [type, setType] = useState(''); 
-	const [InrToUsdt, setInrToUsdt] = useState(0); 
+	const [removeLiqRate, setRemoveLiqRate] = useState(0); 
 	const [LpToInr, setLpToInr] = useState(0); 
 
 	const [removeLiqLoader,setRemoveLiqLoader] = useState(false)
@@ -72,7 +72,7 @@ export default function Liquidity() {
 		if(response.status == 200){
 			response = await response.json()
 			setLiqInfo(response.data)
-			setInrToUsdt(response?.data?.inrTousdtRate || 0)
+			setRemoveLiqRate(response?.data?.removeLiqRate || 0)
 			setLpToInr(response?.data?.lpToinrRate || 0)
 			setLiqData({...liqData,amount:'',liqAmount:0,lpAmount:0})
 			setPageLoader(false)
@@ -93,9 +93,9 @@ export default function Liquidity() {
 		setPageLoader(false)
 	},[])
 	const calAmount = (amount) =>{
-        let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.marketPrice,2) : 0
-		let lpAmt = amount > 0 && amount != '' ? toFloat(amount * liqInfo.LpMarketPrice,2) : 0
-		console.log('amt',amt,liqInfo.marketPrice,amount)
+        let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.addLiqRate,2) : 0
+		let lpAmt = amount > 0 && amount != '' ? toFloat(amount * liqInfo.addLiqRate,2) : 0
+		console.log('amt',amt,liqInfo.addLiqRate,amount)
 		setLiqData({...liqData,amount:amount,liqAmount:amt,lpAmount:lpAmt})
 		
 	}
@@ -293,8 +293,8 @@ export default function Liquidity() {
 		if(amt > 0){
 			let totalInr = toFloat(amt * LpToInr)
 			let getInr = toFloat(totalInr/2)
-			let getUsdt = toFloat(getInr * InrToUsdt)
-			console.log({getInr,InrToUsdt})
+			let getUsdt = toFloat(getInr * removeLiqRate)
+			console.log({getInr,removeLiqRate})
 			setRemoveLpData({INR:getInr,USDT:getUsdt})
 		}
 		let dAmt = amt.split('.')
@@ -328,11 +328,12 @@ export default function Liquidity() {
 												</span>
 												<div className="media-body text-white">
 													<p className="mb-1 font-13">Market price</p>
-													<h6 className="text-white">{liqInfo?.marketPrice} {liqInfo?.LiqCoinTicker}</h6>
+													<h6 className="text-white">{liqInfo?.removeLiqINRprice} INR</h6>
 													<div className="progress mb-2 bg-blue-light">
 													<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
 													</div>
-													<small>{liqInfo?.pair}</small>
+													<small>USDT/INR</small>
+													{/* <small>{liqInfo?.pair}</small> */}
 												</div>
 												</div>
 											</div>
@@ -347,11 +348,11 @@ export default function Liquidity() {
 											</span>
 											<div className="media-body text-white">
 												<p className="mb-1 font-13">Market price</p>
-												<h6 className="text-white">{liqInfo?.LpMarketPrice} LP</h6>
+												<h6 className="text-white">{liqInfo?.lpToinrRate} INR</h6>
 												<div className="progress mb-2 bg-black">
 												<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
 												</div>
-												<small>{liqInfo?.ticker}/LP</small>
+												<small>LP/{liqInfo?.ticker}</small>
 											</div>
 											</div>
 										</div>

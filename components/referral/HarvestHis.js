@@ -60,17 +60,17 @@ const HarvestHis = (props) =>{
 					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
 				:<>
         <div className="row">
-                                            <div className="col-md-3">
-                                                <div className="form-group">
-                                                    <label className="mb-1"><strong>Date</strong></label>
-                                                    <div>
-                                                    <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="col-md-2 mb-3">
-                                                <button className='btn click-btn btn-common ser-btn' disabled={harvestListLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestListLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
-                                            </div>
+            <div className="col-md-6 col-sm-7 col-xl-4">
+                <div className="form-group">
+                    <label className="mb-1"><strong>Date</strong></label>
+                    <div>
+                    <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+                    </div>
+                </div>
+            </div>
+            <div className="col-md-4 col-sm-5 col-xl-3 mb-3">
+                <button className='btn click-btn btn-common ser-btn' disabled={harvestListLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestListLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+            </div>
         </div>
         <div className="earbox">
             <div className="table-responsive">

@@ -141,7 +141,7 @@ export default function Wallet() {
 					<h3 className="font-w600 title mb-2 me-auto ">Wallet Balances</h3>
 				</div>
 				<div className="row">
-                    <div className="col-xl-3">
+                    <div className="col-md-5 col-sm-6 col-xl-4">
 						<div className="card">
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
@@ -151,7 +151,7 @@ export default function Wallet() {
                             </div>
 						</div>
 					</div>
-                    <div className="col-xl-4">
+                    <div className="col-md-6 col-sm-6 col-xl-4">
 						<div className="card">
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
@@ -211,17 +211,17 @@ export default function Wallet() {
                                     <div className="fribox">
                                         <div className="col-md-12">
                                             <div className="row pb-4">
-                                                <div className={"col-md-2 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>{setFdType(0);setTabType(0);get_inr_with_history()}}>
+                                                <div className={"col-5 col-md-4 col-sm-5 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>{setFdType(0);setTabType(0);get_inr_with_history()}}>
                                                     <div><span>Withdraw History</span></div>
                                                 </div>
-                                                <div className={"col-md-2 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>{setFdType(1);setTabType(0);get_inr_dep_history()}}>
+                                                <div className={"col-5 col-md-4 col-sm-5 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>{setFdType(1);setTabType(0);get_inr_dep_history()}}>
                                                     <div><span>Deposit History</span></div>
                                                 </div>
                                             </div>
                                         </div>
                                         {fdType == 0 ?
                                             <div className="col-lg-12">
-                                                <ul className="nav nav-tabs" role="tablist">
+                                                <ul className="nav nav-tabs tsm" role="tablist">
                                                     <li className="nav-item">
                                                         <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_with_history()}} data-toggle="tab"><span className="text-black">INR Withdraw History</span></a>
                                                     </li>

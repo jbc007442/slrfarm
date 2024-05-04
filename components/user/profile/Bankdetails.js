@@ -224,12 +224,12 @@ const BankDetails = (props) =>{
         <div className="card">
             <div className="card-header pb-2 d-block  flex-wrap border-0">
                 <div className="row">
-                    <div className="col-md-6">
-                        <h4 className="fs-20 text-black">Bank Account</h4>
+                    <div className="col-md-6 col-6">
+                        <h4 className="fs-20 text-black banktitsm">Bank Account</h4>
                     </div>
                     {props.bankData?.isEdit ?
-                        <div className="col-md-6 text-right">
-                            <button className="btn btn-success btn-sm" onClick={()=>setShowBankSubBtn(!showBankSubBtn)}>Edit Bank Account</button>
+                        <div className="col-md-6 col-6 text-right">
+                            <button className="btn btn-success btn-snbank btn-sm" onClick={()=>setShowBankSubBtn(!showBankSubBtn)}>Edit Bank Account</button>
                         </div>
                     :''}
                 </div>

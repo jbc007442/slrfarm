@@ -38,17 +38,17 @@ const MyActiveEarning = () =>{
 					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
 				:<>
 				<div className="mb-5 row">
-					<div className="col-md-7 m-auto">
+					<div className="col-md-12 col-xl-8  m-auto">
 						<div className="row">
-							<div className="col-md-7 text-center self-vlp">
+							<div className="col-sm-6 col-md-8 col-xl-8 text-center self-vlp">
 								<div className="row">
-                                     <div className="col-md-6">
+                                     <div className="col-md-6 col-xl-7 mb-1">
 										<div className="active-er">
 											<div><span class="activeincome-heading">Team Liquid VLP</span></div>
 											<div><span class="activeincome-data">{activeEarning?.totalAcEar} VLP</span></div>
 										</div>
 									 </div>
-									 <div className="col-md-6">
+									 <div className="col-md-6  col-xl-5 mb-1">
 									    <div className="active-er">
 											<div><span class="activeincome-heading">Self VLPs</span></div>
 											<div><span class="activeincome-data">{activeEarning?.vlpFromSelf} VLP</span></div>
@@ -56,16 +56,18 @@ const MyActiveEarning = () =>{
 									 </div>
 								</div>
 							</div>
-							<div className="col-md-4 text-center vlpbalbox">
-								<div><span class="activeincome-heading">Balance</span></div>
-								<div><span class="activeincome-data">{activeEarning?.vlpBalance} VLP</span></div>
+							<div className="col-sm-6 col-md-4 col-xl-4 text-center vlpbalbox d-flex align-items-center justify-content-center">
+								<div className="d-grid">
+									<span class="activeincome-heading">Balance</span>
+									<span class="activeincome-data">{activeEarning?.vlpBalance} VLP</span>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 				<div className="row activeincome">
 					{activeEarning?.data?.map((e,k)=>{
-						return <div className="col-md-2 text-center" key={k}>
+						return <div className={"col-md-4 col-xl-2 col-sm-6 col-6 text-center "+(k==1 || k==3 ? "vbr-sm" : (k==2 ? "bbr-sm" : ""))} key={k}>
 									<div>
 										<h5 className="activeincome-heading">{e.name}</h5>
 										<p className="activeincome-data">{e.amount} VLP</p>

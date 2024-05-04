@@ -30869,6 +30869,136 @@ background: #59d8d20f;
   display: none;
 }
 }
+@media (max-width: 490px) {
+.activeincome-heading {
+  font-size: 15px;
+}
+}
+@media (max-width: 1200px) {
+  .bbr-sm{
+    border-right: none !important;
+  }
+}
+@media (max-width: 768px) {
+  .vbr-sm{
+    border-right: none !important;
+  }
+  .bbr-sm{
+    border-right: #ffab2d 1px solid !important;
+  }
+}
+@media (max-width: 410px) {
+  .fdboxtab {
+    font-size: 12px;
+  }
+}
+@media (max-width: 768px) {
+  .fdser-btn {
+    margin-top: 2px;
+  }
+}
+@media (min-width:768px) and (max-width: 1200px) {
+  .tser-btn {
+    margin-top: 2px;
+  }
+}
+@media (max-width: 810px) {
+  .tsm {
+    font-size: 13px;
+    justify-content: space-around;
+  }
+  /* .nvsm{
+    padding: 10px;
+  } */
+}
+@media (max-width: 558px) {
+  .tsm {
+      font-size: 17px;
+      justify-content: space-around;
+  }
+}
+@media (max-width: 537px) {
+  .tsm {
+      font-size: 16px;
+      justify-content: space-around;
+  }
+}
+@media (max-width: 515px) {
+  .tsm {
+      font-size: 15px;
+      justify-content: space-around;
+  }
+}
+@media (max-width: 492px) {
+  .tsm {
+    font-size: 14px;
+    justify-content: space-around;
+  }
+}
+@media (max-width: 455px) {
+  .tsm {
+    font-size: 13px;
+    justify-content: space-around;
+  }
+}
+@media (max-width: 433px) {
+  .tsm {
+      font-size: 12px;
+      justify-content: space-around;
+  }
+}
+@media (max-width: 411px) {
+  .tsm {
+      font-size: 16px;
+      justify-content: space-around;
+  }
+}
+@media (max-width: 397px) {
+  .tsm {
+      font-size: 15px;
+      justify-content: space-around;
+  }
+}
+@media (max-width: 355px) {
+  .tsm {
+      font-size: 14px;
+      justify-content: space-around;
+  }
+}
+@media (max-width: 348px) {
+  .tsm {
+      font-size: 12px;
+      justify-content: space-around;
+  }
+}
+@media (max-width: 410px) {
+  .banktitsm {
+    font-size: 16px !important;
+  }
+  .btn-snbank{
+    padding: 7px 7px !important;
+    font-size: 12px !important;
+  }
+}
+@media (max-width: 576px) {
+  .self-vlp {
+    border-right: #59d8d2 2px solid;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+  }
+  .vlpbalbox{
+    margin-top: 5px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-left: #59d8d2 2px solid;
+  }
+}​
+
+@media (min-width:1200px) and (max-width:1250px) {
+  .activeincome-heading {
+    font-size: 16px;
+  }
+}​
 .scroll {
   display: flex;
   position: relative;

@@ -192,8 +192,11 @@ export default function Swap() {
 		console.log("sellLmt",swapInfo?.sellLimit)
 		// let sl = parseFloat(limitBal) < parseFloat(swapInfo?.sellLimit) ? calAmount(1,limitBal,1) : calAmount(1,swapInfo?.sellLimit,1)
 		let sl = parseFloat(limitBal) < parseFloat(swapInfo?.sellLimit) ? limitBal : swapInfo?.sellLimit
+		console.log("sl",sl)
+		console.log("limitBal",limitBal)
+		console.log("swapInfo?.sellLimit",swapInfo?.sellLimit)
 		setSwapInfo({...swapInfo,sellLimit:sl})
-	},[authData?.balance])
+	},[authData?.balance,swapInfo?.sellLimit])
 	useEffect(()=>{
 		getSwapdata()
 	},[swapData.pair])
@@ -453,7 +456,7 @@ export default function Swap() {
 				<div className="card">
 					<div className="card-header pb-2 d-block border-0">
 						<div className="row">
-							<div className="col-md-3">
+							<div className="col-xl-3 col-md-4 col-sm-5">
 								<div className="form-group">
 									<label className="mb-1"><strong>Date</strong></label>
 									<div>
@@ -461,8 +464,8 @@ export default function Swap() {
 									</div>
 								</div>
 							</div>
-							<div className="col-md-2">
-							<div className="form-group">
+							<div className="col-xl-2 col-md-3 col-sm-4">
+							     <div className="form-group">
 									<label className="mb-1"><strong>Type</strong></label>
 									<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
 									<option value="">All</option>
@@ -473,7 +476,7 @@ export default function Swap() {
 									</select>
 								</div>
 							</div>
-							<div className="col-md-2 mb-3">
+							<div className="col-xl-2 col-md-3 col-sm-3 mb-3">
 								<button className='btn click-btn btn-common ser-btn' disabled={swapHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
@@ -540,7 +543,7 @@ export default function Swap() {
 										</div>
 									</td>
 									<td>
-										<div className="text-right">
+										<div className="text-right w-maxcontent">
 										<button className="btn btn-sm btn-dark" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
 										<a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn btn-sm light btn-info"><i className="fa fa-download"></i></span></a>	
 

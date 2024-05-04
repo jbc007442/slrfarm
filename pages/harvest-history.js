@@ -66,7 +66,7 @@ export default function HarvestHistory() {
 				<div className="card">
 				    <div className="card-header pb-2 d-block border-0">
 						<div className="row">
-							<div className="col-md-3">
+							<div className="col-md-5 col-sm-6 col-xl-3">
 								<div className="form-group">
 									<label className="mb-1"><strong>Date</strong></label>
 									<div>
@@ -74,7 +74,7 @@ export default function HarvestHistory() {
 									</div>
 								</div>
 							</div>
-							<div className="col-md-2 mb-3">
+							<div className="col-md-3 col-sm-6 col-xl-2 mb-3">
 								<button className='btn click-btn btn-common ser-btn' disabled={harvestLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>

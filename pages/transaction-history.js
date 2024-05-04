@@ -74,7 +74,7 @@ export default function TransactionHistory() {
 				<div className="card">
 				    <div className="card-header pb-2 d-block border-0">
 						<div className="row">
-							<div className="col-md-3">
+							<div className="col-md-5 col-sm-6 col-xl-3">
 								<div className="form-group">
 									<label className="mb-1"><strong>Date</strong></label>
 									<div>
@@ -82,7 +82,7 @@ export default function TransactionHistory() {
 									</div>
 								</div>
 							</div>
-							<div className="col-md-3">
+							<div className="col-md-3 col-sm-6 col-xl-3">
 								<div className="form-group">
 									<label className="mb-1"><strong>Type</strong></label>
 									<select  value={type} onChange={(e)=>setType(e.target.value)} className="form-control">
@@ -94,7 +94,7 @@ export default function TransactionHistory() {
 									</select>
 									</div>
 							</div>
-							<div className="col-md-2">
+							<div className="col-md-3 col-sm-6 col-xl-2">
 							<div className="form-group">
 									<label className="mb-1"><strong>Send/Receive</strong></label>
 									<select className='form-control' value={io} onChange={(e)=>setIo(e.target.value)}>
@@ -104,8 +104,8 @@ export default function TransactionHistory() {
 									</select>
 								</div>
 							</div>
-							<div className="col-md-2 mb-3">
-								<button className='btn click-btn btn-common ser-btn' disabled={transLoader} onClick={()=>searchdata()}><i className={'p-1 '+(transLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+							<div className="col-md-2 col-sm-6 col-xl-3 mb-3">
+								<button className='btn click-btn btn-common tser-btn ser-btn' disabled={transLoader} onClick={()=>searchdata()}><i className={'p-1 '+(transLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
 					</div>

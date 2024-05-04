@@ -78,7 +78,7 @@ export default function Trade() {
 				<div className="card">
 					<div className="card-header pb-2 d-block border-0">
 						<div className="row">
-							<div className="col-md-3">
+							<div className="col-md-5 col-sm-5 col-xl-3">
 								<div className="form-group">
 									<label className="mb-1"><strong>Date</strong></label>
 									<div>
@@ -86,7 +86,7 @@ export default function Trade() {
 									</div>
 								</div>
 							</div>
-							<div className="col-md-2">
+							<div className="col-md-3 col-sm-4 col-xl-2">
 							<div className="form-group">
 									<label className="mb-1"><strong>Type</strong></label>
 									<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
@@ -98,7 +98,7 @@ export default function Trade() {
 									</select>
 								</div>
 							</div>
-							<div className="col-md-2 mb-3">
+							<div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
 								<button className='btn click-btn btn-common ser-btn' disabled={swapHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
@@ -165,7 +165,7 @@ export default function Trade() {
 										</div>
 									</td>
 									<td>
-										<div className="text-right">
+										<div className="text-right w-maxcontent">
 										<button className="btn btn-sm btn-dark" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
 										<a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn btn-sm light btn-info"><i className="fa fa-download"></i></span></a>	
 

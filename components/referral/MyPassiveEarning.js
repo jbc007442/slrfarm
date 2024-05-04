@@ -87,7 +87,7 @@ const MyPassiveEarning = () =>{
 					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
 				: <>
 			<div className="row">
-				<div className="col-lg-3">
+				<div className="col-xl-3 col-md-6 col-sm-6 ">
 					<div className="income-card card incbox">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
@@ -102,7 +102,7 @@ const MyPassiveEarning = () =>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-3">
+				<div className="col-xl-3 col-md-6 col-sm-6 ">
 					<div className="income-card card incbox">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
@@ -117,7 +117,7 @@ const MyPassiveEarning = () =>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-3">
+				<div className="col-xl-3 col-md-6 col-sm-6 ">
 					<div className="income-card card incbox">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
@@ -132,7 +132,7 @@ const MyPassiveEarning = () =>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-3">
+				<div className="col-xl-3 col-md-6 col-sm-6 ">
 					<div className="income-card card incbox">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
@@ -148,7 +148,7 @@ const MyPassiveEarning = () =>{
 					</div>
 				</div>
 			</div>
-			<div className="row mt-3">
+			<div className="row">
 				<div className="col-md-12 text-right"><button className="income-harvest-btn py-2 px-5" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>{!harvestLoader && referralData?.totalAmount ? handleHarMdl(1) : ''}}>Harvest</button></div>
 			</div></>}
 		</div>

@@ -435,7 +435,7 @@ export default function Profile() {
 					<h3 className="font-w600 title mb-2 me-auto ">Profile</h3>
 				</div>
 				<div className="row">
-					<div className="col-xl-6">
+					<div className="col-xl-6 col-md-6">
 						<div className="card h-auto">
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
 								<div>
@@ -481,7 +481,7 @@ export default function Profile() {
 							
 						</div>
 					</div>
-                    <div className="col-xl-6">
+                    <div className="col-xl-6 col-md-6">
 						<div className="card">
                             <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
                                 <div className="col-md-12">
@@ -540,7 +540,7 @@ export default function Profile() {
                             </div>
                         </div>
                     </div>
-                    <div className="col-xl-6">
+                    <div className="col-xl-6 col-md-6">
 						<div className="card">
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
 								<div>
@@ -583,7 +583,7 @@ export default function Profile() {
 							
 						</div>
 					</div>
-                    <div className="col-xl-6">
+                    <div className="col-xl-6 col-md-6">
 						<div className="card h-auto">
                             <div className="row">
                                 <div className="col-md-12">
