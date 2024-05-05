@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import $ from 'jquery'
 import Link from "next/link";
-
+import {formatCurrency} from '@/utils/comman'
 export default function Home() {
   useEffect(()=>{
 	$('.accordion').find('.accordion-title').on('click', function(){
@@ -31,7 +31,9 @@ useEffect(()=>{
 		console.log("call api")
 		getdata()
 	},60000)
+	
 },[])
+
   return (
 	
     <>
@@ -177,7 +179,7 @@ useEffect(()=>{
 					<div className="single-counter">
 						<div className="counter-contents">
 							<h2>
-								<span className="counter-number">{data?.lpsdFund || 0}</span>
+								<span className="counter-number">{formatCurrency(data?.lpsdFund)}</span>
 							</h2>
 							<h3 className="counter-heading"> Peer Liquidity</h3>
 						</div>

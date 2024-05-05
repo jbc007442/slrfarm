@@ -1,6 +1,7 @@
 import moment from "moment"
 import { setCookie,getCookie  } from 'cookies-next';
 var ethereum_address = require("ethereum-address");
+
 export  function checkEmail(str){
     return str.match(/^[a-z_0-9]+(\.[a-z0-9]+)*@[a-z0-9]+(\.[a-z0-9]+)*(\.[a-z]{2,3})$/)
   }
@@ -78,4 +79,17 @@ export function truncEmail(email){
   }else{
     return '-'
   }
+}
+//export function formatCurrency(amount){
+//  let currencyFormat=new Intl.NumberFormat('en-US', {
+//    style: 'currency',
+//    currency: 'INR',
+//  })
+//  return currencyFormat?.format((amount)) || 0
+//}
+export function formatCurrency(amount){
+  if(amount){
+    return new Intl.NumberFormat().format(amount)
+  }
+  return 0
 }

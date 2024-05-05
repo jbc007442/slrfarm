@@ -11,7 +11,7 @@ import WithdrawRequest from "@/components/user/withdraw/WithdrawRequest";
 import InrDepositHistory from "@/components/user/deposit/InrDepositHistory";
 import InrWithdrawHistory from "@/components/user/withdraw/InrWithdrawHistory";
 import InrWithdrawRequest from "@/components/user/withdraw/InrWithdrawRequest";
-import { getAuth } from "@/utils/comman";
+import { getAuth, formatCurrency } from "@/utils/comman";
 import InrDepositRequest from "@/components/user/deposit/InrDepositRequest";
 
 export default function Wallet() {
@@ -146,7 +146,7 @@ export default function Wallet() {
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
                                     <h4 className="mb-3">Total Portfolio Value <i className="ml-11 fa fa-info-circle"></i></h4>
-                                    <h5>₹{authData?.balance.INR}</h5>
+                                    <h5>₹{formatCurrency(authData?.balance.portfolio)}</h5>
                                 </div>
                             </div>
 						</div>
@@ -167,7 +167,7 @@ export default function Wallet() {
 						<div className="card">
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
-                                    <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>INR Balance <span className="float-end">₹{authData?.balance.INR}</span></h4>
+                                    <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>INR Balance <span className="float-end">₹{formatCurrency(authData?.balance.INR)}</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
                                     <InrWithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>get_inr_with_history()}/>
@@ -180,7 +180,7 @@ export default function Wallet() {
 						<div className="card">
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
-                                    <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>USDT Balance <span className="float-end">{authData?.balance.USDT} USDT</span></h4>
+                                    <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>USDT Balance <span className="float-end">{formatCurrency(authData?.balance.USDT)} USDT</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
                                     <WithdrawRequest withFee = {walletData?.usdtWithFee} minWithAmt = {walletData?.minUsdtWithAmt} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()} tokenType="1"/>
@@ -193,7 +193,7 @@ export default function Wallet() {
 						<div className="card">
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
-                                    <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>IFV Balance <span className="float-end">{authData?.balance.IFV} IFV</span></h4>
+                                    <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>IFV Balance <span className="float-end">{formatCurrency(authData?.balance.IFV)} IFV</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
                                 <WithdrawRequest withFee = {walletData?.ifvWithFee} minWithAmt = {walletData?.minIfvWithAmt} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()} tokenType="0"/>
