@@ -1,6 +1,6 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import { getAuth, toFloat,dateconvert,dateconverttime, filterdate } from "@/utils/comman"
+import { getAuth, toFloat,dateconvert,dateconverttime, filterdate, formatCurrency } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
@@ -369,8 +369,8 @@ export default function Swap() {
 											:''}
 											<div className="row">
 												<div className="col-md-12 mb-2 text-center">
-													<span className="badge me-2 badge-cyan mb-1">Balance : {swapInfo?.sellCoinBalance} {swapInfo?.sellTicker}</span>
-													<span className="badge badge-cyan mb-1">Balance : {swapInfo?.buyCoinBalance} {swapInfo?.buyTicker}</span>
+													<span className="badge me-2 badge-cyan mb-1">Balance : {formatCurrency(swapInfo?.sellCoinBalance)} {swapInfo?.sellTicker}</span>
+													<span className="badge badge-cyan mb-1">Balance : {formatCurrency(swapInfo?.buyCoinBalance)} {swapInfo?.buyTicker}</span>
 												</div>
 											</div>
 											<div className="row">
@@ -380,7 +380,7 @@ export default function Swap() {
 															<h5>From</h5>
 															<div className="d-flex align-items-center gap-2">
 															<i className="fa fa-wallet walleticon"></i>
-															<span className="badge badge-warning badge-sm light">Limit : <b> {swapInfo?.sellLimit} {swapInfo?.sellTicker}</b>
+															<span className="badge badge-warning badge-sm light">Limit : <b> {formatCurrency(swapInfo?.sellLimit)} {swapInfo?.sellTicker}</b>
 															</span>
 															</div>
 														</div>
@@ -400,7 +400,7 @@ export default function Swap() {
 
 																</div>
 																{swapData?.sellFee > 0 ?
-																<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.sellFee} {swapInfo?.sellTicker}</b></div>
+																<div className="mt-1 text-black text-end">Swap fee : <b>{formatCurrency(swapData?.sellFee)} {swapInfo?.sellTicker}</b></div>
 																:''}
 															</div>
 														</div>
@@ -419,7 +419,7 @@ export default function Swap() {
 															<h5>To</h5>
 															<div className="d-flex align-items-center gap-2">
 																<i className="fa fa-wallet walleticon"></i>
-																<span className="badge badge-success badge-sm light">Buy Limit : <b>{swapInfo?.buyLimit} {swapInfo?.buyTicker}</b>
+																<span className="badge badge-success badge-sm light">Buy Limit : <b>{formatCurrency(swapInfo?.buyLimit)} {swapInfo?.buyTicker}</b>
 																</span>
 															</div>
 														</div>
