@@ -4,6 +4,7 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
+import { type } from "jquery";
 const InrWithdrawRequest = (props) =>{
     const {authData,setIsLogout,setAuthData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
@@ -11,7 +12,7 @@ const InrWithdrawRequest = (props) =>{
     const [withPinSt,setWithPinSt] = useState(false)
     const [addWAddLoader,setAddWAddLoader] = useState(false)
     const [withdata,setWithdata] = useState({amount:'',pin:'',emailOtp:'',mtOtp:'',remark:''})
-    const [bankData,setBankData] = useState({account:'', accountName:'',payAccountData:{},mindeposit:0})
+    const [bankData,setBankData] = useState({account:'', accountName:'',ifsc:'',type:'',payAccountData:{},mindeposit:0})
     const [mobileOtptime,setMobileOtptime] = useState('')
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
@@ -21,8 +22,10 @@ const InrWithdrawRequest = (props) =>{
         setBankData({
             account:props?.bankData?.account, 
             accountName:props?.bankData?.accountName,
+            type:props?.bankData?.type,
+            ifsc:props?.bankData?.ifsc,
             payAccountData:props?.bankData?.payAccountData,
-            mindeposit:props?.bankData?.mindeposit
+            mindeposit:props?.bankData?.mindeposit,
         })
     },[props?.bankData])
 
@@ -247,7 +250,7 @@ const InrWithdrawRequest = (props) =>{
 			<Modal.Header>
 			    <div className="text-center">
 				    <h6 className="mb-0 text-black-50">
-                    {bankData.account!='' ? "Send INR Withdraw Request" : <span className="text-warning"><i className="fa fa-info-circle"></i> Please verify your Bank Account details first. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span>}
+                    {(!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : (bankData.account=='' ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please verify your Bank Account details first. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "Send INR Withdraw Request" )) }
                     </h6>
 			    </div>
 			</Modal.Header>
@@ -260,7 +263,7 @@ const InrWithdrawRequest = (props) =>{
                 </p>
                 :''}
                 <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
-                    {!withPinSt  || bankData.account=='' ? 
+                    {!withPinSt  || bankData.account=='' || !authData?.kycStatus ? 
                         <div className="withoverlay"></div>
                     : ''}
                     <div className={"row text-start "+(!withPinSt ? "withopecity" : "")}>
@@ -271,7 +274,7 @@ const InrWithdrawRequest = (props) =>{
                             <div className="bankda mb-3">
                                 <p className="mb-1"><b>Account Number :</b> <span className="lp-3">{bankData.account}</span></p>
                                 <p className="mb-1"><b>IFSC Code :</b> <span className="lp-3">{bankData.ifsc}</span></p>
-                                <p className="mb-1"><b>Account Type :</b> <span className="lp-3">{bankData.accountName}</span></p>
+                                <p className="mb-1"><b>Account Type :</b> <span className="lp-3">{bankData.type}</span></p>
                             </div>
                         </div>
                         <div  className="col-md-12 text-center">
@@ -322,7 +325,7 @@ const InrWithdrawRequest = (props) =>{
 					Cancel
 				</button>
                 
-                {withPinSt && bankData.account!=''  ? 
+                {withPinSt && bankData.account!='' && authData?.kycStatus  ? 
 				<button className="btn btn-success btn-sm" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>
