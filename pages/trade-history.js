@@ -159,7 +159,7 @@ export default function Trade() {
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) : toFloat(parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.gst) + parseFloat(s.tds))} INR</h5>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.totalTrade} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -234,7 +234,7 @@ export default function Trade() {
 						</tr>
 						<tr>
 							<th>Trade Total</th>
-							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : toFloat(parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.gst) + parseFloat(orderDetails.tds))}</td>
+							<td className="text-end font-w900">₹{orderDetails.totalTrade}</td>
 						</tr>
 					</table>
 					<hr/>

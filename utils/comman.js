@@ -13,7 +13,7 @@ export  function checkEmail(str){
   export  function checkNickname(str){
     return str.match(/^[a-zA-Z'-]+$/)
   }
-  export  function toFloat(amt,decimal = 2){
+  export  function toFloat(amt,decimal = 6){
     const multiplier = Math.pow(10, decimal);
     // return Math.floor(amt * multiplier) / multiplier
     return parseFloat(parseFloat(amt).toFixed(decimal))

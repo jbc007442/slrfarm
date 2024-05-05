@@ -93,7 +93,7 @@ export default function Liquidity() {
 		setPageLoader(false)
 	},[])
 	const calAmount = (amount) =>{
-        let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.addLiqRate,2) : 0
+        let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.addLiqRate) : 0
 		let lpAmt = amount > 0 && amount != '' ? toFloat(amount * liqInfo.LpMarketPrice,2) : 0
 		console.log('amt',amt,liqInfo.addLiqRate,amount)
 		setLiqData({...liqData,amount:amount,liqAmount:amt,lpAmount:lpAmt})
@@ -296,6 +296,8 @@ export default function Liquidity() {
 			let getUsdt = toFloat(getInr * removeLiqRate)
 			console.log({getInr,removeLiqRate})
 			setRemoveLpData({INR:getInr,USDT:getUsdt})
+		}else{
+			setRemoveLpData({INR:0,USDT:0})
 		}
 		let dAmt = amt.split('.')
 		let nAmt = 0
@@ -731,15 +733,15 @@ export default function Liquidity() {
 						<div className="col-md-4 border-right-warning">
 							<label className="mb-1">Recieve INR</label>
 							<div>
-								<img src={"/assets/user/images/INR.png"} alt="Icons" className=" w-25px"/> <b className="text-black">{toFloat(removeLpData?.INR)} INR</b>
+								<img src={"/assets/user/images/INR.png"} alt="Icons" className=" w-25px"/> <b className="text-black">{removeLpData?.INR} INR</b>
 							</div>
 						</div>
 						<div className="col-md-4 border-right-warning">
 							<label className="mb-1">Recieve USDT</label>
 							<div className="border-bottom pb-1">
-								<img src={"/assets/user/images/USDT.png"} alt="Icons" className="w-25px"/> <b className="text-black">{toFloat(removeLpData?.USDT)} USDT</b>
+								<img src={"/assets/user/images/USDT.png"} alt="Icons" className="w-25px"/> <b className="text-black">{removeLpData?.USDT} USDT</b>
 							</div>
-							<div><p className="mb-0"><small>Value : ₹{toFloat(removeLpData?.INR)}</small></p></div>
+							<div><p className="mb-0"><small>Value : ₹{removeLpData?.INR}</small></p></div>
 						</div>
 						<div className="col-md-4">
 							<label className="mb-1">Net ₹Value</label>

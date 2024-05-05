@@ -96,10 +96,10 @@ export default function Referral() {
         const handleHarMdl = (t) =>{
             setHarMdl(t == 1 ? true : false)
             setHarvestTeamRewardLoader(false)
-            let service = toFloat((teamFarmActiveAmt * 15) / 100,2)
+            let service = toFloat((teamFarmActiveAmt * 15) / 100)
             let afterFeeAmt = toFloat(teamFarmActiveAmt - service)
-		    let tds = toFloat((afterFeeAmt * 5) / 100,2)
-            let remainAmt = toFloat(afterFeeAmt - tds,2)
+		    let tds = toFloat((afterFeeAmt * 5) / 100)
+            let remainAmt = toFloat(afterFeeAmt - tds)
             console.log({service})
             console.log({tds})
             console.log({remainAmt})

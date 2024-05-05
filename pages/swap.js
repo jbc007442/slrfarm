@@ -20,20 +20,20 @@ export default function Swap() {
 	const [swapListLoader,setSwapListLoader] = useState(true)
 	const [showMdl,setShowMdl] = useState(false)
 	const [orderDetails,setOrderDetails] = useState({})
-	
+	let feeAmt = 0.0059
 	const calAmount = (type,amount) =>{
 		let pairArr=swapData.pair.split('-');
         if(type == 1){
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amount > 0){ // Buy with INR (fee will deduct from INR wallet)
-				sellFee = toFloat(amount * 0.0059); // 1% fees with 18% GST
+				sellFee = toFloat(amount * feeAmt); // 1% fees with 18% GST
 			}else{
 				sellFee = 0
 			}
 			let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice) : 0
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amt > 0){
-				buyFee = toFloat(amt * 0.0059); // 1% fees with 18% GST // 1% TDS
+				buyFee = toFloat(amt * feeAmt); // 1% fees with 18% GST // 1% TDS
 				buyFee += toFloat((amt - buyFee) * 0.01);
 			}else{
 				buyFee = 0
@@ -45,7 +45,7 @@ export default function Swap() {
 		}else{
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amount > 0){
-				buyFee = toFloat(amount * 0.0059); // 1% fees with 18% GST  // 1% TDS
+				buyFee = toFloat(amount * feeAmt); // 1% fees with 18% GST  // 1% TDS
 				buyFee += toFloat((amount - buyFee) * 0.01);
 			}else{
 				buyFee = 0
@@ -53,7 +53,7 @@ export default function Swap() {
 			let amt = amount > 0 ? toFloat(amount / swapInfo.marketPrice) : 0
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amt > 0){ // Buy with INR (fee will deduct from INR wallet)
-				sellFee = toFloat(amt * 0.0059); // 1% fees with 18% GST
+				sellFee = toFloat(amt * feeAmt); // 1% fees with 18% GST
 			}else{
 				sellFee = 0
 			}
@@ -164,11 +164,12 @@ export default function Swap() {
 		if(response.status == 200){
 			setPairLoader(false)
 			response = await response.json()
-			let sellLmt = toFloat(response.data?.sellTicker == 'INR' ? response.data?.maxBuyUsdt / response.data?.marketPrice : response.data?.maxBuyInr / response.data?.marketPrice)
-			
-			setSwapInfo({...response.data,
-				sellLmt:sellLmt
-			})
+			let sinfo = response.data
+			let calslt = toFloat(sinfo?.sellTicker == 'INR' ? sinfo?.maxBuyUsdt / sinfo?.marketPrice : sinfo?.maxBuyInr / sinfo?.marketPrice)
+			let limitBal = toFloat(sinfo?.sellTicker == 'INR' ? sinfo?.inrBalance : sinfo?.usdtBalance)
+			let sl = toFloat(limitBal < calslt ? limitBal : calslt)
+			let buyLmt = toFloat(sl * sinfo?.marketPrice)
+			setSwapInfo({...sinfo,sellLimit:sl,buyLimit:buyLmt})
 			setSwapData({...swapData,fromAmount:'',toAmount:'',buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 			setPageLoader(false)
 			setSwapDataLoader(false)
@@ -183,20 +184,6 @@ export default function Swap() {
 			}
 		}
 	}
-	useEffect(()=>{
-		if(parseFloat(swapInfo?.sellLmt) > 0){
-			let limitBal = swapInfo?.sellTicker == 'INR' ? authData?.balance?.INR : authData?.balance?.USDT
-			console.log("limitBal",limitBal)
-			console.log("orginal sellimit",parseFloat(swapInfo?.sellLmt))
-			let sl = parseFloat(limitBal) < parseFloat(swapInfo?.sellLmt) ? limitBal : swapInfo?.sellLmt
-			console.log("cal sellimit",parseFloat(sl))
-			console.log("sellimit",parseFloat(swapInfo?.sellLmt))
-			let buyLmt = sl > 0 ? (parseFloat(sl) == parseFloat(swapInfo?.sellLmt) ? (swapInfo?.sellTicker == 'INR' ? parseFloat(swapInfo?.maxBuyUsdt) : parseFloat(swapInfo?.maxBuyInr)) : toFloat(sl * swapInfo?.marketPrice)) : 0
-			setSwapInfo({...swapInfo,sellLimit:sl,buyLimit:buyLmt})
-		}else{
-			setSwapInfo({...swapInfo,sellLimit:0,buyLimit:0})
-		}
-	},[authData?.balance,swapInfo?.sellTicker,swapInfo?.sellLmt])
 	useEffect(()=>{
 		getSwapdata()
 	},[swapData.pair])
@@ -308,10 +295,10 @@ export default function Swap() {
 															<td>
 																<div className="align-items-center d-flex w-maxcontent">
 																	<div>
-																		<img src={"/assets/user/images/"+s.buyTicker+".png"}  className="wp-25" alt=""/>
+																		<img src={"/assets/user/images/USDT.png"}  className="wp-25" alt=""/>
 																	</div>
 																	<div className="ms-1">
-																		<span className="font-w50 mb-0 text-black"><b>{s.buyAmount} {s.buyTicker}</b></span>
+																		<span className="font-w50 mb-0 text-black"><b>{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</b></span>
 																	</div>
 																</div>
 															</td>
@@ -551,7 +538,7 @@ export default function Swap() {
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) : toFloat(parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.gst) + parseFloat(s.tds))} INR</h5>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.totalTrade} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -626,7 +613,7 @@ export default function Swap() {
 						</tr>
 						<tr>
 							<th>Trade Total</th>
-							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : toFloat(parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.gst) + parseFloat(orderDetails.tds))}</td>
+							<td className="text-end font-w900">₹{orderDetails.totalTrade}</td>
 						</tr>
 					</table>
 					<hr/>

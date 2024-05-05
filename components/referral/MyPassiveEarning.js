@@ -37,10 +37,10 @@ const MyPassiveEarning = () =>{
 	const handleHarMdl = (t) =>{
 		setHarMdl(t == 1 ? true : false)
 		setHarvestLoader(false)
-		let service = toFloat((referralData?.totalAmount * 15) / 100,2)
+		let service = toFloat((referralData?.totalAmount * 15) / 100)
 		let afterFeeAmt = toFloat(referralData?.totalAmount - service)
-		let tds = toFloat((afterFeeAmt * 5) / 100,2)
-		let remainAmt = toFloat(afterFeeAmt - tds,2)
+		let tds = toFloat((afterFeeAmt * 5) / 100)
+		let remainAmt = toFloat(afterFeeAmt - tds)
 		if(t == 1){
 		   setHarvestDetail({totalAmt:referralData?.totalAmount,serviceFee:service,tds,remainAmt})
 		}else{

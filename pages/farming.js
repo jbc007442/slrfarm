@@ -56,11 +56,11 @@ export default function Farming() {
 		setStakeLoader(false)
 		setCfmData({fee:0,gst:0,totalFee:0,farmName:'',farmId:'',farmKey:-1})
        if(t == 1){
-		    let fee = planList[index]['feeAmount']
+		    let fee = toFloat(planList[index]['feeAmount'])
 			let name = planList[index]['name']
-		    let gstFee = gstPerc > 0 ? toFloat((fee * gstPerc) / 100,2) : 0
-			setCfmData({fee:fee,gst:gstFee,totalFee:toFloat(toFloat(fee) + gstFee,2),farmName:name,farmId:planList[index]['_farm'],farmKey:index})
-			if(toFloat(authData?.balance?.INR) < toFloat(toFloat(fee) + gstFee,2)){
+		    let gstFee = gstPerc > 0 ? toFloat((fee * gstPerc) / 100) : 0
+			setCfmData({fee:fee,gst:gstFee,totalFee:toFloat(fee + gstFee),farmName:name,farmId:planList[index]['_farm'],farmKey:index})
+			if(toFloat(authData?.balance?.INR) < toFloat(fee + gstFee)){
                 toast.error("INR balance is insufficiant")
 				return false
 			}
@@ -184,11 +184,11 @@ export default function Farming() {
 			toast.error("Enter Minimum 0.01 LP")
 			return false
 		}
-		if(toFloat(stakeAmt) > toFloat(cfmStakeData.remainStake)){
-			toast.error("Your remain amount is "+toFloat(cfmStakeData.remainStake)+" LP")
+		if(parseFloat(stakeAmt) > parseFloat(cfmStakeData.remainStake)){
+			toast.error("Your remain amount is "+cfmStakeData.remainStake+" LP")
 			return false
 		}
-		if(toFloat(stakeAmt) > toFloat(authData?.balance?.LP)){
+		if(parseFloat(stakeAmt) > parseFloat(authData?.balance?.LP)){
 			toast.error("Your LP balance is insufficiant")
 			return false
 		}
@@ -235,13 +235,13 @@ export default function Farming() {
 		setharvestLoader(false)
 		setHarKey(t == 1 ? key : -1)
 		console.log("t amt",activeFarmData[key]?.totalRemainHarvestEarn)
-		let service = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 15) / 100,2)
+		let service = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 15) / 100)
 		console.log({service})
 		let afterFeeAmt = toFloat(activeFarmData[key]?.totalRemainHarvestEarn - service)
 		console.log({afterFeeAmt})
-		let tds = toFloat((afterFeeAmt * 5) / 100,2)
+		let tds = toFloat((afterFeeAmt * 5) / 100)
 		console.log({tds})
-		let remainAmt = toFloat(afterFeeAmt - tds,2)
+		let remainAmt = toFloat(afterFeeAmt - tds)
 		console.log({remainAmt})
 		if(t == 1){
 		   setHarvestDetail({totalAmt:activeFarmData[key]?.totalRemainHarvestEarn,serviceFee:service,tds,remainAmt})
