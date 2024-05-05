@@ -1,8 +1,8 @@
-import { useContext,useState } from "react";
+import { useContext,useEffect,useState } from "react";
 import {ContextData} from "@/context/authcontext"
 import Link from "next/link";
 import { setAuth } from "@/utils/comman";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import Modal from 'react-bootstrap/Modal';
 import copy from 'copy-text-to-clipboard';
 import toast, { Toaster } from 'react-hot-toast';
@@ -24,6 +24,11 @@ const Header = () =>{
         copy(authData?.referralCode)
         toast.success("Referral code copied")
     }
+    useEffect(()=>{
+       if($(".hamburger").hasClass("is-active")){
+          $(".clmenu").click()
+       }
+    },[router.pathname])
    return  (
    <>
    <Toaster position="top-right"/>
@@ -34,7 +39,7 @@ const Header = () =>{
 
    </a>
 
-   <div className="nav-control">
+   <div className="nav-control clmenu">
        <div className="hamburger">
            <span className="line"></span><span className="line"></span><span className="line"></span>
        </div>

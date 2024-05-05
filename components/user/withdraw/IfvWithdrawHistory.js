@@ -67,7 +67,7 @@ const IfvWithdrawHistory = (props) =>{
 				<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
 				:<>
                 <div className="row">
-                    <div className="col-md-3">
+                    <div className="col-md-5 col-sm-5 col-xl-3">
                         <div className="form-group">
                             <label className="mb-1"><strong>Date</strong></label>
                             <div>
@@ -75,7 +75,7 @@ const IfvWithdrawHistory = (props) =>{
                             </div>
                         </div>
                     </div>
-                    <div className="col-md-2">
+                    <div className="col-md-4 col-sm-4 col-xl-2">
                         <div className="form-group">
                             <label className="mb-1"><strong>Status</strong></label>
                             <select className='form-control' value={status} onChange={(e)=>setStatus(e.target.value)}>
@@ -86,7 +86,7 @@ const IfvWithdrawHistory = (props) =>{
                             </select>
                         </div>
                     </div>
-                    <div className="col-md-2 mb-3">
+                    <div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
                         <button className='btn click-btn btn-common ser-btn' disabled={withdrawHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(withdrawHisLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
                     </div>
 				</div>

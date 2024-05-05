@@ -9,10 +9,6 @@ const InrDepositRequest = (props) =>{
     const [isTwoFaon,setIsTwoFaon] = useState(false)
     const [depReqLoader,setDepReqLoader] = useState(false)
     const [bankData,setBankData] = useState({account:'', accountName:'',payAccountData:{},mindeposit:0})
-    const [mobileOtptime,setMobileOtptime] = useState('')
-    const [emailOtptime,setEmailOtptime] = useState('')
-    const [mobileLoader,setMobileLoader] = useState(false)
-    const [emailLoader,setEmailLoader] = useState(false)
     const [inrDepMdl,setInrDepMdl] = useState(false)
     const [aknDepMdl,setAknDepMdl] = useState(false)
     const [inrDepData,setInrDepData] = useState({modeOfPayment:'',amount:0,utr_transactionId:'',transactionOn:'',emailOtp:'',mtOtp:''})
@@ -32,126 +28,8 @@ const InrDepositRequest = (props) =>{
          setIsTwoFaon(true)
         }
      },[authData])
-    const mobileDuration = 120;
-    let stinterval = ''
-    const [mobilestinterval,setMobilestinterval] = useState()
-    const nextMobileResendOtp=()=>{
-        console.log("start time")
-        let countdown = mobileDuration
-        const minutes = Math.floor(mobileDuration / 60);
-        const seconds = countdown % 60;
-        setMobileOtptime(minutes+' : '+seconds+'s')
-        if(stinterval){
-            clearInterval(stinterval);
-            setMobilestinterval('')
-        }
-        stinterval = setInterval(function(){
-            countdown--;
-            const minutes = Math.floor(countdown / 60);
-            const seconds = countdown % 60;
-            setMobileOtptime(minutes+' : '+seconds+'s')      
-            if (countdown <= 0) {
-              clearInterval(stinterval);
-              setMobilestinterval('')
-
-              setMobileOtptime('')
-
-            }
-        }, 1000);
-        setMobilestinterval(stinterval)
-        
-    };
-    const sendMobileOtp = async() =>{
-        console.log('mobileOtpStatus',mobileOtptime)
-        if(mobileLoader || mobileOtptime){
-            return false
-        }
-        setMobileLoader(true)
-        let authTkn = getAuth()
-        console.log("authTkn",authTkn)
-        let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
-            method: 'POST',
-            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-            body:JSON.stringify({
-                a:0
-            })
-        });
-        if(response.status != 200){
-            response = await response.json()
-            setMobileLoader(false)
-            if(response.message == 'Unauthorized'){
-                setIsLogout(true)
-            }else{
-               toast.error(response.message)
-            }
-        }else{
-            setMobileLoader(false)
-            nextMobileResendOtp()
-        }
-    }
-    const emailDuration = 120;
-    let eint = ''
-    const [emailstinterval,setEmailstinterval] = useState()
-    const nextEmailResendOtp=()=>{
-        let countdown = emailDuration
-        const minutes = Math.floor(emailDuration / 60);
-        const seconds = countdown % 60;
-        setEmailOtptime(minutes+' : '+seconds+'s')
-        if(eint){
-            clearInterval(eint);
-            setEmailstinterval('')
-        }
-        eint = setInterval(function(){
-            countdown--;
-            const minutes = Math.floor(countdown / 60);
-            const seconds = countdown % 60;
-            setEmailOtptime(minutes+' : '+seconds+'s')      
-            if (countdown <= 0) {
-              clearInterval(eint);
-              setEmailstinterval('')
-              setEmailOtptime('')
-
-            }
-        }, 1000);
-        setEmailstinterval(eint)
-
-        
-    };
-    const sendEmailOtp = async() =>{
-        console.log('emailOtptime',emailOtptime)
-        if(emailLoader || emailOtptime){
-            return false
-        }
-        setEmailLoader(true)
-        let authTkn = getAuth()
-        console.log("authTkn",authTkn)
-        let response = await fetch(process.env.API_URL+"send-useremail-otp", {
-            method: 'POST',
-            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-            body:JSON.stringify({
-                type:"DEPOSIT"
-            })
-        });
-        if(response.status != 200){
-            response = await response.json()
-            setEmailLoader(false)
-            if(response.message == 'Unauthorized'){
-                setIsLogout(true)
-            }else{
-               toast.error(response.message)
-            }
-        }else{
-            setEmailLoader(false)
-            nextEmailResendOtp()
-        }
-    }
+  
     const handleDepData = (t = 0) =>{
-        setEmailOtptime('')
-        clearInterval(emailstinterval);
-        setEmailstinterval('')
-        setMobileOtptime('')
-        clearInterval(mobilestinterval)
-        setMobilestinterval('')
         setInrDepData({modeOfPayment:'',amount:0,utr_transactionId:'',transactionOn:'',emailOtp:'',mtOtp:''})
         setDepReqLoader(false)
         setTerms(false)
@@ -185,22 +63,7 @@ const InrDepositRequest = (props) =>{
            toast.error("Select Transaction Date")
            return false
         }
-        if(!inrDepData.emailOtp){
-            toast.error("Enter Email OTP")
-            return false
-        }
-        if(inrDepData.emailOtp.length != 6){
-            toast.error("Email OTP length must be 6 digit")
-            return false
-        }
-        if(!inrDepData.mtOtp){
-            toast.error("Enter "+(isTwoFaon ? '2FA Code' : 'Mobile OTP'))
-            return false
-        }
-        if(inrDepData.mtOtp.length != 6){
-            toast.error((isTwoFaon ? '2FA Code' : 'Mobile OTP')+" length must be 6 digit")
-            return false
-        }
+      
         if(!terms){
             toast.error("Please Accept Terms & Condition")
             return false
@@ -276,24 +139,6 @@ const InrDepositRequest = (props) =>{
                         <div className="form-group mt-3">
                             <label className="mb-1 text-black">TRANSACTION DATE</label>
                             <Flatpickr className="form-control" data-enable-time placeholder="Y-m-d" dateFormat="Y-m-d" onChange={(e)=>setInrDepData({...inrDepData,transactionOn:Math.floor(new Date(e[0]).getTime() / 1000)})}/>
-                        </div>
-                        <div className="row">
-                            <div className="col-md-6">
-                                <div className="form-group mb-0">
-                                    <label className="mb-1 text-black">Email OTP</label>
-                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  submitDepositReq()} maxLength={6} className="form-control" placeholder="Email OTP" value={inrDepData.emailOtp} onChange={(e)=>setInrDepData({...inrDepData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                                    <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
-                                </div>
-                            </div>
-                            <div className="col-md-6">
-                                <div className="form-group">
-                                    <label className="mb-1 text-black">{isTwoFaon ? '2FA Code' : 'Mobile OTP'}</label>
-                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  submitDepositReq()} maxLength={6} className="form-control" placeholder={isTwoFaon ? '2FA Code' : 'Mobile OTP'} value={inrDepData.mtOtp} onChange={(e)=>setInrDepData({...inrDepData,mtOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                                    {!isTwoFaon ?
-                                    <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
-                                    :''}
-                                </div>
-                            </div>
                         </div>
                     </div>
                     <div className="col-md-6">
