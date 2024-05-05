@@ -21,7 +21,7 @@ export default function Swap() {
 	const [showMdl,setShowMdl] = useState(false)
 	const [orderDetails,setOrderDetails] = useState({})
 	
-	const calAmount = (type,amount,ct=0) =>{
+	const calAmount = (type,amount) =>{
 		let pairArr=swapData.pair.split('-');
         if(type == 1){
 			let sellFee = 0
@@ -40,10 +40,8 @@ export default function Swap() {
 			}
 			let totalPay = toFloat(amount + sellFee)
 			let totalGet = toFloat(amt - buyFee)
-			if(ct == 1){
-				return {totalPay,totalGet}
-			}
-		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:sellFee,buyFee:buyFee,totalGet:totalGet,totalPay:totalPay})
+			
+		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:toFloat(sellFee),buyFee:toFloat(buyFee),totalGet:totalGet,totalPay:totalPay})
 		}else{
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amount > 0){
@@ -61,10 +59,8 @@ export default function Swap() {
 			}
 			let totalPay = toFloat(amt + sellFee)
 			let totalGet = toFloat(amount - buyFee)
-			if(ct == 1){
-				return {totalPay,totalGet}
-			}
-		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,sellFee:sellFee,buyFee:buyFee,totalGet:totalGet,totalPay:totalPay})
+			
+		   setSwapData({...swapData,toAmount:amount,fromAmount:amt,sellFee:toFloat(sellFee),buyFee:toFloat(buyFee),totalGet:totalGet,totalPay:totalPay})
 		}
 	}
 	
@@ -389,7 +385,7 @@ export default function Swap() {
 															<p className="me-2">
 																<span>
 																<img src={"/assets/user/images/"+swapInfo?.sellTicker+".png"} className="w-30"/>
-																<span> {swapInfo?.sellTicker}</span>
+																<span className="shidetext"> {swapInfo?.sellTicker}</span>
 																</span>
 															</p>
 															</div>
@@ -423,12 +419,12 @@ export default function Swap() {
 																</span>
 															</div>
 														</div>
-														<div className="d-flex  justify-content-between ">
+														<div className="d-flex  justify-content-between gap-3">
 															<div className="mt-2 text-end">
 															<p className="mb-1">
 																<span>
 																<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"} className="w-30"/>
-																<span> {swapInfo?.buyTicker}</span>
+																<span className="shidetext"> {swapInfo?.buyTicker}</span>
 																</span>
 															</p>
 															</div>
@@ -442,10 +438,10 @@ export default function Swap() {
 															</div>
 														</div>
 														<div className="row">
-															<div className="col-md-7">
-																<span className="text-dark">Market Price : <b className="text-black">1 {swapInfo?.sellTicker} = {swapInfo?.marketPrice} {swapInfo?.buyTicker}</b></span>
+															<div className="col-md-7 col-sm-6 col-12">
+																<span className="text-dark">Market Price : <b className="text-black">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{swapInfo?.marketPrice}</b></span>
 															</div>
-															<div className="col-md-5 text-right">
+															<div className="col-md-5 col-sm-6 col-12 text-right">
 																<p className="text-black">Swap fee : <b>0.5%+GST</b></p>
 															</div>
 														</div>
@@ -555,7 +551,7 @@ export default function Swap() {
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) : parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.gst) + parseFloat(s.tds)} INR</h5>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? parseFloat(s.sellAmount) : toFloat(parseFloat(s.buyAmount) + parseFloat(s.fee) + parseFloat(s.gst) + parseFloat(s.tds))} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -630,7 +626,7 @@ export default function Swap() {
 						</tr>
 						<tr>
 							<th>Trade Total</th>
-							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.gst) + parseFloat(orderDetails.tds)}</td>
+							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? orderDetails.sellAmount : toFloat(parseFloat(orderDetails.buyAmount) + parseFloat(orderDetails.fee) + parseFloat(orderDetails.gst) + parseFloat(orderDetails.tds))}</td>
 						</tr>
 					</table>
 					<hr/>

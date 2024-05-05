@@ -12660,7 +12660,7 @@ Fixing Order => Base + Typography >> General Layout + Grid >> Page Layout + Comp
       transition: all 0.5s; }
     [data-sidebar-style="overlay"] .deznav .metismenu > li:hover > a,
     [data-sidebar-style="overlay"] .deznav .metismenu > li.mm-active > a {
-      background: var(--primary);
+      background: #e7f8f6;
       color: #fff;
       box-shadow: 0 12px 15px 0 var(--rgba-primary-1); }
       [data-sidebar-style="overlay"] .deznav .metismenu > li:hover > a i,
@@ -12686,7 +12686,7 @@ Fixing Order => Base + Typography >> General Layout + Grid >> Page Layout + Comp
   [data-sidebar-style="overlay"] .nav-header .hamburger.is-active {
     left: 0; }
     [data-sidebar-style="overlay"] .nav-header .hamburger.is-active .line {
-      background-color: var(--primary); }
+      background-color: #ffffff; }
 
 [data-sidebar-style="overlay"] .menu-toggle .nav-header {
   position: absolute;
@@ -30739,7 +30739,7 @@ background: #59d8d20f;
 }
 .swaptobox{
   border-right: none !important;
-  width: 160px !important;
+  
 }
 .swaptomax{
   border: #5bcfc5 1px solid !important;
@@ -30965,6 +30965,18 @@ background: #59d8d20f;
       justify-content: space-around;
   }
 }
+@media (min-width: 367px) {
+  .swaptobox {
+    width: 160px !important;
+  }
+
+}
+@media (max-width: 393px) {
+  .shidetext{
+     display: none;
+  }
+
+}
 @media (max-width: 348px) {
   .tsm {
       font-size: 12px;
@@ -30993,6 +31005,7 @@ background: #59d8d20f;
     border-left: #59d8d2 2px solid;
   }
 }​
+
 
 @media (min-width:1200px) and (max-width:1250px) {
   .activeincome-heading {
