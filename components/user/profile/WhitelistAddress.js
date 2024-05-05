@@ -37,6 +37,8 @@ const WhitelistAddress = (props) =>{
           let withAdd = response.data?.filter((a)=>a.isWithdrawPrimary == 1)
           console.log(depAdd,withAdd)
           setPrimaryAddresses({deposit:(depAdd.length > 0 ? depAdd[0]['address'] : ''),withdraw:(withAdd.length > 0 ? withAdd[0]['address'] : '')})
+          setDepositPrimaryAdd((depAdd.length > 0 ? depAdd[0]['address'] : ''))
+          setWithPrimaryAdd((withAdd.length > 0 ? depAdd[0]['address'] : ''))
 		}else{
 		  response = await response.json()
 		  if(response.message == 'Unauthorized'){
@@ -355,6 +357,7 @@ const WhitelistAddress = (props) =>{
                     <div className="row">
                         <div className="form-group mb-3">
                             <label className="mb-1"><strong>Deposit Primary {primaryAddresses?.deposit ? '('+primaryAddresses?.deposit.substr(0,5)+'.....'+primaryAddresses?.deposit.substr(-5)+')' : ''}</strong></label>
+                            
                             <select className="form-control" value={depositPrimaryAdd} onChange={(e)=>setDepositPrimaryAdd(e.target.value)}>
                                 <option value="">Select Address</option>
                                 {whiteAddress.map((a)=>{

@@ -11,11 +11,21 @@ const InrWithdrawRequest = (props) =>{
     const [withPinSt,setWithPinSt] = useState(false)
     const [addWAddLoader,setAddWAddLoader] = useState(false)
     const [withdata,setWithdata] = useState({amount:'',pin:'',emailOtp:'',mtOtp:'',remark:''})
+    const [bankData,setBankData] = useState({account:'', accountName:'',payAccountData:{},mindeposit:0})
     const [mobileOtptime,setMobileOtptime] = useState('')
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
     const [emailLoader,setEmailLoader] = useState(false)
    
+    useEffect(()=>{
+        setBankData({
+            account:props?.bankData?.account, 
+            accountName:props?.bankData?.accountName,
+            payAccountData:props?.bankData?.payAccountData,
+            mindeposit:props?.bankData?.mindeposit
+        })
+    },[props?.bankData])
+
     useEffect(()=>{
         setWithdata({...withdata,type:props?.tokenType})
     },[props?.tokenType])
@@ -236,11 +246,13 @@ const InrWithdrawRequest = (props) =>{
         <Modal show={showMdl} centered className="cusmdl" >
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50">Send INR Withdraw Request</h6>
+				    <h6 className="mb-0 text-black-50">
+                    {bankData.account!='' ? "Send INR Withdraw Request" : <span className="text-warning"><i className="fa fa-info-circle"></i> Please verify your Bank Account details first. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span>}
+                    </h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-                {!withPinSt ?
+                {!withPinSt?
                 <p className="mb-2 deposit-warning">
                     <span className="text-warning">
                         <i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure.  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
@@ -248,7 +260,7 @@ const InrWithdrawRequest = (props) =>{
                 </p>
                 :''}
                 <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
-                    {!withPinSt ? 
+                    {!withPinSt  || bankData.account=='' ? 
                         <div className="withoverlay"></div>
                     : ''}
                     <div className={"row text-start "+(!withPinSt ? "withopecity" : "")}>
@@ -257,9 +269,9 @@ const InrWithdrawRequest = (props) =>{
                         </div>
                         <div className="col-md-12">
                             <div className="bankda mb-3">
-                                <p className="mb-1"><b>Account Number :</b> <span className="lp-3">232501000000244</span></p>
-                                <p className="mb-1"><b>IFSC Code :</b> <span className="lp-3">232501000000244</span></p>
-                                <p className="mb-1"><b>Account Type :</b> <span className="lp-3">Savings</span></p>
+                                <p className="mb-1"><b>Account Number :</b> <span className="lp-3">{bankData.account}</span></p>
+                                <p className="mb-1"><b>IFSC Code :</b> <span className="lp-3">{bankData.ifsc}</span></p>
+                                <p className="mb-1"><b>Account Type :</b> <span className="lp-3">{bankData.accountName}</span></p>
                             </div>
                         </div>
                         <div  className="col-md-12 text-center">
@@ -310,7 +322,7 @@ const InrWithdrawRequest = (props) =>{
 					Cancel
 				</button>
                 
-                {withPinSt ? 
+                {withPinSt && bankData.account!=''  ? 
 				<button className="btn btn-success btn-sm" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>

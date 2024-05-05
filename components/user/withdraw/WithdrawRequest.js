@@ -4,7 +4,11 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
+import { useRouter } from "next/router";
+
+
 const WithdrawRequest = (props) =>{
+    const router = useRouter()
     const {authData,setIsLogout,setAuthData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
     const [isTwoFaon,setIsTwoFaon] = useState(false)
@@ -40,6 +44,10 @@ const WithdrawRequest = (props) =>{
     let stinterval = ''
     const [mobilestinterval,setMobilestinterval] = useState()
     const nextMobileResendOtp=()=>{
+        if(!authData?.kycStatus){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         console.log("start time")
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
@@ -66,6 +74,10 @@ const WithdrawRequest = (props) =>{
         
     };
     const sendMobileOtp = async() =>{
+        if(!authData?.kycStatus){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         console.log('mobileOtpStatus',mobileOtptime)
         if(mobileLoader || mobileOtptime){
             return false
@@ -97,6 +109,10 @@ const WithdrawRequest = (props) =>{
     let eint = ''
     const [emailstinterval,setEmailstinterval] = useState()
     const nextEmailResendOtp=()=>{
+        if(!authData?.kycStatus){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         let countdown = emailDuration
         const minutes = Math.floor(emailDuration / 60);
         const seconds = countdown % 60;
@@ -122,6 +138,10 @@ const WithdrawRequest = (props) =>{
         
     };
     const sendEmailOtp = async() =>{
+        if(!authData?.kycStatus){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
             return false
@@ -150,6 +170,10 @@ const WithdrawRequest = (props) =>{
         }
     }
     const handleWithMdl = (t) =>{
+        let address=[]
+        if(props?.whiteAddressList){
+            address=props?.whiteAddressList.filter((a)=>a.isWithdrawPrimary == 1)
+        }
         setShowMdl(t ? true : false)
         setEmailOtptime('')
         clearInterval(emailstinterval);
@@ -157,13 +181,17 @@ const WithdrawRequest = (props) =>{
         setMobileOtptime('')
         clearInterval(mobilestinterval)
         setMobilestinterval('')
-        setWithdata({...withdata,address:'',amount:'',pin:'',emailOtp:'',mtOtp:''})
+        setWithdata({...withdata,address: address[0]?.address || '',amount:'',pin:'',emailOtp:'',mtOtp:''})
         setAddWAddLoader(false)
     }
     useEffect(()=>{
         console.log("emailOtptime ",emailOtptime)
     },[emailOtptime])
     const sendWithReq = async() =>{
+        if(!authData?.kycStatus){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         if(addWAddLoader){
            return false
         }
@@ -257,11 +285,11 @@ const WithdrawRequest = (props) =>{
     }
     
     return <>
-        <button className="btn btn-sm btn-light" onClick={()=>handleWithMdl(true)}>Withdraw {withdata.type == '0' ? 'IFV' : 'USDT'}</button>
+        <button className="btn btn-sm btn-light" onClick={()=> handleWithMdl(true)} >Withdraw {withdata.type == '0' ? 'IFV' : 'USDT'}</button>
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50">Send {withdata.type == '0' ? 'IFV' : 'USDT'} Withdraw Request</h6>
+				    <h6 className="mb-0 text-black-50">{!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "Send "+withdata.type == '0' ? 'IFV' : 'USDT'+" Withdraw Request"}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
@@ -273,7 +301,7 @@ const WithdrawRequest = (props) =>{
                 </p>
                 :''}
                 <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
-                    {!withPinSt ? 
+                    {!withPinSt || !authData?.kycStatus ? 
                         <div className="withoverlay"></div>
                     : ''}
                     <div className={"row text-start "+(!withPinSt ? "withopecity" : "")}>
@@ -327,7 +355,7 @@ const WithdrawRequest = (props) =>{
 					Cancel
 				</button>
                 
-                {withPinSt ? 
+                {withPinSt && authData?.kycStatus  ? 
 				<button className="btn btn-success btn-sm" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>

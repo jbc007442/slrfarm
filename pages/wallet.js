@@ -13,6 +13,7 @@ import InrWithdrawHistory from "@/components/user/withdraw/InrWithdrawHistory";
 import InrWithdrawRequest from "@/components/user/withdraw/InrWithdrawRequest";
 import { getAuth, formatCurrency } from "@/utils/comman";
 import InrDepositRequest from "@/components/user/deposit/InrDepositRequest";
+import Link from "next/link";
 
 export default function Wallet() {
     const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
@@ -66,8 +67,8 @@ export default function Wallet() {
 		});
 	   
 		if(response.status == 200){
-		  response = await response.json()
-		  setWhiteAddressList(response.data)
+		    response = await response.json()
+		    setWhiteAddressList(response.data)
 		}else{
 		  response = await response.json()
 		  if(response.message == 'Unauthorized'){
@@ -170,7 +171,7 @@ export default function Wallet() {
                                     <h4 className="mb-3"><i className="fa fa-wallet mr-2"></i>INR Balance <span className="float-end">₹{formatCurrency(authData?.balance.INR)}</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
-                                    <InrWithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>get_inr_with_history()}/>
+                                    <InrWithdrawRequest bankData={bankData} isWithPinSet={withPinSt} refreshWithHis = {()=>get_inr_with_history()}/>
                                     <InrDepositRequest bankData={bankData} getInrdepData={()=>get_inr_dep_history()}/>
                                 </div>
                             </div>
@@ -288,7 +289,7 @@ export default function Wallet() {
 					<div className="col-md-12">
                         <p className="mb-1 deposit-warning">
                             <span className="text-warning">
-                            Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted {process.env.MOTHER_WALLET.substr(0,8)+'.....'+process.env.MOTHER_WALLET.substr(-6)} deposit wallet address.
+                                {walletData?.depositPrimaryAdd!='' ? "Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted "+walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)+" deposit wallet address." : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
                             </span>
 				     	</p>
 					</div>
@@ -298,13 +299,13 @@ export default function Wallet() {
                     </div>
                     <div className="col-md-12 mt-2">
                         <label>CONFIRMATION</label>
-                        <p className="text-black mb-0">30 network confirmation(s)</p>
+                        <p className="text-black mb-0">1 network confirmation(s)</p>
                     </div>
                     <div className="col-md-12 mt-3">
                         <h6 className="text-danger"><i className="fa fa-info-circle"></i> Disclaimer </h6>
-                        <ul className="text-black">
-                            <li>• Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address</li>
-                            <li>• If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET.substr(0,8)+'.....'+process.env.MOTHER_WALLET.substr(-6)}</b>, the deposit may not be recognized.</li>
+                         <ul className="text-black">
+                            <li>• {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
+                            <li>• If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
                             <li>• Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
                             <li>• Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
                         </ul>
