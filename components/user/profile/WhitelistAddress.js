@@ -38,7 +38,7 @@ const WhitelistAddress = (props) =>{
           console.log(depAdd,withAdd)
           setPrimaryAddresses({deposit:(depAdd.length > 0 ? depAdd[0]['address'] : ''),withdraw:(withAdd.length > 0 ? withAdd[0]['address'] : '')})
           setDepositPrimaryAdd((depAdd.length > 0 ? depAdd[0]['address'] : ''))
-          setWithPrimaryAdd((withAdd.length > 0 ? depAdd[0]['address'] : ''))
+          setWithPrimaryAdd((withAdd.length > 0 ? withAdd[0]['address'] : ''))
 		}else{
 		  response = await response.json()
 		  if(response.message == 'Unauthorized'){

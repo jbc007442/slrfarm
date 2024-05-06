@@ -37,7 +37,7 @@ const Footer = () =>{
 						<div className="footer-list">
 							<h5 className="title">Contact Us</h5>
 							<ul className="footer-contact-info">
-								<li><i className="fa fa-envelope-o"></i> <a href="mailto:contact@infliv.in">contact@infliv.in</a></li>
+								<li><i className="fa fa-envelope-o"></i> <a href="mailto:care@infliv.in">care@infliv.in</a></li>
 								<li><i className="fa fa-home"></i> 8/8, 2nd Floor, Dakshin Gangotri, Supela, Bhilai, Chhattisgarh 490023, INDIA</li>
 							</ul>
 							<div className="newsletter-box">
