@@ -119,6 +119,19 @@ const HarvestHis = (props) =>{
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
+                                        <span className="earboxhead">GST</span>
+                                        <div className="d-flex align-items-center">
+                                            <div className="project-media">
+                                                <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+                                            </div>
+                                            <div className="ml-1">
+                                                <span className="mb-0 pt-1 text-black px-1">{f.gst} INR</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className="w-maxcontent">
                                         <span className="earboxhead">TDS</span>
                                         <div className="d-flex align-items-center">
                                             <div className="project-media">
@@ -159,6 +172,7 @@ const HarvestHis = (props) =>{
                                 <th>Type</th>
                                 <th>Harvest Amount</th>
                                 <th>Fee</th>
+                                <th>GST</th>
                                 <th>TDS</th>
                                 <th>Harvested</th>
                             </tr>

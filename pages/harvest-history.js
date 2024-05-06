@@ -125,6 +125,19 @@ export default function HarvestHistory() {
 							</td>
 							<td>
 								<div className="w-maxcontent">
+									<span>GST</span>
+									<div className="d-flex align-items-center">
+										<div className="project-media">
+											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+										</div>
+										<div className="ms-1">
+											<h5 className="mb-0 pt-1 font-w50 text-black">{f.gst} INR</h5>
+										</div>
+									</div>
+								</div>
+							</td>
+							<td>
+								<div className="w-maxcontent">
 									<span>TDS</span>
 									<div className="d-flex align-items-center">
 										<div className="project-media">
@@ -158,7 +171,7 @@ export default function HarvestHistory() {
 					})}
 					{harvestData.length <= 0 ?
 						<tr>
-							<td colSpan={7} className="pb-3 pt-3 text-center">
+							<td colSpan={8} className="pb-3 pt-3 text-center">
 								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
 								<p><b className="text-black">Harvest History Not Found</b></p>
 							</td>
