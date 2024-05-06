@@ -266,7 +266,7 @@ const InrWithdrawRequest = (props) =>{
                     {!withPinSt  || bankData.account=='' || !authData?.kycStatus ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!withPinSt ? "withopecity" : "")}>
+                    <div className={"row text-start "+(!withPinSt || bankData.account=='' || !authData?.kycStatus ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <p className="text-danger mb-2"><b>Withdraw to this bank account</b></p>
                         </div>

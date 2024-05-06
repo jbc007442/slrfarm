@@ -4,7 +4,7 @@ import {getAuth, toFloat} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import toast, { Toaster } from "react-hot-toast"
-const MyPassiveEarning = () =>{
+const MyPassiveEarning = (props) =>{
 	const [referralData,setReferralData] = useState()
 	const [passiveDataLoader,setPassiveDataLoader] = useState(true)
 	const {setIsLogout} = useContext(ContextData)
@@ -66,6 +66,7 @@ const MyPassiveEarning = () =>{
 			if(response.status == 200){
 				response = await response.json()
 				get_referraldata()
+				props.getEarned()
 				toast.success(response.message)
 				handleHarMdl(0)
 			}else{

@@ -89,7 +89,8 @@ export function truncEmail(email){
 //}
 export function formatCurrency(amount){
   if(amount){
-    return new Intl.NumberFormat().format(amount)
+    let amt = amount.toString().split('.')
+    return (new Intl.NumberFormat().format(amt[0]))+(amt[1] ? '.'+amt[1] : '')
   }
   return 0
 }

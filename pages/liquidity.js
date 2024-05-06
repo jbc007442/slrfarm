@@ -430,8 +430,8 @@ export default function Liquidity() {
 												    <h4 className="fs-20 text-black">Liquidity</h4>
 												</div>
 												<div className="col-md-7 col-7 text-end">
-													<div className="dropdown">
-														<button className="btn light btn-info p-1" href="#" role="button" data-bs-toggle="dropdown">
+													{/* <div className="dropdown"> */}
+														<button className="btn light btn-info p-1">
 														<div className="header-info">
 															<div className="align-items-center d-flex">
 															<img className="w-25px " src={"/assets/user/images/"+liqData?.pair.split('-')[0]+".png"} alt="Icons"/>
@@ -452,7 +452,7 @@ export default function Liquidity() {
 																
 															</div>
 														</div> */}
-													</div>
+													{/* </div> */}
 												</div>
 												<div className="col-md-12 mt-2">
 													{liqInfo?.isOffer ?

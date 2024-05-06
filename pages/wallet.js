@@ -281,36 +281,42 @@ export default function Wallet() {
         <Modal show={showMdl} className="cusmdl" centered  backdrop="static" onHide={()=>setShowMdl(false)}>
 			<Modal.Header closeButton>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50 text-primary">BEP20</h6>
+                    <h6 className="mb-0 text-black-50">{!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "BEP20"}</h6>
+
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-				<div className="row">
-					<div className="col-md-12">
-                        <p className="mb-1 deposit-warning">
-                            <span className="text-warning">
-                                {walletData?.depositPrimaryAdd!='' ? "Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted "+walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)+" deposit wallet address." : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
-                            </span>
-				     	</p>
-					</div>
-                    <div className="col-md-12 mt-2">
-                        <label className="text-black">DESTINATION ADDRESS</label>
-                        <span className="form-control d-flex w-100 align-items-center"><span className="dep-padd text-success">{process.env.MOTHER_WALLET}</span><span className="dep-cpy"><i className="fa fa-copy cursor-pointer text-success" onClick={()=>copyAddress()}></i></span></span>
-                    </div>
-                    <div className="col-md-12 mt-2">
-                        <label>CONFIRMATION</label>
-                        <p className="text-black mb-0">1 network confirmation(s)</p>
-                    </div>
-                    <div className="col-md-12 mt-3">
-                        <h6 className="text-danger"><i className="fa fa-info-circle"></i> Disclaimer </h6>
-                         <ul className="text-black">
-                            <li>• {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
-                            <li>• If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
-                            <li>• Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
-                            <li>• Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
-                        </ul>
-                    </div>
-				</div>
+               <div className={"col-md-12 "+(!authData?.kycStatus ? 'position-relative' : '')}>
+                    {!authData?.kycStatus ? 
+                        <div className="withoverlay"></div>
+                    : ''}
+                    <div className={"row "+(!authData?.kycStatus ? "withopecity" : "")}>
+                        <div className="col-md-12">
+                            <p className="mb-1 deposit-warning">
+                                <span className="text-warning">
+                                    {walletData?.depositPrimaryAdd!='' ? "Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted "+walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)+" deposit wallet address." : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
+                                </span>
+                            </p>
+                        </div>
+                        <div className="col-md-12 mt-2">
+                            <label className="text-black">DESTINATION ADDRESS</label>
+                            <span className="form-control d-flex w-100 align-items-center"><span className="dep-padd text-success">{process.env.MOTHER_WALLET}</span><span className="dep-cpy"><i className="fa fa-copy cursor-pointer text-success" onClick={()=>copyAddress()}></i></span></span>
+                        </div>
+                        <div className="col-md-12 mt-2">
+                            <label>CONFIRMATION</label>
+                            <p className="text-black mb-0">1 network confirmation(s)</p>
+                        </div>
+                        <div className="col-md-12 mt-3">
+                            <h6 className="text-danger"><i className="fa fa-info-circle"></i> Disclaimer </h6>
+                            <ul className="text-black">
+                                <li>• {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
+                                <li>• If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
+                                <li>• Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
+                                <li>• Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
+                            </ul>
+                        </div>
+				    </div>
+                </div>
 			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
 			</Modal.Footer>

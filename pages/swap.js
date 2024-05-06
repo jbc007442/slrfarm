@@ -207,8 +207,12 @@ export default function Swap() {
 			toast.error("You must be buy maximum "+swapInfo.buyLimit+" "+swapInfo.buyTicker)
 			return false
 		}
-		 if(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0) > parseFloat(swapInfo.sellCoinBalance)){
+		 if(parseFloat(swapData.fromAmount) > parseFloat(swapInfo.sellCoinBalance)){
 			toast.error(swapInfo.sellTicker+" balance is insufficiant")
+			return false
+		 }
+		 if(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0) > parseFloat(swapInfo.sellCoinBalance)){
+			toast.error(swapInfo.sellTicker+" fee balance is insufficiant")
 			return false
 		 }
 		let authTkn = getAuth()

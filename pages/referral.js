@@ -180,7 +180,7 @@ export default function Referral() {
                     </div>
                     <div className="col-md-12">
                         <div className="card">
-                           <MyPassiveEarning/>
+                           <MyPassiveEarning getEarned = {()=>get_referraldata()}/>
                         </div>
                     </div>
                     <div className="col-md-12">

@@ -304,7 +304,7 @@ const WithdrawRequest = (props) =>{
                     {!withPinSt || !authData?.kycStatus ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!withPinSt ? "withopecity" : "")}>
+                    <div className={"row text-start "+(!withPinSt || !authData?.kycStatus ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
                                 <label className="mb-1"><strong>Select Withdraw Address</strong></label>
