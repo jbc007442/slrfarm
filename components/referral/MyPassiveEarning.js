@@ -7,7 +7,7 @@ import toast, { Toaster } from "react-hot-toast"
 const MyPassiveEarning = (props) =>{
 	const [referralData,setReferralData] = useState()
 	const [passiveDataLoader,setPassiveDataLoader] = useState(true)
-	const {setIsLogout} = useContext(ContextData)
+	const {setIsLogout,setAuthData,authData} = useContext(ContextData)
 	const get_referraldata = async() =>{
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"my-passive-incomedata", {
@@ -67,6 +67,7 @@ const MyPassiveEarning = (props) =>{
 				response = await response.json()
 				get_referraldata()
 				props.getEarned()
+				setAuthData({...authData,balance:{...authData.balance,INR:response?.inrBal}})
 				toast.success(response.message)
 				handleHarMdl(0)
 			}else{

@@ -17,7 +17,7 @@ import VlpHolding from "@/components/referral/VlpHolding";
 import HarvestHis from "@/components/referral/HarvestHis";
 export default function Referral() {
         const [tabType, setTabType] = useState(0);  
-        const {setPageLoader,setIsLogout,authData } = useContext(ContextData)
+        const {setPageLoader,setIsLogout,authData,setAuthData } = useContext(ContextData)
         const [teamFarmActiveAmt,setTeamFarmActiveAmt] = useState(0)
         const [referralCode,setReferralCode] = useState('')
         const [fdData,setFdData] = useState({total:0,active:0})
@@ -128,6 +128,7 @@ export default function Referral() {
                     response = await response.json()
                     get_referraldata()
                     setHarvestTeamRewardLoader(false)
+                    setAuthData({...authData,balance:{...authData.balance,INR:response?.inrBal}})
                     handleHarMdl(0)
                     toast.success(response.message)
                 }else{
