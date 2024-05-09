@@ -473,7 +473,7 @@ export default function Farming() {
 																				</td>
 																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
-																					<CountLockingDays stakeLimit = {f.stakeLimit} getActiveFarmData={()=>getActiveFarmData(k,1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status}  k={k+''+fk}/>
+																					<CountLockingDays filledStake = {f.filledStake} getActiveFarmData={()=>getActiveFarmData(k,1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status}  k={k+''+fk}/>
 																					</div>
 																				</td>
 																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
