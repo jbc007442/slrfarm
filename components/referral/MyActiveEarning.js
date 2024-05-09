@@ -1,6 +1,6 @@
 
 import { useEffect,useContext, useState } from "react"
-import {getAuth} from "@/utils/comman"
+import {getAuth, toFloat} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 const MyActiveEarning = () =>{
 	const [activeDataLoader,setActiveDataLoader] = useState(true)
@@ -45,7 +45,7 @@ const MyActiveEarning = () =>{
                                      <div className="col-md-6 col-xl-7 mb-1">
 										<div className="active-er">
 											<div><span class="activeincome-heading">Team Liquid VLP</span></div>
-											<div><span class="activeincome-data">{activeEarning?.totalAcEar} VLP</span></div>
+											<div><span class="activeincome-data">{toFloat(activeEarning?.totalAcEar + activeEarning?.vlpFromRef)} VLP</span></div>
 										</div>
 									 </div>
 									 <div className="col-md-6  col-xl-5 mb-1">

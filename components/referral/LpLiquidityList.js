@@ -59,7 +59,7 @@ const LpLiquidityList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Type</span>
-											<div className="text-dark">{l.type == 0 ? 'Self' : 'Friend'}</div>
+											<div className="text-dark">{l.type == 1 ? 'Self' : (l.type == 6 ? 'Farm Level' : 'Liquidity Level')}</div>
 										</div>
 									</td>
 									<td>

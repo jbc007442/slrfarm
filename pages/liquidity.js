@@ -49,7 +49,6 @@ export default function Liquidity() {
 		if(response.status == 200){
 		response = await response.json()
 		setLiqHisLoader(false)
-		console.log("response.data.liquiHisData",response.data.liquiHisData)
 		setLiquidityHis(response.data.liquiHisData)
 		setTotalPage(response.data.totalPage)
 		}else{
@@ -588,7 +587,7 @@ export default function Liquidity() {
 													<div className="w-maxcontent">
 														<span>Amount(INR)</span>
 														<div className="d-flex align-items-center">
-															<div className="project-media">
+															<div className="mt-1 project-media">
 																	<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
 																</div>
 																<div className="ms-1">
@@ -601,7 +600,7 @@ export default function Liquidity() {
 													<div className="w-maxcontent">
 														<span>Amount(USDT)</span>
 														<div className="d-flex align-items-center">
-															<div className="project-media">
+															<div className="mt-1 project-media">
 																	<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
 																</div>
 																<div className="ms-1">
@@ -614,7 +613,7 @@ export default function Liquidity() {
 													<div className="w-maxcontent">
 														<span>Total (INR)</span>
 														<div className="d-flex align-items-center">
-															<div className="project-media">
+															<div className="mt-1 project-media">
 																<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
 															</div>
 															<div className="ms-1">
