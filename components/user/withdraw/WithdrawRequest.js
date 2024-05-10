@@ -300,7 +300,7 @@ const WithdrawRequest = (props) =>{
                     </span>
                 </p>
                 :''}
-                <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
+                <div className={"col-md-12 "}>
                     {!withPinSt || !authData?.kycStatus ? 
                         <div className="withoverlay"></div>
                     : ''}

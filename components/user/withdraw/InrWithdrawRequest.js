@@ -172,6 +172,10 @@ const InrWithdrawRequest = (props) =>{
         if(addWAddLoader){
            return false
         }
+        if(!authData?.kycStatus){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         if(!withdata.amount){
             toast.error("Enter Amount")
             return false

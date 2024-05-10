@@ -43,6 +43,10 @@ const InrDepositRequest = (props) =>{
         if(depReqLoader){
            return false
         }
+        if(!authData?.kycStatus){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         if(!inrDepData.modeOfPayment){
             toast.error("Select Payment Mode")
             return false
@@ -106,15 +110,13 @@ const InrDepositRequest = (props) =>{
            <button className="btn btn-sm btn-success ml-11" onClick={()=>{handleDepData();setInrDepMdl(true);(!akApp && authData?.kycStatus ? setAknDepMdl(true) : '')}}>Deposit INR</button>
 
         <Modal show={inrDepMdl} size="xl" backdrop="static" centered onHide={()=>{handleDepData();setInrDepMdl(false)}}>
-			<Modal.Header closeButton>
+			<Modal.Header>
 			    <div className="text-center">
-                <h6 className="mb-0 text-black-50">{!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "Standard Deposits"}</h6>
-
-				    
+                    <h6 className="mb-0 text-black-50">{!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "Standard Deposits"}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-               <div className={"col-md-12 "+(!authData?.kycStatus ? 'position-relative' : '')}>
+               <div className={"col-md-12 "}>
                     {!authData?.kycStatus ? 
                         <div className="withoverlay"></div>
                     : ''}
@@ -191,6 +193,9 @@ const InrDepositRequest = (props) =>{
                 </div>
 			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
+				<button className="btn btn-dark light btn-sm" onClick={()=>setInrDepMdl(false)}>
+					Cancel
+				</button>
 			</Modal.Footer>
         </Modal>
         <Modal show={aknDepMdl} centered>

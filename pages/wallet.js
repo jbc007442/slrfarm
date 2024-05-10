@@ -279,14 +279,14 @@ export default function Wallet() {
 			</div>
 		</div>
         <Modal show={showMdl} className="cusmdl" centered  backdrop="static" onHide={()=>setShowMdl(false)}>
-			<Modal.Header closeButton>
+			<Modal.Header>
 			    <div className="text-center">
                     <h6 className="mb-0 text-black-50">{!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "BEP20"}</h6>
 
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-               <div className={"col-md-12 "+(!authData?.kycStatus ? 'position-relative' : '')}>
+               <div className={"col-md-12 "}>
                     {!authData?.kycStatus ? 
                         <div className="withoverlay"></div>
                     : ''}
@@ -319,6 +319,9 @@ export default function Wallet() {
                 </div>
 			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
+				<button className="btn btn-dark light btn-sm" onClick={()=>setShowMdl(false)}>
+					Cancel
+				</button>
 			</Modal.Footer>
         </Modal>
        
