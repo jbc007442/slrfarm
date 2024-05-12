@@ -12,7 +12,7 @@ const InrDepositRequest = (props) =>{
     const [bankData,setBankData] = useState({account:'', accountName:'',payAccountData:{},mindeposit:0})
     const [inrDepMdl,setInrDepMdl] = useState(false)
     const [aknDepMdl,setAknDepMdl] = useState(false)
-    const [inrDepData,setInrDepData] = useState({modeOfPayment:'',amount:0,utr_transactionId:'',transactionOn:'',emailOtp:'',mtOtp:''})
+    const [inrDepData,setInrDepData] = useState({modeOfPayment:'',amount:'',utr_transactionId:'',transactionOn:'',emailOtp:'',mtOtp:''})
     const [akApp,setAkApp] = useState(false)
     const [terms,setTerms] = useState(false)
     
