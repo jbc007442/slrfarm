@@ -294,8 +294,8 @@ const BankDetails = (props) =>{
                         </div>
                     </div>
                     <div className="col-md-12 text-center">
-                        <button className="btn btn-common mr-2" onClick={()=>submitBankDetails()} disabled={addBankLoader}><i className={(addBankLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
-                        <button className="btn btn-common-cancel" onClick={()=>setShowBankSubBtn(false)}>Cancel</button>
+                    <button className="btn btn-common-cancel mr-2" onClick={()=>setShowBankSubBtn(false)}>Cancel</button>
+                        <button className="btn btn-common" onClick={()=>submitBankDetails()} disabled={addBankLoader}><i className={(addBankLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
                     </div></>
                     :''}
                 </div>

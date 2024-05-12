@@ -29426,7 +29426,7 @@ tbody td {
   color: #2ebbaf;
   transition: all 0.5s;
   border: none;
-  padding: 8px 39px;
+  padding: 8px 26px;
   border: #2ebbaf4f 1px solid;
 }
 .btn-common:hover {
@@ -31074,11 +31074,14 @@ margin-right: 150px;
   background: #77777721;
   color: #777777;
   transition: all 0.5s;
-  padding: 8px 39px;
+  padding: 8px 26px;
   border: #7777774d 1px solid;
 }
 .btn-common-cancel:hover {
   box-shadow: inset 0 0 0 2em #7777779c;
   border-color: #7777779c;
   color: #fff;
+}
+.btn {
+  padding: 8px 26px;
 }
