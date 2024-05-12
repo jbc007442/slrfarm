@@ -194,7 +194,7 @@ const InrDepositRequest = (props) =>{
 			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
 				<button className="btn btn-dark light btn-sm" onClick={()=>setInrDepMdl(false)}>
-					Cancel
+					Close
 				</button>
 			</Modal.Footer>
         </Modal>

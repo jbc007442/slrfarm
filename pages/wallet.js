@@ -320,7 +320,7 @@ export default function Wallet() {
 			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
 				<button className="btn btn-dark light btn-sm" onClick={()=>setShowMdl(false)}>
-					Cancel
+                    Close
 				</button>
 			</Modal.Footer>
         </Modal>

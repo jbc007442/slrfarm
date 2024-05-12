@@ -325,7 +325,7 @@ const InrWithdrawRequest = (props) =>{
 			<Modal.Footer className="justify-content-center">
            
 				<button className="btn btn-dark light btn-sm" onClick={()=>!addWAddLoader ? handleWithMdl(0) : ''}>
-					Cancel
+					Close
 				</button>
                 
                 {withPinSt && bankData.account!='' && authData?.kycStatus  ? 
