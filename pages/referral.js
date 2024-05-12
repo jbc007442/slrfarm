@@ -165,10 +165,10 @@ export default function Referral() {
                                             <h1><span className="text-primary">Invite your friends.</span> Earn passive and active income together</h1>
                                             <p className="mt-4">Multi-type referral program Invite your friends & earn an active income of up to 70% as a reward every time with a flexible stake & premium farm</p>
                                             <p className="mt-4">
-                                                <span className="reflinkbox">
+                                                {authData?.kycStatus && <span className="reflinkbox">
                                                     <span className="reflink">Referral Link : {process.env.BASE_URL+"auth/register?ref="+referralCode}</span>
                                                     <CopyToClipboard text={process.env.BASE_URL+"auth/register?ref="+referralCode} onCopy={() => toast.success("Referral Link Copied")}><span className="text-center cursor-pointer"><i className="fa fa-copy"></i></span></CopyToClipboard>
-                                                </span>
+                                                </span>}
                                             </p>
                                         </div>
                                     </div>
