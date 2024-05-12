@@ -227,9 +227,9 @@ const BankDetails = (props) =>{
                     <div className="col-md-6 col-6">
                         <h4 className="fs-20 text-black banktitsm">Bank Account</h4>
                     </div>
-                    {props.bankData?.isEdit ?
+                    {props.bankData?.isEdit && !showBankSubBtn?
                         <div className="col-md-6 col-6 text-right">
-                            <button className="btn btn-success btn-snbank btn-sm" onClick={()=>setShowBankSubBtn(!showBankSubBtn)}>Edit Bank Account</button>
+                            <button className="btn btn-success btn-snbank btn-sm" onClick={()=>setShowBankSubBtn(true)}>Edit Bank Account</button>
                         </div>
                     :''}
                 </div>
@@ -293,8 +293,9 @@ const BankDetails = (props) =>{
                             :''}
                         </div>
                     </div>
-                    <div className="col-md-12 text-right">
-                        <button className="btn btn-common" onClick={()=>submitBankDetails()} disabled={addBankLoader}><i className={(addBankLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
+                    <div className="col-md-12 text-center">
+                        <button className="btn btn-common mr-2" onClick={()=>submitBankDetails()} disabled={addBankLoader}><i className={(addBankLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
+                        <button className="btn btn-common-cancel" onClick={()=>setShowBankSubBtn(false)}>Cancel</button>
                     </div></>
                     :''}
                 </div>

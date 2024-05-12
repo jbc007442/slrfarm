@@ -31070,3 +31070,15 @@ margin-right: 150px;
   height: 100%;
   z-index: 1;
 }
+.btn-common-cancel {
+  background: #77777721;
+  color: #777777;
+  transition: all 0.5s;
+  padding: 8px 39px;
+  border: #7777774d 1px solid;
+}
+.btn-common-cancel:hover {
+  box-shadow: inset 0 0 0 2em #7777779c;
+  border-color: #7777779c;
+  color: #fff;
+}
