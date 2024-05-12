@@ -4,7 +4,6 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
-import { type } from "jquery";
 const InrWithdrawRequest = (props) =>{
     const {authData,setIsLogout,setAuthData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
