@@ -4,14 +4,21 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 var _ = require('lodash');
+import Link from "next/link";
+
 export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
     const [kycst, setKycst] =useState(0)
     const [showMdl,setShowMdl] = useState(false)
+    const [state,setState] = useState(false)
 
 
     function starOnboarding() {
+        if(!state){
+            toast.error("Please submit your state first")
+            return false 
+        }
         if(hyperKycConfig){
             const handler = async (HyperKycResult) => {
                 let authTkn = getAuth()
@@ -56,6 +63,7 @@ export default function Kyc() {
                         token= res?.data?.token ?? ''
                         transactionId= res?.data?.transactionId ?? ''
                         setKycst(res?.data?.status ?? 0)
+                        setState(res?.data?.state!=''? true : false)
                     }
                     if(res?.data?.status==0 || res?.data?.status==3){
                         const accessToken = token
@@ -102,17 +110,19 @@ export default function Kyc() {
             </div>
             <Modal show={showMdl} centered onHide={()=>setShowMdl(false)} >
 			<Modal.Header closeButton>
-                 <h5>KYC Guide</h5>
+                 <h5>{!state ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please submit your state first <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "KYC Guide"}</h5>
 			</Modal.Header>
 			<Modal.Body>
 				<div className="col-md-12">
-                     
+                    {!state ? 
+                        <div className="withoverlay"></div>
+                    : ''}
+                    <div className="text-center">
+                        <button className="btn btn-common" onClick={()=> {setShowMdl(false);starOnboarding()}}>
+                            Start KYC
+                        </button>
+                    </div>
 			   </div>
-               <div className="text-center">
-                <button className="btn btn-common" onClick={()=> {setShowMdl(false);starOnboarding()}}>
-                    Start KYC
-				</button>
-                </div>
 			</Modal.Body>
         </Modal>
         </>
