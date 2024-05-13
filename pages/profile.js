@@ -188,8 +188,13 @@ export default function Profile() {
                 }
             }else{
                 response = await response.json()
+                setUserData({...userData,stateName })
+                setStateName('')
                 setSubmitStateLoader(false)
                 toast.success(response.message)
+                setTimeout(()=>{
+                    router.push('/kyc')
+                },2000)
             }
         }
     }
