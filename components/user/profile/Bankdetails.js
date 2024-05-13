@@ -1,4 +1,4 @@
-import {getAuth, isValidWalletAddress } from "@/utils/comman";
+import {checkIfscCode, getAuth, isValidWalletAddress } from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
@@ -173,6 +173,10 @@ const BankDetails = (props) =>{
            toast.error("Enter IFSC code")
            return false
         }
+        if(!checkIfscCode(bankData.ifsc)){
+            toast.error("Invalid IFSC Code")
+            return false
+        }
         if(!bankData.emailOtp){
             toast.error("Enter Email OTP")
             return false
@@ -273,7 +277,7 @@ const BankDetails = (props) =>{
                     <div className="col-md-6">
                         <div className="form-group mb-3">
                             <label className="mb-1"><strong>IFSC Code</strong></label>
-                            <input type="text" className="form-control" readOnly={!showBankSubBtn ? true : false} placeholder="IFSC Code" onChange={(e)=>setBankData({...bankData,ifsc:e.target.value})} value={bankData.ifsc} onKeyDown={e => (showBankSubBtn ? e.key === 'Enter' &&  submitBankDetails() : '')}/>
+                            <input type="text" className="form-control" readOnly={!showBankSubBtn ? true : false} placeholder="IFSC Code" onChange={(e)=>setBankData({...bankData,ifsc:e.target.value})} value={bankData.ifsc} maxLength={11} onKeyDown={e => (showBankSubBtn ? e.key === 'Enter' &&  submitBankDetails() : '')}/>
                         </div>
                     </div>
                     {showBankSubBtn ? <>

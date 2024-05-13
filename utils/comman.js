@@ -8,6 +8,9 @@ export  function checkEmail(str){
   export  function checkFullname(str){
     return str.match(/^[a-zA-Z\s'-]+$/)
   }
+  export  function checkIfscCode(str){
+    return str.match(/^[A-Z]{4}0[A-Z0-9]{6}$/)
+  }
   export  function checkUserName(str){
     return str.match(/^[a-zA-Z0-9_]{5,15}$/)
   }

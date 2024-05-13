@@ -258,18 +258,18 @@ const InrWithdrawRequest = (props) =>{
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-                {!withPinSt?
+                {!withPinSt || !authData?.state ?
                 <p className="mb-2 deposit-warning">
                     <span className="text-warning">
-                        <i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure.  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
+                        <i className="fa fa-info-circle"></i> {!authData?.state ? "Please fillup your state in profile section." : "Withdrawal password required to make your crypto withdrawals more secure."}  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
                     </span>
                 </p>
                 :''}
                 <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
-                    {!withPinSt  || bankData.account=='' || !authData?.kycStatus ? 
+                    {!withPinSt  || bankData.account=='' || !authData?.kycStatus || !authData?.state ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!withPinSt || bankData.account=='' || !authData?.kycStatus ? "withopecity" : "")}>
+                    <div className={"row text-start "+(!withPinSt || bankData.account=='' || !authData?.kycStatus || !authData?.state ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <p className="text-danger mb-2"><b>Withdraw to this bank account</b></p>
                         </div>

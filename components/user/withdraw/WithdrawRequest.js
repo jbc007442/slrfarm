@@ -293,18 +293,18 @@ const WithdrawRequest = (props) =>{
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-                {!withPinSt ?
+                {!withPinSt || !authData?.state ?
                 <p className="mb-2 deposit-warning">
                     <span className="text-warning">
-                        <i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure.  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
+                        <i className="fa fa-info-circle"></i> {!authData?.state ? "Please fillup your state in profile section." : "Withdrawal password required to make your crypto withdrawals more secure."}  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
                     </span>
                 </p>
                 :''}
                 <div className={"col-md-12 "}>
-                    {!withPinSt || !authData?.kycStatus ? 
+                    {!withPinSt || !authData?.kycStatus  || !authData?.state ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!withPinSt || !authData?.kycStatus ? "withopecity" : "")}>
+                    <div className={"row text-start "+(!withPinSt || !authData?.state || !authData?.kycStatus ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
                                 <label className="mb-1"><strong>Select Withdraw Address</strong></label>
