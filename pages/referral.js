@@ -330,7 +330,6 @@ export default function Referral() {
                                                 <a className={"nav-link nvsm cursor-pointer "+(tabType == 5 ? 'active' : '')} onClick={()=>{setTabType(5);get_harvest_history()}} data-toggle="tab"><span className="text-black">Harvest History</span></a>
                                             </li>
                                         </ul>
-
                                         <div className="tab-content">
                                             <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
                                                 <SwappingList getSwaplist={getSwaplist}/>

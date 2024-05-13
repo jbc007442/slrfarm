@@ -179,7 +179,7 @@ const HarvestHis = (props) =>{
                         </thead>
                         <tbody>
                             <tr>
-                                <td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
+                                <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
                                     <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
                                     <p><b className="text-black">History Not Found</b></p>
                                 </td>
