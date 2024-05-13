@@ -31,7 +31,7 @@ const InrDepositRequest = (props) =>{
      },[authData])
   
     const handleDepData = (t = 0) =>{
-        setInrDepData({modeOfPayment:'',amount:0,utr_transactionId:'',transactionOn:'',emailOtp:'',mtOtp:''})
+        setInrDepData({modeOfPayment:'',amount:'',utr_transactionId:'',transactionOn:'',emailOtp:'',mtOtp:''})
         setDepReqLoader(false)
         setTerms(false)
         if(t==1){
