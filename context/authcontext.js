@@ -31,7 +31,7 @@ function Authcontext({ children }) {
       if(authtkn){
         getuserDetail()
       }
-    },[authtkn])
+    },[authtkn,router.asPath])
     useEffect(()=>{
       if(isLogout){
         setAuth('')
