@@ -193,6 +193,10 @@ export default function Liquidity() {
 		if(removeLiqLoader || liqInfo?.LPBalance <= 0){
            return false
 		}
+		if(!removeLpData?.isEnough){
+			toast.error("system wallet balance is insufficiant")
+			return false
+		 }
 		if(!removeLpAmt || removeLpAmt == ''){
 			toast.error("Enter LP Amount")
            return false
@@ -211,7 +215,8 @@ export default function Liquidity() {
 			method: 'POST',
 			headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
 			body:JSON.stringify({
-				amt:removeLpAmt
+				amt:removeLpAmt,
+				isBalType:removeLpData.isBalType
 			})
 			});
 		if(response.status == 200){
@@ -272,6 +277,10 @@ export default function Liquidity() {
 	}
     const [removeLpAmt,setRemoveLpAmt] = useState('')
 	const openRemoveLpCfmModal = (t) =>{
+		if(parseFloat(liqInfo?.sysInrWallet) <= 0 && parseFloat(liqInfo?.sysUsdtWallet) <= 0){
+			toast.error("system wallet balance is insufficiant")
+			return false
+		 }
 		if(t == 1){
 			if(removeLiqLoader){
 				return false
@@ -286,17 +295,46 @@ export default function Liquidity() {
 	    }
 		setRemoveLpAmt('')
 	}
-	const [removeLpData,setRemoveLpData] = useState({INR:0,USDT:0})
+	const [removeLpData,setRemoveLpData] = useState({INR:0,USDT:0,isEnough:false,isBalType:0})
 	const countRemoveLpAmt = (amt) =>{
 		console.log("amt",amt)
 		if(amt > 0){
 			let totalInr = toFloat(amt * LpToInr)
 			let getInr = toFloat(totalInr/2)
 			let getUsdt = toFloat(getInr * removeLiqRate)
-			console.log({getInr,removeLiqRate})
-			setRemoveLpData({INR:getInr,USDT:getUsdt})
+			let isEnough = true
+			let isBalType = 0
+			console.log("totalInr",totalInr)
+			console.log("getUsdt",getUsdt)
+			if(parseFloat(liqInfo?.sysInrWallet) < getInr){
+				if(parseFloat(liqInfo?.sysUsdtWallet) >= toFloat(getUsdt * 2)){
+					getUsdt = getUsdt * 2
+					getInr = 0
+					isBalType = 1
+				}else{
+					getUsdt=0
+					getInr=0
+					isEnough = false
+				}
+			}
+			if(parseFloat(liqInfo?.sysUsdtWallet) < getUsdt){
+				if(parseFloat(liqInfo?.sysInrWallet) >= toFloat(totalInr)){
+					getInr = totalInr
+					getUsdt = 0
+					isBalType = 2
+				}else{
+					getUsdt=0
+					getInr=0
+					isEnough = false
+				}
+			}
+			setRemoveLpData({INR:getInr,USDT:getUsdt,isEnough:isEnough,isBalType:isBalType})
+			if(!isEnough){
+               toast.error("system wallet balance is insufficiant")
+			   return false
+			}
 		}else{
-			setRemoveLpData({INR:0,USDT:0})
+			setRemoveLpData({INR:0,USDT:0,isEnough:false,isBalType:0})
 		}
 		let dAmt = amt.split('.')
 		let nAmt = 0
@@ -705,7 +743,7 @@ export default function Liquidity() {
 					    <div className="col-md-12">
 						<div className="form-group">
 							<div className="form-check custom-checkbox mt-3 checkbox-info">
-								<input type="checkbox" checked={liqTerms ? true : false} onChange={(e)=>setLiqTerms(e.target.checked)} class="form-check-input"  id="customCheckBox3" required/>
+								<input type="checkbox" checked={liqTerms ? true : false} onChange={(e)=>setLiqTerms(e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
 								<label className="form-check-label cursor-pointer" for="customCheckBox3">I understand my principal is safe but NO GUARANTEED APR.</label>
 							</div>
 						</div>
@@ -729,23 +767,29 @@ export default function Liquidity() {
 						</div>
 					</div>
 					<div className="row ">
-						<div className="col-md-4 border-right-warning">
+						{removeLpData?.INR > 0 ?
+						<div className="col-md-4 border-right-warning ml-auto">
 							<label className="mb-1">Recieve INR</label>
 							<div>
 								<img src={"/assets/user/images/INR.png"} alt="Icons" className=" w-25px"/> <b className="text-black">{removeLpData?.INR} INR</b>
 							</div>
 						</div>
-						<div className="col-md-4 border-right-warning">
+						:''}
+						{removeLpData?.USDT > 0 ?
+						<div className="col-md-4 border-right-warning ml-auto">
 							<label className="mb-1">Recieve USDT</label>
 							<div className="border-bottom pb-1">
 								<img src={"/assets/user/images/USDT.png"} alt="Icons" className="w-25px"/> <b className="text-black">{removeLpData?.USDT} USDT</b>
 							</div>
-							<div><p className="mb-0"><small>Value : ₹{removeLpData?.INR}</small></p></div>
+							<div><p className="mb-0"><small>Value : ₹{toFloat(removeLpData?.USDT / removeLiqRate)}</small></p></div>
 						</div>
-						<div className="col-md-4">
+						:''}
+						{removeLpData?.USDT > 0 || removeLpData?.INR > 0 ?
+						<div className="col-md-4 mr-auto">
 							<label className="mb-1">Net ₹Value</label>
 							<div><b className="text-black">₹{removeLpAmt > 0 ? toFloat(removeLpAmt * LpToInr) : 0}</b></div>
 						</div>
+						:''}
 					</div>
 				</div>
 			   <div className="col-md-12 text-center mt-4">
