@@ -281,6 +281,7 @@ export default function Liquidity() {
 			toast.error("system wallet balance is insufficiant")
 			return false
 		 }
+		setRemoveLpData({INR:0,USDT:0,isEnough:false,isBalType:0})
 		if(t == 1){
 			if(removeLiqLoader){
 				return false
@@ -292,6 +293,7 @@ export default function Liquidity() {
 			}
 			setRemovelpMdll(false)
 			setRemoveLiqLoader(false)
+
 	    }
 		setRemoveLpAmt('')
 	}
