@@ -11,11 +11,10 @@ export default function Kyc() {
     const [hyperKycConfig, setHyperKycConfig] =useState()
     const [kycst, setKycst] =useState(0)
     const [showMdl,setShowMdl] = useState(false)
-    const [state,setState] = useState(false)
 
 
     function starOnboarding() {
-        if(!state){
+        if(authData?.state==""){
             toast.error("Please submit your state first")
             return false 
         }
@@ -41,7 +40,7 @@ export default function Kyc() {
     }
     
 	useEffect(()=>{
-        if(authData?.email){
+        if(authData?.email && authData?.state!=""){
             let token
             let transactionId
             (async()=>{
@@ -63,7 +62,6 @@ export default function Kyc() {
                         token= res?.data?.token ?? ''
                         transactionId= res?.data?.transactionId ?? ''
                         setKycst(res?.data?.status ?? 0)
-                        setState(res?.data?.state!=''? true : false)
                     }
                     if(res?.data?.status==0 || res?.data?.status==3){
                         const accessToken = token
@@ -110,11 +108,11 @@ export default function Kyc() {
             </div>
             <Modal show={showMdl} centered onHide={()=>setShowMdl(false)} >
 			<Modal.Header closeButton>
-                 <h5>{!state ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please submit your state first <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "KYC Guide"}</h5>
+                 <h5>{authData?.state=="" ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please submit your state first <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "KYC Guide"}</h5>
 			</Modal.Header>
 			<Modal.Body>
 				<div className="col-md-12">
-                    {!state ? 
+                    {authData?.state=="" ? 
                         <div className="withoverlay"></div>
                     : ''}
                     <div className="text-center">
