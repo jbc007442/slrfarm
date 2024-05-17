@@ -44,8 +44,8 @@ const MyActiveEarning = () =>{
 								<div className="row">
                                      <div className="col-md-6 col-xl-7 mb-1">
 										<div className="active-er">
-											<div><span class="activeincome-heading">Team Liquid VLP</span></div>
-											<div><span class="activeincome-data">{toFloat(activeEarning?.totalAcEar + activeEarning?.vlpFromRef)} VLP</span></div>
+											<div><span class="activeincome-heading">Liquid Level VLP</span></div>
+											<div><span class="activeincome-data">{activeEarning?.vlpFromRefLiq} VLP</span></div>
 										</div>
 									 </div>
 									 <div className="col-md-6  col-xl-5 mb-1">
@@ -65,6 +65,7 @@ const MyActiveEarning = () =>{
 						</div>
 					</div>
 				</div>
+				<div className="col-md-12 mb-4 text-center"><h4 className="font-23"> Farm Level VLP</h4></div>
 				<div className="row activeincome">
 					{activeEarning?.data?.map((e,k)=>{
 						return <div className={"col-md-4 col-xl-2 col-sm-6 col-6 text-center "+(k==1 || k==3 ? "vbr-sm" : (k==2 ? "bbr-sm" : ""))} key={k}>
