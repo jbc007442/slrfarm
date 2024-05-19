@@ -171,7 +171,7 @@ const InrWithdrawRequest = (props) =>{
         if(addWAddLoader){
            return false
         }
-        if(!authData?.kycStatus){
+        if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
             return false 
         }
@@ -253,7 +253,7 @@ const InrWithdrawRequest = (props) =>{
 			<Modal.Header>
 			    <div className="text-center">
 				    <h6 className="mb-0 text-black-50">
-                    {(!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : (bankData.account=='' ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please verify your Bank Account details first. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "Send INR Withdraw Request" )) }
+                    {(authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : (bankData.account=='' ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please verify your Bank Account details first. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "Send INR Withdraw Request" )) }
                     </h6>
 			    </div>
 			</Modal.Header>
@@ -266,10 +266,10 @@ const InrWithdrawRequest = (props) =>{
                 </p>
                 :''}
                 <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
-                    {!withPinSt  || bankData.account=='' || !authData?.kycStatus || !authData?.state ? 
+                    {!withPinSt  || bankData.account=='' || authData?.kycStatus!=1 || !authData?.state ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!withPinSt || bankData.account=='' || !authData?.kycStatus || !authData?.state ? "withopecity" : "")}>
+                    <div className={"row text-start "+(!withPinSt || bankData.account=='' || authData?.kycStatus!=1 || !authData?.state ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <p className="text-danger mb-2"><b>Withdraw to this bank account</b></p>
                         </div>
@@ -328,7 +328,7 @@ const InrWithdrawRequest = (props) =>{
 					Close
 				</button>
                 
-                {withPinSt && bankData.account!='' && authData?.kycStatus  ? 
+                {withPinSt && bankData.account!='' && authData?.kycStatus==1  ? 
 				<button className="btn btn-success btn-sm" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>

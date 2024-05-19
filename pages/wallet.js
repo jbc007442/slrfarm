@@ -281,16 +281,16 @@ export default function Wallet() {
         <Modal show={showMdl} className="cusmdl" centered  backdrop="static" onHide={()=>setShowMdl(false)}>
 			<Modal.Header>
 			    <div className="text-center">
-                    <h6 className="mb-0 text-black-50">{!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "BEP20"}</h6>
+                    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "BEP20"}</h6>
 
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
                <div className={"col-md-12 "}>
-                    {!authData?.kycStatus ? 
+                    {authData?.kycStatus!=1 ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row "+(!authData?.kycStatus ? "withopecity" : "")}>
+                    <div className={"row "+(authData?.kycStatus!=1 ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <p className="mb-1 deposit-warning">
                                 <span className="text-warning">
