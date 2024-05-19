@@ -33,7 +33,6 @@ const BankDetails = (props) =>{
     let stinterval = ''
     const [mobilestinterval,setMobilestinterval] = useState()
     const nextMobileResendOtp=()=>{
-        console.log("start time")
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
@@ -59,13 +58,11 @@ const BankDetails = (props) =>{
         
     };
     const sendMobileOtp = async() =>{
-        console.log('mobileOtpStatus',mobileOtptime)
         if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -115,13 +112,11 @@ const BankDetails = (props) =>{
         
     };
     const sendEmailOtp = async() =>{
-        console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
             return false
         }
         setEmailLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -195,7 +190,6 @@ const BankDetails = (props) =>{
         }
         setAddBankLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"add-bank-details", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},

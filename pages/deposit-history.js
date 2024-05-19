@@ -52,7 +52,6 @@ export default function DepositHistory() {
 	 
 	  const handlePageClick = (event) => {
 		setPage(event.selected)
-		console.log(event)
 	  };
 	  const searchdata = () =>{
 		setDepositLoader(true)

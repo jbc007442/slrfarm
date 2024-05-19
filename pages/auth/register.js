@@ -9,8 +9,7 @@ import {SliderCaptcha} from '@tokensuite/react-slider-captcha-v2-react';
 export default function SignUp() {
     const router = useRouter()
     const reffer=(router?.query?.ref ? router.query.ref : '');
-    console.log("reffer",reffer)
-    console.log("router",router)
+  
     const [ref,setRef] = useState('');
     const [signUpLoader,setSignUpLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
@@ -18,7 +17,7 @@ export default function SignUp() {
     const [capchaTkn,setCapchaTkn] =useState('')
     const [signUpData,setSignUpData] =useState({username:'',email:'',mobile:'',code:'in',password:'',cfmPassword:'',terms:false})
     const getphoneData = (e) =>{
-        console.log("ee->",e)
+        
         setSignUpData({...signUpData,mobile:e})
     }
     let passerror = '';
@@ -114,7 +113,6 @@ export default function SignUp() {
         }
     }
     function verifiedCallback(token) {
-        console.log("token",token)
         setCapchaTkn(token);
       }
     return (

@@ -51,7 +51,6 @@ export default function FarmActivationHistory() {
  
   const handlePageClick = (event) => {
     setPage(event.selected)
-    console.log(event)
   };
   const searchdata = () =>{
     setFarmLoader(true)

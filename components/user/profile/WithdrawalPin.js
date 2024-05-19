@@ -22,14 +22,11 @@ const WithdrawalPin = (props) =>{
        }
     },[authData])
     useEffect(()=>{
-        console.log("props",props)
         if(props.isWithPinSet){
-            console.log("props -->",props.isWithPinSet)
             setWithPinData({...withPinData,isChangePin:props.isWithPinSet})
         }
     },[props])
     const nextMobileResendOtp=()=>{
-        console.log("start time")
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
@@ -55,13 +52,11 @@ const WithdrawalPin = (props) =>{
         
     };
     const sendMobileOtp = async() =>{
-        console.log('mobileOtpStatus',mobileOtptime)
         if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -111,13 +106,11 @@ const WithdrawalPin = (props) =>{
         
     };
     const sendEmailOtp = async() =>{
-        console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
             return false
         }
         setEmailLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -149,9 +142,7 @@ const WithdrawalPin = (props) =>{
         setWithPinData({...withPinData,isChangePin:(c == 1 ? true : withPinData.isChangePin),pin:'',emailOtp:'',mtOtp:'',oldPin:''})
         setAddWAddLoader(false)
     }
-    useEffect(()=>{
-        console.log("emailOtptime ",emailOtptime)
-    },[emailOtptime])
+   
     const setWithPin = async() =>{
         if(addWAddLoader){
            return false
@@ -192,7 +183,6 @@ const WithdrawalPin = (props) =>{
         }
         setAddWAddLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"set-withdraw-pin", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},

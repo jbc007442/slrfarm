@@ -54,7 +54,7 @@ const Myfriendlist = () =>{
    
     const handlePageClick = (event) => {
       setPage(event.selected)
-      console.log(event)
+    
     };
     const searchdata = () =>{
       setfdLoader(true)

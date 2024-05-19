@@ -14,11 +14,9 @@ export default function forgotpassword() {
     const [capchaTkn,setCapchaTkn] =useState('')
     const [capchaResetTkn,setCapchaResetTkn] =useState('')
     function verifiedCallback(token) {
-        console.log("token",token)
         setCapchaTkn(token);
       }
     function verifiedResetCallback(token) {
-        console.log("token",token)
         setCapchaResetTkn(token);
       }
     const [forgotpass,setforgotpass] =useState({email:''})
@@ -87,13 +85,11 @@ export default function forgotpassword() {
 
    
     const sendOtp = async() =>{
-        console.log('otptime',otptime)
         if(otpLoader || otptime){
             return false
         }
         setOtpLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-email-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -117,7 +113,7 @@ export default function forgotpassword() {
             lower = /[a-z]/,
             digit = /[0-9]/,
             spchar = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
-            console.log('v',v)
+         
             if(v == '' || v == undefined){
                 $("#er1").addClass('text-danger').removeClass('text-success');
                 $("#er2").addClass('text-danger').removeClass('text-success');
@@ -173,7 +169,6 @@ export default function forgotpassword() {
         }
          setSignInLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"reset-password", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},

@@ -53,7 +53,6 @@ export default function TransactionHistory() {
  
   const handlePageClick = (event) => {
     setPage(event.selected)
-    console.log(event)
   };
   const searchdata = () =>{
     setTransLoader(true)

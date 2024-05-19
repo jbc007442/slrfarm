@@ -47,7 +47,6 @@ const UsdtDepositHistory = (props) =>{
     
     const handlePageClick = (event) => {
         getDepositHistory(event.selected)
-        console.log(event)
     };
     const searchdata = () =>{
         setDepositLoader(true)

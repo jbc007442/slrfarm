@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server'
  
 // This function can be marked `async` if using `await` inside
 export function middleware(request) {
-   console.log('ck',request?.nextUrl?.pathname)
    if(request.cookies?.get('infivdfweauthck')?.value && request?.nextUrl?.pathname.includes('/auth')){
     return NextResponse.redirect(new URL('/profile', request.url))
    }else if(!request.cookies?.get('infivdfweauthck')?.value && !request?.nextUrl?.pathname.includes('/auth')){

@@ -44,7 +44,7 @@ const HarvestHis = (props) =>{
     
     const handlePageClick = (event) => {
         get_harvest_history(event.selected)
-        console.log(event)
+       
     };
     const searchdata = () =>{
         setHarvestListLoader(true)

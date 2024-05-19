@@ -35,7 +35,7 @@ const IfvHolding = (props) =>{
 		get_hold_ifv_reward_history(event.selected)
 	};
 	useEffect(()=>{
-		console.log("props.getHoldIfv ",props.getHoldIfv)
+	
        if(props.getHoldIfv){
 		get_hold_ifv_reward_history(0)
 	   }

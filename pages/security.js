@@ -49,7 +49,7 @@ export default function Security() {
             lower = /[a-z]/,
             digit = /[0-9]/,
             spchar = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
-            console.log('v',v)
+        
             if(v == '' || v == undefined){
                 $("#er1").addClass('text-danger').removeClass('text-success');
                 $("#er2").addClass('text-danger').removeClass('text-success');
@@ -133,7 +133,6 @@ export default function Security() {
     const [qrcbox,setQrcbox] = useState(false)
     const [otp,setOtp] = useState('')
     useEffect(()=>{
-        console.log("authData",authData)
         setIsonoff(authData?.istwofa ? true : false)
         setIsUseronoff(authData?.istwofa ? true : false)
     },[authData])
