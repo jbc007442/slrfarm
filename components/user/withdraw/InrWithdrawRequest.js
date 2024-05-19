@@ -1,6 +1,6 @@
-import {getAuth, isValidWalletAddress } from "@/utils/comman";
+import {getAuth } from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
