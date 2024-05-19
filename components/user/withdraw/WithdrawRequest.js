@@ -43,7 +43,7 @@ const WithdrawRequest = (props) =>{
     let stinterval = ''
     const [mobilestinterval,setMobilestinterval] = useState()
     const nextMobileResendOtp=()=>{
-        if(!authData?.kycStatus){
+        if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
             return false 
         }
@@ -72,7 +72,7 @@ const WithdrawRequest = (props) =>{
         
     };
     const sendMobileOtp = async() =>{
-        if(!authData?.kycStatus){
+        if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
             return false 
         }
@@ -105,7 +105,7 @@ const WithdrawRequest = (props) =>{
     let eint = ''
     const [emailstinterval,setEmailstinterval] = useState()
     const nextEmailResendOtp=()=>{
-        if(!authData?.kycStatus){
+        if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
             return false 
         }
@@ -134,7 +134,7 @@ const WithdrawRequest = (props) =>{
         
     };
     const sendEmailOtp = async() =>{
-        if(!authData?.kycStatus){
+        if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
             return false 
         }
@@ -180,7 +180,7 @@ const WithdrawRequest = (props) =>{
     }
  
     const sendWithReq = async() =>{
-        if(!authData?.kycStatus){
+        if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
             return false 
         }
@@ -280,7 +280,7 @@ const WithdrawRequest = (props) =>{
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50">{!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "Send "+withdata.type == '0' ? 'IFV' : 'USDT'+" Withdraw Request"}</h6>
+				    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "Send "+withdata.type == '0' ? 'IFV' : 'USDT'+" Withdraw Request"}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
@@ -292,10 +292,10 @@ const WithdrawRequest = (props) =>{
                 </p>
                 :''}
                 <div className={"col-md-12 "}>
-                    {!withPinSt || !authData?.kycStatus  || !authData?.state ? 
+                    {!withPinSt || authData?.kycStatus!=1  || !authData?.state ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!withPinSt || !authData?.state || !authData?.kycStatus ? "withopecity" : "")}>
+                    <div className={"row text-start "+(!withPinSt || !authData?.state || authData?.kycStatus!=1 ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
                                 <label className="mb-1"><strong>Select Withdraw Address</strong></label>

@@ -13,7 +13,7 @@ export default function Kyc() {
     const [showMdl,setShowMdl] = useState(false)
 
 
-    function starOnboarding() {
+    const starOnboarding = () => {
         if(authData?.state==""){
             toast.error("Please submit your state first")
             return false 
@@ -40,42 +40,42 @@ export default function Kyc() {
     }
     
 	useEffect(()=>{
+        if(authData?.email){
+            setKycst(authData?.kycStatus)
+            setPageLoader(false)
+        }
+	},[authData])
+	
+    const getHyperKycToken = async() =>{
         if(authData?.email && authData?.state!=""){
             let token
             let transactionId
             (async()=>{
-            let authTkn = getAuth()
-            let response= await fetch(process.env.API_URL+"get-kyc-auth-token", {
+                let authTkn = getAuth()
+                let response= await fetch(process.env.API_URL+"get-kyc-auth-token", {
                     method: 'POST',
                     headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
                 });
-                if(response.status != 200){
-                    let r = await response.json()
-                    if(r.message == 'Unauthorized'){
-                        setIsLogout(true)
-                    }else{
-                    setPageLoader(false)
-                    }
+                let res=await response.json()
+                if(response.status != 200 && !res?.data?.token){
+                    toast.error(res.message)
                 }else{
-                    let res=await response.json()
-                    if(res?.data?.token){
-                        token= res?.data?.token ?? ''
-                        transactionId= res?.data?.transactionId ?? ''
-                        setKycst(res?.data?.status ?? 0)
-                    }
+                    token= res?.data?.token ?? ''
+                    transactionId= res?.data?.transactionId ?? ''
+                    
                     if(res?.data?.status==0 || res?.data?.status==3){
+                        console.log("token",token)
                         const accessToken = token
                         const workflowId="workflow_jsstRQr"
 
                         const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
                         setHyperKycConfig(_hyperKycConfig)
+                        setTimeout(()=>{starOnboarding()},5000)
                     }
-                    setPageLoader(false)
                 }
             })()
         }
-	},[authData])
-	
+    }
     return ( <>
         <script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js"></script>
         
@@ -116,7 +116,7 @@ export default function Kyc() {
                         <div className="withoverlay"></div>
                     : ''}
                     <div className="text-center">
-                        <button className="btn btn-common" onClick={()=> {setShowMdl(false);starOnboarding()}}>
+                        <button className="btn btn-common" onClick={()=> {setShowMdl(false); getHyperKycToken()}}>
                             Start KYC
                         </button>
                     </div>

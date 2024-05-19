@@ -42,7 +42,7 @@ const InrDepositRequest = (props) =>{
         if(depReqLoader){
            return false
         }
-        if(!authData?.kycStatus){
+        if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
             return false 
         }
@@ -105,20 +105,20 @@ const InrDepositRequest = (props) =>{
         }
     } 
     return <>
-           <button className="btn btn-sm btn-success ml-11" onClick={()=>{handleDepData();setInrDepMdl(true);(!akApp && authData?.kycStatus ? setAknDepMdl(true) : '')}}>Deposit INR</button>
+           <button className="btn btn-sm btn-success ml-11" onClick={()=>{handleDepData();setInrDepMdl(true);(!akApp && authData?.kycStatus==1 ? setAknDepMdl(true) : '')}}>Deposit INR</button>
 
         <Modal show={inrDepMdl} size="xl" backdrop="static" centered onHide={()=>{handleDepData();setInrDepMdl(false)}}>
 			<Modal.Header>
 			    <div className="text-center">
-                    <h6 className="mb-0 text-black-50">{!authData?.kycStatus ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "Standard Deposits"}</h6>
+                    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "Standard Deposits"}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
                <div className={"col-md-12 "}>
-                    {!authData?.kycStatus ? 
+                    {authData?.kycStatus!=1 ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!authData?.kycStatus ? "withopecity" : "")}>
+                    <div className={"row text-start "+(authData?.kycStatus!=1 ? "withopecity" : "")}>
                         <div className={"row "+(aknDepMdl ? 'op2' : '')}>
                             <div className="col-md-6">
                                 <p class="mb-1 deposit-warning"><span class="text-warning font-12"><i class="fa fa-bullhorn"></i> Please deposit funds only from your own account. Third party deposits will be rejected and refunded back after 15 days.</span></p>
