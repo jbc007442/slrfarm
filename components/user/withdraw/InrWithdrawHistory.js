@@ -6,14 +6,12 @@ import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
-import Link from "next/link";
 
 const InrWithdrawHistory = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [dLoader,setdLoader] = useState(true)
     const [withList,setWithList] = useState([])
 	const [withdrawHisLoader,setWithdrawHisLoader] = useState(false)
-	const [withPinSt,setWithPinSt] = useState(false)
 	const [totalPage, setTotalPage] = useState(0);  
 	const [status, setStatus] = useState(''); 
 	let sdate = new Date(moment().subtract(1, 'year'));
@@ -38,7 +36,6 @@ const InrWithdrawHistory = (props) =>{
 		  setWithdrawHisLoader(false)
 		  setdLoader(false)
 		  setWithList(response.data.withdrawData)
-		  setWithPinSt(response.isWithPinSet)
 		  setTotalPage(response.data.totalPage)
 		}else{
 		  response = await response.json()
