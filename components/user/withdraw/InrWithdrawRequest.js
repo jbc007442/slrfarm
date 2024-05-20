@@ -1,6 +1,6 @@
-import {getAuth, isValidWalletAddress } from "@/utils/comman";
+import {getAuth } from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
@@ -32,7 +32,6 @@ const InrWithdrawRequest = (props) =>{
         setWithdata({...withdata,type:props?.tokenType})
     },[props?.tokenType])
     useEffect(()=>{
-        console.log("props",props)
         if(props.isWithPinSet){
             setWithPinSt(props.isWithPinSet)
         }
@@ -44,7 +43,6 @@ const InrWithdrawRequest = (props) =>{
     let stinterval = ''
     const [mobilestinterval,setMobilestinterval] = useState()
     const nextMobileResendOtp=()=>{
-        console.log("start time")
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
@@ -70,13 +68,11 @@ const InrWithdrawRequest = (props) =>{
         
     };
     const sendMobileOtp = async() =>{
-        console.log('mobileOtpStatus',mobileOtptime)
         if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -126,13 +122,11 @@ const InrWithdrawRequest = (props) =>{
         
     };
     const sendEmailOtp = async() =>{
-        console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
             return false
         }
         setEmailLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -164,9 +158,7 @@ const InrWithdrawRequest = (props) =>{
         setWithdata({...withdata,remark:'',amount:'',pin:'',emailOtp:'',mtOtp:''})
         setAddWAddLoader(false)
     }
-    useEffect(()=>{
-        console.log("emailOtptime ",emailOtptime)
-    },[emailOtptime])
+    
     const sendWithReq = async() =>{
         if(addWAddLoader){
            return false
@@ -213,7 +205,6 @@ const InrWithdrawRequest = (props) =>{
         }
         setAddWAddLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-inr-withdrawal-request", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -321,9 +312,7 @@ const InrWithdrawRequest = (props) =>{
                     </div>
                 </div>
 			</Modal.Body>
-            
 			<Modal.Footer className="justify-content-center">
-           
 				<button className="btn btn-dark light btn-sm" onClick={()=>!addWAddLoader ? handleWithMdl(0) : ''}>
 					Close
 				</button>

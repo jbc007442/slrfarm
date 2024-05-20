@@ -47,7 +47,7 @@ const IfvDepositHistory = (props) =>{
     
     const handlePageClick = (event) => {
         getDepositHistory(event.selected)
-        console.log(event)
+   
     };
     const searchdata = () =>{
         setDepositLoader(true)

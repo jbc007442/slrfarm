@@ -228,7 +228,6 @@ export default function Swap() {
 		 });
 		 if(response.status == 200){
 		 response = await response.json()
-		    console.log({response})
 		    setAuthData({...authData,balance:{...authData.balance,
 				INR:(swapInfo.sellTicker == 'INR' ? response?.remainFromBal : response?.remainToBal),
 				USDT:(swapInfo.sellTicker == 'USDT' ? response?.remainFromBal : response?.remainToBal)

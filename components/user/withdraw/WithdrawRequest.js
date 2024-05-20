@@ -30,7 +30,6 @@ const WithdrawRequest = (props) =>{
         setWithdata({...withdata,type:props?.tokenType})
     },[props?.tokenType])
     useEffect(()=>{
-        console.log("props",props)
         if(props.isWithPinSet){
             setWithPinSt(props.isWithPinSet)
         }
@@ -48,7 +47,6 @@ const WithdrawRequest = (props) =>{
             toast.error("Please complete your KYC")
             return false 
         }
-        console.log("start time")
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
@@ -78,13 +76,11 @@ const WithdrawRequest = (props) =>{
             toast.error("Please complete your KYC")
             return false 
         }
-        console.log('mobileOtpStatus',mobileOtptime)
         if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -142,13 +138,11 @@ const WithdrawRequest = (props) =>{
             toast.error("Please complete your KYC")
             return false 
         }
-        console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
             return false
         }
         setEmailLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -184,9 +178,7 @@ const WithdrawRequest = (props) =>{
         setWithdata({...withdata,address: address[0]?.address || '',amount:'',pin:'',emailOtp:'',mtOtp:''})
         setAddWAddLoader(false)
     }
-    useEffect(()=>{
-        console.log("emailOtptime ",emailOtptime)
-    },[emailOtptime])
+ 
     const sendWithReq = async() =>{
         if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
@@ -245,7 +237,6 @@ const WithdrawRequest = (props) =>{
         }
         setAddWAddLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-withdrawal-request", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},

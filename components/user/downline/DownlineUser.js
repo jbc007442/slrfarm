@@ -4,7 +4,6 @@ import { getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 
 const DownlineUser = ({data}) =>{
-    console.log("data",data)
     const {setIsLogout} = useContext(ContextData)
     const [downline, setDownline] = useState([]);
     useEffect(()=>{
@@ -16,7 +15,6 @@ const DownlineUser = ({data}) =>{
         if(downline.length > 0){
             setDownline([])
         }else{
-            console.log('call---')
             let authTkn = getAuth()     
             let response = await fetch(process.env.API_URL+"get-downline", {
             method: 'POST',
@@ -25,7 +23,6 @@ const DownlineUser = ({data}) =>{
             });
             if(response.status == 200){
                 response = await response.json()
-                console.log("response ==",response)
                 setDownline(response.data?.downline)
             }else{
                 response = await response.json()

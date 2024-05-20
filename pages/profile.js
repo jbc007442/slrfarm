@@ -73,7 +73,7 @@ export default function Profile() {
             lower = /[a-z]/,
             digit = /[0-9]/,
             spchar = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
-            console.log('v',v)
+           
             if(v == '' || v == undefined){
                 $("#er1").addClass('text-danger').removeClass('text-success');
                 $("#er2").addClass('text-danger').removeClass('text-success');
@@ -158,7 +158,6 @@ export default function Profile() {
     const [qrcbox,setQrcbox] = useState(false)
     const [otp,setOtp] = useState('')
     useEffect(()=>{
-        console.log("authData",authData)
         setIsonoff(authData?.istwofa ? true : false)
         setIsUseronoff(authData?.istwofa ? true : false)
     },[authData])
@@ -427,7 +426,6 @@ export default function Profile() {
         }
     }
     const handlePhonNumber = (mobile,code) =>{
-        console.log(mobile,code)
         let n = {...nomineeData,mobile:mobile,code:code?.countryCode,countryDialCode:code?.dialCode}
         setNomineeData({...n})
     }

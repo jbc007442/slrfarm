@@ -46,7 +46,6 @@ export default function HarvestHistory() {
  
   const handlePageClick = (event) => {
     setPage(event.selected)
-    console.log(event)
   };
   const searchdata = () =>{
     setHarvestLoader(true)

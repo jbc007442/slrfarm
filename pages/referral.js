@@ -100,12 +100,8 @@ export default function Referral() {
             let afterFeeAmt = toFloat(teamFarmActiveAmt - service)
 		    let tds = toFloat((afterFeeAmt * 5) / 100)
             let remainAmt = toFloat(afterFeeAmt - tds)
-            console.log({service})
-            console.log({tds})
-            console.log({remainAmt})
-            console.log({teamFarmActiveAmt})
+          
             if(t == 1){
-                console.log("----")
             setHarvestDetail({totalAmt:teamFarmActiveAmt,serviceFee:service,tds,remainAmt})
             }else{
                 setHarvestDetail({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})

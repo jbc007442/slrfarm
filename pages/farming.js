@@ -70,7 +70,7 @@ export default function Farming() {
 	   }
 	}
 	const getActiveFarmData = async(k,isOpen=0) =>{
-		console.log('ddddd',k)
+	
 		if(activeFarmLoader){ return false}
 		if(!openbox[k] || isOpen == 1){
 			setActiveFarmLoader(true)
@@ -86,7 +86,6 @@ export default function Farming() {
 				setActiveFarmLoader(false)
 				response = await response.json()
 				setActiveFarmData({...activeFarmData,[k]:response.data})
-				console.log('ind k openbox openSubbox ',k,openbox,openSubbox)
 				openbox[k] = true
 				setOpenbox([...openbox])
 				if(isOpen == 1){
@@ -234,15 +233,10 @@ export default function Farming() {
 		setHarMdl(t == 1 ? true : false)
 		setharvestLoader(false)
 		setHarKey(t == 1 ? key : -1)
-		console.log("t amt",activeFarmData[key]?.totalRemainHarvestEarn)
 		let service = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 15) / 100)
-		console.log({service})
 		let afterFeeAmt = toFloat(activeFarmData[key]?.totalRemainHarvestEarn - service)
-		console.log({afterFeeAmt})
 		let tds = toFloat((afterFeeAmt * 5) / 100)
-		console.log({tds})
 		let remainAmt = toFloat(afterFeeAmt - tds)
-		console.log({remainAmt})
 		if(t == 1){
 		   setHarvestDetail({totalAmt:activeFarmData[key]?.totalRemainHarvestEarn,serviceFee:service,tds,remainAmt})
 		}else{

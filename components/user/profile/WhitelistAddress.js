@@ -35,7 +35,6 @@ const WhitelistAddress = (props) =>{
           setPageLoader(false)
           let depAdd = response.data?.filter((a)=>a.isDepositPrimary == 1)
           let withAdd = response.data?.filter((a)=>a.isWithdrawPrimary == 1)
-          console.log(depAdd,withAdd)
           setPrimaryAddresses({deposit:(depAdd.length > 0 ? depAdd[0]['address'] : ''),withdraw:(withAdd.length > 0 ? withAdd[0]['address'] : '')})
           setDepositPrimaryAdd((depAdd.length > 0 ? depAdd[0]['address'] : ''))
           setWithPrimaryAdd((withAdd.length > 0 ? withAdd[0]['address'] : ''))
@@ -54,7 +53,6 @@ const WhitelistAddress = (props) =>{
     let stinterval = ''
     const [mobilestinterval,setMobilestinterval] = useState()
     const nextMobileResendOtp=()=>{
-        console.log("start time")
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
@@ -80,13 +78,11 @@ const WhitelistAddress = (props) =>{
         
     };
     const sendMobileOtp = async() =>{
-        console.log('mobileOtpStatus',mobileOtptime)
         if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -136,13 +132,11 @@ const WhitelistAddress = (props) =>{
         
     };
     const sendEmailOtp = async() =>{
-        console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
             return false
         }
         setEmailLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -175,7 +169,6 @@ const WhitelistAddress = (props) =>{
         setAddWAddLoader(false)
     }
     useEffect(()=>{
-        console.log("emailOtptime ",emailOtptime)
     },[emailOtptime])
     const SubmitAddress = async() =>{
         if(addWAddLoader){
@@ -213,7 +206,6 @@ const WhitelistAddress = (props) =>{
         }
         setAddWAddLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"add-whitelist-address", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},

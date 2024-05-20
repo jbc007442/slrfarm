@@ -26,9 +26,7 @@ const getdata = async() =>{
 }
 useEffect(()=>{
 	getdata()
-	console.log("call api 123")
 	setInterval(()=>{
-		console.log("call api")
 		getdata()
 	},60000)
 	

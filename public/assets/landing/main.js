@@ -110,7 +110,6 @@
     $(function() {
         $('.accordion').find('.accordion-title').on('click', function(){
             // Adds Active Class
-			console.log('fddd ')
             $(this).toggleClass('active');
             // Expand or Collapse This Panel
             $(this).next().slideToggle('slow');

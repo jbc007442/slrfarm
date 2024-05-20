@@ -94,7 +94,6 @@ export default function Liquidity() {
 	const calAmount = (amount) =>{
         let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.addLiqRate) : 0
 		let lpAmt = amount > 0 && amount != '' ? toFloat(amount * liqInfo.LpMarketPrice,2) : 0
-		console.log('amt',amt,liqInfo.addLiqRate,amount)
 		setLiqData({...liqData,amount:amount,liqAmount:amt,lpAmount:lpAmt})
 		
 	}
@@ -179,7 +178,6 @@ export default function Liquidity() {
 	
 	const handlePageClick = (event) => {
 		setPage(event.selected)
-		console.log(event)
 	};
 	const searchdata = () =>{
 		setLiqHisLoader(true)
@@ -299,15 +297,12 @@ export default function Liquidity() {
 	}
 	const [removeLpData,setRemoveLpData] = useState({INR:0,USDT:0,isEnough:false,isBalType:0})
 	const countRemoveLpAmt = (amt) =>{
-		console.log("amt",amt)
 		if(amt > 0){
 			let totalInr = toFloat(amt * LpToInr)
 			let getInr = toFloat(totalInr/2)
 			let getUsdt = toFloat(getInr * removeLiqRate)
 			let isEnough = true
 			let isBalType = 0
-			console.log("totalInr",totalInr)
-			console.log("getUsdt",getUsdt)
 			if(parseFloat(liqInfo?.sysInrWallet) < getInr){
 				if(parseFloat(liqInfo?.sysUsdtWallet) >= toFloat(getUsdt * 2)){
 					getUsdt = getUsdt * 2

@@ -39,7 +39,6 @@ const InrDepositRequest = (props) =>{
         }
     }
     const submitDepositReq = async() =>{
-        console.log("inrDepData.transactionOn",inrDepData.transactionOn)
         if(depReqLoader){
            return false
         }
@@ -75,7 +74,6 @@ const InrDepositRequest = (props) =>{
         }
         setDepReqLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-inr-deposit-request", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},

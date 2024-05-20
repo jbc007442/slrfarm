@@ -51,7 +51,6 @@ const UsdtWithdrawHistory = (props) =>{
     
     const handlePageClick = (event) => {
         getWithdrawHistory(event.selected)
-        console.log(event)
     };
     const searchdata = () =>{
         setWithdrawHisLoader(true)

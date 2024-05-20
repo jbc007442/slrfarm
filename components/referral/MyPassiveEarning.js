@@ -48,9 +48,7 @@ const MyPassiveEarning = (props) =>{
 		}
 	}
 	const harvestAmt = async() =>{
-		console.log("aaaaa",referralData?.totalAmount)
 		if(harvestLoader || !referralData?.totalAmount){
-			console.log("aaaaa -- ")
 			return false
 		}
 	
