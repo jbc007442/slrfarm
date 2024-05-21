@@ -110,7 +110,7 @@ const InrDepositRequest = (props) =>{
         <Modal show={inrDepMdl} size="xl" backdrop="static" centered onHide={()=>{handleDepData();setInrDepMdl(false)}}>
 			<Modal.Header>
 			    <div className="text-center">
-                    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc1"><b className="text-warning">Click Here</b></Link></span> : "Standard Deposits"}</h6>
+                    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc-direct"><b className="text-warning">Click Here</b></Link></span> : "Standard Deposits"}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">

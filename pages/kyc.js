@@ -9,7 +9,7 @@ import Link from "next/link";
 export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
-    const [kycst, setKycst] =useState(0)
+    const [kycst, setKycst] =useState(-1)
     const [showMdl,setShowMdl] = useState(false)
 
 
@@ -97,7 +97,7 @@ export default function Kyc() {
                                 {kycst != 1 ?
                                 <div className="col-sm-6 p-0 text-end">
                                     <button type="button" className="btn btn-common" disabled={kycst == 2} onClick={()=> setShowMdl(true)}>
-                                        Apply For KYC
+                                        {kycst==-1 ? "Apply For KYC" : "Retry KYC"}
                                     </button>
                                 </div>
                                 :''}
