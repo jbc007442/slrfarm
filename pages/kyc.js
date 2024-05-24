@@ -77,10 +77,10 @@ export default function Kyc() {
         }
     }
     useEffect(()=>{
-        if(setHyperKycConfig){
+        if(hyperKycConfig){
             starOnboarding()
         }
-    },[setHyperKycConfig])
+    },[hyperKycConfig])
     return ( <>
         <script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js"></script>
         
