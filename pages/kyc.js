@@ -13,7 +13,8 @@ export default function Kyc() {
     const [showMdl,setShowMdl] = useState(false)
 
 
-    const starOnboarding = () => {
+    function starOnboarding() {
+        console.log({"authData--":authData})
         if(authData?.state==""){
             toast.error("Please submit your state first")
             return false 
@@ -70,12 +71,16 @@ export default function Kyc() {
 
                         const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
                         setHyperKycConfig(_hyperKycConfig)
-                        setTimeout(()=>{starOnboarding()},5000)
                     }
                 }
             })()
         }
     }
+    useEffect(()=>{
+        if(hyperKycConfig){
+            starOnboarding()
+        }
+    },[hyperKycConfig])
     return ( <>
         <script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js"></script>
         
