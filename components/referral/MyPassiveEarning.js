@@ -85,7 +85,7 @@ const MyPassiveEarning = (props) =>{
         <div className="card-body">
 			<div className="mb-5"><h3>My Passive Earnings</h3></div>
 			{passiveDataLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				: <>
 			<div className="row">
 				<div className="col-xl-3 col-md-6 col-sm-6 ">

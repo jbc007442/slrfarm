@@ -66,7 +66,7 @@ const Myfriendlist = () =>{
     }
     return <div className="col-md-12">
       {fdlistLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
                 <div className="table-responsive p-3 pb-2">
                     <div className="row">

@@ -64,7 +64,7 @@ const IfvWithdrawHistory = (props) =>{
 	},[props.getIfvWithlist])
     return <>
     {dLoader ? 
-				<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+				<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
                 <div className="row">
                     <div className="col-md-5 col-sm-5 col-xl-3">

@@ -57,7 +57,7 @@ const HarvestHis = (props) =>{
 	},[props.getHarList])
     return <>
     {harLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
         <div className="row">
             <div className="col-md-6 col-sm-7 col-xl-4">

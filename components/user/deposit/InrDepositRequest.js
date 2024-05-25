@@ -121,7 +121,7 @@ const InrDepositRequest = (props) =>{
                     <div className={"row text-start "+(authData?.kycStatus!=1 ? "withopecity" : "")}>
                         <div className={"row "+(aknDepMdl ? 'op2' : '')}>
                             <div className="col-md-6">
-                                <p class="mb-1 deposit-warning"><span class="text-warning font-12"><i class="fa fa-bullhorn"></i> Please deposit funds only from your own account. Third party deposits will be rejected and refunded back after 15 days.</span></p>
+                                <p className="mb-1 deposit-warning"><span className="text-warning font-12"><i className="fa fa-bullhorn"></i> Please deposit funds only from your own account. Third party deposits will be rejected and refunded back after 15 days.</span></p>
                                 <div className="form-group mt-3">
                                     <label className="mb-1 text-black">MODE OF PAYMENT</label>
                                     <select className="form-control" value={inrDepData.modeOfPayment} onChange={(e)=>setInrDepData({...inrDepData,modeOfPayment:e.target.value})}>
@@ -175,7 +175,7 @@ const InrDepositRequest = (props) =>{
                                 </div>
                                 <div className="form-group mb-2">
                                     <div className="form-check custom-checkbox mt-3 checkbox-info">
-                                        <input type="checkbox" checked={terms}  class="form-check-input" onChange={(e)=>setTerms(e.target.checked)}  id="customCheckBox3" required/>
+                                        <input type="checkbox" checked={terms}  className="form-check-input" onChange={(e)=>setTerms(e.target.checked)}  id="customCheckBox3" required/>
                                         <label className="form-check-label cursor-pointer" for="customCheckBox3">I have transferred funds from my own account held in my name and verified on Infliv. These funds have been acquired by me through legitimate sources.</label>
                                     </div>
                                 </div>
@@ -200,8 +200,8 @@ const InrDepositRequest = (props) =>{
 			<Modal.Body className="pb-1 pt-3">
                         <div className="row">
                             <div className="col-md-12 text-center">
-                                <div class="mb-5 mt-5">
-                                    <span className="wardi"><i class="fa-exclamation-triangle fas text-black font-23"></i></span>
+                                <div className="mb-5 mt-5">
+                                    <span className="wardi"><i className="fa-exclamation-triangle fas text-black font-23"></i></span>
                                 </div>
                                 <h3>Do not pay via UPI for this deposit</h3>
                                 <p className="font-17 mt-3">Please deposit funds only via NEFT, RTGS or IMPS. DO NOT use UPI apps such as GooglePay, PhonePe, Paytm, BHIM, etc.</p>

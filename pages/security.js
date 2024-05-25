@@ -298,8 +298,8 @@ export default function Security() {
                                         : ''}
                                         <div className="col-md-12">
                                         {skey ? 
-                                            <div class="text-center mb-4">
-                                                <p class="font-weight-bold mb-3 text-content">
+                                            <div className="text-center mb-4">
+                                                <p className="font-weight-bold mb-3 text-content">
                                                     Save this below key, This will useful in future if you loss 2FA
                                                 </p>
                                                 <div className="col-md-12 m-auto">

@@ -510,9 +510,9 @@ export default function Farming() {
 			</div>
 			<div className="col-md-12 text-center">
 				<div className="form-group">
-					<div class="custom-checkbox mt-3 checkbox-info">
-						<input type="checkbox" checked={farmTerms ? true : false} onChange={(e)=>setFarmTerms(e.target.checked)} class="form-check-input"  id="customCheckBox3" required/>
-						<label class="form-check-label text-black cursor-pointer" for="customCheckBox3"><b>I Agree to purchase</b></label>
+					<div className="custom-checkbox mt-3 checkbox-info">
+						<input type="checkbox" checked={farmTerms ? true : false} onChange={(e)=>setFarmTerms(e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
+						<label className="form-check-label text-black cursor-pointer" for="customCheckBox3"><b>I Agree to purchase</b></label>
 					</div>
 				</div>
 			</div>

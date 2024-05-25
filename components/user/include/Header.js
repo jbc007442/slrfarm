@@ -87,8 +87,8 @@ const Header = () =>{
                     </div>
                 </nav>
 				<div className="sub-header table-responsive">
-                {/* <div class="scroll">
-  <div class="m-scroll">
+                {/* <div className="scroll">
+  <div className="m-scroll">
     <div>
       <h1>
         <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>

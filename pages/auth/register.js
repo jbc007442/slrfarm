@@ -137,7 +137,7 @@ export default function SignUp() {
                             <label className="mb-1"><strong>Password</strong></label>
                             <div className="input-group">
                                 <input type={passTlg ? "password" : "text"} className="form-control" value={signUpData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onKeyUp={chk_psw} onChange={(e) => setSignUpData({...signUpData,password:e.target.value})} placeholder="Password"/>
-                                <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                                <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
                             </div>
                             
                         </div>
@@ -147,7 +147,7 @@ export default function SignUp() {
                             <label className="mb-1"><strong>Confirm Password</strong></label>
                             <div className="input-group">
                                 <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={signUpData.cfmPassword} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()}  onChange={(e) => setSignUpData({...signUpData,cfmPassword:e.target.value})} placeholder="Confirm Password"/>
-                                <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}>
+                                <div className="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}>
                                     <i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i>
                                 </div>
                             </div>
@@ -174,7 +174,7 @@ export default function SignUp() {
                 </div>
                 <div className="form-group">
                     <div className="form-check custom-checkbox mb-3 checkbox-info">
-                        <input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} class="form-check-input"  id="customCheckBox3" required/>
+                        <input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} className="form-check-input"  id="customCheckBox3" required/>
                         <label className="form-check-label" for="customCheckBox3"><a target="_blank" href="/terms-condition">I agree term of use & privacy, KYC policy</a></label>
                     </div>
                 </div>

@@ -189,7 +189,7 @@ export default function Referral() {
                         <div className="card">
                             <div className="card-body text-center ai-icon  text-primary">
                             {refLoader ? 
-                                    <div className="preDataLoader h-100"><i class="fa fa-spin spinner-border"></i></div>
+                                    <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
                                 :<>
 								<h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
 								<h4 className="my-2 mt-3">To Team Farm Activation</h4>
@@ -204,7 +204,7 @@ export default function Referral() {
                             <div className="card-body">
                                  <div className="mb-4"><h4>My Referral Friends</h4></div>
                                  {refLoader ? 
-                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                    <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
 								<div className="row text-center">
 									<div className="col-6">
@@ -228,7 +228,7 @@ export default function Referral() {
                             <div className="card-body p-4">
                                 <div className="mb-1"><h4>IFV Balance</h4></div>
                                 {refLoader ? 
-                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                    <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
                                 <div className="ai-icon media mt-2">
                                     <span className="bgl-warning me-3 text-warning">
@@ -257,7 +257,7 @@ export default function Referral() {
                                 
                             </div>
                             {refLoader ? 
-                                    <div className="preDataLoader"><i class="fa fa-spin spinner-border"></i></div>
+                                    <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
                                     <div className="media">
                                         <span className="me-3">

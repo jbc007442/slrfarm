@@ -106,7 +106,7 @@ export default function Trade() {
 				</div>
 				<div className="col-md-12">
 				    {swapListLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 						: 
 					<div className="table-responsive">
 						<table className="table display mb-4 cus-tbl  card-table">

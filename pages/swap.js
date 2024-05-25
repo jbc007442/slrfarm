@@ -265,7 +265,7 @@ export default function Swap() {
 										<h4 className="mb-0">Market Trade History</h4>
 									</div>
 									{swapMarketLoader ? 
-									    <div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+									    <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 									: 
 									<div className="card-body tbl-markethis customscroll pt-2 pb-0">
 										<div className="table-responsive">
@@ -339,7 +339,7 @@ export default function Swap() {
 										<h4 className="mb-0">Swap {swapInfo?.pair}</h4>
 									</div>
 									{swapDataLoader ? 
-									    <div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+									    <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 									: 
 									<div className="card-body pt-3 pb-4">
 										{!swapInfo?.userState ?
@@ -488,7 +488,7 @@ export default function Swap() {
 				</div>
 				<div className="col-md-12">
 				    {swapListLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 						: 
 					<div className="table-responsive">
 						<table className="table display mb-4 cus-tbl  card-table">

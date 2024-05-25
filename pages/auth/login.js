@@ -203,7 +203,7 @@ export default function SignIn() {
     }
     function verifiedCallback(token) {
         setLoginCapcha(token);
-      }
+    }
     return (
 		<>
         <Toaster/>

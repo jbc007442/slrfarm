@@ -195,7 +195,7 @@ export default function forgotpassword() {
         <Toaster/>
             {signInStep == 1 ? <>
                 <h4 className="text-center mb-4">Forgot Password</h4>
-                <div class="card-body p-0">
+                <div className="card-body p-0">
                     <div className="form-group mb-2">
                         <label className="mb-1"><strong>Email</strong></label>
                         <input type="text" className="form-control" value={forgotpass.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setforgotpass({...forgotpass,email:e.target.value})} placeholder="Email"/>
@@ -228,7 +228,7 @@ export default function forgotpassword() {
                     <label className="mb-1"><strong>New Password</strong></label>
                     <div className="input-group">
                         <input type={passTlg ? "password" : "text"} className="form-control" value={resetdata.newpass} onKeyDown={e => e.key === 'Enter' &&  resetpassword()} onKeyUp={chk_psw} onChange={(e) => setResetdata({...resetdata,newpass:e.target.value})} placeholder="Password"/>
-                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                        <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
                     </div>
                     <div className="mt-2">
                         <p>
@@ -240,7 +240,7 @@ export default function forgotpassword() {
                     <label className="mb-1"><strong>Confirm Password</strong></label>
                     <div className="input-group">
                     <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={resetdata.cfmpass} onKeyDown={e => e.key === 'Enter' &&  resetpassword()}  onChange={(e) => setResetdata({...resetdata,cfmpass:e.target.value})} placeholder="Confirm Password"/>
-                    <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i></div>
+                    <div className="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i></div>
 
                     </div>
                 </div>

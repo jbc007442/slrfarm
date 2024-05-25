@@ -59,7 +59,7 @@ const UsdtDepositHistory = (props) =>{
 	},[props.getUsdtDeplist])
     return <>
     {dLoader ? 
-				<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+				<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
                 <div className="row">
                     <div className="col-md-3">
