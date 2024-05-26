@@ -30406,6 +30406,8 @@ margin-bottom: 1px;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: 50% center;
+    background-attachment: fixed;
+    overflow-y: scroll;
 }
 .reflinkbox{
 	color: #59d8d2;
