@@ -90,7 +90,7 @@ const Levelfriendlist = () =>{
                                 <select  value={level} onChange={(e)=>setLevel(e.target.value)} className="form-control">
                                     <option value="">All</option>
                                     {[...Array(20).keys()].map(i => i + 1).map((i)=>{
-                                        return <option value={i+1}>Level {i+1}</option>
+                                        return <option value={i+1} key={i}>Level {i+1}</option>
                                     })}
                                     
                                 </select>

@@ -192,7 +192,7 @@ export default function Referral() {
                                     <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
                                 :<>
 								<h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
-								<h4 className="my-2 mt-3">To Team Farm Activation</h4>
+								<h4 className="my-2 mt-3 wh4">To Team Farm Activation</h4>
                                 <div className="col-md-12 mt-3">
                                     <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>{!harvestTeamRewardLoader || teamFarmActiveAmt ? handleHarMdl(1) : ''}}>Harvest</button>
                                 </div></>}				
@@ -202,7 +202,7 @@ export default function Referral() {
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
 						<div className="card">
                             <div className="card-body">
-                                 <div className="mb-4"><h4>My Referral Friends</h4></div>
+                                 <div className="mb-4 "><h4 className="wh4">My Referral Friends</h4></div>
                                  {refLoader ? 
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
@@ -226,7 +226,7 @@ export default function Referral() {
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
                         <div className="widget-stat card">
                             <div className="card-body p-4">
-                                <div className="mb-1"><h4>IFV Balance</h4></div>
+                                <div className="mb-1"><h4 className="wh4">IFV Balance</h4></div>
                                 {refLoader ? 
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
@@ -248,7 +248,7 @@ export default function Referral() {
                             <div className="mb-1">
                                 <div className="row">
                                      <div className="col-md-5 col-sm-6 col-6">
-                                         <h4>Earned</h4>
+                                         <h4 className="wh4">Earned</h4>
                                      </div>
                                      <div className="col-md-7 col-sm-6 col-6 text-right">
                                         <h5 className={(earnStatus == 1 ? "text-success" : "text-danger")+" d-flex align-items-center justify-content-end"}><i className="fa spinner-grow mx-1"></i> {earnStatus == 1 ? "Active" : "Inactive"}</h5>
@@ -260,12 +260,9 @@ export default function Referral() {
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
                                     <div className="media">
-                                        <span className="me-3">
-                                            <img src={"/assets/user/images/INR.png"}/>
-                                        </span>
                                         <div className="media-body text-black">
                                             <p className="mb-1 font-13">Total Earned</p>
-                                            <h6 className="text-primary">{earningAmt} INR</h6>
+                                            <h6 className="text-primary"><img class="w-30px mx-1" src="/assets/user/images/INR.png"/>{earningAmt} INR</h6>
                                             <div className="progress mb-2">
                                             <div className="progress-bar progress-animated bg-success" style={{"width":"50%"}}></div>
                                             </div>

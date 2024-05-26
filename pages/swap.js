@@ -428,11 +428,11 @@ export default function Swap() {
 															</div>
 														</div>
 														<div className="row">
-															<div className="col-md-7 col-sm-6 col-12">
-																<span className="text-dark">Market Price : <b className="text-black">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{swapInfo?.marketPrice}</b></span>
+															<div className="col-md-7 col-sm-6">
+																<span className="text-dark mkp">Market Price : <b className="text-black">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{swapInfo?.marketPrice}</b></span>
 															</div>
-															<div className="col-md-5 col-sm-6 col-12 text-right">
-																<p className="text-black">Swap fee : <b>0.5%+GST</b></p>
+															<div className="col-md-5 col-sm-6 text-right tswap">
+																<p className="text-black mkp">Swap fee : <b>0.5%+GST</b></p>
 															</div>
 														</div>
 														{swapData.fromAmount > 0 && swapData.toAmount > 0 ?

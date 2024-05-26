@@ -31085,3 +31085,29 @@ margin-right: 150px;
 .btn {
   padding: 8px 26px;
 }
+@media (max-width:1376px) and (min-width:1190px) {
+  .btn{
+    padding: 7px 10px !important;
+  }
+  .wh4{
+    font-size: 14px;
+  }
+}
+@media (max-width:375px){
+  .btn{
+    padding: 7px 10px !important;
+  }
+  .wh4{
+    font-size: 14px;
+  }
+}
+@media (max-width:1444px) and (min-width:1200px){
+  .mkp{
+    font-size: 10px;
+  }
+}
+@media (max-width:580px){
+.tswap{
+   text-align: left !important;
+}
+}
