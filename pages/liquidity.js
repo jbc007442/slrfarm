@@ -15,7 +15,6 @@ export default function Liquidity() {
 	const [LiqLoader,setLiqLoader] = useState(false)
 	const [liqInfo,setLiqInfo] = useState()
 	const [liqTerms,setLiqTerms] = useState(false)
-
 	const [liquidityHis,setLiquidityHis] = useState([])
 	const [liqHisLoader,setLiqHisLoader] = useState(false)
 	const [page, setPage] = useState(0);  
@@ -30,6 +29,7 @@ export default function Liquidity() {
 	const [dateRange, setDateRange] = useState([sdate,edate]);  
 	const [showMdl,setShowMdl] = useState(false)
 	const [removelpMdl,setRemovelpMdll] = useState(false)
+	const [lqLoader,setLqLoader] = useState(true)
 
 	const getLiquidityHistory = async() =>{
 		let authTkn = getAuth()
@@ -60,6 +60,7 @@ export default function Liquidity() {
 	}
 
 	const getLiqData = async() =>{
+		setLqLoader(true)
 		let authTkn = getAuth()
        let response = await fetch(process.env.API_URL+"get-lpData", {
 		method: 'POST',
@@ -69,6 +70,7 @@ export default function Liquidity() {
 		})
 		});
 		if(response.status == 200){
+			setLqLoader(false)
 			response = await response.json()
 			setLiqInfo(response.data)
 			setRemoveLiqRate(response?.data?.removeLiqRate || 0)
@@ -358,44 +360,53 @@ export default function Liquidity() {
 									<div className="col-xl-6 col-sm-6">
 										<div className="widget-stat card bg-blue-light">
 											<div className="card-body p-4">
+											{lqLoader ? 
+									           <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
+												:
 												<div className="media">
-												<span className="me-3">
-													<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
-												</span>
-												<div className="media-body text-white">
-													<p className="mb-1 font-13">Market price</p>
-													<h6 className="text-white">{liqInfo?.removeLiqINRprice} INR</h6>
-													<div className="progress mb-2 bg-blue-light">
-													<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+													<span className="me-3">
+														<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
+													</span>
+													<div className="media-body text-white">
+														<p className="mb-1 font-13">Market price</p>
+														<h6 className="text-white">{liqInfo?.removeLiqINRprice} INR</h6>
+														<div className="progress mb-2 bg-blue-light">
+														<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+														</div>
+														<small>USDT/INR</small>
+														{/* <small>{liqInfo?.pair}</small> */}
 													</div>
-													<small>USDT/INR</small>
-													{/* <small>{liqInfo?.pair}</small> */}
-												</div>
-												</div>
+												</div>}
 											</div>
 										</div>
 									</div>
 									<div className="col-xl-6 col-sm-6">
 										<div className="widget-stat card bg-black">
-										<div className="card-body p-4">
-											<div className="media">
-											<span className="me-3">
-												LP
-											</span>
-											<div className="media-body text-white">
-												<p className="mb-1 font-13">Market price</p>
-												<h6 className="text-white">{liqInfo?.lpToinrRate} INR</h6>
-												<div className="progress mb-2 bg-black">
-												<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+										{lqLoader ? 
+									           <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
+												:
+											<div className="card-body p-4">
+												<div className="media">
+												<span className="me-3">
+													LP
+												</span>
+												<div className="media-body text-white">
+													<p className="mb-1 font-13">Market price</p>
+													<h6 className="text-white">{liqInfo?.lpToinrRate} INR</h6>
+													<div className="progress mb-2 bg-black">
+													<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+													</div>
+													<small>LP/{liqInfo?.ticker}</small>
 												</div>
-												<small>LP/{liqInfo?.ticker}</small>
-											</div>
-											</div>
-										</div>
+												</div>
+											</div>}
 										</div>
 									</div>
 									<div className="col-xl-6 col-sm-6">
 										<div className="widget-stat card">
+										{lqLoader ? 
+										 <div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
+
 											<div className="card-body p-4">
 												<div className="ai-icon media mt-2">
 												<span className="bg-light me-3 text-black">
@@ -407,21 +418,25 @@ export default function Liquidity() {
 												</div>
 												</div>
 											</div>
+                                        }
 										</div>
 									</div>
 									<div className="col-xl-6 col-sm-6">
 										<div className="widget-stat card">
-										<div className="card-body p-4">
-											<div className="ai-icon media mt-2">
-											<span className="bgl-warning me-3 text-warning">
-												<span><i className="fa fa-wallet"></i></span>
-											</span>
-											<div className="media-body text-warning">
-												<p className="mb-1">{liqInfo?.LiqCoinTicker} Balance</p>
-												<h5 className="mb-0">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
+										{lqLoader ? 
+										 <div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
+											<div className="card-body p-4">
+												<div className="ai-icon media mt-2">
+												<span className="bgl-warning me-3 text-warning">
+													<span><i className="fa fa-wallet"></i></span>
+												</span>
+												<div className="media-body text-warning">
+													<p className="mb-1">{liqInfo?.LiqCoinTicker} Balance</p>
+													<h5 className="mb-0">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
+												</div>
+												</div>
 											</div>
-											</div>
-										</div>
+                                        }
 										</div>
 									</div>
 								</div>
@@ -432,6 +447,8 @@ export default function Liquidity() {
 									<div className="row">
                                         <div className="col-md-6 col-sm-6">
 										    <div className="card h-auto mb-2">
+											{lqLoader ? 
+											<div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
 												<div className="card-body p-2 m-auto text-center">
 													<div className="media">
 														<span className="me-3 aprbx">VLP</span>
@@ -441,10 +458,13 @@ export default function Liquidity() {
 														</div>
 													</div>
 												</div>
+                                             }
 											</div>
 										</div>
 										<div className="col-md-6 col-sm-6">
 										    <div className="card h-auto mb-2">
+											{lqLoader ? 
+											<div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
 												<div className="card-body p-2 m-auto text-center">
 													<div className="media">
 														<span className="me-3 aprbxlp">LP</span>
@@ -454,6 +474,7 @@ export default function Liquidity() {
 														</div>
 													</div>
 												</div>
+                                            }
 											</div>
 										</div>
 									</div>
@@ -528,6 +549,9 @@ export default function Liquidity() {
 								    <div className="card-header">
 									    <h4 className="font-w600 title mb-2 me-auto ">Open LP</h4>
 									</div>
+									{lqLoader ? 
+											<div className="preDataLoader mb-3 mt-3 h-100"><i className="fa fa-spin spinner-border"></i></div> :
+												
 									<div className="card-body">
                                          <div className="row">
 											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center border-right-warning">
@@ -550,6 +574,7 @@ export default function Liquidity() {
 											 </div>
 										 </div>
 									</div>
+                                    }
 							   </div>
 							</div>
 						</div>
