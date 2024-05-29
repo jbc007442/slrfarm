@@ -102,7 +102,7 @@ export default function Kyc() {
             console.log("authData",authData)
             setPageLoader(false)
             setUserInfo({
-                "name":response?.data?.name ? response?.data?.name : "",
+                "username":response?.data?.name ? response?.data?.name : "",
                 "state":response?.data?.state ? response?.data?.state : '',
                 "pan_number":response?.data?.pan_number ? response?.data?.pan_number :'',
                 "adhar_number":response?.data?.adhar_number ? response?.data?.adhar_number :'',
