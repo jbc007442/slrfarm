@@ -11,7 +11,20 @@ export default function Kyc() {
     const [hyperKycConfig, setHyperKycConfig] =useState()
     const [kycst, setKycst] =useState(-1)
     const [showMdl,setShowMdl] = useState(false)
-
+    const [userInfo, setUserInfo] = useState({
+        "name":authData?.username ? authData?.username : "",
+        "email":authData?.email ? authData?.email : "",
+        "kycStatus":-1,
+        "banknumber":'',
+        "bankaddress":'',
+        "city":'',
+        "ifsccode":'',
+        "state":'',
+        "country":"India",
+        "pan_number":'',
+        "adhar_number":'',
+        "kycRejectReason":'',
+     });
 
     function starOnboarding() {
         console.log({"authData--":authData})
@@ -40,12 +53,6 @@ export default function Kyc() {
         }
     }
     
-	useEffect(()=>{
-        if(authData?.email){
-            setKycst(authData?.kycStatus)
-            setPageLoader(false)
-        }
-	},[authData])
 	
     const getHyperKycToken = async() =>{
         if(authData?.email && authData?.state!=""){
@@ -81,6 +88,41 @@ export default function Kyc() {
             starOnboarding()
         }
     },[hyperKycConfig])
+    const getKycData = async() =>{
+		let authTkn = getAuth()
+       let response = await fetch(process.env.API_URL+"get-kycdata", {
+		method: 'POST',
+		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		body:JSON.stringify({
+			a:1
+		})
+		});
+		if(response.status == 200){
+		    response = await response.json()
+            console.log("authData",authData)
+            setPageLoader(false)
+            setUserInfo({
+                "name":response?.data?.name ? response?.data?.name : "",
+                "state":response?.data?.state ? response?.data?.state : '',
+                "pan_number":response?.data?.pan_number ? response?.data?.pan_number :'',
+                "adhar_number":response?.data?.adhar_number ? response?.data?.adhar_number :'',
+                "kycRejectReason":response?.data?.kycRejectReason ? response?.data?.kycRejectReason :'',
+                "panCardImg":response?.data?.panCardImg ? response?.data?.panCardImg :'',
+                "adharCardFrontImg":response?.data?.adharCardFrontImg ? response?.data?.adharCardFrontImg :'',
+                "adharCardBackImg":response?.data?.adharCardBackImg ? response?.data?.adharCardBackImg :'',
+                "selfieImg":response?.data?.selfieImg ? response?.data?.selfieImg :''
+            })
+            setKycst(response?.data?.kycStatus)
+		}else{
+		response = await response.json()
+		if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		}
+		}
+	}
+    useEffect(()=>{
+        getKycData()
+    },[])
     return ( <>
         <script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js"></script>
         
@@ -96,7 +138,7 @@ export default function Kyc() {
                                 <div className="col-sm-6 p-0 d-flex align-items-center">
                                     <div className="welcome-text">
                                         <h5 className="text-black m-0">KYC Status : <span className={"text-"+(kycst == 0 ? 'info' : (kycst == 1 ? 'success' : (kycst == 2 ? 'warning' : (kycst == 3 ? 'danger' : 'primary'))))}>{kycst == 0 ? 'Pending' : (kycst == 1 ? 'Verified' : (kycst == 2 ? 'Under Review' : (kycst == 3 ? 'Rejected' : 'Not Applied')))}</span> </h5>
-                                      
+                                        {userInfo?.kycRejectReason && kycst == 3 ? <div className="mt-2"><span className="mt-2"><span className="text-black">Remark:</span> {userInfo.kycRejectReason}</span></div> : ''}
                                     </div>
                                 </div>
                                 {kycst != 1 ?
@@ -109,6 +151,121 @@ export default function Kyc() {
                             </div>
                         </div>
                     </div>
+                    {[1,2,3].includes(kycst) ?
+                    <div className="card">
+							<div className="card-body">
+							    <div className="basic-form">
+                                <div className="row">
+                                    {userInfo.username ?
+                                    <div className="col-md-6">
+                                        <div className="form-group">
+                                            <label><strong>Your Name</strong></label>
+                                            <input type="text" placeholder="Enter Name" value={userInfo.username} className="form-control" readOnly disabled />
+                                        </div>
+                                    </div>
+                                    :''}
+                                    {userInfo.state ?
+                                    <div className="col-md-6">
+                                        <div className="form-group">
+                                            <label><strong>State</strong></label>
+                                            <input type="text" placeholder="Enter State" className="form-control" value={userInfo.state} onChange={(e) => setUserInfo({...userInfo,"state":e.target.value})} />
+                                        </div>
+                                    </div>
+                                    :''}
+                                    <div className="col-md-12">
+                                        <hr />
+                                    </div>
+                                    {userInfo.pan_number ?
+                                    <div className="col-md-6">
+                                        <div className="form-group">
+                                            <label><strong>PAN Number</strong></label>
+                                            <input type="text"  className="form-control" value={userInfo.pan_number} />
+                                        </div>
+                                    </div>
+                                    :''}
+                                    {userInfo.adhar_number ? 
+                                    <div className="col-md-6">
+                                        <div className="form-group">
+                                            <label><strong>ADHAAR Number</strong></label>
+                                            <input type="text"   className="form-control" value={userInfo.adhar_number}  />
+                                        </div>
+                                    </div>
+                                    :''}
+                                    <div className="col-md-12"><hr /></div>
+                                    {userInfo?.panCardImg ?
+                                    <div className="col-md-3 mt-2">
+                                        <div className="form-group text-center">
+                                            <label className="mb-1 text-black"><strong>Pancard</strong></label>
+                                        </div>
+                                        <div className="form-group">
+                                            <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
+                                                <div>
+                                                    <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
+                                                        <label className={"bkg-image-set wh-uploader"} style={{ "backgroundImage": "url('" + ("/liveness/kyc/"+userInfo?.panCardImg) + "')", "backgroundSize": "cover" }}>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    :''}
+                                    {userInfo?.adharCardFrontImg ?
+                                    <div className="col-md-3 mt-2">
+                                        <div className="form-group text-center">
+                                            <label className="mb-1 text-black"><strong>Adhar Frontside</strong></label>
+                                        </div>
+                                        <div className="form-group">
+                                            <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
+                                                <div>
+                                                    <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
+                                                        <label className={"bkg-image-set wh-uploader"} style={{ "backgroundImage": "url('" + ("/liveness/kyc/"+userInfo?.adharCardFrontImg) + "')", "backgroundSize": "cover" }}>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    :''}
+                                     {userInfo?.adharCardBackImg ?
+                                    <div className="col-md-3 mt-2">
+                                        <div className="form-group text-center">
+                                            <label className="mb-1 text-black"><strong>Adhar Backside</strong></label>
+                                        </div>
+                                        <div className="form-group">
+                                            <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
+                                                <div>
+                                                    <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
+                                                        <label className={"bkg-image-set wh-uploader"} style={{ "backgroundImage": "url('" + ("/liveness/kyc/"+userInfo?.adharCardBackImg) + "')", "backgroundSize": "cover" }}>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    :''}
+                                     {userInfo?.selfieImg ?
+                                    <div className="col-md-3 mt-2">
+                                        <div className="form-group text-center">
+                                            <label className="mb-1 text-black"><strong>Selfie</strong></label>
+                                        </div>
+                                        <div className="form-group">
+                                            <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
+                                                <div>
+                                                    <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
+                                                        <label className={"bkg-image-set wh-uploader"} style={{ "backgroundImage": "url('" + ("/liveness/kyc/"+userInfo?.selfieImg) + "')", "backgroundSize": "cover" }}>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    :''}
+                                </div>
+                                </div>
+							</div>
+							
+					</div>
+                    :''}
                 </div>
             </div>
             <Modal show={showMdl} centered onHide={()=>setShowMdl(false)} >
