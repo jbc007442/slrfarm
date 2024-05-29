@@ -25,7 +25,26 @@ export default function Referral() {
         const [earningAmt,setEarningAmt] = useState(0)
         const [refLoader,setRefLoader] = useState(true)
         const [earnStatus,setEarnStatus] = useState(true)
-        
+        const [activeTimer,setActiveTimer] = useState('')
+        const [intVer,setIntVer] = useState()
+        function updateRemainingTime(endTimeInSeconds) {
+            var currentTimeInSeconds = Math.floor(Date.now() / 1000);
+            var timeDifferenceInSeconds = endTimeInSeconds - currentTimeInSeconds;
+            if (timeDifferenceInSeconds <= 0) {
+                if(intVer){
+                    clearInterval(intVer);
+                }
+                setActiveTimer('')
+                setEarnStatus(0)
+            } else {
+                var days = Math.floor(timeDifferenceInSeconds / (3600 * 24));
+                var hours = Math.floor((timeDifferenceInSeconds % (3600 * 24)) / 3600);
+                var minutes = Math.floor((timeDifferenceInSeconds % 3600) / 60);
+                var remainingSeconds = timeDifferenceInSeconds % 60;
+                setActiveTimer((days > 9 ? days : '0'+days) + "D : " + (hours > 9 ? hours : '0'+hours) + "H : " + (minutes > 9 ? minutes : '0'+minutes) + "M : " + (remainingSeconds > 9 ? remainingSeconds : '0'+remainingSeconds) + "S");
+
+            }
+        }
         const get_referraldata = async() =>{
             setPageLoader(false)
             let authTkn = getAuth()
@@ -44,6 +63,18 @@ export default function Referral() {
                 setEarningAmt(response?.data?.earningAmt)
                 setTeamFarmActiveAmt(response.data?.teamFarmActiveAmt || 0)
                 setFdData({total:response?.data?.getAllFd || 0,active:response?.data?.getTotalActiveFd || 0})
+                if(response?.data?.farmStatusExpiredOn > 0){
+                    updateRemainingTime(response?.data?.farmStatusExpiredOn)
+                    if(intVer){
+                        clearInterval(intVer);
+                    }
+                    let intervalId = setInterval(()=>{
+                        updateRemainingTime(response?.data?.farmStatusExpiredOn)
+                    },[1000]);
+                    setIntVer(intervalId)
+                }else{
+                    setActiveTimer('')
+                }
                 setRefLoader(false)
             }else{
                 response = await response.json()
@@ -175,16 +206,6 @@ export default function Referral() {
                             </div>
                         </div>
                     </div>
-                    <div className="col-md-12">
-                        <div className="card">
-                           <MyPassiveEarning getEarned = {()=>get_referraldata()}/>
-                        </div>
-                    </div>
-                    <div className="col-md-12">
-                        <div className="card">
-                            <MyActiveEarning/>
-                        </div>
-                    </div>
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
                         <div className="card">
                             <div className="card-body text-center ai-icon  text-primary">
@@ -252,6 +273,7 @@ export default function Referral() {
                                      </div>
                                      <div className="col-md-7 col-sm-6 col-6 text-right">
                                         <h5 className={(earnStatus == 1 ? "text-success" : "text-danger")+" d-flex align-items-center justify-content-end"}><i className="fa spinner-grow mx-1"></i> {earnStatus == 1 ? "Active" : "Inactive"}</h5>
+                                        {activeTimer ? <small className="text-info"><b>{activeTimer}</b></small> : ''}
                                      </div>
                                 </div>
                                 
@@ -262,7 +284,7 @@ export default function Referral() {
                                     <div className="media">
                                         <div className="media-body text-black">
                                             <p className="mb-1 font-13">Total Earned</p>
-                                            <h6 className="text-primary"><img class="w-30px mx-1" src="/assets/user/images/INR.png"/>{earningAmt} INR</h6>
+                                            <h6 className="text-primary"><img className="w-30px mx-1" src="/assets/user/images/INR.png"/>{earningAmt} INR</h6>
                                             <div className="progress mb-2">
                                             <div className="progress-bar progress-animated bg-success" style={{"width":"50%"}}></div>
                                             </div>
@@ -272,6 +294,17 @@ export default function Referral() {
                             </div>
                         </div>
                     </div>
+                    <div className="col-md-12">
+                        <div className="card">
+                           <MyPassiveEarning getEarned = {()=>get_referraldata()}/>
+                        </div>
+                    </div>
+                    <div className="col-md-12">
+                        <div className="card">
+                            <MyActiveEarning/>
+                        </div>
+                    </div>
+                   
                     <div className="col-md-12">
                         <div className="card">
                             <div className="card-body">
