@@ -212,7 +212,7 @@ export default function Kyc() {
                                     {userInfo?.adharCardFrontImg ?
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
-                                            <label className="mb-1 text-black"><strong>Adhar Frontside</strong></label>
+                                            <label className="mb-1 text-black"><strong>Adhaar Frontside</strong></label>
                                         </div>
                                         <div className="form-group">
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
@@ -229,7 +229,7 @@ export default function Kyc() {
                                      {userInfo?.adharCardBackImg ?
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
-                                            <label className="mb-1 text-black"><strong>Adhar Backside</strong></label>
+                                            <label className="mb-1 text-black"><strong>Adhaar Backside</strong></label>
                                         </div>
                                         <div className="form-group">
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
