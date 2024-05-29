@@ -29574,16 +29574,14 @@ tbody td {
 }
 .wh-uploader {
   width: 250px !important;
-  height: 200px !important;
+  height: auto;
   object-fit: cover;
   max-width: 100%;
 }
 .bkg-image-set {
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-    background-position: 50% 50%;
-    background-repeat: no-repeat;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 8px;
 }
 .kycover{
   position: absolute;
