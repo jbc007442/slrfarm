@@ -200,7 +200,7 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.panCardImg ? "/liveness/kyc/"+userInfo?.panCardImg : "/assets/user/images/dummykyc.png"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.panCardImg ? "/liveness/kyc/"+userInfo?.panCardImg : "/assets/user/images/dummykyc.jpg"} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -214,7 +214,7 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.adharCardFrontImg ? "/liveness/kyc/"+userInfo?.adharCardFrontImg : "/assets/user/images/dummykyc.png"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.adharCardFrontImg ? "/liveness/kyc/"+userInfo?.adharCardFrontImg : "/assets/user/images/dummykyc.jpg"} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -228,7 +228,7 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.adharCardBackImg ? "/liveness/kyc/"+userInfo?.adharCardBackImg : "/assets/user/images/dummykyc.png"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.adharCardBackImg ? "/liveness/kyc/"+userInfo?.adharCardBackImg : "/assets/user/images/dummykyc.jpg"} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -242,7 +242,7 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.selfieImg ? "/liveness/kyc/"+userInfo?.selfieImg  : "/assets/user/images/dummykyc.png"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.selfieImg ? "/liveness/kyc/"+userInfo?.selfieImg  : "/assets/user/images/dummykyc.jpg"} />
                                                     </div>
                                                 </div>
                                             </div>

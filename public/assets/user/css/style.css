@@ -29582,6 +29582,7 @@ tbody td {
   width: 100% !important;
   height: 100% !important;
   border-radius: 8px;
+  padding: 5px;
 }
 .kycover{
   position: absolute;
