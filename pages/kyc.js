@@ -160,7 +160,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label><strong>Your Name</strong></label>
-                                            <input type="text" placeholder="Enter Name" value={userInfo.username} className="form-control" readOnly disabled />
+                                            <input type="text"  readOnly value={userInfo.username} className="form-control" readOnly disabled />
                                         </div>
                                     </div>
                                     :''}
@@ -168,7 +168,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label><strong>State</strong></label>
-                                            <input type="text" placeholder="Enter State" className="form-control" value={userInfo.state} onChange={(e) => setUserInfo({...userInfo,"state":e.target.value})} />
+                                            <input type="text"  readOnly className="form-control" value={userInfo.state} onChange={(e) => setUserInfo({...userInfo,"state":e.target.value})} />
                                         </div>
                                     </div>
                                     :''}
@@ -179,7 +179,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label><strong>PAN Number</strong></label>
-                                            <input type="text"  className="form-control" value={userInfo.pan_number} />
+                                            <input type="text"  readOnly className="form-control" value={userInfo.pan_number} />
                                         </div>
                                     </div>
                                     :''}
@@ -187,7 +187,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label><strong>ADHAAR Number</strong></label>
-                                            <input type="text"   className="form-control" value={userInfo.adhar_number}  />
+                                            <input type="text" readOnly  className="form-control" value={userInfo.adhar_number}  />
                                         </div>
                                     </div>
                                     :''}
