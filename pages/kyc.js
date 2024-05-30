@@ -192,7 +192,6 @@ export default function Kyc() {
                                     </div>
                                     :''}
                                     <div className="col-md-12"><hr /></div>
-                                    {userInfo?.panCardImg ?
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
                                             <label className="mb-1 text-black"><strong>Pancard</strong></label>
@@ -201,14 +200,12 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={"/liveness/kyc/"+userInfo?.panCardImg} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.panCardImg ? "/liveness/kyc/"+userInfo?.panCardImg : "/assets/user/images/dummykyc.png"} />
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    :''}
-                                    {userInfo?.adharCardFrontImg ?
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
                                             <label className="mb-1 text-black"><strong>Adhaar Frontside</strong></label>
@@ -217,14 +214,12 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={"/liveness/kyc/"+userInfo?.adharCardFrontImg} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.adharCardFrontImg ? "/liveness/kyc/"+userInfo?.adharCardFrontImg : "/assets/user/images/dummykyc.png"} />
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    :''}
-                                     {userInfo?.adharCardBackImg ?
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
                                             <label className="mb-1 text-black"><strong>Adhaar Backside</strong></label>
@@ -233,14 +228,12 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={"/liveness/kyc/"+userInfo?.adharCardBackImg} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.adharCardBackImg ? "/liveness/kyc/"+userInfo?.adharCardBackImg : "/assets/user/images/dummykyc.png"} />
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    :''}
-                                     {userInfo?.selfieImg ?
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
                                             <label className="mb-1 text-black"><strong>Selfie</strong></label>
@@ -249,13 +242,12 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={"/liveness/kyc/"+userInfo?.selfieImg} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.selfieImg ? "/liveness/kyc/"+userInfo?.selfieImg  : "/assets/user/images/dummykyc.png"} />
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    :''}
                                 </div>
                                 </div>
 							</div>
