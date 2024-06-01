@@ -74,7 +74,8 @@ export default function Kyc() {
                     if(res?.data?.status==0 || res?.data?.status==3){
                         console.log("token",token)
                         const accessToken = token
-                        const workflowId="workflow_fmcNiRg"
+                        //const workflowId="workflow_fmcNiRg"
+                        const workflowId="workflow_ylBB39p"
 
                         const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
                         setHyperKycConfig(_hyperKycConfig)
