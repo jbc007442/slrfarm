@@ -6,7 +6,7 @@ export default function Home() {
 	const [data,setData] = useState()
 const [faqData,setFaqData] = useState()
   useEffect(()=>{
-	if(faqData.length > 0){
+	if(faqData?.length > 0){
 		$('.accordion').find('.accordion-title').on('click', function(){
 			// Adds Active Class
 			$(this).toggleClass('active');
