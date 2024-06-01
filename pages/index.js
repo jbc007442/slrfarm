@@ -3,19 +3,23 @@ import $ from 'jquery'
 import Link from "next/link";
 import {formatCurrency} from '@/utils/comman'
 export default function Home() {
+	const [data,setData] = useState()
+const [faqData,setFaqData] = useState()
   useEffect(()=>{
-	$('.accordion').find('.accordion-title').on('click', function(){
-		// Adds Active Class
-		$(this).toggleClass('active');
-		// Expand or Collapse This Panel
-		$(this).next().slideToggle('slow');
-		// Hide The Other Panels
-		$('.accordion-content').not($(this).next()).slideUp('slow');
-		// Removes Active Class From Other Titles
-		$('.accordion-title').not($(this)).removeClass('active');		
-	});
-  },[])
-const [data,setData] = useState()
+	if(faqData.length > 0){
+		$('.accordion').find('.accordion-title').on('click', function(){
+			// Adds Active Class
+			$(this).toggleClass('active');
+			// Expand or Collapse This Panel
+			$(this).next().slideToggle('slow');
+			// Hide The Other Panels
+			$('.accordion-content').not($(this).next()).slideUp('slow');
+			// Removes Active Class From Other Titles
+			$('.accordion-title').not($(this)).removeClass('active');		
+		});
+	}
+  },[faqData])
+
 const getdata = async() =>{
 	let response = await fetch(process.env.API_URL+"get-realtime-data", {
 	method: 'GET',
@@ -23,6 +27,7 @@ const getdata = async() =>{
 	});
 	response = await response.json()
 	setData(response.data)
+	setFaqData(response.data?.getFaqData || [])
 }
 useEffect(()=>{
 	getdata()
@@ -377,22 +382,13 @@ useEffect(()=>{
 				<div className="col-lg-10 offset-lg-1 col-md-12">
 					<div className="faq-accordion first-faq">
 						<ul className="accordion">
-							<li className="accordion-item">
-								<a className="accordion-title" href="javascript:void(0)"> <i className="fa fa-plus"></i> How can one buy/sell Crypto tokens?</a>
-								<p className="accordion-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehender</p>
-							</li>
-							<li className="accordion-item">
-								<a className="accordion-title" href="javascript:void(0)"> <i className="fa fa-plus"></i> Where can I safely store my Crypto tokens?</a>
-								<p className="accordion-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa officia deserunt mollit anim id est laborum.</p>
-							</li>
-							<li className="accordion-item">
-								<a className="accordion-title" href="javascript:void(0)"> <i className="fa fa-plus"></i> What is the initial price of the Crypto token?</a>
-								<p className="accordion-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa officia deserunt mollit anim id est laborum.</p>
-							</li>
-							<li className="accordion-item">
-								<a className="accordion-title" href="javascript:void(0)"> <i className="fa fa-plus"></i> Can I get cashback when purchasing Crypto tokens?</a>
-								<p className="accordion-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa officia deserunt mollit anim id est laborum.</p>
-							</li>
+							{faqData?.map((f,k)=>{
+								return <li className="accordion-item" key={k}>
+									<a className="accordion-title" href="javascript:void(0)"> <i className="fa fa-plus"></i> {f.question}</a>
+									<p className="accordion-content">{f.answer}</p>
+								</li>
+							})}
+							
 						</ul>
 					</div>
 				</div>
