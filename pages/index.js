@@ -14,7 +14,7 @@ export default function Home() {
 		// Removes Active Class From Other Titles
 		$('.accordion-title').not($(this)).removeClass('active');		
 	});
-  })
+  },[])
 const [data,setData] = useState()
 const getdata = async() =>{
 	let response = await fetch(process.env.API_URL+"get-realtime-data", {
