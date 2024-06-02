@@ -251,12 +251,12 @@ export default function Referral() {
                                 {refLoader ? 
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
-                                <div className="ai-icon media mt-2">
+                                <div className="ai-icon media mt-3">
                                     <span className="bgl-warning me-3 text-warning">
                                         <span><i className="fa fa-wallet"></i></span>
                                     </span>
                                     <div className="media-body">
-                                        <p className="mb-1 text-warning">IFV Balance</p>
+                                        <p className="mb-1 text-warning font-13">IFV Balance</p>
                                         <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
                                     </div>
                                 </div>}
@@ -269,12 +269,13 @@ export default function Referral() {
                             <div className="mb-1">
                                 <div className="row">
                                      <div className="col-md-5 col-sm-6 col-6">
-                                         <h4 className="wh4">Earned</h4>
+                                         <h4 className="wh4 mb-0">Earned</h4>
                                      </div>
                                      <div className="col-md-7 col-sm-6 col-6 text-right">
-                                        <h5 className={(earnStatus == 1 ? "text-success" : "text-danger")+" d-flex align-items-center justify-content-end"}><i className="fa spinner-grow mx-1"></i> {earnStatus == 1 ? "Active" : "Inactive"}</h5>
-                                        {activeTimer ? <small className="text-info"><b>{activeTimer}</b></small> : ''}
+                                        <h5 className={(earnStatus == 1 ? "text-success" : "text-danger")+" mb-0 d-flex align-items-center justify-content-end"}><i className="fa spinner-grow mx-1"></i> {earnStatus == 1 ? "Active" : "Inactive"}</h5>
                                      </div>
+                                     {activeTimer ? <div className="col-md-12 text-right"><small className="text-info"><b>{activeTimer}</b></small></div> : ''}
+
                                 </div>
                                 
                             </div>
@@ -283,7 +284,7 @@ export default function Referral() {
                                 :
                                     <div className="media">
                                         <div className="media-body text-black">
-                                            <p className="mb-1 font-13">Total Earned</p>
+                                            <p className="mb-1 font-13 refthide">Total Earned</p>
                                             <h6 className="text-primary"><img className="w-30px mx-1" src="/assets/user/images/INR.png"/>{earningAmt} INR</h6>
                                             <div className="progress mb-2">
                                             <div className="progress-bar progress-animated bg-success" style={{"width":"50%"}}></div>

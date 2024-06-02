@@ -196,7 +196,7 @@ export default function Swap() {
 		   return false
 		}
 		if(parseFloat(swapData.fromAmount) < parseFloat(swapInfo.sellTicker == 'USDT' ? swapInfo.minSell : swapInfo.minBuy)){
-			toast.error("You must be sell minimum "+ parseFloat(swapInfo.sellTicker == 'USDT' ? swapInfo.minSell : swapInfo.minBuy)+" "+swapInfo.sellTicker)
+			toast.error("You must be "+(swapInfo.sellTicker == 'INR' ? 'buy' : "sell")+" minimum "+ parseFloat(swapInfo.sellTicker == 'USDT' ? swapInfo.minSell : swapInfo.minBuy)+" "+swapInfo.sellTicker)
 			return false
 		}
 		if(parseFloat(swapData.fromAmount) > parseFloat(swapInfo.sellLimit)){
@@ -291,7 +291,7 @@ export default function Swap() {
 																		<img src={"/assets/user/images/INR.png"}  className="wp-25" alt=""/>
 																	</div>
 																	<div className="ms-1">
-																		<span className="font-w50 mb-0 text-black"><b>{s.inrPrice} INR</b></span>
+																		<span className="font-w50 mb-0 text-black">{s.inrPrice}</span>
 																	</div>
 																</div>
 															</td>
@@ -301,7 +301,7 @@ export default function Swap() {
 																		<img src={"/assets/user/images/USDT.png"}  className="wp-25" alt=""/>
 																	</div>
 																	<div className="ms-1">
-																		<span className="font-w50 mb-0 text-black"><b>{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</b></span>
+																		<span className="font-w50 mb-0 text-black">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount}</span>
 																	</div>
 																</div>
 															</td>
@@ -386,7 +386,7 @@ export default function Swap() {
 
 																</div>
 																{swapData?.sellFee > 0 ?
-																<div className="mt-1 text-black text-end">Swap fee : <b>{formatCurrency(swapData?.sellFee)} {swapInfo?.sellTicker}</b></div>
+																<div className="mt-1 text-black text-end"><span className="mkp">Swap fee : <b>{formatCurrency(swapData?.sellFee)} {swapInfo?.sellTicker}</b></span></div>
 																:''}
 															</div>
 														</div>
@@ -423,7 +423,7 @@ export default function Swap() {
 																	<input type="text" className=" form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0"/>
 																</div>
 																{swapData?.buyFee > 0 ?
-																<div className="mt-1 text-black text-end">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></div>
+																<div className="mt-1 text-black text-end"><span className="mkp">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></span></div>
 																:''}
 															</div>
 														</div>
@@ -437,14 +437,18 @@ export default function Swap() {
 														</div>
 														{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
 															<div className="col-md-12">
-																<p className="text-black font-12  mb-0">Here you will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
+																{swapInfo?.sellTicker == 'INR' ? 
+																<p className="text-black font-12  mb-0">You will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> in which fee & tax additionally</p>
+
+																: <p className="text-black font-12  mb-0">Here you will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
+															}
 															</div>
 															:''}
 													</div>
 												</div>
 											</div>
 											<div className="col-md-12 text-center mt-3">
-												<button className='btn  btn-common' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
+												<button className='btn  btn-common w-100' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
 											</div>
 										</div>
 									</div>

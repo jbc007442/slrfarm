@@ -391,7 +391,7 @@ export default function Liquidity() {
 													LP
 												</span>
 												<div className="media-body text-white">
-													<p className="mb-1 font-13">Market price</p>
+													<p className="mb-1 font-13">Price</p>
 													<h6 className="text-white">{liqInfo?.lpToinrRate} INR</h6>
 													<div className="progress mb-2 bg-black">
 													<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
@@ -413,8 +413,8 @@ export default function Liquidity() {
 												<i className="fa fa-wallet"></i>
 												</span>
 												<div className="media-body">
-													<p className="mb-1">{liqInfo?.ticker} Balance</p>
-													<h5 className="mb-0">{liqInfo?.ticker == 'INR' ? '₹' : ''}{liqInfo?.coinBalance} {liqInfo?.ticker != 'INR' ? liqInfo?.ticker : ''}</h5>
+													<p className="mb-1 mtxt">{liqInfo?.ticker} Balance</p>
+													<h5 className="mb-0 mtxtbal">{liqInfo?.ticker == 'INR' ? '₹' : ''}{liqInfo?.coinBalance} {liqInfo?.ticker != 'INR' ? liqInfo?.ticker : ''}</h5>
 												</div>
 												</div>
 											</div>
@@ -431,8 +431,8 @@ export default function Liquidity() {
 													<span><i className="fa fa-wallet"></i></span>
 												</span>
 												<div className="media-body text-warning">
-													<p className="mb-1">{liqInfo?.LiqCoinTicker} Balance</p>
-													<h5 className="mb-0">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
+													<p className="mb-1 mtxt">{liqInfo?.LiqCoinTicker} Balance</p>
+													<h5 className="mb-0 mtxtbal">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
 												</div>
 												</div>
 											</div>
@@ -453,7 +453,7 @@ export default function Liquidity() {
 													<div className="media">
 														<span className="me-3 aprbx">VLP</span>
 														<div className="media-body text-white">
-															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on a fee & distribution basis"></i></b></p>
+															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></b></p>
 															<h4 className="text-success mb-0">{liqInfo?.vlpApr || 0}%</h4>
 														</div>
 													</div>
@@ -469,7 +469,7 @@ export default function Liquidity() {
 													<div className="media">
 														<span className="me-3 aprbxlp">LP</span>
 														<div className="media-body text-white">
-															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on a fee & distribution basis"></i></b></p>
+															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></b></p>
 															<h4 className="text-success mb-0">{liqInfo?.lpApr || 0}%</h4>
 														</div>
 													</div>
@@ -567,7 +567,7 @@ export default function Liquidity() {
 												 </div>
 											 </div>
 											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center border-right-warning">
-                                                 <div><button className="btn btn-sm btn-dark mt-1" disabled={liqInfo?.LPBalance == 0} onClick={()=>{liqInfo?.LPBalance > 0 ? openRemoveLpCfmModal(1) : ''}}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-wallet mx-2')}></i>Redeem</button></div>
+                                                 <div><button className="btn btn-sm btn-dark mt-1" disabled={liqInfo?.LPBalance == 0} onClick={()=>{liqInfo?.LPBalance > 0 ? openRemoveLpCfmModal(1) : ''}}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-wallet mx-2')}></i>Remove</button></div>
 											 </div>
 											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center">
 											    <div><a href="/farming"><button className="btn btn-sm btn-linkedin mt-1" disabled={removeLiqLoader}><i className="fa fa-wallet mx-2"></i>Farming</button></a></div>
@@ -599,9 +599,8 @@ export default function Liquidity() {
 													<label className="mb-1"><strong>Type</strong></label>
 													<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
 													<option value="">All</option>
-													{LiqType.map((s,k)=>{
-														return <option value={s}>{s.toUpperCase()}</option>
-													})}
+													<option value="1">Add</option>
+													<option value="2">Remove</option>
 													
 													</select>
 												</div>
@@ -664,7 +663,7 @@ export default function Liquidity() {
 																	<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
 																</div>
 																<div className="ms-1">
-																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT (₹{s.inrPrice} Each)</h5>
+																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT <small className="font-12">(₹{s.inrPrice} Each)</small></h5>
 																</div>
 															</div>
 													</div>
@@ -766,7 +765,7 @@ export default function Liquidity() {
 						<div className="form-group">
 							<div className="form-check custom-checkbox mt-3 checkbox-info">
 								<input type="checkbox" checked={liqTerms ? true : false} onChange={(e)=>setLiqTerms(e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
-								<label className="form-check-label cursor-pointer" for="customCheckBox3">I understand my principal is safe but NO GUARANTEED APR.</label>
+								<label className="form-check-label cursor-pointer" for="customCheckBox3">I understand impermanent loss and no guaranteed APR.</label>
 							</div>
 						</div>
 						</div>

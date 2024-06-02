@@ -30757,7 +30757,7 @@ background: #59d8d20f;
   height: 44px;
 }
 .font-11{
-  font-size: 11px;
+  font-size: 11px !important;
 }
 .font-17{
   font-size: 17px;
@@ -30871,7 +30871,7 @@ background: #59d8d20f;
 [data-sidebar-style="full"][data-layout="vertical"] .menu-toggle .deznav .showicon {
   display: block !important;
 }
-@media (max-width: 393px) {
+@media (max-width: 551px) {
 .sm-ref{
   display: none;
 }
@@ -31117,4 +31117,35 @@ margin-right: 150px;
       left: 50%;
       margin-left: 0 !important;
   }
+}
+@media (max-width:1366px) and (min-width:1200px){
+  .mtxt {
+      font-size: 11px !important;
+  }
+}
+@media (max-width:1400px) and (min-width:1200px){
+  .mtxtbal {
+      font-size: 15px !important;
+  }
+}
+@media (max-width:1400px) and (min-width:1200px){
+  .widget-stat .media > span {
+    height: 40px !important;
+    width: 40px !important;
+    font-size: 21px !important;
+    min-width: 40px !important;
+  }
+  .refthide{
+    display: none;
+  }
+  .income-text-heading {
+    height: 60px !important;
+    width: 60px !important;
+    padding: 4px 6px !important;
+    min-width: 60px !important;
+    margin-right: 1rem !important;
+}
+.income-text-heading > img{
+  width: 100%;
+}
 }

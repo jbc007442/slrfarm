@@ -329,7 +329,7 @@ export default function Farming() {
 												<div className="w-maxcontent">
 													<div className="d-flex align-items-center w-maxcontent">
 														<div className="ms-2">
-															<span>APR <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on a fee & distribution basis"></i></span>
+															<span>APR <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span>
 															<div className="text-success font-17"><span><b>{s.aprPerc}%</b></span></div>
 														</div>
 													</div>

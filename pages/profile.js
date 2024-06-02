@@ -281,7 +281,7 @@ export default function Profile() {
     const changeGstno = async() =>{
         if(!gstLoader ){
             if(gstno.trim() == ''){
-                toast.error("Enter GST No.")
+                toast.error("Enter Your GST No.")
                 return false
             }
             if(gstno.trim().length != 15){
@@ -316,7 +316,7 @@ export default function Profile() {
     const addnickname = async() =>{
         if(!nicknameLoader ){
             if(nickname.trim() == ''){
-                toast.error("Enter Nickname")
+                toast.error("Enter Your Nickname")
                 return false
             }
             if(!checkNickname(nickname.trim())){
@@ -592,7 +592,7 @@ export default function Profile() {
                                 <div className="col-md-12">
                                     <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
                                         <div>
-                                            <h4 className="fs-20 text-black mb-0">GST No.</h4>
+                                            <h4 className="fs-20 text-black mb-0">MY GST No.</h4>
                                         </div>
                                     </div>
                                     <div className="card-body pt-2 pb-0">
@@ -600,7 +600,7 @@ export default function Profile() {
                                             <div className="row">
                                                 <div className="col-md-8">
                                                     <div className="form-group mb-2">
-                                                        <input type="text" className="form-control" value={gstno} onKeyDown={e => e.key === 'Enter' &&  changeGstno()} onChange={(e) => setGstno(e.target.value)} placeholder="Enter GST No."/>
+                                                        <input type="text" className="form-control" value={gstno} onKeyDown={e => e.key === 'Enter' &&  changeGstno()} onChange={(e) => setGstno(e.target.value)} placeholder="Enter Your GST No."/>
                                                     </div>
                                                 </div>
                                                 <div className="col-md-4 text-right">
@@ -613,7 +613,7 @@ export default function Profile() {
                                 <div className="col-md-12">
                                     <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
                                         <div>
-                                            <h4 className="fs-20 text-black mb-0">Nickname</h4>
+                                            <h4 className="fs-20 text-black mb-0">Your Nickname</h4>
                                         </div>
                                     </div>
                                     <div className="card-body pt-2 ">
@@ -621,7 +621,7 @@ export default function Profile() {
                                             <div className="row">
                                                 <div className="col-md-8">
                                                     <div className="form-group">
-                                                        <input type="text" className="form-control" value={nickname} onKeyDown={e => e.key === 'Enter' &&  addnickname()} onChange={(e) => setNickname(e.target.value)} placeholder="Enter Nickname"/>
+                                                        <input type="text" className="form-control" value={nickname} onKeyDown={e => e.key === 'Enter' &&  addnickname()} onChange={(e) => setNickname(e.target.value)} placeholder="Enter Your Nickname"/>
                                                     </div>
                                                 </div>
                                                 <div className="col-md-4 text-right">

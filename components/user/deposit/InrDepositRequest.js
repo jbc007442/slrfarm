@@ -5,6 +5,7 @@ import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Flatpickr from "react-flatpickr";
 import Link from "next/link";
+import copy from 'copy-text-to-clipboard';
 const InrDepositRequest = (props) =>{
     const {authData,setIsLogout} = useContext(ContextData)
     const [isTwoFaon,setIsTwoFaon] = useState(false)
@@ -105,6 +106,7 @@ const InrDepositRequest = (props) =>{
         }
     } 
     return <>
+    <Toaster position="top-right"/>
            <button className="btn btn-sm btn-success ml-11" onClick={()=>{handleDepData();setInrDepMdl(true);(!akApp && authData?.kycStatus==1 ? setAknDepMdl(true) : '')}}>Deposit INR</button>
 
         <Modal show={inrDepMdl} size="xl" backdrop="static" centered onHide={()=>{handleDepData();setInrDepMdl(false)}}>
@@ -120,7 +122,7 @@ const InrDepositRequest = (props) =>{
                     : ''}
                     <div className={"row text-start "+(authData?.kycStatus!=1 ? "withopecity" : "")}>
                         <div className={"row "+(aknDepMdl ? 'op2' : '')}>
-                            <div className="col-md-6">
+                            <div className="col-xl-6 col-md-12">
                                 <p className="mb-1 deposit-warning"><span className="text-warning font-12"><i className="fa fa-bullhorn"></i> Please deposit funds only from your own account. Third party deposits will be rejected and refunded back after 15 days.</span></p>
                                 <div className="form-group mt-3">
                                     <label className="mb-1 text-black">MODE OF PAYMENT</label>
@@ -149,28 +151,39 @@ const InrDepositRequest = (props) =>{
                                     <Flatpickr className="form-control" data-enable-time placeholder="Y-m-d" dateFormat="Y-m-d" onChange={(e)=>setInrDepData({...inrDepData,transactionOn:Math.floor(new Date(e[0]).getTime() / 1000)})}/>
                                 </div>
                             </div>
-                            <div className="col-md-6">
+                            <div className="col-xl-6 col-md-12">
                                 <p className="mb-2 text-info">PAY TO</p>
                                 <div className="paybox">
                                     <div>
                                         <label>Beneficiary Name</label>
-                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.beneficiaryName}</p>
+                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.beneficiaryName} <span className="float-end text-black-50 mx-2"><i className="cursor-pointer fa fa-copy" onClick={()=>{copy(bankData?.payAccountData?.beneficiaryName);toast.success("Beneficiary Name copied")}}></i></span></p>
                                     </div>
                                     <div>
                                         <label>Bank Name</label>
-                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.bankName}</p>
+                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.bankName}
+                                        <span className="mx-2 text-black-50 float-end"><i className=" cursor-pointer fa fa-copy" onClick={()=>{copy(bankData?.payAccountData?.bankName);toast.success("Bank Name copied")}}></i></span>
+                                        </p>
                                     </div>
                                     <div>
                                         <label>Account Number</label>
-                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.accountNumber}</p>
+                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.accountNumber}
+                                        <span className="mx-2 text-black-50 float-end"><i className="cursor-pointer fa fa-copy" onClick={()=>{copy(bankData?.payAccountData?.accountNumber);toast.success("Account Number copied")}}></i></span>
+
+                                        </p>
                                     </div>
                                     <div>
                                         <label>IFSC Code</label>
-                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.IfscCode}</p>
+                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.IfscCode}
+                                        <span className="mx-2 text-black-50 float-end"><i className="cursor-pointer fa fa-copy" onClick={()=>{copy(bankData?.payAccountData?.IfscCode);toast.success("IFSC Code copied")}}></i></span>
+
+                                        </p>
                                     </div>
                                     <div>
                                         <label>Account Type</label>
-                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.accountType}</p>
+                                        <p className="text-black font-w600 mb-2">{bankData?.payAccountData?.accountType}
+                                        <span className="mx-2 text-black-50 float-end"><i className="cursor-pointer fa fa-copy" onClick={()=>{copy(bankData?.payAccountData?.accountType);toast.success("Account Type copied")}}></i></span>
+
+                                        </p>
                                     </div>
                                 </div>
                                 <div className="form-group mb-2">

@@ -1,5 +1,45 @@
-const Footer = () =>{
+import { checkEmail } from "@/utils/comman"
+import { useState } from "react"
+import toast, { Toaster } from "react-hot-toast"
+
+export default function Footer(){
+	const [email,setEmail] = useState('')
+	const [subLoader,setSubLoader] = useState(false)
+	const subscribeEmail = async() =>{
+        if(subLoader){return false}
+		if(!email || email == ''){
+			toast.error("Enter Email")
+           return false
+		}
+		if(!checkEmail(email)){
+			toast.error("Invalid Email")
+			return false
+		}
+		setSubLoader(true)
+		let response = await fetch(process.env.API_URL+"subscribe-email", {
+			method: 'POST',
+			headers:{'content-type': 'application/json'},
+			body:JSON.stringify({
+				email:email
+			})
+		});
+		if(response.status == 200){
+			setSubLoader(false)
+			response = await response.json()
+			setEmail('')
+			toast.success("Your email has been subscribe successfully")
+		}else{
+			setSubLoader(false)
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}else{
+				toast.error(response.message)
+			}
+		}
+	}
     return <>
+	    <Toaster/>
         <section className="footer-area">
 		<div className="footer-top-wrapper section-padding">
 			<div className="container">
@@ -11,14 +51,16 @@ const Footer = () =>{
 							</a>
 							<p>Infliv is India's most secure peer liquid crypto exchange with satisfied customers buy-sell USDT at the best prices, also users can contribute to the liquidity pool to earn rewards.</p>
 							<ul className="footer-social-icon">
-								<li><a href="#"><i className="fa fa-facebook-f"></i></a>
+							<li><a target="_blank" href="https://t.me/inflivexchange"><i className="fa fa-telegram"></i></a>
 								</li>
-								<li><a href="#"><i className="fa fa-twitter"></i></a>
+								<li><a target="_blank" href="https://www.facebook.com/profile.php?id=61560458518242"><i className="fa fa-facebook-f"></i></a>
 								</li>
-								<li><a href="#"><i className="fa fa-linkedin"></i></a>
+								<li><a target="_blank" href="https://www.youtube.com/@InflivExchange"><i className="fa fa-youtube"></i></a>
 								</li>
-								<li><a href="#"><i className="fa fa-youtube"></i></a>
+								<li><a target="_blank" href="https://x.com/inflivexchange"><i className="fa fa-twitter"></i></a>
 								</li>
+								
+								
 							</ul>
 						</div>
 					</div>
@@ -41,12 +83,11 @@ const Footer = () =>{
 								<li><i className="fa fa-home"></i> 8/8, 2nd Floor, Dakshin Gangotri, Supela, Bhilai, Chhattisgarh 490023, INDIA</li>
 							</ul>
 							<div className="newsletter-box">
-								<form action="#">
 									<div className="input-box">
-										<input type="text" placeholder="Email Address"/>
-										<button type="submit" className="submit-btn">Subscribe</button>
+										<input type="text" value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="Email Address"/>
+										<button className="submit-btn" disabled={subLoader} onClick={()=>subscribeEmail()}>{subLoader ? <i className="fa fa-spin spinner-border mr-1"></i> : ''} Subscribe</button>
 									</div>
-								</form>
+								
 							</div>
 						</div>
 					</div>
@@ -79,4 +120,3 @@ const Footer = () =>{
 	</div>
     </>
  }
- export default Footer

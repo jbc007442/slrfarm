@@ -36,6 +36,30 @@ useEffect(()=>{
 	},60000)
 	
 },[])
+var startDate = new Date(process.env.SITESTARTDATE * 1000);
+function getTimeDifference(startDate) {
+    var now = new Date();
+    var difference = now - startDate;
+    var days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((difference % (1000 * 60)) / 1000);
+    return {
+        days: days,
+        hours: hours,
+        minutes: minutes,
+        seconds: seconds
+    };
+}
+const [stTimer,setStTimer] = useState('')
+function updateCounter(startDate) {
+    var timeDifference = getTimeDifference(startDate);
+    setStTimer(timeDifference.days + "D : " + timeDifference.hours + "H : " + timeDifference.minutes + "M : " + timeDifference.seconds + "S");
+}
+
+setInterval(function() {
+    updateCounter(startDate);
+}, 1000); 
 
   return (
 	
@@ -43,26 +67,31 @@ useEffect(()=>{
 	<section id="home" className="home-area hero-equal-height section-padding">
 		<div className="container">
 			<div className="row">
+			<div className="col-lg-5 col-md-12 mimage">
+					<div className="home-content-image">
+						<img src="/assets/landing/home-front.png" alt="home images"/>
+					</div>
+				</div>
 				<div className="col-lg-7 col-md-12">
 					<div className="home-content z-index position-relative">
-						<h1 className="text-primary"><span className="text-warning">भारत का</span> Live <br/><span className="text-warning">
-						<span className="text-primary">& Transparent </span>
+						<h1><span className="landing-home-blue">भारत का</span> <span className="landing-home-primary">Live</span> <br/><span className="text-warning">
+						<span className="landing-home-primary">& Transparent </span>
 						<div className="codinfox-changing-keywords" id="change">
 							<strong>
-								<b className="loophidden">USDT</b><br/>
-								<b className="loophidden">Crypto</b><br/>
-								<b className="loophidden">USDT</b><br/>
-								<b className="loophidden">Crypto</b>
+								<b className="loophidden landing-home-blue">USDT</b><br/>
+								<b className="loophidden landing-home-blue">Crypto</b><br/>
+								<b className="loophidden landing-home-blue">USDT</b><br/>
+								<b className="loophidden landing-home-blue">Crypto</b>
 							</strong>
 						</div>
-						 Exchange</span></h1>
+						 <span className="landing-home-exc">Exchange</span></span></h1>
 						<p>India's leading crypto exchange that makes crypto buying-selling easiest and secure with transparent liquidity.</p>
 						<div className="home-button-box">
 							<a href="/auth/register" className="button home-btn-1">Get Started</a>
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-5 col-md-12">
+				<div className="col-lg-5 col-md-12 dimage">
 					<div className="home-content-image">
 						<img src="/assets/landing/home-front.png" alt="home images"/>
 					</div>
@@ -152,7 +181,7 @@ useEffect(()=>{
 					<div className="single-counter">
 						<div className="counter-contents">
 							<h2>
-								1 March 2025
+								{stTimer}
 							</h2>
 							<h3 className="counter-heading">Exchange Launching</h3>
 						</div>
@@ -182,9 +211,9 @@ useEffect(()=>{
 					<div className="single-counter">
 						<div className="counter-contents">
 							<h2>
-								<span className="counter-number">{formatCurrency(data?.lpsdFund)}</span>
+								<span className="counter-number">{'₹'+formatCurrency(data?.lpsdFund)}</span>
 							</h2>
-							<h3 className="counter-heading"> Peer Liquidity</h3>
+							<h3 className="counter-heading">Liquidity</h3>
 						</div>
 					</div>
 				</div>
@@ -222,6 +251,11 @@ useEffect(()=>{
 					</div>
 					<div className="single-services-item">
 						<div className="row">
+						    <div className="col-lg-5 mimage">
+								<div className="align-items-center d-flex h-100 justify-content-center text-center">
+									<img src="/assets/landing/img/high-performance.png" className="ser-img" alt="services icon"/>
+								</div>
+							</div>
                             <div className="col-lg-7 services-des serdes-br-left">
 								<div>
 									<h3 className="text-primary">High Performance</h3>
@@ -229,7 +263,7 @@ useEffect(()=>{
 									<p><b>Scalability:</b> As the crypto market grows, so does our platform. We are designed to scale with increasing demand, ensuring that performance remains smooth and uninterrupted, even during peak trading hours.</p>
 								</div>
 							</div>
-							<div className="col-lg-5">
+							<div className="col-lg-5 dimage">
 								<div className="align-items-center d-flex h-100 justify-content-center text-center">
 									<img src="/assets/landing/img/high-performance.png" className="ser-img" alt="services icon"/>
 								</div>
@@ -254,6 +288,11 @@ useEffect(()=>{
 					</div>
 					<div className="single-services-item">
 						<div className="row">
+						    <div className="col-lg-5 mimage">
+								<div className="align-items-center d-flex h-100 justify-content-center text-center">
+									<img src="/assets/landing/img/team.png" className="ser-img" alt="services icon"/>
+								</div>
+							</div>
                             <div className="col-lg-7 services-des serdes-br-left">
 								<div>
 									<h3 className="text-primary">Professional Team</h3>
@@ -262,7 +301,7 @@ useEffect(()=>{
 									<p><b>Continuous Innovation:</b> We believe in constant improvement and innovation. Our team is always working on new features and enhancements to ensure that InflivExchange remains a leader in the cryptocurrency exchange space, providing our users with the best possible buy experience.</p>
 								</div>
 							</div>
-							<div className="col-lg-5">
+							<div className="col-lg-5 dimage">
 								<div className="align-items-center d-flex h-100 justify-content-center text-center">
 									<img src="/assets/landing/img/team.png" className="ser-img" alt="services icon"/>
 								</div>
@@ -286,7 +325,7 @@ useEffect(()=>{
                 </div>
             </div>
 			<div className="row comm-rew">
-			    <div className="col-md-4">
+			    <div className="col-xl-4 col-md-12">
 					<div className="card-container">
 						<div className="card">
 							<Link href="/referral">
@@ -301,7 +340,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-md-4">
+				<div className="col-xl-4 col-md-12">
 					<div className="card-container">
 						<div className="card">
 						    <Link href="https://pancakeswap.finance/swap?inputCurrency=0x55d398326f99059fF775485246999027B3197955&outputCurrency=0x198958753988228c100556B5C38e784862687219"  target="_blank">
@@ -316,7 +355,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-md-4">
+				<div className="col-xl-4 col-md-12">
 					<div className="card-container">
 						<div className="card">
 						    <Link href="/farming">
@@ -331,8 +370,8 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-md-2"></div>
-				<div className="col-md-4">
+				<div className="col-xl-2 col-md-12"></div>
+				<div className="col-xl-4 col-md-12">
 					<div className="card-container">
 						<div className="card">
 						    <Link href="/liquidity">
@@ -348,7 +387,7 @@ useEffect(()=>{
 					</div>
 				</div>
 				
-				<div className="col-md-4">
+				<div className="col-xl-4 col-md-12">
 					<div className="card-container">
 						<div className="card">
 						    <Link href="/">
@@ -362,7 +401,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-md-2"></div>
+				<div className="col-xl-2 col-md-12"></div>
 				<div className="col-md-12">
 					<p className="text-center">Dive into the world of cryptocurrency trading with InflivExchange, and take advantage of these rewarding opportunities today. Whether you're earning through Liquidity Provision, Holding, Trading, or Referrals, there's a place for you in our community.</p>
 				</div>

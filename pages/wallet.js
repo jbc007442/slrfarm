@@ -56,6 +56,7 @@ export default function Wallet() {
         getWalletData()
         get_inr_with_history()
     },[])
+    const [isDeposit,setisDeposit] = useState(false)
     const getWhiteListAddress = async() =>{
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"get-whitelist-address", {
@@ -69,6 +70,7 @@ export default function Wallet() {
 		if(response.status == 200){
 		    response = await response.json()
 		    setWhiteAddressList(response.data)
+            setisDeposit(response?.data?.findIndex((d=>d.isDepositPrimary == 1)) >= 0 ? true : false)
 		}else{
 		  response = await response.json()
 		  if(response.message == 'Unauthorized'){
@@ -133,6 +135,11 @@ export default function Wallet() {
             setWithPinSt(false)
         }
     },[authData])
+    useEffect(()=>{
+        setTimeout(()=>{
+            $('[data-toggle="tooltip"]').tooltip()
+        },[100])
+    },[])
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -146,7 +153,7 @@ export default function Wallet() {
 						<div className="card">
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
-                                    <h4 className="mb-3 wh4">Total Portfolio Value <i className="ml-11 fa fa-info-circle"></i></h4>
+                                    <h4 className="mb-3 wh4">Total Portfolio Value <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="This is the current value of your total portfolio, e.i. The value of your crypto holding plus the INR balance in your wallet."></i></h4>
                                     <h5>₹{formatCurrency(authData?.balance.portfolio)}</h5>
                                 </div>
                             </div>
@@ -156,7 +163,7 @@ export default function Wallet() {
 						<div className="card">
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
-                                    <h4 className="mb-3 wh4">Whitelist Crypto Address <i className="ml-11 fa fa-info-circle"></i></h4>                                    
+                                    <h4 className="mb-3 wh4">Whitelist Crypto Address <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."></i></h4>                                    
                                 </div>
                                 <div><a href="/profile"><button className="btn btn-sm btn-success col-md-8 mr-auto">Add Wallet Address</button></a></div>
                             </div>
@@ -185,7 +192,7 @@ export default function Wallet() {
                                 </div>
                                 <div className="col-md-12  text-center">
                                     <WithdrawRequest withFee = {walletData?.usdtWithFee} minWithAmt = {walletData?.minUsdtWithAmt} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()} tokenType="1"/>
-                                    <button className="btn btn-sm btn-success ml-11" onClick={()=>{setDepCoin('USDT');setShowMdl(true)}}>Deposit USDT</button>
+                                    <button className="btn btn-sm btn-success ml-11" disabled={!isDeposit} onClick={()=>{setDepCoin('USDT');setShowMdl(isDeposit ? true : false)}}>Deposit USDT</button>
                                 </div>
                             </div>
 						</div>
@@ -198,7 +205,7 @@ export default function Wallet() {
                                 </div>
                                 <div className="col-md-12  text-center">
                                 <WithdrawRequest withFee = {walletData?.ifvWithFee} minWithAmt = {walletData?.minIfvWithAmt} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()} tokenType="0"/>
-                                    <button className="btn btn-sm btn-success ml-11" onClick={()=>{setDepCoin('IFV');setShowMdl(true)}}>Deposit IFV</button>
+                                    <button className="btn btn-sm btn-success ml-11" disabled={!isDeposit} onClick={()=>{setDepCoin('IFV');setShowMdl(isDeposit ? true : false)}}>Deposit IFV</button>
                                 </div>
                             </div>
 						</div>

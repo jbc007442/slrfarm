@@ -107,8 +107,8 @@ const Header = () =>{
 </div> */}
 					<div className="align-items-center d-flex">
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> INR Balance : <b>{authData?.balance?.INR} INR</b></span>
-						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>
-						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> USDT Balance : <b>{authData?.balance?.USDT} USDT</b></span>
+                        <span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> USDT Balance : <b>{authData?.balance?.USDT} USDT</b></span>
+                        <span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> LP Balance : <b>{authData?.balance?.LP} LP</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> VLP Balance : <b>{authData?.balance?.VLP} VLP</b></span>
 						

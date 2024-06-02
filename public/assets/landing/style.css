@@ -937,7 +937,7 @@ ul {
 }
 .counter-contents h2 {
 	color: #fff;
-	font-size: 37px;	
+	font-size: 26px;	
 	font-weight: 700;
 	margin-bottom: 5px;
 }
@@ -1422,9 +1422,9 @@ ul {
 	line-height: 45px;
 	background: #f5f7fb;
 	border-radius: 30px;
-	color: #fff;
-	font-size: 15px;
-	font-weight: 600;
+	color: #000;
+    font-size: 15px;
+    font-weight: 100;
 	border: 0;
 	padding-left: 25px;
 	margin-bottom: 10px;
@@ -1901,7 +1901,8 @@ margin-right: 0.4375rem; }
 	color: #ff8d3e !important;
 }
 .home-area .home-btn-1 {
-    background: #ff8d3e !important;
+    background: #3f48cc !important;
+	text-shadow: 2px 1px #ff8d3e;
 }
 .work-process-icon{
 	margin-top: -51px;
@@ -2224,4 +2225,30 @@ margin-right: 0.4375rem; }
     border-radius: 6px;
     padding: 25px 10px;
     box-shadow: rgb(0 89 215 / 6%) 0px 20px 40px;
+  }
+  .mimage{
+	display: none;
+   }
+   .dimage{
+	display: block;
+   }
+  @media (max-width: 992px) {
+	 .mimage{
+	  display: block;
+	 }
+	 .dimage{
+	  display: none;
+	 }
+  }
+  .landing-home-blue{
+	color: #3f48cc !important;
+    text-shadow: 1px 1px #ff8d3e;
+  }
+  .landing-home-primary{
+	color: black;
+    text-shadow: 1px 1px #59d8d2;
+  }
+  .landing-home-exc{
+	color: black;
+    text-shadow: 1px 1px #ff8d3e;
   }

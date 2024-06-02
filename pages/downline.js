@@ -33,7 +33,7 @@ export default function DLine() {
         <div className="content-body">
 			<div className="container-fluid">
 			    <div className="form-head mb-sm-5 mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-2 me-auto">Downline</h3>
+					<h3 className="font-w600 title mb-2 me-auto">Level View</h3>
 				</div>
 				<div className="row">
                     <div className="col-md-12">

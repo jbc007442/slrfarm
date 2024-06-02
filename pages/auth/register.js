@@ -122,8 +122,8 @@ export default function SignUp() {
                 <div className="row mt-3">
                     <div className="col-md-6">
                         <div className="form-group">
-                            <label className="mb-1"><strong>Full Name (Enter full name as PAN card)</strong></label>
-                            <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Full Name"/>
+                            <label className="mb-1"><strong>Full Name</strong></label>
+                            <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Enter full name as PAN card"/>
                         </div>
                     </div>
                     <div className="col-md-6">
@@ -175,7 +175,7 @@ export default function SignUp() {
                 <div className="form-group">
                     <div className="form-check custom-checkbox mb-3 checkbox-info">
                         <input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} className="form-check-input"  id="customCheckBox3" required/>
-                        <label className="form-check-label" for="customCheckBox3"><a target="_blank" href="/terms-condition">I agree term of use & privacy, KYC policy</a></label>
+                        <label className="form-check-label" for="customCheckBox3">I agree <a target="_blank" href={"/assets/Terms-Condition.pdf"}>term of use & privacy</a><a target="_blank" href={"/assets/KYC-Condition.pdf"}>, KYC policy</a></label>
                     </div>
                 </div>
                 <SliderCaptcha

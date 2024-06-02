@@ -280,7 +280,7 @@ const WithdrawRequest = (props) =>{
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc-direct"><b className="text-warning">Click Here</b></Link></span> : "Send "+withdata.type == '0' ? 'IFV' : 'USDT'+" Withdraw Request"}</h6>
+				    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc-direct"><b className="text-warning">Click Here</b></Link></span> : "Send "+(withdata.type == '0' ? 'IFV' : 'USDT')+" Withdraw Request"}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
