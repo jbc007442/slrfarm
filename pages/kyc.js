@@ -22,7 +22,8 @@ export default function Kyc() {
         "state":'',
         "country":"India",
         "pan_number":'',
-        "adhar_number":'',
+        "otherDocName":'',
+        "other_number":'',
         "kycRejectReason":'',
      });
 
@@ -105,11 +106,12 @@ export default function Kyc() {
                 "username":response?.data?.name ? response?.data?.name : "",
                 "state":response?.data?.state ? response?.data?.state : '',
                 "pan_number":response?.data?.pan_number ? response?.data?.pan_number :'',
-                "adhar_number":response?.data?.adhar_number ? response?.data?.adhar_number :'',
+                "other_number":response?.data?.other_number ? response?.data?.other_number :'',
+                "otherDocName":response?.data?.otherDocName ? response?.data?.otherDocName :'Other Doc',
                 "kycRejectReason":response?.data?.kycRejectReason ? response?.data?.kycRejectReason :'',
                 "panCardImg":response?.data?.panCardImg ? response?.data?.panCardImg :'',
-                "adharCardFrontImg":response?.data?.adharCardFrontImg ? response?.data?.adharCardFrontImg :'',
-                "adharCardBackImg":response?.data?.adharCardBackImg ? response?.data?.adharCardBackImg :'',
+                "otherCardFrontImg":response?.data?.otherCardFrontImg ? response?.data?.otherCardFrontImg :'',
+                "otherCardBackImg":response?.data?.otherCardBackImg ? response?.data?.otherCardBackImg :'',
                 "selfieImg":response?.data?.selfieImg ? response?.data?.selfieImg :''
             })
             setKycst(response?.data?.kycStatus)
@@ -183,11 +185,11 @@ export default function Kyc() {
                                         </div>
                                     </div>
                                     :''}
-                                    {userInfo.adhar_number ? 
+                                    {userInfo.other_number ? 
                                     <div className="col-md-6">
                                         <div className="form-group">
-                                            <label><strong>ADHAAR Number</strong></label>
-                                            <input type="text" readOnly  className="form-control" value={userInfo.adhar_number}  />
+                                            <label><strong>{userInfo.otherDocName} Number</strong></label>
+                                            <input type="text" readOnly  className="form-control" value={userInfo.other_number}  />
                                         </div>
                                     </div>
                                     :''}
@@ -208,13 +210,13 @@ export default function Kyc() {
                                     </div>
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
-                                            <label className="mb-1 text-black"><strong>Adhaar Frontside</strong></label>
+                                            <label className="mb-1 text-black"><strong>{userInfo.otherDocName} Frontside</strong></label>
                                         </div>
                                         <div className="form-group">
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.adharCardFrontImg ? "/liveness/kyc/"+userInfo?.adharCardFrontImg : "/assets/user/images/dummykyc.jpg"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardFrontImg ? "/liveness/kyc/"+userInfo?.otherCardFrontImg : "/assets/user/images/dummykyc.jpg"} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -222,13 +224,13 @@ export default function Kyc() {
                                     </div>
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
-                                            <label className="mb-1 text-black"><strong>Adhaar Backside</strong></label>
+                                            <label className="mb-1 text-black"><strong>{userInfo.otherDocName} Backside</strong></label>
                                         </div>
                                         <div className="form-group">
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.adharCardBackImg ? "/liveness/kyc/"+userInfo?.adharCardBackImg : "/assets/user/images/dummykyc.jpg"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardBackImg ? "/liveness/kyc/"+userInfo?.otherCardBackImg : "/assets/user/images/dummykyc.jpg"} />
                                                     </div>
                                                 </div>
                                             </div>
