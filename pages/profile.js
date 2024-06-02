@@ -449,7 +449,7 @@ export default function Profile() {
 							    <div className="basic-form">
 								    <div className="form-group">
 										<label className="mb-1"><strong>Full Name</strong></label>
-                                        <input type="text" className="form-control" value={userData?.username} readOnly disabled />
+                                        <input type="text" className="form-control" value={userData?.nickname} readOnly disabled />
 									</div>
                                     
                                     <div className="form-group">
