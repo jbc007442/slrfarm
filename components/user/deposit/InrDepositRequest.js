@@ -22,7 +22,8 @@ const InrDepositRequest = (props) =>{
             account:props?.bankData?.account, 
             accountName:props?.bankData?.accountName,
             payAccountData:props?.bankData?.payAccountData,
-            mindeposit:props?.bankData?.mindeposit
+            mindeposit:props?.bankData?.mindeposit,
+            isBankVerify:props?.bankData?.isBankVerify
         })
     },[props?.bankData])
     useEffect(()=>{
@@ -105,9 +106,16 @@ const InrDepositRequest = (props) =>{
             
         }
     } 
+    const checkVBankverify = () =>{
+        if(bankData?.isBankVerify){
+            handleDepData();setInrDepMdl(true);(!akApp && authData?.kycStatus==1 ? setAknDepMdl(true) : '')
+        }else{
+            toast.error("Please verify your bank account first")
+        }
+    }
     return <>
     <Toaster position="top-right"/>
-           <button className="btn btn-sm btn-success ml-11" onClick={()=>{handleDepData();setInrDepMdl(true);(!akApp && authData?.kycStatus==1 ? setAknDepMdl(true) : '')}}>Deposit INR</button>
+           <button className="btn btn-sm btn-success ml-11" onClick={()=>checkVBankverify()}>Deposit INR</button>
 
         <Modal show={inrDepMdl} size="xl" backdrop="static" centered onHide={()=>{handleDepData();setInrDepMdl(false)}}>
 			<Modal.Header>

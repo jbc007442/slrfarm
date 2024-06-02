@@ -225,7 +225,7 @@ const BankDetails = (props) =>{
                     <div className="col-md-6 col-6">
                         <h4 className="fs-20 text-black banktitsm">Bank Account</h4>
                     </div>
-                    {props.bankData?.isEdit && !showBankSubBtn?
+                    {props.bankData?.isEdit && !showBankSubBtn && props.bankData?.isShowBtn ?
                         <div className="col-md-6 col-6 text-right">
                             <button className="btn btn-success btn-snbank btn-sm" onClick={()=>setShowBankSubBtn(true)}>Edit Bank Account</button>
                         </div>

@@ -13,7 +13,7 @@ const Header = () =>{
            <span></span>
            <span></span> 
        </button>
-       <div className="navbar-collapse collapse justify-content-end" id="navbarDefault">
+       <div className="navbar-collapse collapse justify-content-end h-auto headerm" id="navbarDefault">
            <div className="navber-btn-box">
             {!authData?.email ?
                <><a href="/auth/login" className="button nav-btn-1">Login</a>

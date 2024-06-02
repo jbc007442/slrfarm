@@ -715,7 +715,7 @@ ul {
 }
 
 .navber-btn-box {
-    margin-left: 70px;
+    margin-left: 0px;
 }
 
 .navber-btn-box .button {
@@ -2238,6 +2238,10 @@ margin-right: 0.4375rem; }
 	 }
 	 .dimage{
 	  display: none;
+	 }
+	 .headerm{
+		margin-top: 15px;
+       margin-bottom: 15px;
 	 }
   }
   .landing-home-blue{

@@ -20,21 +20,24 @@ export default function Swap() {
 	const [swapListLoader,setSwapListLoader] = useState(true)
 	const [showMdl,setShowMdl] = useState(false)
 	const [orderDetails,setOrderDetails] = useState({})
-	let feeAmt = 0.0059
+	let feeAmt = 0.005
+	let gstAmt = 0.0009
 	const calAmount = (type,amount) =>{
 		let pairArr=swapData.pair.split('-');
         if(type == 1){
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amount > 0){ // Buy with INR (fee will deduct from INR wallet)
-				sellFee = toFloat(amount * feeAmt); // 1% fees with 18% GST
+				sellFee = toFloat(amount * feeAmt); // 1% fees 
+				sellFee += toFloat(amount * gstAmt); //  18% GST
 			}else{
 				sellFee = 0
 			}
 			let amt = amount > 0 ? toFloat(amount * swapInfo.marketPrice) : 0
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amt > 0){
-				buyFee = toFloat(amt * feeAmt); // 1% fees with 18% GST // 1% TDS
-				buyFee += toFloat((amt - buyFee) * 0.01);
+				buyFee = toFloat(amt * feeAmt); // 1% fees with 
+				buyFee += toFloat(amt * gstAmt); // 18% GST 
+				buyFee += toFloat(toFloat(amt - buyFee) * 0.01);// 1% TDS
 			}else{
 				buyFee = 0
 			}
@@ -45,15 +48,17 @@ export default function Swap() {
 		}else{
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amount > 0){
-				buyFee = toFloat(amount * feeAmt); // 1% fees with 18% GST  // 1% TDS
-				buyFee += toFloat((amount - buyFee) * 0.01);
+				buyFee = toFloat(amount * feeAmt); // 1% fees with 
+				buyFee += toFloat(amount * gstAmt); //18% GST  // 1% TDS
+				buyFee += toFloat(toFloat(amount - buyFee) * 0.01); // 1% TDS
 			}else{
 				buyFee = 0
 			}
 			let amt = amount > 0 ? toFloat(amount / swapInfo.marketPrice) : 0
 			let sellFee = 0
 			if(pairArr[0]=="INR" && amt > 0){ // Buy with INR (fee will deduct from INR wallet)
-				sellFee = toFloat(amt * feeAmt); // 1% fees with 18% GST
+				sellFee = toFloat(amt * feeAmt); // 1% fees 
+				sellFee += toFloat(amt * gstAmt); // 18% GST
 			}else{
 				sellFee = 0
 			}
@@ -440,7 +445,7 @@ export default function Swap() {
 																{swapInfo?.sellTicker == 'INR' ? 
 																<p className="text-black font-12  mb-0">You will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> in which fee & tax additionally</p>
 
-																: <p className="text-black font-12  mb-0">Here you will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
+																: <p className="text-black font-12  mb-0">Here you will get <b>{toFloat(swapData.toAmount - swapData.buyFee)} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
 															}
 															</div>
 															:''}

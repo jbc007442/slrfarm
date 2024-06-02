@@ -26351,13 +26351,13 @@ table.dataTable.display tbody td {
   text-decoration: underline; }
 
 .ic-icon {
-  height: 40px;
-  width: 40px;
-  min-width: 40px;
+  height: 25px;
+  width: 25px;
+  min-width: 25px;
   display: inline-block;
-  line-height: 40px;
+  line-height: 25px;
   text-align: center;
-  border-radius: 8px;
+  border-radius: 4px;
   margin-right: 12px; }
   @media only screen and (max-width: 575px) {
     .ic-icon {
@@ -29306,7 +29306,7 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
   height: 15px !important;
 }
 .sidelogo{
-  width: 56px;
+  width: 45px;
 }
 .modal-footer {
   padding: 10px 10px !important;
@@ -31084,7 +31084,7 @@ margin-right: 150px;
   color: #fff;
 }
 .btn {
-  padding: 8px 26px;
+  padding: 8px 15px;
 }
 @media (max-width:1376px) and (min-width:1190px) {
   .btn{
