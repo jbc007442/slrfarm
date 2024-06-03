@@ -10,6 +10,7 @@ export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
     const [kycst, setKycst] =useState(-1)
+    const [limit, setLimit] =useState(0)
     const [showMdl,setShowMdl] = useState(false)
     const [userInfo, setUserInfo] = useState({
         "name":authData?.username ? authData?.username : "",
@@ -29,6 +30,10 @@ export default function Kyc() {
 
     function starOnboarding() {
         console.log({"authData--":authData})
+        if(limit>=3){
+            toast.error("Maximum limit reached for KYC attempt")
+            return false 
+        }
         if(authData?.state==""){
             toast.error("Please submit your state first")
             return false 
@@ -72,7 +77,7 @@ export default function Kyc() {
                 }else{
                     token= res?.data?.token ?? ''
                     transactionId= res?.data?.transactionId ?? ''
-                    
+                    setLimit(res?.data?.tryLimit || 0)
                     if(res?.data?.status==0 || res?.data?.status==3){
                         console.log("token",token)
                         const accessToken = token
