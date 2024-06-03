@@ -77,7 +77,6 @@ export default function Kyc() {
                 }else{
                     token= res?.data?.token ?? ''
                     transactionId= res?.data?.transactionId ?? ''
-                    setLimit(res?.data?.tryLimit || 0)
                     if(res?.data?.status==0 || res?.data?.status==3){
                         console.log("token",token)
                         const accessToken = token
@@ -87,6 +86,7 @@ export default function Kyc() {
                         setHyperKycConfig(_hyperKycConfig)
                     }
                 }
+                setLimit(res?.data?.tryLimit || 0)
             })()
         }
     },[authData])
