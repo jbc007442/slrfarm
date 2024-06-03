@@ -428,24 +428,24 @@ export default function Swap() {
 																	<input type="text" className=" form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0"/>
 																</div>
 																{swapData?.buyFee > 0 ?
-																<div className="mt-1 text-black text-end"><span className="mkp">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></span></div>
+																<div className="mt-1 text-black text-end"><span className="mkp swapfeefont">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></span></div>
 																:''}
 															</div>
 														</div>
 														<div className="row">
-															<div className="col-md-7 col-sm-6">
-																<span className="text-dark mkp">Market Price : <b className="text-black">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{swapInfo?.marketPrice}</b></span>
+															<div className="col-md-7 col-6">
+																<span className="text-dark mkp swapfeefont">Market Price : <b className="text-black">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{swapInfo?.marketPrice}</b></span>
 															</div>
-															<div className="col-md-5 col-sm-6 text-right tswap">
-																<p className="text-black mkp">Swap fee : <b>0.5%+GST</b></p>
+															<div className="col-md-5 col-6 text-right tswap">
+																<p className="text-black mkp swapfeefont">Swap fee : <b>0.5%+GST</b></p>
 															</div>
 														</div>
 														{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
 															<div className="col-md-12">
 																{swapInfo?.sellTicker == 'INR' ? 
-																<p className="text-black font-12  mb-0">You will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> in which fee & tax additionally</p>
+																<p className="text-black font-12 swapfeefont mb-0">You will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> in which fee & tax additionally</p>
 
-																: <p className="text-black font-12  mb-0">Here you will get <b>{toFloat(swapData.toAmount - swapData.buyFee)} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
+																: <p className="text-black font-12 swapfeefont mb-0">Here you will get <b>{toFloat(swapData.toAmount - swapData.buyFee)} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
 															}
 															</div>
 															:''}

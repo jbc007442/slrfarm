@@ -9530,7 +9530,7 @@ textarea.form-control {
     font-size: 1.125rem;
     color: #fff;
     text-decoration: none;
-    padding-left: 20px;
+    padding-left: 15px;
     padding-right: 50px;
     font-weight: 700; }
     [data-sidebar-style="compact"] .nav-header .brand-logo,
@@ -9545,7 +9545,7 @@ textarea.form-control {
         justify-content: center; } }
   .nav-header .brand-title {
     /* margin-left: 20px; */
-    max-width: 120px;
+    max-width: 116px;
     margin-top: 0px; }
     [data-theme-version="dark"] .nav-header .brand-title {
       background-position: 0 120%; }
@@ -9559,7 +9559,12 @@ textarea.form-control {
   .nav-header {
     width: 5rem; }
     .nav-header .brand-title {
-      display: none; } }
+      display: block;        max-width: 108px; }
+    
+    .sidelogo {
+        width: 37px;
+    }  
+  }
 
 .nav-control {
   cursor: pointer;
@@ -9692,7 +9697,7 @@ textarea.form-control {
   .header .navbar {
     background: #5bcfc5;
     height: 4.5rem;
-    padding: 0 40px;
+    padding: 0 30px;
     width: 100%; }
     .header .navbar .navbar-collapse {
       height: 100%;
@@ -10040,7 +10045,7 @@ svg.pulse-svg {
       @media only screen and (max-width: 1400px) {
         .header-right .header-profile > a.nav-link .header-info {
           padding-left: 10px; } }
-      @media only screen and (max-width: 575px) {
+      @media only screen and (max-width: 590px) {
         .header-right .header-profile > a.nav-link .header-info {
           display: none; } }
       .header-right .header-profile > a.nav-link .header-info span {
@@ -11322,7 +11327,7 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
 
 @media only screen and (max-width: 1023px) {
   .nav-header {
-    width: 5rem; } }
+    width: 10rem; } }
 
 @media (max-width: 767px) {
   .brand-title {
@@ -12707,7 +12712,7 @@ Fixing Order => Base + Typography >> General Layout + Grid >> Page Layout + Comp
     padding-left: 300px; }
     @media only screen and (max-width: 1023px) {
       [data-sidebar-style="overlay"] .header .navbar {
-        padding-left: 145px; } }
+        padding-left: 216px; } }
 
 [data-sidebar-style="overlay"][data-header-position="fixed"] .nav-header {
   position: fixed; }
@@ -29306,7 +29311,7 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
   height: 15px !important;
 }
 .sidelogo{
-  width: 45px;
+  width: 39px;
 }
 .modal-footer {
   padding: 10px 10px !important;
@@ -31149,3 +31154,13 @@ margin-right: 150px;
   width: 100%;
 }
 }
+@media (max-width:485px){
+  .swapfeefont{
+     font-size: 10px !important;
+  }
+  }
+  @media (max-width:595px) and (min-width:574px){
+    .header .navbar {
+      padding-right:12px !important;
+    }
+  }
