@@ -625,7 +625,7 @@ export default function Swap() {
 						</tr>
 						<tr>
 							<th>Trade Total</th>
-							<td className="text-end font-w900">₹{orderDetails.totalTrade}</td>
+							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? toFloat(orderDetails.totalTrade + orderDetails.fee + orderDetails.gst + orderDetails.tds) : orderDetails.totalTrade}</td>
 						</tr>
 					</table>
 					<hr/>
