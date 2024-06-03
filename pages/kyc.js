@@ -10,7 +10,6 @@ export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
     const [kycst, setKycst] =useState(-1)
-    const [limit, setLimit] =useState(0)
     const [showMdl,setShowMdl] = useState(false)
     const [userInfo, setUserInfo] = useState({
         "name":authData?.username ? authData?.username : "",
@@ -28,34 +27,42 @@ export default function Kyc() {
         "kycRejectReason":'',
      });
 
-    function starOnboarding() {
+    async function starOnboarding() {
         console.log({"authData--":authData})
-        if(limit>=3){
-            toast.error("Maximum limit reached for KYC attempt")
-            return false 
-        }
+
         if(authData?.state==""){
             toast.error("Please submit your state first")
             return false 
         }
         if(hyperKycConfig){
-            const handler = async (HyperKycResult) => {
-                let authTkn = getAuth()
-                console.log("HyperKycResult",HyperKycResult)
-                let response= await fetch(process.env.API_URL+"update-kyc-status", {
-                    method: 'POST',
-                    headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-                    body:JSON.stringify(HyperKycResult)
-                });
-                let res=await response.json()
-                setKycst(res.status)
-                if(res.status==1){
-                    toast.success(res.message)
-                }else{
-                    toast.error(res.message)
+            
+            let response1= await fetch(process.env.API_URL+"request-kyc-attempt", {
+                method: 'POST',
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body:{}
+            });
+            let res1=await response1.json()
+            if(res1.status != 200){
+                toast.error(res1.message)
+            }else{
+                const handler = async (HyperKycResult) => {
+                    let authTkn = getAuth()
+                    console.log("HyperKycResult",HyperKycResult)
+                    let response= await fetch(process.env.API_URL+"update-kyc-status", {
+                        method: 'POST',
+                        headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                        body:JSON.stringify(HyperKycResult)
+                    });
+                    let res=await response.json()
+                    setKycst(res.status)
+                    if(res.status==1){
+                        toast.success(res.message)
+                    }else{
+                        toast.error(res.message)
+                    }
                 }
+                window.HyperKYCModule.launch(hyperKycConfig, handler);
             }
-            window.HyperKYCModule.launch(hyperKycConfig, handler);
         }
     }
     
@@ -77,7 +84,7 @@ export default function Kyc() {
                 }else{
                     token= res?.data?.token ?? ''
                     transactionId= res?.data?.transactionId ?? ''
-                    if(res?.data?.status==0 || res?.data?.status==3){
+                    if(res?.data?.status==-1 || res?.data?.status==0 || res?.data?.status==3){
                         console.log("token",token)
                         const accessToken = token
                         const workflowId="workflow_fmcNiRg"
@@ -86,7 +93,6 @@ export default function Kyc() {
                         setHyperKycConfig(_hyperKycConfig)
                     }
                 }
-                setLimit(res?.data?.tryLimit || 0)
             })()
         }
     },[authData])
