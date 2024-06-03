@@ -55,7 +55,8 @@ export default function Kyc() {
     }
     
 	
-    const getHyperKycToken = async() =>{
+    
+    useEffect(()=>{
         if(authData?.email && authData?.state!=""){
             let token
             let transactionId
@@ -83,12 +84,8 @@ export default function Kyc() {
                 }
             })()
         }
-    }
-    useEffect(()=>{
-        if(hyperKycConfig){
-            starOnboarding()
-        }
-    },[hyperKycConfig])
+    },[authData])
+    
     const getKycData = async() =>{
 		let authTkn = getAuth()
        let response = await fetch(process.env.API_URL+"get-kycdata", {
@@ -116,10 +113,10 @@ export default function Kyc() {
             })
             setKycst(response?.data?.kycStatus)
 		}else{
-		response = await response.json()
-		if(response.message == 'Unauthorized'){
-			setIsLogout(true)
-		}
+            response = await response.json()
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }
 		}
 	}
     useEffect(()=>{
@@ -268,7 +265,7 @@ export default function Kyc() {
                         <div className="withoverlay"></div>
                     : ''}
                     <div className="text-center">
-                        <button className="btn btn-common" onClick={()=> {setShowMdl(false); getHyperKycToken()}}>
+                        <button className="btn btn-common" onClick={()=> {setShowMdl(false); starOnboarding()}}>
                             Start KYC
                         </button>
                     </div>
