@@ -244,7 +244,7 @@ const InrWithdrawRequest = (props) =>{
 			<Modal.Header>
 			    <div className="text-center">
 				    <h6 className="mb-0 text-black-50">
-                    {(authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <Link href="/kyc-direct"><b className="text-warning">Click Here</b></Link></span> : (bankData.account=='' ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please verify your Bank Account details first. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "Send INR Withdraw Request" )) }
+                    {(authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : (bankData.account=='' ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please verify your Bank Account details first. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "Send INR Withdraw Request" )) }
                     </h6>
 			    </div>
 			</Modal.Header>
