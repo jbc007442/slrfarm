@@ -358,7 +358,7 @@ export default function Swap() {
 											{!swapInfo?.userState ?
 											<div className="swapover"></div>
 											:''}
-											<div className="row">
+											<div className="row mbbal">
 												<div className="col-md-12 mb-2 text-center">
 													<span className="badge me-2 badge-cyan mb-1">Balance : {formatCurrency(swapInfo?.sellCoinBalance)} {swapInfo?.sellTicker}</span>
 													<span className="badge badge-cyan mb-1">Balance : {formatCurrency(swapInfo?.buyCoinBalance)} {swapInfo?.buyTicker}</span>
