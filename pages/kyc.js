@@ -52,7 +52,7 @@ export default function Kyc() {
                     let response= await fetch(process.env.API_URL+"update-kyc-status", {
                         method: 'POST',
                         headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-                        body:JSON.stringify(HyperKycResult)
+                        body:JSON.stringify({status : HyperKycResult.status, transactionId : HyperKycResult.transactionId})
                     });
                     let res=await response.json()
                     console.log("res",res)
