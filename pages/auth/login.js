@@ -159,8 +159,8 @@ export default function SignIn() {
                 setAuthData({email:response?.data?.email})
                 toast.success("Login successfully")
                 setTimeout(()=>{
-                    router.push('/swap')
-                },2000)
+                    window.location.href='/swap'
+                },100)
             }
             
         }
@@ -198,7 +198,7 @@ export default function SignIn() {
             toast.success("Login successfully")
             setTimeout(()=>{
                 window.location.href='/swap'
-            },2000)
+            },100)
         }
     }
     function verifiedCallback(token) {
