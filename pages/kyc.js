@@ -84,6 +84,7 @@ export default function Kyc() {
                 }else{
                     token= res?.data?.token ?? ''
                     transactionId= res?.data?.transactionId ?? ''
+                    console.log("----",res, res?.data?.status==-1 , res?.data?.status==0 , res?.data?.status==3)
                     if(res?.data?.status==-1 || res?.data?.status==0 || res?.data?.status==3){
                         console.log("token",token)
                         const accessToken = token
