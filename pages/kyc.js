@@ -43,6 +43,7 @@ export default function Kyc() {
                 body:JSON.stringify({a:0})
             });
             let res1=await response1.json()
+            console.log("res1",res1,res1.status != 200)
             if(res1.status != 200){
                 toast.error(res1.message)
             }else{
@@ -54,6 +55,7 @@ export default function Kyc() {
                         body:JSON.stringify(HyperKycResult)
                     });
                     let res=await response.json()
+                    console.log("res",res)
                     setKycst(res.status)
                     if(res.status==1){
                         toast.success(res.message)
