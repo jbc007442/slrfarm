@@ -36,6 +36,7 @@ export default function Kyc() {
         }
         if(hyperKycConfig){
             
+            let authTkn = getAuth()
             let response1= await fetch(process.env.API_URL+"request-kyc-attempt", {
                 method: 'POST',
                 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -46,7 +47,6 @@ export default function Kyc() {
                 toast.error(res1.message)
             }else{
                 const handler = async (HyperKycResult) => {
-                    let authTkn = getAuth()
                     console.log("HyperKycResult",HyperKycResult)
                     let response= await fetch(process.env.API_URL+"update-kyc-status", {
                         method: 'POST',
