@@ -357,18 +357,18 @@ export default function Liquidity() {
 						<div className="row">
 							<div className="col-xl-6 col-md-12">
 								<div className="row">
-									<div className="col-xl-6 col-sm-6">
+									<div className="col-xl-6 col-sm-6 col-6">
 										<div className="widget-stat card bg-blue-light">
 											<div className="card-body p-4">
 											{lqLoader ? 
 									           <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
 												:
 												<div className="media">
-													<span className="me-3">
-														<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
+													<span className="me-3 mbliqmp liqbal">
+														<img  src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
 													</span>
 													<div className="media-body text-white">
-														<p className="mb-1 font-13">Market price</p>
+														<p className="mb-1 font-13 mbliqmp-font">Market price</p>
 														<h6 className="text-white">{liqInfo?.removeLiqINRprice} INR</h6>
 														<div className="progress mb-2 bg-blue-light">
 														<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
@@ -380,14 +380,14 @@ export default function Liquidity() {
 											</div>
 										</div>
 									</div>
-									<div className="col-xl-6 col-sm-6">
+									<div className="col-xl-6 col-sm-6 col-6">
 										<div className="widget-stat card bg-black">
 										{lqLoader ? 
 									           <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
 												:
 											<div className="card-body p-4">
 												<div className="media">
-												<span className="me-3">
+												<span className="me-3 mbliqmp liqbal">
 													LP
 												</span>
 												<div className="media-body text-white">
@@ -402,37 +402,37 @@ export default function Liquidity() {
 											</div>}
 										</div>
 									</div>
-									<div className="col-xl-6 col-sm-6">
-										<div className="widget-stat card">
+									<div className="col-xl-6 col-sm-6 col-6">
+										<div className="widget-stat card liqblcard">
 										{lqLoader ? 
 										 <div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
 
 											<div className="card-body p-4">
 												<div className="ai-icon media mt-2">
-												<span className="bg-light me-3 text-black">
-												<i className="fa fa-wallet"></i>
-												</span>
+													<span className="bg-light mbliqmp liqbal me-3 text-black">
+													<i className="fa fa-wallet"></i>
+													</span>
 												<div className="media-body">
-													<p className="mb-1 mtxt">{liqInfo?.ticker} Balance</p>
-													<h5 className="mb-0 mtxtbal">{liqInfo?.ticker == 'INR' ? '₹' : ''}{liqInfo?.coinBalance} {liqInfo?.ticker != 'INR' ? liqInfo?.ticker : ''}</h5>
+													<p className="mb-1 mtxt mbliqmp-font">{liqInfo?.ticker} Balance</p>
+													<h5 className="mb-0 mtxtbal mbliqmp-font">{liqInfo?.ticker == 'INR' ? '₹' : ''}{liqInfo?.coinBalance} {liqInfo?.ticker != 'INR' ? liqInfo?.ticker : ''}</h5>
 												</div>
 												</div>
 											</div>
                                         }
 										</div>
 									</div>
-									<div className="col-xl-6 col-sm-6">
-										<div className="widget-stat card">
+									<div className="col-xl-6 col-sm-6 col-6">
+										<div className="widget-stat card liqblcard">
 										{lqLoader ? 
 										 <div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
 											<div className="card-body p-4">
 												<div className="ai-icon media mt-2">
-												<span className="bgl-warning me-3 text-warning">
+												<span className="bgl-warning mbliqmp liqbal me-3 text-warning">
 													<span><i className="fa fa-wallet"></i></span>
 												</span>
 												<div className="media-body text-warning">
-													<p className="mb-1 mtxt">{liqInfo?.LiqCoinTicker} Balance</p>
-													<h5 className="mb-0 mtxtbal">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
+													<p className="mb-1 mtxt mbliqmp-font">{liqInfo?.LiqCoinTicker} Balance</p>
+													<h5 className="mb-0 mtxtbal mbliqmp-font">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
 												</div>
 												</div>
 											</div>
@@ -445,32 +445,32 @@ export default function Liquidity() {
 								<div className="row">
 								<div className="col-md-12">
 									<div className="row">
-                                        <div className="col-md-6 col-sm-6">
+                                        <div className="col-md-6 col-sm-6 col-6">
 										    <div className="card h-auto mb-2">
 											{lqLoader ? 
 											<div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
 												<div className="card-body p-2 m-auto text-center">
-													<div className="media">
+													<div className="media align-items-center">
 														<span className="me-3 aprbx">VLP</span>
 														<div className="media-body text-white">
-															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></b></p>
-															<h4 className="text-success mb-0">{liqInfo?.vlpApr || 0}%</h4>
+															<p className="mb-0 aprfont text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></b></p>
+															<h4 className="text-success aprfont mb-0">{liqInfo?.vlpApr || 0}%</h4>
 														</div>
 													</div>
 												</div>
                                              }
 											</div>
 										</div>
-										<div className="col-md-6 col-sm-6">
+										<div className="col-md-6 col-sm-6 col-6">
 										    <div className="card h-auto mb-2">
 											{lqLoader ? 
 											<div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
 												<div className="card-body p-2 m-auto text-center">
-													<div className="media">
+													<div className="media align-items-center">
 														<span className="me-3 aprbxlp">LP</span>
 														<div className="media-body text-white">
-															<p className="mb-0 font-17 text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></b></p>
-															<h4 className="text-success mb-0">{liqInfo?.lpApr || 0}%</h4>
+															<p className="mb-0 aprfont text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></b></p>
+															<h4 className="text-success aprfont mb-0">{liqInfo?.lpApr || 0}%</h4>
 														</div>
 													</div>
 												</div>
