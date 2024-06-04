@@ -159,7 +159,7 @@ export default function SignIn() {
                 setAuthData({email:response?.data?.email})
                 toast.success("Login successfully")
                 setTimeout(()=>{
-                    router.push('/swap')
+                    window.location.href='/swap'
                 },2000)
             }
             
