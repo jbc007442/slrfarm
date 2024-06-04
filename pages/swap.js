@@ -391,7 +391,7 @@ export default function Swap() {
 
 																</div>
 																{swapData?.sellFee > 0 ?
-																<div className="mt-1 text-black text-end"><span className="mkp">Swap fee : <b>{formatCurrency(swapData?.sellFee)} {swapInfo?.sellTicker}</b></span></div>
+																<div className="mt-1 text-black text-end"><span className="mkp swapfeefont">Swap fee : <b>{formatCurrency(swapData?.sellFee)} {swapInfo?.sellTicker}</b></span></div>
 																:''}
 															</div>
 														</div>
