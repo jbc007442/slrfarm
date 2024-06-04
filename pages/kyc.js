@@ -42,9 +42,8 @@ export default function Kyc() {
                 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
                 body:JSON.stringify({a:0})
             });
-            let res1=await response1.json()
-            console.log("res1",res1,res1.status != 200)
-            if(res1.status != 200){
+            if(response1.status !== 200){
+                let res1=await response1.json()
                 toast.error(res1.message)
             }else{
                 const handler = async (HyperKycResult) => {
