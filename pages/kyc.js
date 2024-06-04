@@ -5,6 +5,7 @@ import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 var _ = require('lodash');
 import Link from "next/link";
+import Script from "next/script";
 
 export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
@@ -36,17 +37,17 @@ export default function Kyc() {
         }
         if(hyperKycConfig){
             
+            let authTkn = getAuth()
             let response1= await fetch(process.env.API_URL+"request-kyc-attempt", {
                 method: 'POST',
                 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-                body:{}
+                body:JSON.stringify({a:0})
             });
-            let res1=await response1.json()
-            if(res1.status != 200){
+            if(response1.status !== 200){
+                let res1=await response1.json()
                 toast.error(res1.message)
             }else{
                 const handler = async (HyperKycResult) => {
-                    let authTkn = getAuth()
                     console.log("HyperKycResult",HyperKycResult)
                     let response= await fetch(process.env.API_URL+"update-kyc-status", {
                         method: 'POST',
@@ -54,6 +55,7 @@ export default function Kyc() {
                         body:JSON.stringify(HyperKycResult)
                     });
                     let res=await response.json()
+                    console.log("res",res)
                     setKycst(res.status)
                     if(res.status==1){
                         toast.success(res.message)
@@ -84,12 +86,13 @@ export default function Kyc() {
                 }else{
                     token= res?.data?.token ?? ''
                     transactionId= res?.data?.transactionId ?? ''
+                    console.log("----",res, res?.data?.status==-1 , res?.data?.status==0 , res?.data?.status==3)
                     if(res?.data?.status==-1 || res?.data?.status==0 || res?.data?.status==3){
                         console.log("token",token)
                         const accessToken = token
                         const workflowId="workflow_fmcNiRg"
 
-                        const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
+                        const _hyperKycConfig = await new window.HyperKycConfig(accessToken, workflowId, transactionId);
                         setHyperKycConfig(_hyperKycConfig)
                     }
                 }
@@ -134,7 +137,10 @@ export default function Kyc() {
         getKycData()
     },[])
     return ( <>
-        <script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js"></script>
+        <Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js" strategy="lazyOnload" onLoad={() => {
+          console.log('Script has loaded', new Date())
+          
+        }}></Script>
         
 		  <Toaster position="top-right"/>
             <div className="content-body">
