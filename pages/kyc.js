@@ -40,7 +40,7 @@ export default function Kyc() {
             let response1= await fetch(process.env.API_URL+"request-kyc-attempt", {
                 method: 'POST',
                 headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-                body:{}
+                body:{a:0}
             });
             let res1=await response1.json()
             if(res1.status != 200){
