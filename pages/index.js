@@ -67,7 +67,7 @@ setInterval(function() {
 	<section id="home" className="home-area hero-equal-height section-padding">
 		<div className="container">
 			<div className="row">
-			<div className="col-lg-5 col-md-12 mimage">
+			    <div className="col-lg-5 col-md-12 mimage">
 					<div className="home-content-image">
 						<img src="/assets/landing/home-front.png" alt="home images"/>
 					</div>

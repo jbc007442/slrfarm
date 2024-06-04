@@ -254,7 +254,7 @@ export default function Wallet() {
                                             </div>
                                         : 
                                             <div className="col-lg-12">
-                                                <ul className="nav nav-tabs" role="tablist">
+                                                <ul className="nav nav-tabs tsm" role="tablist">
                                                     <li className="nav-item">
                                                         <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_dep_history()}} data-toggle="tab"><span className="text-black">INR Deposit History</span></a>
                                                     </li>
