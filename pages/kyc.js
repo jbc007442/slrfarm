@@ -5,6 +5,7 @@ import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 var _ = require('lodash');
 import Link from "next/link";
+import Script from "next/script";
 
 export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
@@ -91,7 +92,7 @@ export default function Kyc() {
                         const accessToken = token
                         const workflowId="workflow_fmcNiRg"
 
-                        const _hyperKycConfig = new window.HyperKycConfig(accessToken, workflowId, transactionId);
+                        const _hyperKycConfig = await new window.HyperKycConfig(accessToken, workflowId, transactionId);
                         setHyperKycConfig(_hyperKycConfig)
                     }
                 }
@@ -136,7 +137,10 @@ export default function Kyc() {
         getKycData()
     },[])
     return ( <>
-        <script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js"></script>
+        <Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js" strategy="lazyOnload" onLoad={() => {
+          console.log('Script has loaded', new Date())
+          
+        }}></Script>
         
 		  <Toaster position="top-right"/>
             <div className="content-body">
