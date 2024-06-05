@@ -12,6 +12,8 @@ export default function Kyc() {
     const [hyperKycConfig, setHyperKycConfig] =useState()
     const [kycst, setKycst] =useState(-1)
     const [showMdl,setShowMdl] = useState(false)
+    const [kycResMdl,setKycResMdl] = useState(false)
+    const [responseStatus,setResponseStatus] = useState({status:true,reason:""})
     const [userInfo, setUserInfo] = useState({
         "name":authData?.username ? authData?.username : "",
         "email":authData?.email ? authData?.email : "",
@@ -49,19 +51,17 @@ export default function Kyc() {
             }else{
                 const handler = async (HyperKycResult) => {
                     console.log("HyperKycResult",HyperKycResult)
+                    
                     let response= await fetch(process.env.API_URL+"update-kyc-status", {
                         method: 'POST',
                         headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-                        body:JSON.stringify({status : HyperKycResult.status, transactionId : HyperKycResult.transactionId})
+                        body:JSON.stringify({status : HyperKycResult.status, transactionId : HyperKycResult.transactionId, errorCode:HyperKycResult?.errorCode, errorMessage: HyperKycResult?.errorMessage})
                     });
                     let res=await response.json()
                     console.log("res",res)
                     setKycst(res.status)
-                    if(res.status==1){
-                        toast.success(res.message)
-                    }else{
-                        toast.error(res.message)
-                    }
+                    setResponseStatus({...responseStatus,status:(res.status==1 ? true : false),reason:res.message})
+                    setKycResMdl(true)
                 }
                 window.HyperKYCModule.launch(hyperKycConfig, handler);
             }
@@ -270,22 +270,40 @@ export default function Kyc() {
                 </div>
             </div>
             <Modal show={showMdl} centered onHide={()=>setShowMdl(false)} >
-			<Modal.Header closeButton>
-                 <h5>{authData?.state=="" ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please submit your state first <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "KYC Guide"}</h5>
-			</Modal.Header>
-			<Modal.Body>
-				<div className="col-md-12">
-                    {authData?.state=="" ? 
-                        <div className="withoverlay"></div>
-                    : ''}
+                <Modal.Header closeButton>
+                    <h5>{authData?.state=="" ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please submit your state first <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "KYC Guide"}</h5>
+                </Modal.Header>
+                <Modal.Body>
+                    <div className="col-md-12">
+                        {authData?.state=="" ? 
+                            <div className="withoverlay"></div>
+                        : ''}
+                        <div className="text-center">
+                            <button className="btn btn-common" onClick={()=> {setShowMdl(false); starOnboarding()}}>
+                                Start KYC
+                            </button>
+                        </div>
+                </div>
+                </Modal.Body>
+            </Modal>
+
+            <Modal show={kycResMdl} centered onHide={()=>setKycResMdl(false)} >
+                <div className="row">
+                    <div className="col-md-12">
+                        <div className="text-center">
+                            <div className="kyc-result-popup-img" style={{backgroundImage: `url("/assets/kyc-result.png")`,backgroundPosition: (responseStatus.status ? '0 center':'-115px center')}}></div>
+                            <label className={`w-100 pb-2 font-14 `+(responseStatus.status ? 'text-success':'text-danger')}>{responseStatus.reason}</label>
+                        </div>
+                    </div>
+                </div>
+                <Modal.Footer className="d-block">
                     <div className="text-center">
-                        <button className="btn btn-common" onClick={()=> {setShowMdl(false); starOnboarding()}}>
-                            Start KYC
+                        <button className="btn btn-common" onClick={()=> {setKycResMdl(false), setResponseStatus({status:false,reason:""})}}>
+                            Close
                         </button>
                     </div>
-			   </div>
-			</Modal.Body>
-        </Modal>
+                </Modal.Footer>
+            </Modal>
         </>
     )
 }

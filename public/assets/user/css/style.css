@@ -31091,6 +31091,13 @@ margin-right: 150px;
 .btn {
   padding: 8px 15px;
 }
+.kyc-result-popup-img{
+  background-size: cover;
+  background-repeat: no-repeat;
+  width:125px;
+  height:200px; 
+  margin:auto;
+}
 @media (max-width:1376px) and (min-width:1190px) {
   .btn{
     padding: 7px 10px !important;
