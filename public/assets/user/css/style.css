@@ -22052,7 +22052,7 @@ button {
   font-size: 1rem; }
   .btn:hover, .btn:focus, .btn:active, .btn.active {
     outline: 0 !important;
-    color: #fff; }
+    }
   @media only screen and (max-width: 1400px) {
     .btn {
       padding: 0.625rem 1rem;
@@ -31236,3 +31236,17 @@ margin-right: 150px;
       padding-left: 0;
     }
   }
+  .mimage{
+    display: none;
+     }
+     .dimage{
+    display: block;
+     }
+    @media (max-width: 768px) {
+     .mimage{
+      display: block;
+     }
+     .dimage{
+      display: none;
+     }
+    }

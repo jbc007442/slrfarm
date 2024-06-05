@@ -186,6 +186,9 @@ export default function Referral() {
                     <div className="col-md-12">
                         <div className="card">
                             <div className="row card-body">
+                              <div className="col-md-6 text-center mimage">
+                                    <img className="ref-image" src="/assets/user/images/referral.png"/>
+                                </div>
                                 <div className="col-md-6 align-items-center">
                                     <div className="home-content mt-5 z-index position-relative ml-11">
                                         <div>
@@ -200,7 +203,7 @@ export default function Referral() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-md-6 text-center">
+                                <div className="col-md-6 text-center dimage">
                                     <img className="ref-image" src="/assets/user/images/referral.png"/>
                                 </div>
                             </div>
