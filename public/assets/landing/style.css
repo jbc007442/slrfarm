@@ -739,7 +739,7 @@ ul {
 	background-repeat: no-repeat;
 	background-size: cover;
 	background-position: center;
-	padding-top: 130px;
+	padding-top: 10px;
 	padding-bottom: 70px;
 }
 
@@ -765,7 +765,7 @@ ul {
     padding-top: 70px;
 }
 .home-area .home-content h1 {
-	font-size: 40px;
+	font-size: 50px;
 	color: #333;
 	margin-bottom: 10px;
 	font-weight: 700;
@@ -777,7 +777,7 @@ ul {
 }
 
 .home-content-image {
-    padding-left: 50px;
+    padding-left: 0px;
 }
 
 .home-area .home-btn-1 {
@@ -2081,6 +2081,14 @@ margin-right: 0.4375rem; }
   .codinfox-changing-keywords{
 	vertical-align:top;
 	overflow:hidden;
+	height:75px;
+	position:relative;
+	display: inline-block;
+	width: 195px;
+  }
+  .codinfox-changing-keywords-2{
+	vertical-align:top;
+	overflow:hidden;
 	height:56px;
 	position:relative;
 	display: inline-block;
@@ -2243,6 +2251,12 @@ margin-right: 0.4375rem; }
 		margin-top: 15px;
        margin-bottom: 15px;
 	 }
+  }
+  @media (max-width: 768px) {
+	.codinfox-changing-keywords {
+		height: 51px;
+		width: 145px;
+	}
   }
   .landing-home-blue{
 	color: #3f48cc !important;
