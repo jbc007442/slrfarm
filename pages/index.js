@@ -107,7 +107,7 @@ setInterval(function() {
 						<div className="home-content z-index position-relative">
 							<h1 className="text-light font-weight-bold">
 							<span>From </span>
-							<div className="codinfox-changing-keywords" id="change">
+							<div className="codinfox-changing-keywords-2" id="change">
 								<strong>
 									<b className="loophidden">USDT</b><br/>
 									<b className="loophidden">Crypto</b><br/>
