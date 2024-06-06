@@ -1,9 +1,7 @@
-import {checkIfscCode, getAuth, isValidWalletAddress } from "@/utils/comman";
+import {checkIfscCode, getAuth } from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
-import {CopyToClipboard} from 'react-copy-to-clipboard';
-import Modal from 'react-bootstrap/Modal';
 const BankDetails = (props) =>{
     const {authData,setIsLogout} = useContext(ContextData)
     const [isTwoFaon,setIsTwoFaon] = useState(false)
@@ -149,7 +147,7 @@ const BankDetails = (props) =>{
         props.getProfileData()
     }
     const submitBankDetails = async() =>{
-        if(addBankLoader){
+        if(addBankLoader || authData?.kycStatus!=1){
            return false
         }
         if(!bankData.bankname){
@@ -221,18 +219,30 @@ const BankDetails = (props) =>{
     return <>
         <div className="card">
             <div className="card-header pb-2 d-block  flex-wrap border-0">
+           
                 <div className="row">
+                    
                     <div className="col-md-6 col-6">
                         <h4 className="fs-20 text-black banktitsm">Bank Account</h4>
                     </div>
-                    {props.bankData?.isEdit && !showBankSubBtn && props.bankData?.isShowBtn ?
+                    {props.bankData?.isEdit && !showBankSubBtn && props.bankData?.isShowBtn && authData?.kycStatus==1 ?
                         <div className="col-md-6 col-6 text-right">
                             <button className="btn btn-success btn-snbank btn-sm" onClick={()=>setShowBankSubBtn(true)}>Edit Bank Account</button>
                         </div>
                     :''}
                 </div>
+                {authData?.kycStatus!=1 ?
+                    <div className="col-md-12">
+                        <h4 className="mb-0 text-black-50"><span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></h4>
+                    </div>
+                :''}
             </div>
-            <div className="card-body pt-2">
+           
+            <div className={"card-body pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
+                
+                {authData?.kycStatus!=1 ? 
+                    <div className="withoverlay"></div>
+                : ''}
                 {!showBankSubBtn ?
                 <div className="col-md-12 mb-2">
                     <div className="alert alert-success pt-3 pb-3">
@@ -242,6 +252,7 @@ const BankDetails = (props) =>{
                 </div>
                 :''}
                 <div className="row mt-3">
+                
                     <div className="col-md-6">
                         <div className="form-group mb-3">
                             <label className="mb-1"><strong>Bank Name</strong></label>
@@ -262,7 +273,7 @@ const BankDetails = (props) =>{
                                 <option value="">Select Account Type</option>
                                 <option value="Savings">Savings</option>
                                 <option value="Salary">Salary</option>
-                                <option value="Fixed">Fixed</option>
+                                <option value="Current">Current</option>
                             </select>
                             : <input type="text" className="form-control" readOnly value={bankData.accountType} />
                             }

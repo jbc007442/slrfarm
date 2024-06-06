@@ -384,7 +384,7 @@ export default function Profile() {
             toast.error("Select Document Number")
             return false
         }else if (nomineeData.documentType == '0' && nomineeData.documentNumber.length!=12) { 
-            toast.error("Enter Valid Adhaarcard Number");
+            toast.error("Enter Valid Aadharcard  Number");
              return false 
         }else if (nomineeData.documentType == '1' && nomineeData.documentNumber.length!=10) { 
             toast.error("Enter Valid Pancard Number");

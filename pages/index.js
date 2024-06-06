@@ -156,7 +156,7 @@ setInterval(function() {
 						</div>
 						<div className="work-process-dec">
 							<h3>ID Verification (KYC Process)</h3>
-							<p className="text-justify">Once your account is activated, you will need to complete the Know Your Customer (KYC) process. This is an important step to verify your identity and ensure the security of your transaction. Here your account (KYC) will be authenticated immediately, you just need an Aadhaar number, PAN number and a live Selfie to be verified. all this may take you 5-10 minutes.</p>
+							<p className="text-justify">Once your account is activated, you will need to complete the Know Your Customer (KYC) process. This is an important step to verify your identity and ensure the security of your transaction. Here your account (KYC) will be authenticated immediately, you just need an Aadhar number, PAN number and a live Selfie to be verified. all this may take you 5-10 minutes.</p>
 						</div>
                     </div>
                 </div>
