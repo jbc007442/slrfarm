@@ -60,7 +60,7 @@ export default function Kyc() {
                     let res=await response.json()
                     console.log("res",res)
                     setKycst(res.status)
-                    setResponseStatus({...responseStatus,status:(res.status==1 ? true : false),reason:res.message})
+                    setResponseStatus({...responseStatus,status:(res.status==2 ? true : false),reason:res.message})
                     setKycResMdl(true)
                 }
                 window.HyperKYCModule.launch(hyperKycConfig, handler);
