@@ -13,6 +13,7 @@ export default function forgotpassword() {
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
     const [capchaTkn,setCapchaTkn] =useState('')
     const [capchaResetTkn,setCapchaResetTkn] =useState('')
+    const [isTwoFa,setIsTwoFa] =useState(false)
     function verifiedCallback(token) {
         setCapchaTkn(token);
       }
@@ -22,7 +23,7 @@ export default function forgotpassword() {
     const [forgotpass,setforgotpass] =useState({email:''})
     const [otpLoader,setOtpLoader] = useState(false)
     const [otptime,setOtptime] = useState('')
-    const [resetdata,setResetdata] = useState({otp:'',newpass:'',cfmpass:''})
+    const [resetdata,setResetdata] = useState({otp:'',newpass:'',cfmpass:'',twoFaOtp:''})
     const otpDuration = 120;
     let otpstinterval = ''
     const nextResendOtp=()=>{
@@ -77,6 +78,7 @@ export default function forgotpassword() {
         }else{
             response = await response.json()
             setAccountVerifyToken(response.data?.token)
+            setIsTwoFa(response.data?.isTwoFa)
             setSignInLoader(false)
             setSignInStep(2)
             nextResendOtp()
@@ -163,6 +165,14 @@ export default function forgotpassword() {
             toast.error("New password & Confirm password not match")
             return false
         }
+        if(!resetdata.twoFaOtp){
+            toast.error("Enter 2Fa Code")
+            return false
+        }
+        if(resetdata.twoFaOtp.length != 6){
+            toast.error("2Fa Code length must be 6 digit")
+            return false
+        }
         if(capchaResetTkn == ''){
             toast.error("Please verify you are human");
             return false
@@ -173,7 +183,7 @@ export default function forgotpassword() {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                otp:resetdata.otp,email:forgotpass.email,password:resetdata.newpass
+                otp:resetdata.otp,email:forgotpass.email,password:resetdata.newpass,twoFaOtp:resetdata.twoFaOtp,isTwoFa
             })
         });
         if(response.status != 200){
@@ -244,6 +254,12 @@ export default function forgotpassword() {
 
                     </div>
                 </div>
+                {isTwoFa ?
+                   <div className="form-group">
+                    <label className="mb-1"><strong>Two-Factor Authentication</strong></label>
+                    <input type="text" value={resetdata.twoFaOtp} onKeyDown={e => e.key === 'Enter' &&  resetpassword()} onChange={(e)=>setResetdata({...resetdata,twoFaOtp:e.target.value})} maxLength={6} className="form-control" placeholder="Enter 2Fa Code"/>
+                    </div>
+                :''}
                 <SliderCaptcha
                     create={process.env.BASE_URL+"api/capcha/create"}
                     verify={process.env.BASE_URL+"api/capcha/verify"}
