@@ -60,7 +60,7 @@ export default function Kyc() {
                     let res=await response.json()
                     console.log("res",res)
                     setKycst(res.status)
-                    setResponseStatus({...responseStatus,status:(res.status==1 ? true : false),reason:res.message})
+                    setResponseStatus({...responseStatus,status:(res.status==2 ? true : false),reason:res.message})
                     setKycResMdl(true)
                 }
                 window.HyperKYCModule.launch(hyperKycConfig, handler);
@@ -137,7 +137,7 @@ export default function Kyc() {
         getKycData()
     },[])
     return ( <>
-        <Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.1.0/src/sdk.min.js" async></Script>
+        <Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.4.2/src/sdk.min.js" async></Script>
         
 		  <Toaster position="top-right"/>
             <div className="content-body">
