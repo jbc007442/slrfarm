@@ -7,16 +7,17 @@ export default function Home() {
 const [faqData,setFaqData] = useState()
   useEffect(()=>{
 	if(faqData?.length > 0){
-		$('.accordion').find('.accordion-title').on('click', function(){
-			// Adds Active Class
-			$(this).toggleClass('active');
-			// Expand or Collapse This Panel
-			$(this).next().slideToggle('slow');
-			// Hide The Other Panels
-			$('.accordion-content').not($(this).next()).slideUp('slow');
-			// Removes Active Class From Other Titles
-			$('.accordion-title').not($(this)).removeClass('active');		
-		});
+		// $('.accordion').find('.accordion-title').on('click', function(){
+		// 	// Adds Active Class
+		// 	$(this).toggleClass('active');
+		// 	// Expand or Collapse This Panel
+		// 	$(this).next().slideToggle('slow');
+		// 	// Hide The Other Panels
+		// 	// $('.accordion-content').not($(this).next()).slideUp('slow');
+		// 	// Removes Active Class From Other Titles
+		// 	$('.accordion-title').not($(this)).removeClass('active');		
+		// 	$('.accordion-content').not($(this)).css({'display':'none'});		
+		// });
 	}
   },[faqData])
 

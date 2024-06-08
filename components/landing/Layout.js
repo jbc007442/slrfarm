@@ -30,7 +30,7 @@ const Layout = (props) =>{
       <script src="/assets/landing/bootstrap.min.js"></script>
       <script src="/assets/landing/plugins.js"></script>
       <script src="/assets/landing/wow.min.js"></script>
-      <script src="/assets/landing/main.js"></script>
+      <Script src="/assets/landing/main.js" async/>
    </>
      
    
