@@ -90,42 +90,42 @@ export default function Wallet() {
         setGetInrDeplist(true)
         setTimeout(()=>{
             setGetInrDeplist(false)
-        },[1000])
+        },1000)
     }
     const [getUsdtDeplist,setGetUsdtDeplist] = useState(false)
     const get_usdt_dep_history = async() =>{
         setGetUsdtDeplist(true)
         setTimeout(()=>{
             setGetUsdtDeplist(false)
-        },[1000])
+        },1000)
     }
     const [getIfvDeplist,setGetIfvDeplist] = useState(false)
     const get_ifv_dep_history = async() =>{
         setGetIfvDeplist(true)
         setTimeout(()=>{
             setGetIfvDeplist(false)
-        },[1000])
+        },1000)
     }
     const [getIfvWithlist,setGetIfvWithlist] = useState(false)
     const get_ifv_with_history = async() =>{
         setGetIfvWithlist(true)
         setTimeout(()=>{
             setGetIfvWithlist(false)
-        },[1000])
+        },1000)
     }
     const [getUsdtWithlist,setGetUsdtWithlist] = useState(false)
     const get_usdt_with_history = async() =>{
         setGetUsdtWithlist(true)
         setTimeout(()=>{
             setGetUsdtWithlist(false)
-        },[1000])
+        },1000)
     }
     const [getInrWithlist,setGetInrWithlist] = useState(false)
     const get_inr_with_history = async() =>{
         setGetInrWithlist(true)
         setTimeout(()=>{
             setGetInrWithlist(false)
-        },[1000])
+        },1000)
     }
     const [withPinSt,setWithPinSt] = useState(false)
     useEffect(()=>{
@@ -266,7 +266,7 @@ export default function Wallet() {
                                                     </li>
                                                 </ul>
                                                 <div className="tab-content">
-                                                <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
+                                                    <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
                                                         <InrDepositHistory getInrDeplist={getInrDeplist}/>
                                                     </div>
                                                     <div className={"container-fluid  mb-4 tab-pane"+(tabType == 1 ? 'active' : '')}>
@@ -301,7 +301,7 @@ export default function Wallet() {
                         <div className="col-md-12">
                             <p className="mb-1 deposit-warning">
                                 <span className="text-warning">
-                                    {walletData?.depositPrimaryAdd!='' ? "Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted "+walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)+" deposit wallet address." : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
+                                    {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted <span className="text-green">{walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)}</span> deposit wallet address.</> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
                                 </span>
                             </p>
                         </div>

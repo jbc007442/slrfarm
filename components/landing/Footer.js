@@ -69,9 +69,9 @@ export default function Footer(){
 							<h5 className="title">Company</h5>
 							<ul>
 								<li><a href="#">Blog</a></li>
-								<li><a href="#">Term Of Use</a></li>
-								<li><a href="#">Privacy Policy</a></li>
-								<li><a href="#">KYC & PMLA Policy</a></li>
+								<li><a target="_blank" href={"/assets/terms-condition.pdf"}>Term Of Use</a></li>
+								<li><a target="_blank" href={"/assets/privacy-policy.pdf"}>Privacy Policy</a></li>
+								<li><a target="_blank" href={"/assets/kyc-condition.pdf"}>KYC & PMLA Policy</a></li>
 							</ul>
 						</div>
 					</div>

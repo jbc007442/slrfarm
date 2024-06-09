@@ -16,7 +16,7 @@ const Sidebar = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
-            router.push('/auth/login')
+            router.push('/')
         }
     }
    return  <>
