@@ -17,7 +17,7 @@ const Header = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
-            router.push('/auth/login')
+            router.push('/')
         }
     }
     const copyReferral = () =>{

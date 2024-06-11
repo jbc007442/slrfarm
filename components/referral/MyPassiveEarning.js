@@ -135,7 +135,7 @@ const MyPassiveEarning = (props) =>{
 				</div>
 				<div className="col-xl-3 col-md-6 col-sm-6 ">
 					<div className="income-card card incbox">
-						<div className="income-text card-body p-2">
+						<div className="income-text card-body p-2 bg-info-light">
 							<div className="ai-icon media p-0 align-items-center">
 								<span className="income-text-heading">
 									<img src={"/assets/user/images/INR.png"}/>

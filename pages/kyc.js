@@ -137,7 +137,7 @@ export default function Kyc() {
         getKycData()
     },[])
     return ( <>
-        <Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.4.2/src/sdk.min.js" async></Script>
+        <Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.6.0/src/sdk.min.js" async></Script>
         
 		  <Toaster position="top-right"/>
             <div className="content-body">
@@ -269,7 +269,7 @@ export default function Kyc() {
                     :''}
                 </div>
             </div>
-            <Modal show={showMdl} centered onHide={()=>setShowMdl(false)} >
+            <Modal show={showMdl} centered onHide={()=>setShowMdl(false)} size="lg" >
                 <Modal.Header closeButton>
                     <h5>{authData?.state=="" ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please submit your state first <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "KYC Guide"}</h5>
                 </Modal.Header>
@@ -278,6 +278,38 @@ export default function Kyc() {
                         {authData?.state=="" ? 
                             <div className="withoverlay"></div>
                         : ''}
+                        <div className="row">
+                            <div className="col-md-12">
+                                <p>To ensure a seamless KYC verification process, please follow these steps to submit your documents:</p>
+
+                                <p className="kyc-guid-head-1">Required Documents:</p>
+                                <ul className="kyc-guid-ul">
+                                    <li>A. Selfie</li>
+                                    <li>B. PAN Card</li>
+                                    <li>C. Aadhar Card</li>
+                                </ul>
+                                <p className="kyc-guid-head-1">Document Upload:</p>
+                                <ul className="kyc-guid-ul">
+                                    <li>1. <b>Step first :</b> Take a Selfie</li>
+                                    <li>2. <b>Step second :</b> Upload scanned PAN card (Ensure clear and legible scans or photos)</li>
+                                    <li>3. <b>Step third :</b> Upload scanned Aadhar card (Ensure clear and legible scans or photos <span className="text-cyan">Front Side then Back Side</span>)</li>
+                                </ul>
+                                <p className="kyc-guid-head-1">Submission Tips:</p>
+                                <ul className="kyc-guid-ul">
+                                    <li>1. Ensure clear and legible scans or photos</li>
+                                    <li>2. Upload individual documents (do not combine files)</li>
+                                    <li>3. Ensure all information is visible</li>
+                                </ul>
+                                <p className="kyc-guid-head-1">Verification Timeline:</p>
+                                <ul className="kyc-guid-ul">
+                                    <li>-: Our AI tool will check and verify clear and legible scans docs immediately.</li>
+                                    <li>-: If uploaded a blur PAN or Aadhar photo it will be part of review by the team and updateto you within 48 hours.</li>
+                                    <li>-: You will receive an update on your KYC status via email.</li>
+                                </ul>
+
+                                <p className="kyc-guid-head-1" >By following these guidelines, you will help us expedite the verification process.</p>
+                            </div>
+                        </div>
                         <div className="text-center">
                             <button className="btn btn-common" onClick={()=> {setShowMdl(false); starOnboarding()}}>
                                 Start KYC

@@ -31250,3 +31250,15 @@ margin-right: 150px;
       display: none;
      }
     }
+
+
+p.kyc-guid-head-1 {
+      background: #eee;
+      padding-left: 10px;
+      margin-bottom: 7px;
+      margin-top: 7px;
+      font-weight: 700;
+}
+ul.kyc-guid-ul {
+    margin-left: 25px;
+}

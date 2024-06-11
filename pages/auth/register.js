@@ -175,7 +175,7 @@ export default function SignUp() {
                 <div className="form-group">
                     <div className="form-check custom-checkbox mb-3 checkbox-info">
                         <input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} className="form-check-input"  id="customCheckBox3" required/>
-                        <label className="form-check-label" for="customCheckBox3">I agree <a target="_blank" href={"/assets/Terms-Condition.pdf"}>term of use & privacy</a><a target="_blank" href={"/assets/KYC-Condition.pdf"}>, KYC policy</a></label>
+                        <label className="form-check-label" for="customCheckBox3">I agree <a target="_blank" href={"/assets/terms-condition.pdf"}>term of use & privacy</a><a target="_blank" href={"/assets/kyc-condition.pdf"}>, KYC policy</a></label>
                     </div>
                 </div>
                 <SliderCaptcha

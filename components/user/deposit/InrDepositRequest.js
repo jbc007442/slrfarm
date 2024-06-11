@@ -4,9 +4,12 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Flatpickr from "react-flatpickr";
-import Link from "next/link";
+import { useRouter } from "next/router";
+
 import copy from 'copy-text-to-clipboard';
 const InrDepositRequest = (props) =>{
+    const router = useRouter()
+
     const {authData,setIsLogout} = useContext(ContextData)
     const [isTwoFaon,setIsTwoFaon] = useState(false)
     const [depReqLoader,setDepReqLoader] = useState(false)
@@ -111,6 +114,7 @@ const InrDepositRequest = (props) =>{
             handleDepData();setInrDepMdl(true);(!akApp && authData?.kycStatus==1 ? setAknDepMdl(true) : '')
         }else{
             toast.error("Please verify your bank account first")
+            setTimeout(()=>{ router.push('/profile') },3000)
         }
     }
     return <>
