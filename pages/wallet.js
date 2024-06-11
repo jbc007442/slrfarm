@@ -16,7 +16,7 @@ import InrDepositRequest from "@/components/user/deposit/InrDepositRequest";
 import Link from "next/link";
 
 export default function Wallet() {
-    const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
+    const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
     const [tabType,setTabType] = useState(0)
     const [fdType,setFdType] = useState(0)
@@ -140,6 +140,48 @@ export default function Wallet() {
             $('[data-toggle="tooltip"]').tooltip()
         },[100])
     },[])
+    const [balInter,setBalInter] = useState()
+    const [newBal,setNewBal] = useState()
+    useEffect(()=>{
+       if(newBal){
+        console.log(newBal)
+        console.log("a--.",authData)
+        setAuthData({...authData,balance:newBal})
+       }
+    },[newBal])
+    const getNewBal = async() =>{
+        let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-user-bal", {
+		  method: 'POST',
+		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		  body:JSON.stringify({
+			a:1
+		  })
+		});
+	   
+		if(response.status == 200){
+		    response = await response.json()
+            if(response?.data?.balance){
+                setNewBal(response?.data?.balance)
+            }
+            
+		}else{
+            console.log("balInter",balInter)
+		   if(balInter){
+             clearInterval(balInter)
+           }
+		}
+    }
+    useEffect(()=>{
+        if(authData){
+        let b = setInterval(()=>{
+           
+            getNewBal()
+        },15000)
+        setBalInter(b)
+        return () => {(b) ? clearInterval(balInter) : '' }
+        }
+    },[authData])
     return (
 		<>
 		<Toaster position="top-right"/>

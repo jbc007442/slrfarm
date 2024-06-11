@@ -755,7 +755,7 @@ export default function Liquidity() {
 							<div className="col-md-4 ml-auto">
 								<div className="border-bottom pb-3">
 									<label className="mb-1">You will Get</label>
-									<div><b className="text-black">{liqData?.lpAmount} LP</b></div>
+									<div><b className="text-black">{liqData?.lpAmount} LP {liqInfo?.isOffer && liqInfo?.offerPerc > 0 ? '| '+toFloat(liqData?.lpAmount * (liqInfo?.offerPerc / 100))+' VLP' : ''}</b> </div>
 								</div>
 							</div>
 						</div></>

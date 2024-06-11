@@ -1,4 +1,4 @@
-import {getAuth, isValidWalletAddress } from "@/utils/comman";
+import {getAuth, isValidWalletAddress,toFloat } from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
@@ -22,7 +22,6 @@ const WithdrawRequest = (props) =>{
     const [whiteAddressList,setWhiteAddressList] = useState([])
     const [withFee,setWithFee] = useState(0)
     const [minWithAmt,setMinWithAmt] = useState(0)
-   
     useEffect(()=>{
         setWhiteAddressList(props.whiteAddressList ? props.whiteAddressList : [])
     },[props.whiteAddressList])
@@ -141,13 +140,39 @@ const WithdrawRequest = (props) =>{
         if(emailLoader || emailOtptime){
             return false
         }
+        if(!withdata.address){
+            toast.error("Select Wallet Address")
+            return false
+         }
+         if(!isValidWalletAddress(withdata.address)){
+            toast.error("Invalid Wallet Address")
+            return false
+         }
+         if(!withdata.amount){
+             toast.error("Enter Amount")
+             return false
+         }
+         if(parseFloat(withdata.amount) < parseFloat(minWithAmt)){
+             toast.error("You can withdraw Min "+((withdata.type == '1' ? '$' : '')+minWithAmt+(withdata.type == '0' ? ' IFV' :'' ))+" per transaction")
+             return false
+         }
+         if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
+             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
+             return false
+         }
+         if(withdata.type == '0' && parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
+             toast.error("Your USDT balance is insufficiant for fee")
+             return false
+         }
         setEmailLoader(true)
         let authTkn = getAuth()
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                type:withdata.type == '1' ? "USDT_WITHDRAW" : "IFV_WITHDRAW"
+                type:withdata.type == '1' ? "USDT_WITHDRAW" : "IFV_WITHDRAW",
+                otherData:{amount:toFloat(withdata.amount),address:withdata.address}
+
             })
         });
         if(response.status != 200){

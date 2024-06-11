@@ -1,4 +1,4 @@
-import {getAuth } from "@/utils/comman";
+import {getAuth, toFloat } from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
 import toast from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
@@ -125,13 +125,22 @@ const InrWithdrawRequest = (props) =>{
         if(emailLoader || emailOtptime){
             return false
         }
+        if(!withdata.amount){
+            toast.error("Enter Amount")
+            return false
+        }
+        if(parseFloat(withdata.amount) > parseFloat(authData?.balance?.INR)){
+            toast.error("Your INR balance is insufficiant")
+            return false
+        }
         setEmailLoader(true)
         let authTkn = getAuth()
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                type:"INR_WITHDRAW"
+                type:"INR_WITHDRAW",
+                otherData:{amount:toFloat(withdata.amount)}
             })
         });
         if(response.status != 200){
