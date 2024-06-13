@@ -61,7 +61,22 @@ function updateCounter(startDate) {
 setInterval(function() {
     updateCounter(startDate);
 }, 1000); 
-
+useEffect(()=>{
+   if(faqData?.length > 0){
+		$(function() {
+			$('.accordion').find('.accordion-title').on('click', function(){
+				// Adds Active Class
+				$(this).toggleClass('active');
+				// Expand or Collapse This Panel
+				$(this).next().slideToggle('slow');
+				// Hide The Other Panels
+				$('.accordion-content').not($(this).next()).slideUp('slow');
+				// Removes Active Class From Other Titles
+				$('.accordion-title').not($(this)).removeClass('active');		
+			});
+		});
+   }
+},[faqData])
   return (
 	
     <>
