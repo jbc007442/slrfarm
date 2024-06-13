@@ -145,14 +145,13 @@ export default function Swap() {
 		}
 	  }
 	  let inter;
-	  const getLiveMarketPlace = () =>{
-		if(inter){
-			clearInterval(inter)
-		}
+	  useEffect(()=>{
+		getMarketTradeHis()
 		inter = setInterval(()=>{
 			getMarketTradeHis(1)
 		  },5000)
-	  }
+		  return () => {(inter) ? clearInterval(inter) : '' }
+	  },[])
 	  const getSwapdata = async() =>{
 		if(pairLoader){
 			return false
@@ -178,8 +177,8 @@ export default function Swap() {
 			setSwapData({...swapData,fromAmount:'',toAmount:'',buyFee:0,sellFee:0,totalGet:0,totalPay:0})
 			setPageLoader(false)
 			setSwapDataLoader(false)
-			getMarketTradeHis()
-			getLiveMarketPlace()
+			
+			
 		}else{
 			response = await response.json()
 			if(response.message == 'Unauthorized'){

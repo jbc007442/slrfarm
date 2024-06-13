@@ -11,5 +11,22 @@ export function middleware(request) {
  
 // See "Matching Paths" below to learn more
 export const config = {
-  matcher: ['/auth/:path*','/swap','/profile','/transaction-history','/farming'],
+  matcher: [
+    '/auth/:path*',
+    '/swap',
+    '/profile',
+    '/transaction-history',
+    '/farming',
+    '/liquidity',
+    '/deposit-history',
+    '/downline',
+    '/farm-activation-history',
+    '/harvest-history',
+    '/kyc',
+    '/referral',
+    '/security',
+    '/trade-history',
+    '/wallet',
+    '/withdraw-history'
+  ],
 }

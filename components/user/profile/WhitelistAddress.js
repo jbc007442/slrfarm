@@ -135,13 +135,22 @@ const WhitelistAddress = (props) =>{
         if(emailLoader || emailOtptime){
             return false
         }
+        if(!whitelistData.address){
+            toast.error("Enter web3 or Hardware wallet address ONLY")
+            return false
+        }
+        if(!isValidWalletAddress(whitelistData.address)){
+            toast.error("Invalid Wallet Address")
+            return false
+         }
         setEmailLoader(true)
         let authTkn = getAuth()
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                type:"WHITELIST"
+                type:"WHITELIST",
+                otherData:{address:whitelistData.address}
             })
         });
         if(response.status != 200){
