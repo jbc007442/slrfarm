@@ -7,7 +7,7 @@ import Modal from 'react-bootstrap/Modal';
 import copy from 'copy-text-to-clipboard';
 import toast, { Toaster } from 'react-hot-toast';
 const Header = () =>{
-	const {authData} = useContext(ContextData);
+	const {authData,setAuthData} = useContext(ContextData);
     const [showMdl, setShowMdl] = useState(false);
     const router = useRouter()
     const logout = () =>{
@@ -18,6 +18,7 @@ const Header = () =>{
         if(type == 1){
             setAuth('')
             router.push('/')
+            setAuthData({email:'',username:'',balance:{},referralCode:'',istwofa:0,nickname:'',kycStatus:0,isSetWithPin:'',state:''})
         }
     }
     const copyReferral = () =>{
