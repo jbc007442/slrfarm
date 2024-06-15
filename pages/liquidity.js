@@ -755,7 +755,7 @@ export default function Liquidity() {
 						<div className="row ">
 							{liqInfo?.isOffer && <div className="col-md-6">
 								<div className="border-bottom pb-3 text-center">
-									<label className="mb-1">You will Get {liqInfo?.offerPerc} VLP Offer</label>
+									<label className="mb-1">You will Get {liqInfo?.offerPerc}% VLP Offer</label>
 									<div><b className="text-black">{parseFloat((liqData?.lpAmount * liqInfo?.offerPerc)/100,4)} VLP</b></div>
 								</div>
 							</div>}

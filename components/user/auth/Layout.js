@@ -4,7 +4,7 @@ const Layout = (props) =>{
     const router = useRouter()
    return <>
         <Head>
-      <title>INFLIV</title>
+      <title>INFLIV - भारत का Live & Transparent Crypto Exchange</title>
       <meta charSet="utf-8"/>
     <meta httpEquiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="keywords" content=""/>
