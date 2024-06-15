@@ -598,7 +598,7 @@ ul {
 }
 .navbar-b.navbar-reduce {
 	transition: all .5s ease-in-out;
-	background-color: #fff;
+	background-color: #000;
 	padding-top: 0px;
 	padding-bottom: 0px;
 	-webkit-animation: 500ms ease-in-out 0s normal fadeInDown;

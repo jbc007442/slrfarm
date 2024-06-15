@@ -83,18 +83,35 @@ export default function Farming() {
 				})
 			});
 			if(response.status == 200){
+				setActivefarmUpd({_id:planList[k]['_farm'],index:k})
 				setActiveFarmLoader(false)
 				response = await response.json()
 				setActiveFarmData({...activeFarmData,[k]:response.data})
+				console.log("openbox",openbox)
 				openbox[k] = true
-				setOpenbox([...openbox])
-				if(isOpen == 1){
-					openSubbox[k] = true
-				   setOpenSubbox([...openSubbox])
-				}else{
-					openSubbox[k] = false
-				   setOpenSubbox([...openSubbox])
-				}
+				let updopenbox = openbox.map((o,k1)=>{
+                     if(k == k1){
+						return true
+					 }else{
+						return false
+					 }
+				})
+				setOpenbox([...updopenbox])
+				let updsubOpenbox = openbox.map((o,k2)=>{
+					if(k == k2){
+					   return isOpen == 1 ? true : false
+					}else{
+					   return false
+					}
+			   })
+			   setOpenSubbox([...updsubOpenbox])
+				// if(isOpen == 1){
+				// 	openSubbox[k] = true
+				//    setOpenSubbox([...openSubbox])
+				// }else{
+				// 	openSubbox[k] = false
+				//    setOpenSubbox([...openSubbox])
+				// }
 				setTimeout(()=>{
 					$('[data-toggle="tooltip"]').tooltip()
 				},[1000])
@@ -108,6 +125,7 @@ export default function Farming() {
 				}
 			}
 	    }else{
+			setActivefarmUpd({_id:'',index:-1})
 			openbox[k] = false
 			setOpenbox([...openbox])
 			setActiveFarmLoader(false)
@@ -288,6 +306,42 @@ export default function Farming() {
 		setStakeAmt(nAmt)
 		
 	}
+	const [activefarmUpd,setActivefarmUpd] = useState({_id:'',index:-1})
+	const getupdatedharvestAmt = async() =>{
+        let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-updated-farmharvest", {
+		  method: 'POST',
+		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		  body:JSON.stringify({
+			balfId:activefarmUpd._id
+		  })
+		});
+	   
+		if(response.status == 200){
+		    response = await response.json()
+			console.log("response?.data?.reward",response?.data?.reward)
+            if(response?.data?.reward){
+                setActiveFarmData({...activeFarmData,[activefarmUpd.index]:{...activeFarmData[activefarmUpd.index],totalRemainHarvestEarn:response?.data?.reward}})
+            }
+            
+		}else{
+            console.log("inter",inter)
+		   if(inter){
+             clearInterval(inter)
+           }
+		}
+    }
+	let inter;
+	  useEffect(()=>{
+		console.log("inter",inter)
+		if(inter){clearInterval(inter)}
+		if(activefarmUpd._id && activefarmUpd.index >= 0){
+			inter = setInterval(()=>{
+				getupdatedharvestAmt(1)
+			},5000)
+		}
+		return () => {(inter) ? clearInterval(inter) : '' }
+	  },[activefarmUpd])
 	
     return (
 		<>
