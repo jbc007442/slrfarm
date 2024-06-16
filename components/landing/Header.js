@@ -4,10 +4,11 @@ const Header = () =>{
     const {authData} = useContext(ContextData)
    return <nav className="navbar navbar-b fixed-top navbar-expand-lg navbar-reduce" id="mainNav">
    <div className="container">
-       <a className="navbar-brand js-scroll" href="">
+       <a className="navbar-brand js-scroll betav" href="">
            <img src="/assets/logo/logo.png" className="white-logo" alt="logo"/>
            <img src="/assets/logo/logo.png" className="black-logo" alt="logo"/>
        </a>
+       <p className="betaver betahide"><span>BETA</span><span className="betaver-link">Share your experience &amp; Suggestions</span></p>
        <button className="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault" aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
            <span></span>
            <span></span>

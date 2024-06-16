@@ -55,7 +55,10 @@ function getTimeDifference(startDate) {
 const [stTimer,setStTimer] = useState('')
 function updateCounter(startDate) {
     var timeDifference = getTimeDifference(startDate);
-    setStTimer(timeDifference.days + "D : " + timeDifference.hours + "H : " + timeDifference.minutes + "M : " + timeDifference.seconds + "S");
+    setStTimer([timeDifference.days >= 10 ? timeDifference.days : '0'+timeDifference.days,
+		timeDifference.hours >= 10 ? timeDifference.hours : '0'+timeDifference.hours,
+		timeDifference.minutes >= 10 ? timeDifference.minutes : '0'+timeDifference.minutes,
+		timeDifference.seconds >= 10 ? timeDifference.seconds : '0'+timeDifference.seconds]);
 }
 
 setInterval(function() {
@@ -196,40 +199,61 @@ useEffect(()=>{
 				<div className="col-lg-3 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
-							<h2>
-								{stTimer}
-							</h2>
-							<h3 className="counter-heading">Exchange Launching</h3>
+							<div className="row">
+								<div class="col-3 p-0">
+									<div><span className="sitetimebox">{stTimer[0]}</span></div>
+									<div className="sitetimersub"><span>Day(s)</span></div>
+								</div>
+								<div class="col-3 p-0">
+									<div>
+										<span className="sitetimebox">{stTimer[1]}</span></div>
+										<div className="sitetimersub"><span>Hour(s)</span>
+									</div>
+								</div>
+								<div class="col-3 p-0">
+									<div>
+										<span className="sitetimebox">{stTimer[2]}</span></div>
+										<div className="sitetimersub"><span>Minute(s)</span>
+									</div>
+								</div>
+								<div class="col-3 p-0">
+									<div>
+										<span className="sitetimebox">{stTimer[3]}</span></div>
+										<div className="sitetimersub"><span>Second(s)</span>
+									</div>
+								</div>
+							</div>
+							<h3 className="counter-heading mt-3">Exchange Launching</h3>
 						</div>
 					</div>
 				</div>
 				<div className="col-lg-3 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
-							<h2>
-								<span className="counter-number">{data?.totalSwap || 0}</span>
-							</h2>
-							<h3 className="counter-heading">Quality Swapping</h3>
+							<div>
+								<span className="sitetimebox counter-number pr-4 pl-4">{data?.totalSwap || 0}</span>
+							</div>
+							<h3 className="counter-heading mt-5">Quality Swapping</h3>
 						</div>
 					</div>
 				</div>
 				<div className="col-lg-3 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
-							<h2>
-								<span className="counter-number">{data?.totalUser || 0}</span>
-							</h2>
-							<h3 className="counter-heading">Happy Users</h3>
+							<div>
+								<span className=" sitetimebox counter-number pr-4 pl-4">{data?.totalUser || 0}</span>
+							</div>
+							<h3 className="counter-heading mt-5">Happy Users</h3>
 						</div>
 					</div>
 				</div>
 				<div className="col-lg-3 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
-							<h2>
-								<span className="counter-number">{'₹'+formatCurrency(data?.lpsdFund)}</span>
-							</h2>
-							<h3 className="counter-heading">Liquidity</h3>
+							<div>
+								<span className=" sitetimebox counter-number pr-4 pl-4">{'₹'+formatCurrency(data?.lpsdFund)}</span>
+							</div>
+							<h3 className="counter-heading mt-5">Liquidity</h3>
 						</div>
 					</div>
 				</div>
