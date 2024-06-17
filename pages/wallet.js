@@ -24,6 +24,7 @@ export default function Wallet() {
     const [walletData,setWalletData] = useState()
     const [whiteAddressList,setWhiteAddressList] = useState([])
     const [bankData,setBankData] = useState([])
+    const [marketPrice,setMarketPrice] = useState({usdt:0,ifv:0})
     const getWalletData = async() =>{
         let authTkn = getAuth()
         let response = await fetch(`${process.env.API_URL}get-wallet-data`,{
@@ -49,6 +50,7 @@ export default function Wallet() {
                 minIfvWithAmt:response?.data?.minIfvWithAmt,
                 ifvWithFee:response?.data?.ifvWithFee})
             setBankData(response?.data?.bankData)
+            setMarketPrice({usdt:response?.data?.askpriceInr,ifv:response?.data?.ifvInrPrice})
             
         }
     }
@@ -191,7 +193,7 @@ export default function Wallet() {
 					<h3 className="font-w600 title mb-2 me-auto ">Wallet Balances</h3>
 				</div>
 				<div className="row">
-                    <div className="col-md-5  col-xl-4">
+                    <div className="col-md-6  col-xl-4">
 						<div className="card">
                             <div className="card-body pt-2 mt-3">
                                 <div className="row">
@@ -208,6 +210,23 @@ export default function Wallet() {
                                     <h4 className="mb-3 wh4">Whitelist Crypto Address <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."></i></h4>                                    
                                 </div>
                                 <div><a href="/profile"><button className="btn btn-sm btn-success col-md-8 mr-auto">Add Wallet Address</button></a></div>
+                            </div>
+						</div>
+					</div>
+                    <div className="col-md-6  col-xl-4">
+						<div className="card">
+                            <div className="card-body pt-2 mt-3">
+                                <div className="row">
+                                    <h4 className="mb-3 wh4">Market Price</h4>                                    
+                                </div>
+                                <div className="row">
+                                    <div className="col-6 border-right-warning">
+                                        <p className="mb-0  text-right"><span className="font-17 font-w600 text-black">USDT: </span><span className="font-17 font-w600 text-success">₹{marketPrice?.usdt || 0}</span></p>
+                                    </div>
+                                    <div className="col-6">
+                                    <p className="mb-0 text-left"><span className="font-17 font-w600 text-black">IFV: </span><span className="font-17 font-w600 text-success">₹{marketPrice?.ifv || 0}</span></p>
+                                    </div>
+                                </div>
                             </div>
 						</div>
 					</div>
