@@ -21,7 +21,6 @@ export default function SignIn() {
     const [twofaotp,setTwofaotp] = useState('')
     const [loginCapcha,setLoginCapcha] = useState('')
     const getphoneData = (e) =>{
-        console.log("ee->",e)
         setSignInData({...signInData,mobile:e})
     }
     const otpDuration = 120;
@@ -100,18 +99,16 @@ export default function SignIn() {
 
   
     const sendOtp = async() =>{
-        console.log('otptime',otptime)
         if(otpLoader || otptime){
             return false
         }
         setOtpLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+(signInData.signInBy == 1 ? "send-email-otp" : "send-mobile-otp"), {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:"LOGIN"
             })
         });
         if(response.status != 200){
@@ -139,7 +136,6 @@ export default function SignIn() {
          } 
          setSignInLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"verify-login", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -163,8 +159,8 @@ export default function SignIn() {
                 setAuthData({email:response?.data?.email})
                 toast.success("Login successfully")
                 setTimeout(()=>{
-                    router.push('/swap')
-                },2000)
+                    window.location.href='/swap'
+                },100)
             }
             
         }
@@ -183,7 +179,6 @@ export default function SignIn() {
          } 
          setSignInLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"verify-twofa-auth", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -202,14 +197,13 @@ export default function SignIn() {
             setAuthData({email:response?.data?.email})
             toast.success("Login successfully")
             setTimeout(()=>{
-                router.push('/swap')
-            },2000)
+                window.location.href='/swap'
+            },100)
         }
     }
     function verifiedCallback(token) {
-        console.log("token",token)
         setLoginCapcha(token);
-      }
+    }
     return (
 		<>
         <Toaster/>

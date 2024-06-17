@@ -41,7 +41,7 @@ const VlpHolding = (props) =>{
 	},[props.getHoldVlp])
     return <>
 	{holdVlpLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
         <div className="earbox">
 			<div className="table-responsive">
@@ -70,7 +70,7 @@ const VlpHolding = (props) =>{
 													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{i.amount} IFV</h5>
+													<h5 className="mb-0 pt-1 font-w50 text-black">{i.amount} INR</h5>
 												</div>
 											</div>
 										</div>

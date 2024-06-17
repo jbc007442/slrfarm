@@ -7,7 +7,7 @@ const Layout = (props) =>{
    
    return <>
         <Head>
-      <title>INFLIV</title>
+      <title>INFLIV - भारत का Live & Transparent Crypto Exchange</title>
       <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
       <meta name="keywords" content=""/>
       <link href="/assets/landing/css2" rel="stylesheet"/>
@@ -30,7 +30,7 @@ const Layout = (props) =>{
       <script src="/assets/landing/bootstrap.min.js"></script>
       <script src="/assets/landing/plugins.js"></script>
       <script src="/assets/landing/wow.min.js"></script>
-      <script src="/assets/landing/main.js"></script>
+      <Script src="/assets/landing/main.js" async/>
    </>
      
    

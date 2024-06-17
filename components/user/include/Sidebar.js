@@ -16,7 +16,7 @@ const Sidebar = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
-            router.push('/auth/login')
+            router.push('/')
         }
     }
    return  <>
@@ -63,7 +63,7 @@ const Sidebar = () =>{
 						</Link>
 					</li>
                     <li className="nav-label first">History</li>
-					<li className={router.pathname == "/withdraw-history" ? 'mm-active' : ''}>
+					{/* <li className={router.pathname == "/withdraw-history" ? 'mm-active' : ''}>
 						<Link href="/withdraw-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/withdraw-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<span className="nav-text">Withdraw History</span>
 						</Link>
@@ -72,25 +72,34 @@ const Sidebar = () =>{
 						<Link href="/deposit-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/deposit-history" ? 'mm-active' : '')} aria-expanded="false" >
 							<span className="nav-text">Deposit History</span>
 						</Link>
+					</li> */}
+					<li className={router.pathname == "/trade-history" ? 'mm-active' : ''}>
+						<Link href="/trade-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/trade-history" ? 'mm-active' : '')} aria-expanded="false" >
+						    <i className="fa fa-exchange-alt showicon"></i>
+							<span className="nav-text">Trade History</span>
+						</Link>
 					</li>
                     <li className={router.pathname == "/farm-activation-history" ? 'mm-active' : ''}>
 						<Link href="/farm-activation-history" className={"d-flex ai-icon cursor-pointer "+(router.pathname == "/farm-activation-history" ? 'mm-active' : '')} aria-expanded="false" >
+						    <i className="fa fa-list-alt showicon"></i>
 							<span className="nav-text">Farm Activation</span>
 						</Link>
 					</li>
 					<li className={router.pathname == "/harvest-history" ? 'mm-active' : ''}><Link href="/harvest-history" className={"ai-icon cursor-pointer "+(router.pathname == "/harvest-history" ? 'mm-active' : '')} aria-expanded="false" >
+				          	<i className="fa fa-gift showicon"></i>
 							<span className="nav-text">Harvest History</span>
 						</Link>
 					</li>
 					<li className={router.pathname == "/transaction-history" ? 'mm-active' : ''}><Link href="/transaction-history" className={"ai-icon cursor-pointer "+(router.pathname == "/transaction-history" ? 'mm-active' : '')} aria-expanded="false" >
+					        <i className="fa fa-history showicon"></i>
 							<span className="nav-text">All Transactions</span>
 						</Link>
 					</li>
                     <li className="nav-label first">Profile</li>
-                    <li className={router.pathname == "/kyc" ? 'mm-active' : ''}><Link href="/kyc" className={"ai-icon cursor-pointer "+(router.pathname == "/kyc" ? 'mm-active' : '')} aria-expanded="false" >
+                    <li className={router.pathname == "/kyc" ? 'mm-active' : ''}><a href="/kyc" className={"ai-icon cursor-pointer "+(router.pathname == "/kyc" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-151-check"></i>
 							<span className="nav-text">KYC</span>
-						</Link>
+						</a>
 					</li>
                     <li className={router.pathname == "/profile" ? 'mm-active' : ''}><Link href="/profile" className={"ai-icon cursor-pointer "+(router.pathname == "/profile" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-028-user-1"></i>

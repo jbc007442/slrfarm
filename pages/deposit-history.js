@@ -1,6 +1,6 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import { getAuth, toFloat,dateconvert,dateconverttime, filterdate } from "@/utils/comman"
+import { getAuth,dateconvert, filterdate } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import copy from 'copy-text-to-clipboard';
 import ReactPaginate from 'react-paginate';
@@ -52,7 +52,6 @@ export default function DepositHistory() {
 	 
 	  const handlePageClick = (event) => {
 		setPage(event.selected)
-		console.log(event)
 	  };
 	  const searchdata = () =>{
 		setDepositLoader(true)

@@ -1,13 +1,13 @@
-import { useContext,useState } from "react";
+import { useContext,useEffect,useState } from "react";
 import {ContextData} from "@/context/authcontext"
 import Link from "next/link";
 import { setAuth } from "@/utils/comman";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import Modal from 'react-bootstrap/Modal';
 import copy from 'copy-text-to-clipboard';
 import toast, { Toaster } from 'react-hot-toast';
 const Header = () =>{
-	const {authData} = useContext(ContextData);
+	const {authData,setAuthData} = useContext(ContextData);
     const [showMdl, setShowMdl] = useState(false);
     const router = useRouter()
     const logout = () =>{
@@ -17,22 +17,30 @@ const Header = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
-            router.push('/auth/login')
+            router.push('/')
+            setAuthData({email:'',username:'',balance:{},referralCode:'',istwofa:0,nickname:'',kycStatus:0,isSetWithPin:'',state:''})
         }
     }
     const copyReferral = () =>{
         copy(authData?.referralCode)
         toast.success("Referral code copied")
     }
+    useEffect(()=>{
+       if($(".hamburger").hasClass("is-active")){
+          $(".clmenu").click()
+       }
+    },[router.pathname])
    return  (
    <>
    <Toaster position="top-right"/>
    <div className="nav-header">
    <a href="/" className="brand-logo">
-       <img src="/assets/logo/logo.png" className="sidelogo"/>
+       <img src="/assets/logo/small-logo.png" className="sidelogo"/>
+       <img src="/assets/logo/header-logo.png" className="brand-title"/>
+
    </a>
 
-   <div className="nav-control">
+   <div className="nav-control clmenu">
        <div className="hamburger">
            <span className="line"></span><span className="line"></span><span className="line"></span>
        </div>
@@ -43,15 +51,15 @@ const Header = () =>{
                 <nav className="navbar navbar-expand">
                     <div className="collapse navbar-collapse justify-content-between">
                        
-                        <div className="header-left">
+                        <div className="header-left ">
                         {authData?.kycStatus == 1 ?
-                            <div className="badge badge-info light">Referral Code : {authData?.referralCode} <i className="cursor-pointer fa fa-copy ml-11" onClick={()=>copyReferral()}></i></div>
+                            <div className="badge badge-info light sm-ref">Referral Code : {authData?.referralCode} <i className="cursor-pointer fa fa-copy ml-11" onClick={()=>copyReferral()}></i></div>
                             : ''}
                         </div>
                         <ul className="navbar-nav header-right main-notification">
                             <li className="nav-item dropdown header-profile">
                                 <a className="nav-link" href="#" role="button" data-bs-toggle="dropdown">
-                                   <div className="profileimg profileimg-sm"><span>{authData?.username ? authData?.username.substr(0,1).toUpperCase() : ''}</span></div>
+                                   <div className="profileimg profile-head profileimg-sm"><span>{authData?.username ? authData?.username.substr(0,1).toUpperCase() : ''}</span></div>
 
 									<div className="header-info">
 										<span>{(authData?.nickname ? authData.nickname : (authData?.username ? authData?.username : ''))}</span>
@@ -80,10 +88,28 @@ const Header = () =>{
                     </div>
                 </nav>
 				<div className="sub-header table-responsive">
+                {/* <div className="scroll">
+  <div className="m-scroll">
+    <div>
+      <h1>
+        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
+      </h1>
+      <h1>
+        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
+      </h1>
+      <h1>
+        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
+      </h1>
+      <h1>
+        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
+      </h1>
+    </div>
+  </div>
+</div> */}
 					<div className="align-items-center d-flex">
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> INR Balance : <b>{authData?.balance?.INR} INR</b></span>
-						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>
-						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> USDT Balance : <b>{authData?.balance?.USDT} USDT</b></span>
+                        <span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> USDT Balance : <b>{authData?.balance?.USDT} USDT</b></span>
+                        <span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> LP Balance : <b>{authData?.balance?.LP} LP</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> VLP Balance : <b>{authData?.balance?.VLP} VLP</b></span>
 						

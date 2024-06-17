@@ -41,7 +41,7 @@ const LpLiquidityList = (props) =>{
 	},[props.getVlpEarn])
     return <>
 	{vlpLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
         <div className="earbox">
 			<div className="table-responsive">
@@ -59,7 +59,7 @@ const LpLiquidityList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Type</span>
-											<div className="text-dark">{l.type == 0 ? 'Self' : 'Friend'}</div>
+											<div className="text-dark">{l.type == 1 ? 'Self' : (l.type == 6 ? 'Farm Level' : 'Liquid Level')}</div>
 										</div>
 									</td>
 									<td>

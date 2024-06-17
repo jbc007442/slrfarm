@@ -6,7 +6,6 @@ import Modal from 'react-bootstrap/Modal';
 import CountFillingDays from "@/components/user/farm/CountFillingDays";
 import CountLockingDays from "@/components/user/farm/CountLockingDays";
 import CountRewardTime from "@/components/user/farm/CountRewardTime";
-import Swal from 'sweetalert2';
 import {useRouter } from "next/router";
 import Link from "next/link";
 export default function Farming() {
@@ -57,11 +56,11 @@ export default function Farming() {
 		setStakeLoader(false)
 		setCfmData({fee:0,gst:0,totalFee:0,farmName:'',farmId:'',farmKey:-1})
        if(t == 1){
-		    let fee = planList[index]['feeAmount']
+		    let fee = toFloat(planList[index]['feeAmount'])
 			let name = planList[index]['name']
-		    let gstFee = gstPerc > 0 ? toFloat((fee * gstPerc) / 100,2) : 0
-			setCfmData({fee:fee,gst:gstFee,totalFee:toFloat(toFloat(fee) + gstFee,2),farmName:name,farmId:planList[index]['_farm'],farmKey:index})
-			if(toFloat(authData?.balance?.INR) < toFloat(toFloat(fee) + gstFee,2)){
+		    let gstFee = gstPerc > 0 ? toFloat((fee * gstPerc) / 100) : 0
+			setCfmData({fee:fee,gst:gstFee,totalFee:toFloat(fee + gstFee),farmName:name,farmId:planList[index]['_farm'],farmKey:index})
+			if(toFloat(authData?.balance?.INR) < toFloat(fee + gstFee)){
                 toast.error("INR balance is insufficiant")
 				return false
 			}
@@ -71,7 +70,7 @@ export default function Farming() {
 	   }
 	}
 	const getActiveFarmData = async(k,isOpen=0) =>{
-		console.log('ddddd',k)
+	
 		if(activeFarmLoader){ return false}
 		if(!openbox[k] || isOpen == 1){
 			setActiveFarmLoader(true)
@@ -84,19 +83,35 @@ export default function Farming() {
 				})
 			});
 			if(response.status == 200){
+				setActivefarmUpd({_id:planList[k]['_farm'],index:k})
 				setActiveFarmLoader(false)
 				response = await response.json()
 				setActiveFarmData({...activeFarmData,[k]:response.data})
-				console.log('ind k openbox openSubbox ',k,openbox,openSubbox)
+				console.log("openbox",openbox)
 				openbox[k] = true
-				setOpenbox([...openbox])
-				if(isOpen == 1){
-					openSubbox[k] = true
-				   setOpenSubbox([...openSubbox])
-				}else{
-					openSubbox[k] = false
-				   setOpenSubbox([...openSubbox])
-				}
+				let updopenbox = openbox.map((o,k1)=>{
+                     if(k == k1){
+						return true
+					 }else{
+						return false
+					 }
+				})
+				setOpenbox([...updopenbox])
+				let updsubOpenbox = openbox.map((o,k2)=>{
+					if(k == k2){
+					   return isOpen == 1 ? true : false
+					}else{
+					   return false
+					}
+			   })
+			   setOpenSubbox([...updsubOpenbox])
+				// if(isOpen == 1){
+				// 	openSubbox[k] = true
+				//    setOpenSubbox([...openSubbox])
+				// }else{
+				// 	openSubbox[k] = false
+				//    setOpenSubbox([...openSubbox])
+				// }
 				setTimeout(()=>{
 					$('[data-toggle="tooltip"]').tooltip()
 				},[1000])
@@ -110,6 +125,7 @@ export default function Farming() {
 				}
 			}
 	    }else{
+			setActivefarmUpd({_id:'',index:-1})
 			openbox[k] = false
 			setOpenbox([...openbox])
 			setActiveFarmLoader(false)
@@ -185,11 +201,11 @@ export default function Farming() {
 			toast.error("Enter Minimum 0.01 LP")
 			return false
 		}
-		if(toFloat(stakeAmt) > toFloat(cfmStakeData.remainStake)){
-			toast.error("Your remain amount is "+toFloat(cfmStakeData.remainStake)+" LP")
+		if(parseFloat(stakeAmt) > parseFloat(cfmStakeData.remainStake)){
+			toast.error("Your remain amount is "+cfmStakeData.remainStake+" LP")
 			return false
 		}
-		if(toFloat(stakeAmt) > toFloat(authData?.balance?.LP)){
+		if(parseFloat(stakeAmt) > parseFloat(authData?.balance?.LP)){
 			toast.error("Your LP balance is insufficiant")
 			return false
 		}
@@ -228,46 +244,53 @@ export default function Farming() {
 		setOpenSubbox([...openSubbox])
 	}
 	const [harvestLoader,setharvestLoader] = useState()
-	const handleHarvest = async(k) =>{
-        if(harvestLoader || activeFarmData[k]?.totalRemainHarvestEarn <= 0){
+	const [harMdl,setHarMdl] = useState(false)
+	const [harKey,setHarKey] = useState(-1)
+	const [harvestDetail,setHarvestDetail] = useState({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
+	const handleHarMdl = (t,key=-1) =>{
+		setHarMdl(t == 1 ? true : false)
+		setharvestLoader(false)
+		setHarKey(t == 1 ? key : -1)
+		let service = toFloat((activeFarmData[key]?.totalRemainHarvestEarn * 15) / 100)
+		let afterFeeAmt = toFloat(activeFarmData[key]?.totalRemainHarvestEarn - service)
+		let tds = toFloat((afterFeeAmt * 5) / 100)
+		let remainAmt = toFloat(afterFeeAmt - tds)
+		if(t == 1){
+		   setHarvestDetail({totalAmt:activeFarmData[key]?.totalRemainHarvestEarn,serviceFee:service,tds,remainAmt})
+		}else{
+			setHarvestDetail({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
+		}
+	}
+	const handleHarvest = async() =>{
+		let k = harKey
+        if(harvestLoader || k < 0 || activeFarmData[k]?.totalRemainHarvestEarn <= 0){
            return false
         }
-        Swal.fire({
-			title: 'Are you sure?',  
-			html: `You want to harvest <b>${activeFarmData[k]?.totalRemainHarvestEarn} INR</b>`,  
-			icon: 'warning',  
-			showCancelButton: true,  
-			confirmButtonColor: '#3085d6',  
-			cancelButtonColor: '#d33',  
-			confirmButtonText: 'Yes'  
-		}).then(async(result) => {
-			if (result.isConfirmed) {
-                setharvestLoader(true)
-                let authTkn = getAuth()
-                let response = await fetch(process.env.API_URL+"harvest-farm-reward", {
-                    method: 'POST',
-                    headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-                    body:JSON.stringify({
-                        userFarmIds:activeFarmData[k]?.userFarmIds
-                    })
-                });
-                if(response.status == 200){
-                    setharvestLoader(false)
-                    response = await response.json()
-                    toast.success(response.message)
-                    getActiveFarmData(k,1)
-                }else{
-                    response = await response.json()
-                    if(response.message == 'Unauthorized'){
-                        setIsLogout(true)
-                    }else{
-                        setharvestLoader(false)
-                        toast.error(response.message)
-                    }
-                }
-            }
-            setharvestLoader(false)
-        })
+		setharvestLoader(true)
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"harvest-farm-reward", {
+			method: 'POST',
+			headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+			body:JSON.stringify({
+				userFarmIds:activeFarmData[k]?.userFarmIds
+			})
+		});
+		if(response.status == 200){
+			setharvestLoader(false)
+			response = await response.json()
+			toast.success(response.message)
+			getActiveFarmData(k,1)
+			handleHarMdl(0)
+		}else{
+			response = await response.json()
+			if(response.message == 'Unauthorized'){
+				setIsLogout(true)
+			}else{
+				setharvestLoader(false)
+				toast.error(response.message)
+			}
+		}
+            
     } 
 	useEffect(()=>{
 		$('[data-toggle="tooltip"]').tooltip()
@@ -283,6 +306,43 @@ export default function Farming() {
 		setStakeAmt(nAmt)
 		
 	}
+	const [activefarmUpd,setActivefarmUpd] = useState({_id:'',index:-1})
+	const getupdatedharvestAmt = async() =>{
+        let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-updated-farmharvest", {
+		  method: 'POST',
+		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		  body:JSON.stringify({
+			balfId:activefarmUpd._id
+		  })
+		});
+	   
+		if(response.status == 200){
+		    response = await response.json()
+			console.log("response?.data?.reward",response?.data?.reward)
+            if(response?.data?.reward){
+                setActiveFarmData({...activeFarmData,[activefarmUpd.index]:{...activeFarmData[activefarmUpd.index],totalRemainHarvestEarn:response?.data?.reward}})
+            }
+            
+		}else{
+            console.log("inter",inter)
+		   if(inter){
+             clearInterval(inter)
+           }
+		}
+    }
+	let inter;
+	  useEffect(()=>{
+		console.log("inter",inter)
+		if(inter){clearInterval(inter)}
+		if(activefarmUpd._id && activefarmUpd.index >= 0){
+			inter = setInterval(()=>{
+				getupdatedharvestAmt(1)
+			},5000)
+		}
+		return () => {(inter) ? clearInterval(inter) : '' }
+	  },[activefarmUpd])
+	
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -323,7 +383,7 @@ export default function Farming() {
 												<div className="w-maxcontent">
 													<div className="d-flex align-items-center w-maxcontent">
 														<div className="ms-2">
-															<span>APR <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on a fee & distribution basis"></i></span>
+															<span>APR <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span>
 															<div className="text-success font-17"><span><b>{s.aprPerc}%</b></span></div>
 														</div>
 													</div>
@@ -404,7 +464,7 @@ export default function Farming() {
 															</td>
 															<td>
 																<div className="w-maxcontent">
-																	<button className="btn btn-outline-success btn-sm pt-2 pb-2" disabled={harvestLoader || !activeFarmData[k]?.totalRemainHarvestEarn} onClick={()=>handleHarvest(k,1)}> {harvestLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Harvest</button>
+																	<button className="btn btn-outline-success btn-sm pt-2 pb-2" disabled={harvestLoader || !activeFarmData[k]?.totalRemainHarvestEarn} onClick={()=>{!harvestLoader && activeFarmData[k]?.totalRemainHarvestEarn ? handleHarMdl(1,k) : ''}}>Harvest</button>
 																</div>
 															</td>
 															<td>
@@ -461,7 +521,7 @@ export default function Farming() {
 																				</td>
 																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
-																					<CountLockingDays stakeLimit = {f.stakeLimit} getActiveFarmData={()=>getActiveFarmData(k,1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status}  k={k+''+fk}/>
+																					<CountLockingDays filledStake = {f.filledStake} getActiveFarmData={()=>getActiveFarmData(k,1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status}  k={k+''+fk}/>
 																					</div>
 																				</td>
 																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
@@ -498,15 +558,15 @@ export default function Farming() {
 				</div>
 			</div>
 		</div>
-		<Modal show={showMdl} centered>
+		<Modal show={showMdl} centered backdrop="static">
 			<Modal.Body className="pb-0"><div className="text-center">
 				<h6 className="mb-0 text-black-50">Are you sure,You want to purchase <span className="text-black">{cfmData?.farmName}</span> Farm!<br/> <span className="text-black">You will pay ₹{cfmData?.totalFee}</span>(incl.GST)  which is not canceled or refundable further</h6>
 			</div>
 			<div className="col-md-12 text-center">
 				<div className="form-group">
-					<div class="custom-checkbox mt-3 checkbox-info">
-						<input type="checkbox" checked={farmTerms ? true : false} onChange={(e)=>setFarmTerms(e.target.checked)} class="form-check-input"  id="customCheckBox3" required/>
-						<label class="form-check-label text-black cursor-pointer" for="customCheckBox3"><b>I Agree to purchase</b></label>
+					<div className="custom-checkbox mt-3 checkbox-info">
+						<input type="checkbox" checked={farmTerms ? true : false} onChange={(e)=>setFarmTerms(e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
+						<label className="form-check-label text-black cursor-pointer" for="customCheckBox3"><b>I Agree to purchase</b></label>
 					</div>
 				</div>
 			</div>
@@ -520,7 +580,7 @@ export default function Farming() {
 				</button>
 			</Modal.Footer>
         </Modal>
-		<Modal show={fillStakeMdl} centered>
+		<Modal show={fillStakeMdl} backdrop="static" centered>
 			<Modal.Header>
 			    <div className="text-center">
 				    <h6 className="mb-0 text-black-50"><span className="text-black">{cfmStakeData?.farmName}</span> Farm Filling</h6>
@@ -546,6 +606,34 @@ export default function Farming() {
 				<i className={(fillStakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>
 			</Modal.Footer>
+        </Modal>
+		<Modal show={harMdl} centered backdrop="static">
+			<Modal.Header>
+                 <h5>Farm Earning Harvest</h5>
+			</Modal.Header>
+			<Modal.Body className="pt-4">
+			    <div className="col-md-12 mb-1">
+					<div className="col-md-12">	
+						 <div>
+							<p><label className="w-100"><strong>Harvest Total </strong><span className="float-end">₹{harvestDetail?.totalAmt || 0}</span></label></p>
+						</div>
+						<div>
+						   <p><label className="w-100"><strong>Service Fee </strong><span className="float-end">₹{harvestDetail?.serviceFee || 0}</span></label></p>
+						</div>
+						<div>
+						    <p><label className="w-100"><strong>TDS </strong><span className="float-end">₹{harvestDetail?.tds || 0}</span></label></p>
+						</div>
+						<hr/>
+						<div>
+						   <p><label className="w-100"><strong>PAID TOTAL </strong><span className="float-end">₹{harvestDetail?.remainAmt || 0}</span></label></p>
+						</div>
+					</div>
+				</div>
+			   <div className="col-md-12 text-center mt-4">
+				    <button className='btn btn-dark light btn-sm me-1' disabled={harvestLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
+				    <button className='btn  btn-sm btn-success' disabled={harvestLoader} onClick={()=>handleHarvest()}><i className={(harvestLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
+				</div>
+			</Modal.Body>
         </Modal>
 		</>	 
     )

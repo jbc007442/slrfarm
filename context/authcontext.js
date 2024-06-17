@@ -4,7 +4,7 @@ import { createContext, useEffect, useState } from "react";
 export const ContextData = createContext();
 function Authcontext({ children }) {
     const router = useRouter()
-    const [authData, setAuthData] = useState({email:'',username:'',balance:{},referralCode:'',istwofa:0,nickname:'',kycStatus:0});
+    const [authData, setAuthData] = useState({email:'',username:'',balance:{},referralCode:'',istwofa:0,nickname:'',kycStatus:0,isSetWithPin:'',state:''});
     const [pageLoader,setPageLoader] = useState(true);
     const [isLogout,setIsLogout] = useState(false);
     let authtkn = getAuth()
@@ -31,7 +31,7 @@ function Authcontext({ children }) {
       if(authtkn){
         getuserDetail()
       }
-    },[authtkn])
+    },[authtkn,router.asPath])
     useEffect(()=>{
       if(isLogout){
         setAuth('')

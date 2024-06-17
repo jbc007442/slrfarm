@@ -8,9 +8,8 @@ const handle = app.getRequestHandler();
 
 app.prepare().then(() => {
     const server = express();
-
     server.use("/invoices", express.static(__dirname + "/public/invoices"));
-
+    server.use("/liveness/kyc", express.static(__dirname + "/public/liveness/kyc"));
     server.all("*", (req, res) => {
         return handle(req, res);
     });

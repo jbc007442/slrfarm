@@ -55,7 +55,6 @@ const Levelfriendlist = () =>{
    
     const handlePageClick = (event) => {
       setPage(event.selected)
-      console.log(event)
     };
     const searchdata = () =>{
       setfdLoader(true)
@@ -67,11 +66,11 @@ const Levelfriendlist = () =>{
     }
     return <div className="col-md-12">
       {fdlistLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
                 <div className="table-responsive p-3 pb-2">
                     <div className="row">
-                        <div className="col-md-3">
+                        <div className="col-md-6 col-sm-6 col-xl-3">
                             <div className="form-group">
                                 <label className="mb-1"><strong className="text-primary">Date</strong></label>
                                 <div>
@@ -79,25 +78,25 @@ const Levelfriendlist = () =>{
                                 </div>
                             </div>
                         </div>
-                        <div className="col-md-3">
+                        <div className="col-md-6 col-sm-6 col-xl-3">
                             <div className="form-group">
                                 <label className="mb-1"><strong className="text-primary">Username</strong></label>
                                 <input  value={username} onChange={(e)=>setUsername(e.target.value)} className="form-control" placeholder="Enter Username"/>
                             </div>
                         </div>
-                        <div className="col-md-3">
+                        <div className="col-md-6 col-sm-6 col-xl-3">
                             <div className="form-group">
                                 <label className="mb-1"><strong>Level</strong></label>
                                 <select  value={level} onChange={(e)=>setLevel(e.target.value)} className="form-control">
                                     <option value="">All</option>
                                     {[...Array(20).keys()].map(i => i + 1).map((i)=>{
-                                        return <option value={i+1}>Level {i+1}</option>
+                                        return <option value={i+1} key={i}>Level {i+1}</option>
                                     })}
                                     
                                 </select>
                             </div>
                         </div>
-                        <div className="col-md-2 mb-3">
+                        <div className="col-md-6 col-sm-6 col-xl-2 mb-3">
                             <button className='btn click-btn btn-common ser-btn' disabled={fdLoader} onClick={()=>searchdata()}><i className={'m-1 '+(fdLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
                         </div>
                     </div>
@@ -119,7 +118,7 @@ const Levelfriendlist = () =>{
                                 <td>{u.nickname || '-'}</td>
                                 <td>{truncEmail(u.email)}</td>
                                 {/* <td>{u.mobile}</td> */}
-                                <td>{dateconvert(u.createdOn)}</td>
+                                <td><div className="w-maxcontent">{dateconvert(u.createdOn)}</div></td>
                                 <td><span className={"badge badge-"+(u.status == 1 ? 'success' : 'danger')}><i className={"fa "+(u.status == 1 ? 'fa-check-circle' : 'fa-times-circle')}></i> {u.status == 1 ? 'Active' : 'Inactive'}</span></td>
                             </tr>
                             })}

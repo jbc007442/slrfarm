@@ -46,7 +46,6 @@ export default function HarvestHistory() {
  
   const handlePageClick = (event) => {
     setPage(event.selected)
-    console.log(event)
   };
   const searchdata = () =>{
     setHarvestLoader(true)
@@ -66,7 +65,7 @@ export default function HarvestHistory() {
 				<div className="card">
 				    <div className="card-header pb-2 d-block border-0">
 						<div className="row">
-							<div className="col-md-3">
+							<div className="col-md-5 col-sm-6 col-xl-3">
 								<div className="form-group">
 									<label className="mb-1"><strong>Date</strong></label>
 									<div>
@@ -74,7 +73,7 @@ export default function HarvestHistory() {
 									</div>
 								</div>
 							</div>
-							<div className="col-md-2 mb-3">
+							<div className="col-md-3 col-sm-6 col-xl-2 mb-3">
 								<button className='btn click-btn btn-common ser-btn' disabled={harvestLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
@@ -125,6 +124,19 @@ export default function HarvestHistory() {
 							</td>
 							<td>
 								<div className="w-maxcontent">
+									<span>GST</span>
+									<div className="d-flex align-items-center">
+										<div className="project-media">
+											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+										</div>
+										<div className="ms-1">
+											<h5 className="mb-0 pt-1 font-w50 text-black">{f.gst} INR</h5>
+										</div>
+									</div>
+								</div>
+							</td>
+							<td>
+								<div className="w-maxcontent">
 									<span>TDS</span>
 									<div className="d-flex align-items-center">
 										<div className="project-media">
@@ -149,11 +161,16 @@ export default function HarvestHistory() {
 									</div>
 								</div>
 							</td>
+							<td className="text-right">
+							{f.invoiceUrl ?
+								<a download={true} href={"/invoices/harvest/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+							:''}
+								</td>
 					    </tr>
 					})}
 					{harvestData.length <= 0 ?
 						<tr>
-							<td colSpan={6} className="pb-3 pt-3 text-center">
+							<td colSpan={8} className="pb-3 pt-3 text-center">
 								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
 								<p><b className="text-black">Harvest History Not Found</b></p>
 							</td>

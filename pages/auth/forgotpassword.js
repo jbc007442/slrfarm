@@ -13,18 +13,17 @@ export default function forgotpassword() {
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
     const [capchaTkn,setCapchaTkn] =useState('')
     const [capchaResetTkn,setCapchaResetTkn] =useState('')
+    const [isTwoFa,setIsTwoFa] =useState(false)
     function verifiedCallback(token) {
-        console.log("token",token)
         setCapchaTkn(token);
       }
     function verifiedResetCallback(token) {
-        console.log("token",token)
         setCapchaResetTkn(token);
       }
     const [forgotpass,setforgotpass] =useState({email:''})
     const [otpLoader,setOtpLoader] = useState(false)
     const [otptime,setOtptime] = useState('')
-    const [resetdata,setResetdata] = useState({otp:'',newpass:'',cfmpass:''})
+    const [resetdata,setResetdata] = useState({otp:'',newpass:'',cfmpass:'',twoFaOtp:''})
     const otpDuration = 120;
     let otpstinterval = ''
     const nextResendOtp=()=>{
@@ -79,6 +78,7 @@ export default function forgotpassword() {
         }else{
             response = await response.json()
             setAccountVerifyToken(response.data?.token)
+            setIsTwoFa(response.data?.isTwoFa)
             setSignInLoader(false)
             setSignInStep(2)
             nextResendOtp()
@@ -87,18 +87,16 @@ export default function forgotpassword() {
 
    
     const sendOtp = async() =>{
-        console.log('otptime',otptime)
         if(otpLoader || otptime){
             return false
         }
         setOtpLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-email-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:"FORGOT-PASSWORD"
             })
         });
         if(response.status != 200){
@@ -117,7 +115,7 @@ export default function forgotpassword() {
             lower = /[a-z]/,
             digit = /[0-9]/,
             spchar = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
-            console.log('v',v)
+         
             if(v == '' || v == undefined){
                 $("#er1").addClass('text-danger').removeClass('text-success');
                 $("#er2").addClass('text-danger').removeClass('text-success');
@@ -167,18 +165,25 @@ export default function forgotpassword() {
             toast.error("New password & Confirm password not match")
             return false
         }
+        if(!resetdata.twoFaOtp){
+            toast.error("Enter 2Fa Code")
+            return false
+        }
+        if(resetdata.twoFaOtp.length != 6){
+            toast.error("2Fa Code length must be 6 digit")
+            return false
+        }
         if(capchaResetTkn == ''){
             toast.error("Please verify you are human");
             return false
         }
          setSignInLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"reset-password", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                otp:resetdata.otp,email:forgotpass.email,password:resetdata.newpass
+                otp:resetdata.otp,email:forgotpass.email,password:resetdata.newpass,twoFaOtp:resetdata.twoFaOtp,isTwoFa
             })
         });
         if(response.status != 200){
@@ -200,7 +205,7 @@ export default function forgotpassword() {
         <Toaster/>
             {signInStep == 1 ? <>
                 <h4 className="text-center mb-4">Forgot Password</h4>
-                <div class="card-body p-0">
+                <div className="card-body p-0">
                     <div className="form-group mb-2">
                         <label className="mb-1"><strong>Email</strong></label>
                         <input type="text" className="form-control" value={forgotpass.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setforgotpass({...forgotpass,email:e.target.value})} placeholder="Email"/>
@@ -233,7 +238,7 @@ export default function forgotpassword() {
                     <label className="mb-1"><strong>New Password</strong></label>
                     <div className="input-group">
                         <input type={passTlg ? "password" : "text"} className="form-control" value={resetdata.newpass} onKeyDown={e => e.key === 'Enter' &&  resetpassword()} onKeyUp={chk_psw} onChange={(e) => setResetdata({...resetdata,newpass:e.target.value})} placeholder="Password"/>
-                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                        <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
                     </div>
                     <div className="mt-2">
                         <p>
@@ -245,10 +250,16 @@ export default function forgotpassword() {
                     <label className="mb-1"><strong>Confirm Password</strong></label>
                     <div className="input-group">
                     <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={resetdata.cfmpass} onKeyDown={e => e.key === 'Enter' &&  resetpassword()}  onChange={(e) => setResetdata({...resetdata,cfmpass:e.target.value})} placeholder="Confirm Password"/>
-                    <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i></div>
+                    <div className="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i></div>
 
                     </div>
                 </div>
+                {isTwoFa ?
+                   <div className="form-group">
+                    <label className="mb-1"><strong>Two-Factor Authentication</strong></label>
+                    <input type="text" value={resetdata.twoFaOtp} onKeyDown={e => e.key === 'Enter' &&  resetpassword()} onChange={(e)=>setResetdata({...resetdata,twoFaOtp:e.target.value})} maxLength={6} className="form-control" placeholder="Enter 2Fa Code"/>
+                    </div>
+                :''}
                 <SliderCaptcha
                     create={process.env.BASE_URL+"api/capcha/create"}
                     verify={process.env.BASE_URL+"api/capcha/verify"}

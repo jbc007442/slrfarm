@@ -15,13 +15,12 @@ export default function Liquidity() {
 	const [LiqLoader,setLiqLoader] = useState(false)
 	const [liqInfo,setLiqInfo] = useState()
 	const [liqTerms,setLiqTerms] = useState(false)
-
 	const [liquidityHis,setLiquidityHis] = useState([])
 	const [liqHisLoader,setLiqHisLoader] = useState(false)
 	const [page, setPage] = useState(0);  
 	const [totalPage, setTotalPage] = useState(0);  
 	const [type, setType] = useState(''); 
-	const [InrToUsdt, setInrToUsdt] = useState(0); 
+	const [removeLiqRate, setRemoveLiqRate] = useState(0); 
 	const [LpToInr, setLpToInr] = useState(0); 
 
 	const [removeLiqLoader,setRemoveLiqLoader] = useState(false)
@@ -30,6 +29,7 @@ export default function Liquidity() {
 	const [dateRange, setDateRange] = useState([sdate,edate]);  
 	const [showMdl,setShowMdl] = useState(false)
 	const [removelpMdl,setRemovelpMdll] = useState(false)
+	const [lqLoader,setLqLoader] = useState(true)
 
 	const getLiquidityHistory = async() =>{
 		let authTkn = getAuth()
@@ -49,7 +49,6 @@ export default function Liquidity() {
 		if(response.status == 200){
 		response = await response.json()
 		setLiqHisLoader(false)
-		console.log("response.data.liquiHisData",response.data.liquiHisData)
 		setLiquidityHis(response.data.liquiHisData)
 		setTotalPage(response.data.totalPage)
 		}else{
@@ -61,6 +60,7 @@ export default function Liquidity() {
 	}
 
 	const getLiqData = async() =>{
+		setLqLoader(true)
 		let authTkn = getAuth()
        let response = await fetch(process.env.API_URL+"get-lpData", {
 		method: 'POST',
@@ -70,12 +70,16 @@ export default function Liquidity() {
 		})
 		});
 		if(response.status == 200){
-		response = await response.json()
-		setLiqInfo(response.data)
-		setInrToUsdt(response?.data?.inrTousdtRate || 0)
-		setLpToInr(response?.data?.lpToinrRate || 0)
-		setLiqData({...liqData,amount:'',liqAmount:0,lpAmount:0})
-		setPageLoader(false)
+			setLqLoader(false)
+			response = await response.json()
+			setLiqInfo(response.data)
+			setRemoveLiqRate(response?.data?.removeLiqRate || 0)
+			setLpToInr(response?.data?.lpToinrRate || 0)
+			setLiqData({...liqData,amount:'',liqAmount:0,lpAmount:0})
+			setPageLoader(false)
+			setTimeout(()=>{
+				$('[data-toggle="tooltip"]').tooltip()
+			},[100])
 		}else{
 		response = await response.json()
 		if(response.message == 'Unauthorized'){
@@ -90,9 +94,8 @@ export default function Liquidity() {
 		setPageLoader(false)
 	},[])
 	const calAmount = (amount) =>{
-        let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.marketPrice,2) : 0
+        let amt = amount > 0 && amount != '' ? toFloat((amount / 2) * liqInfo.addLiqRate) : 0
 		let lpAmt = amount > 0 && amount != '' ? toFloat(amount * liqInfo.LpMarketPrice,2) : 0
-		console.log('amt',amt,liqInfo.marketPrice,amount)
 		setLiqData({...liqData,amount:amount,liqAmount:amt,lpAmount:lpAmt})
 		
 	}
@@ -177,7 +180,6 @@ export default function Liquidity() {
 	
 	const handlePageClick = (event) => {
 		setPage(event.selected)
-		console.log(event)
 	};
 	const searchdata = () =>{
 		setLiqHisLoader(true)
@@ -191,6 +193,10 @@ export default function Liquidity() {
 		if(removeLiqLoader || liqInfo?.LPBalance <= 0){
            return false
 		}
+		if(!removeLpData?.isEnough){
+			toast.error("system wallet balance is insufficiant")
+			return false
+		 }
 		if(!removeLpAmt || removeLpAmt == ''){
 			toast.error("Enter LP Amount")
            return false
@@ -209,7 +215,8 @@ export default function Liquidity() {
 			method: 'POST',
 			headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
 			body:JSON.stringify({
-				amt:removeLpAmt
+				amt:removeLpAmt,
+				isBalType:removeLpData.isBalType
 			})
 			});
 		if(response.status == 200){
@@ -270,6 +277,11 @@ export default function Liquidity() {
 	}
     const [removeLpAmt,setRemoveLpAmt] = useState('')
 	const openRemoveLpCfmModal = (t) =>{
+		if(parseFloat(liqInfo?.sysInrWallet) <= 0 && parseFloat(liqInfo?.sysUsdtWallet) <= 0){
+			toast.error("system wallet balance is insufficiant")
+			return false
+		 }
+		setRemoveLpData({INR:0,USDT:0,isEnough:false,isBalType:0})
 		if(t == 1){
 			if(removeLiqLoader){
 				return false
@@ -281,18 +293,47 @@ export default function Liquidity() {
 			}
 			setRemovelpMdll(false)
 			setRemoveLiqLoader(false)
+
 	    }
 		setRemoveLpAmt('')
 	}
-	const [removeLpData,setRemoveLpData] = useState({INR:0,USDT:0})
+	const [removeLpData,setRemoveLpData] = useState({INR:0,USDT:0,isEnough:false,isBalType:0})
 	const countRemoveLpAmt = (amt) =>{
-		console.log("amt",amt)
 		if(amt > 0){
 			let totalInr = toFloat(amt * LpToInr)
 			let getInr = toFloat(totalInr/2)
-			let getUsdt = toFloat(getInr * InrToUsdt)
-			console.log({getInr,InrToUsdt})
-			setRemoveLpData({INR:getInr,USDT:getUsdt})
+			let getUsdt = toFloat(getInr * removeLiqRate)
+			let isEnough = true
+			let isBalType = 0
+			if(parseFloat(liqInfo?.sysInrWallet) < getInr){
+				if(parseFloat(liqInfo?.sysUsdtWallet) >= toFloat(getUsdt * 2)){
+					getUsdt = getUsdt * 2
+					getInr = 0
+					isBalType = 1
+				}else{
+					getUsdt=0
+					getInr=0
+					isEnough = false
+				}
+			}
+			if(parseFloat(liqInfo?.sysUsdtWallet) < getUsdt){
+				if(parseFloat(liqInfo?.sysInrWallet) >= toFloat(totalInr)){
+					getInr = totalInr
+					getUsdt = 0
+					isBalType = 2
+				}else{
+					getUsdt=0
+					getInr=0
+					isEnough = false
+				}
+			}
+			setRemoveLpData({INR:getInr,USDT:getUsdt,isEnough:isEnough,isBalType:isBalType})
+			if(!isEnough){
+               toast.error("system wallet balance is insufficiant")
+			   return false
+			}
+		}else{
+			setRemoveLpData({INR:0,USDT:0,isEnough:false,isBalType:0})
 		}
 		let dAmt = amt.split('.')
 		let nAmt = 0
@@ -314,113 +355,168 @@ export default function Liquidity() {
 				<div className="row">
 					<div className="col-xl-12">
 						<div className="row">
-							<div className="col-md-6">
+							<div className="col-xl-6 col-md-12">
 								<div className="row">
-									<div className="col-xl-6">
+									<div className="col-xl-6 col-sm-6 col-6">
 										<div className="widget-stat card bg-blue-light">
 											<div className="card-body p-4">
+											{lqLoader ? 
+									           <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
+												:
 												<div className="media">
-												<span className="me-3">
-													<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
+													<span className="me-3 mbliqmp liqbal">
+														<img  src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"}/>
+													</span>
+													<div className="media-body text-white">
+														<p className="mb-1 font-13 mbliqmp-font">Market price</p>
+														<h6 className="text-white">{liqInfo?.removeLiqINRprice} INR</h6>
+														<div className="progress mb-2 bg-blue-light">
+														<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
+														</div>
+														<small>USDT/INR</small>
+														{/* <small>{liqInfo?.pair}</small> */}
+													</div>
+												</div>}
+											</div>
+										</div>
+									</div>
+									<div className="col-xl-6 col-sm-6 col-6">
+										<div className="widget-stat card bg-black">
+										{lqLoader ? 
+									           <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
+												:
+											<div className="card-body p-4">
+												<div className="media">
+												<span className="me-3 mbliqmp liqbal">
+													LP
 												</span>
 												<div className="media-body text-white">
-													<p className="mb-1 font-13">Market price</p>
-													<h6 className="text-white">{liqInfo?.marketPrice} {liqInfo?.LiqCoinTicker}</h6>
-													<div className="progress mb-2 bg-blue-light">
+													<p className="mb-1 font-13">Price</p>
+													<h6 className="text-white">{liqInfo?.lpToinrRate} INR</h6>
+													<div className="progress mb-2 bg-black">
 													<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
 													</div>
-													<small>{liqInfo?.pair}</small>
+													<small>LP/{liqInfo?.ticker}</small>
 												</div>
 												</div>
-											</div>
+											</div>}
 										</div>
 									</div>
-									<div className="col-xl-6">
-										<div className="widget-stat card bg-black">
-										<div className="card-body p-4">
-											<div className="media">
-											<span className="me-3">
-												LP
-											</span>
-											<div className="media-body text-white">
-												<p className="mb-1 font-13">Market price</p>
-												<h6 className="text-white">{liqInfo?.LpMarketPrice} LP</h6>
-												<div className="progress mb-2 bg-black">
-												<div className="progress-bar progress-animated bg-light" style={{"width":"50%"}}></div>
-												</div>
-												<small>{liqInfo?.ticker}/LP</small>
-											</div>
-											</div>
-										</div>
-										</div>
-									</div>
-									<div className="col-xl-6">
-										<div className="widget-stat card">
+									<div className="col-xl-6 col-sm-6 col-6">
+										<div className="widget-stat card liqblcard">
+										{lqLoader ? 
+										 <div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
+
 											<div className="card-body p-4">
 												<div className="ai-icon media mt-2">
-												<span className="bg-light me-3 text-black">
-												<i className="fa fa-wallet"></i>
-												</span>
+													<span className="bg-light mbliqmp liqbal me-3 text-black">
+													<i className="fa fa-wallet"></i>
+													</span>
 												<div className="media-body">
-													<p className="mb-1">{liqInfo?.ticker} Balance</p>
-													<h5 className="mb-0">{liqInfo?.ticker == 'INR' ? '₹' : ''}{liqInfo?.coinBalance} {liqInfo?.ticker != 'INR' ? liqInfo?.ticker : ''}</h5>
+													<p className="mb-1 mtxt mbliqmp-font">{liqInfo?.ticker} Balance</p>
+													<h5 className="mb-0 mtxtbal mbliqmp-font">{liqInfo?.ticker == 'INR' ? '₹' : ''}{liqInfo?.coinBalance} {liqInfo?.ticker != 'INR' ? liqInfo?.ticker : ''}</h5>
 												</div>
 												</div>
 											</div>
+                                        }
 										</div>
 									</div>
-									<div className="col-xl-6">
-										<div className="widget-stat card">
-										<div className="card-body p-4">
-											<div className="ai-icon media mt-2">
-											<span className="bgl-warning me-3 text-warning">
-												<span><i className="fa fa-wallet"></i></span>
-											</span>
-											<div className="media-body text-warning">
-												<p className="mb-1">{liqInfo?.LiqCoinTicker} Balance</p>
-												<h5 className="mb-0">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
+									<div className="col-xl-6 col-sm-6 col-6">
+										<div className="widget-stat card liqblcard">
+										{lqLoader ? 
+										 <div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
+											<div className="card-body p-4">
+												<div className="ai-icon media mt-2">
+												<span className="bgl-warning mbliqmp liqbal me-3 text-warning">
+													<span><i className="fa fa-wallet"></i></span>
+												</span>
+												<div className="media-body text-warning">
+													<p className="mb-1 mtxt mbliqmp-font">{liqInfo?.LiqCoinTicker} Balance</p>
+													<h5 className="mb-0 mtxtbal mbliqmp-font">{liqInfo?.LiqCoinBalance} {liqInfo?.LiqCoinTicker}</h5>
+												</div>
+												</div>
 											</div>
-											</div>
-										</div>
+                                        }
 										</div>
 									</div>
 								</div>
 							</div>
-							<div className="col-md-6">
+							<div className="col-xl-6 col-md-12">
 								<div className="row">
 								<div className="col-md-12">
-								<div className="card">
-										<div className="card-header d-sm-flex d-block pb-0 border-0">
-											<div>
-												<h4 className="fs-20 text-black">Liquidity</h4>
-												{liqInfo?.isOffer ?
-												   <p className="mb-0 fs-12"><span className="badge badge-success offeranimation"><span className="">Enjoy {liqInfo?.offerPerc}% VLP Offer</span></span></p>
-												: <p className="mb-0 fs-12"><span className="badge badge-success light">LP Balance : {liqInfo?.LPBalance} LP</span></p>
-											}
-											</div>
-											<div className="dropdown">
-												<button className="btn light btn-info p-1" href="#" role="button" data-bs-toggle="dropdown">
-												<div className="header-info">
-													<div className="align-items-center d-flex">
-													<img className="w-25px " src={"/assets/user/images/"+liqData?.pair.split('-')[0]+".png"} alt="Icons"/>
-														<img src={"/assets/user/images/"+liqData?.pair.split('-')[1]+".png"} alt="Icons" className="w-25px quisel"/>
-														<h6 className="mb-0 px-2">{liqData?.pair}</h6></div></div>
-												</button>
-												{/* <div className="dropdown-menu dropdown-menu-end">
-													<div className="dropdown-item ai-icon">
-														{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
-															return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
-															<div className="align-items-center d-flex">
-																<img src={"/assets/user/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
-																<img className="w-25px quisel" src={"/assets/user/images/"+l.split('-')[1]+".png"} alt="Icons"/>
-																<h6 className="mb-0 px-2">{l}</h6>
-															</div>
+									<div className="row">
+                                        <div className="col-md-6 col-sm-6 col-6">
+										    <div className="card h-auto mb-2">
+											{lqLoader ? 
+											<div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
+												<div className="card-body p-2 m-auto text-center">
+													<div className="media align-items-center">
+														<span className="me-3 aprbx">VLP</span>
+														<div className="media-body text-white">
+															<p className="mb-0 aprfont text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></b></p>
+															<h4 className="text-success aprfont mb-0">{liqInfo?.vlpApr || 0}%</h4>
 														</div>
-														})}
-														
 													</div>
-												</div> */}
+												</div>
+                                             }
 											</div>
+										</div>
+										<div className="col-md-6 col-sm-6 col-6">
+										    <div className="card h-auto mb-2">
+											{lqLoader ? 
+											<div className="preDataLoader h-100 mt-5 mb-5"><i className="fa fa-spin spinner-border"></i></div> :
+												<div className="card-body p-2 m-auto text-center">
+													<div className="media align-items-center">
+														<span className="me-3 aprbxlp">LP</span>
+														<div className="media-body text-white">
+															<p className="mb-0 aprfont text-dark"><b>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></b></p>
+															<h4 className="text-success aprfont mb-0">{liqInfo?.lpApr || 0}%</h4>
+														</div>
+													</div>
+												</div>
+                                            }
+											</div>
+										</div>
+									</div>
+								    <div className="card h-auto">
+										<div className="card-header d-block pb-0 border-0">
+											<div className="row">
+												<div className="col-md-5 col-5">
+												    <h4 className="fs-20 text-black">Liquidity</h4>
+												</div>
+												<div className="col-md-7 col-7 text-end">
+													{/* <div className="dropdown"> */}
+														<button className="btn light btn-info p-1">
+														<div className="header-info">
+															<div className="align-items-center d-flex">
+															<img className="w-25px " src={"/assets/user/images/"+liqData?.pair.split('-')[0]+".png"} alt="Icons"/>
+																<img src={"/assets/user/images/"+liqData?.pair.split('-')[1]+".png"} alt="Icons" className="w-25px quisel"/>
+																<h6 className="mb-0 px-2 font-14">{liqData?.pair}</h6></div></div>
+														</button>
+														{/* <div className="dropdown-menu dropdown-menu-end">
+															<div className="dropdown-item ai-icon">
+																{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
+																	return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
+																	<div className="align-items-center d-flex">
+																		<img src={"/assets/user/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
+																		<img className="w-25px quisel" src={"/assets/user/images/"+l.split('-')[1]+".png"} alt="Icons"/>
+																		<h6 className="mb-0 px-2">{l}</h6>
+																	</div>
+																</div>
+																})}
+																
+															</div>
+														</div> */}
+													{/* </div> */}
+												</div>
+												<div className="col-md-12 mt-2">
+													{liqInfo?.isOffer ?
+													<p className="mb-0 fs-12"><span className="badge badge-success offeranimation"><span className="">Enjoy {liqInfo?.offerPerc}% VLP Offer</span></span></p>
+													: <p className="mb-0 fs-12"><span className="badge badge-success light">LP Balance : {liqInfo?.LPBalance} LP</span></p>
+													}
+												</div>
+											</div>
+											
 										</div>
 										<div className="card-body pt-3">
 											<div className="form-wrapper">
@@ -453,28 +549,32 @@ export default function Liquidity() {
 								    <div className="card-header">
 									    <h4 className="font-w600 title mb-2 me-auto ">Open LP</h4>
 									</div>
+									{lqLoader ? 
+											<div className="preDataLoader mb-3 mt-3 h-100"><i className="fa fa-spin spinner-border"></i></div> :
+												
 									<div className="card-body">
                                          <div className="row">
-											 <div className="col-md-3 text-center border-right-warning">
+											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center border-right-warning">
                                                  <div>
 													<span>Total LPs</span>
 													<h5 className="mt-1"><b>{liqInfo?.LPBalance} LP</b></h5>
 												 </div>
 											 </div>
-											 <div className="col-md-3 text-center border-right-warning">
+											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center border-right-warning brm">
 											    <div>
 													<span>Value (INR)</span>
 													<h5 className="mt-1"><img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/> <b>{liqInfo?.LPBalance > 0 ? toFloat(liqInfo?.LPBalance * LpToInr) : 0} INR</b></h5>
 												 </div>
 											 </div>
-											 <div className="col-md-3 text-center border-right-warning">
-                                                 <div><button className="btn btn-sm btn-dark mt-1" disabled={liqInfo?.LPBalance == 0} onClick={()=>{liqInfo?.LPBalance > 0 ? openRemoveLpCfmModal(1) : ''}}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-wallet mx-2')}></i>Redeem</button></div>
+											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center border-right-warning">
+                                                 <div><button className="btn btn-sm btn-dark mt-1" disabled={liqInfo?.LPBalance == 0} onClick={()=>{liqInfo?.LPBalance > 0 ? openRemoveLpCfmModal(1) : ''}}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-wallet mx-2')}></i>Remove</button></div>
 											 </div>
-											 <div className="col-md-3 text-center">
+											 <div className="col-6 col-md-3 col-md-3 col-xl-3 text-center">
 											    <div><a href="/farming"><button className="btn btn-sm btn-linkedin mt-1" disabled={removeLiqLoader}><i className="fa fa-wallet mx-2"></i>Farming</button></a></div>
 											 </div>
 										 </div>
 									</div>
+                                    }
 							   </div>
 							</div>
 						</div>
@@ -486,7 +586,7 @@ export default function Liquidity() {
 							    <div className="card">
 									<div className="card-header pb-2 d-block border-0">
 										<div className="row">
-											<div className="col-md-3">
+											<div className="col-xl-3 col-md-4 col-sm-5">
 												<div className="form-group">
 													<label className="mb-1"><strong>Date</strong></label>
 													<div>
@@ -494,19 +594,18 @@ export default function Liquidity() {
 													</div>
 												</div>
 											</div>
-											<div className="col-md-2">
+											<div className="col-xl-2 col-md-3 col-sm-4">
 											<div className="form-group">
 													<label className="mb-1"><strong>Type</strong></label>
 													<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
 													<option value="">All</option>
-													{LiqType.map((s,k)=>{
-														return <option value={s}>{s.toUpperCase()}</option>
-													})}
+													<option value="1">Add</option>
+													<option value="2">Remove</option>
 													
 													</select>
 												</div>
 											</div>
-											<div className="col-md-2 mb-3">
+											<div className="col-xl-2 col-md-3 col-sm-3 mb-3">
 												<button className='btn click-btn btn-common ser-btn' disabled={liqHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(liqHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 											</div>
 										</div>
@@ -547,7 +646,7 @@ export default function Liquidity() {
 													<div className="w-maxcontent">
 														<span>Amount(INR)</span>
 														<div className="d-flex align-items-center">
-															<div className="project-media">
+															<div className="mt-1 project-media">
 																	<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
 																</div>
 																<div className="ms-1">
@@ -560,11 +659,11 @@ export default function Liquidity() {
 													<div className="w-maxcontent">
 														<span>Amount(USDT)</span>
 														<div className="d-flex align-items-center">
-															<div className="project-media">
+															<div className="mt-1 project-media">
 																	<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
 																</div>
 																<div className="ms-1">
-																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT (₹{s.inrPrice} Each)</h5>
+																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT <small className="font-12">(₹{s.inrPrice} Each)</small></h5>
 																</div>
 															</div>
 													</div>
@@ -573,7 +672,7 @@ export default function Liquidity() {
 													<div className="w-maxcontent">
 														<span>Total (INR)</span>
 														<div className="d-flex align-items-center">
-															<div className="project-media">
+															<div className="mt-1 project-media">
 																<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
 															</div>
 															<div className="ms-1">
@@ -652,21 +751,29 @@ export default function Liquidity() {
 						</div>
 						<hr/>
 						{liqData?.lpAmount ? 
-						<><div className="row ">
-							<div className="col-md-4 ml-auto">
-								<div className="border-bottom pb-3">
+						<>
+						<div className="row ">
+							{liqInfo?.isOffer && <div className="col-md-6">
+								<div className="border-bottom pb-3 text-center">
+									<label className="mb-1">You will Get {liqInfo?.offerPerc}% VLP Offer</label>
+									<div><b className="text-black">{parseFloat((liqData?.lpAmount * liqInfo?.offerPerc)/100,4)} VLP</b></div>
+								</div>
+							</div>}
+							<div className="col-md-6 ml-auto">
+								<div className="border-bottom pb-3 text-center">
 									<label className="mb-1">You will Get</label>
-									<div><b className="text-black">{liqData?.lpAmount} LP</b></div>
+									<div><b className="text-black">{liqData?.lpAmount} LP {liqInfo?.isOffer && liqInfo?.offerPerc > 0 ? '| '+toFloat(liqData?.lpAmount * (liqInfo?.offerPerc / 100))+' VLP' : ''}</b> </div>
 								</div>
 							</div>
-						</div></>
+						</div>
+						</>
 						: ''}
 						
 					    <div className="col-md-12">
 						<div className="form-group">
 							<div className="form-check custom-checkbox mt-3 checkbox-info">
-								<input type="checkbox" checked={liqTerms ? true : false} onChange={(e)=>setLiqTerms(e.target.checked)} class="form-check-input"  id="customCheckBox3" required/>
-								<label className="form-check-label cursor-pointer" for="customCheckBox3">I understand my principal is safe but NO GUARANTEED APR.</label>
+								<input type="checkbox" checked={liqTerms ? true : false} onChange={(e)=>setLiqTerms(e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
+								<label className="form-check-label cursor-pointer" for="customCheckBox3">I understand impermanent loss and no guaranteed APR.</label>
 							</div>
 						</div>
 						</div>
@@ -689,23 +796,29 @@ export default function Liquidity() {
 						</div>
 					</div>
 					<div className="row ">
-						<div className="col-md-4 border-right-warning">
+						{removeLpData?.INR > 0 ?
+						<div className="col-md-4 border-right-warning ml-auto">
 							<label className="mb-1">Recieve INR</label>
 							<div>
-								<img src={"/assets/user/images/INR.png"} alt="Icons" className=" w-25px"/> <b className="text-black">{toFloat(removeLpData?.INR)} INR</b>
+								<img src={"/assets/user/images/INR.png"} alt="Icons" className=" w-25px"/> <b className="text-black">{removeLpData?.INR} INR</b>
 							</div>
 						</div>
-						<div className="col-md-4 border-right-warning">
+						:''}
+						{removeLpData?.USDT > 0 ?
+						<div className="col-md-4 border-right-warning ml-auto">
 							<label className="mb-1">Recieve USDT</label>
 							<div className="border-bottom pb-1">
-								<img src={"/assets/user/images/USDT.png"} alt="Icons" className="w-25px"/> <b className="text-black">{toFloat(removeLpData?.USDT)} USDT</b>
+								<img src={"/assets/user/images/USDT.png"} alt="Icons" className="w-25px"/> <b className="text-black">{removeLpData?.USDT} USDT</b>
 							</div>
-							<div><p className="mb-0"><small>Value : ₹{toFloat(removeLpData?.INR)}</small></p></div>
+							<div><p className="mb-0"><small>Value : ₹{toFloat(removeLpData?.USDT / removeLiqRate)}</small></p></div>
 						</div>
-						<div className="col-md-4">
+						:''}
+						{removeLpData?.USDT > 0 || removeLpData?.INR > 0 ?
+						<div className="col-md-4 mr-auto">
 							<label className="mb-1">Net ₹Value</label>
 							<div><b className="text-black">₹{removeLpAmt > 0 ? toFloat(removeLpAmt * LpToInr) : 0}</b></div>
 						</div>
+						:''}
 					</div>
 				</div>
 			   <div className="col-md-12 text-center mt-4">

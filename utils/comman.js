@@ -1,11 +1,15 @@
 import moment from "moment"
 import { setCookie,getCookie  } from 'cookies-next';
 var ethereum_address = require("ethereum-address");
+
 export  function checkEmail(str){
     return str.match(/^[a-z_0-9]+(\.[a-z0-9]+)*@[a-z0-9]+(\.[a-z0-9]+)*(\.[a-z]{2,3})$/)
   }
   export  function checkFullname(str){
     return str.match(/^[a-zA-Z\s'-]+$/)
+  }
+  export  function checkIfscCode(str){
+    return str.match(/^[A-Z]{4}0[A-Z0-9]{6}$/)
   }
   export  function checkUserName(str){
     return str.match(/^[a-zA-Z0-9_]{5,15}$/)
@@ -13,7 +17,7 @@ export  function checkEmail(str){
   export  function checkNickname(str){
     return str.match(/^[a-zA-Z'-]+$/)
   }
-  export  function toFloat(amt,decimal = 2){
+  export  function toFloat(amt,decimal = 4){
     const multiplier = Math.pow(10, decimal);
     // return Math.floor(amt * multiplier) / multiplier
     return parseFloat(parseFloat(amt).toFixed(decimal))
@@ -78,4 +82,18 @@ export function truncEmail(email){
   }else{
     return '-'
   }
+}
+//export function formatCurrency(amount){
+//  let currencyFormat=new Intl.NumberFormat('en-US', {
+//    style: 'currency',
+//    currency: 'INR',
+//  })
+//  return currencyFormat?.format((amount)) || 0
+//}
+export function formatCurrency(amount){
+  if(amount){
+    let amt = amount.toString().split('.')
+    return (new Intl.NumberFormat().format(amt[0]))+(amt[1] ? '.'+amt[1] : '')
+  }
+  return 0
 }

@@ -1,8 +1,10 @@
 import Head from "next/head"
+import { useRouter } from "next/router"
 const Layout = (props) =>{
+    const router = useRouter()
    return <>
         <Head>
-      <title>INFLIV</title>
+      <title>INFLIV - भारत का Live & Transparent Crypto Exchange</title>
       <meta charSet="utf-8"/>
     <meta httpEquiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="keywords" content=""/>
@@ -23,7 +25,7 @@ const Layout = (props) =>{
       <div className="authincation h-100 vh-100 demo-wrap">
         <div className="container h-100">
             <div className="row justify-content-center h-100 align-items-center">
-                <div className="col-md-5">
+                <div className={router.pathname == "/auth/register" ? "col-12 col-md-12 col-xl-7" : "col-12 col-md-8 col-xl-5"}>
                     <div className="authincation-content">
                         <div className="row no-gutters">
                             <div className="col-xl-12">

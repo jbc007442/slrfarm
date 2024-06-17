@@ -20,7 +20,7 @@ export default function WithdrawHistory() {
 	let sdate = new Date(moment().subtract(1, 'year'));
 	let edate = new Date()
 	const [dateRange, setDateRange] = useState([sdate,edate]);  
-	console.log("authData",authData)
+	
 	const getWithdrawHistory = async() =>{
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"withdraw-history", {
@@ -56,7 +56,6 @@ export default function WithdrawHistory() {
 	 
 	  const handlePageClick = (event) => {
 		setPage(event.selected)
-		console.log(event)
 	  };
 	  const searchdata = () =>{
 			setWithdrawHisLoader(true)

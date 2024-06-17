@@ -9,8 +9,7 @@ import {SliderCaptcha} from '@tokensuite/react-slider-captcha-v2-react';
 export default function SignUp() {
     const router = useRouter()
     const reffer=(router?.query?.ref ? router.query.ref : '');
-    console.log("reffer",reffer)
-    console.log("router",router)
+  
     const [ref,setRef] = useState('');
     const [signUpLoader,setSignUpLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
@@ -18,7 +17,7 @@ export default function SignUp() {
     const [capchaTkn,setCapchaTkn] =useState('')
     const [signUpData,setSignUpData] =useState({username:'',email:'',mobile:'',code:'in',password:'',cfmPassword:'',terms:false})
     const getphoneData = (e) =>{
-        console.log("ee->",e)
+        
         setSignUpData({...signUpData,mobile:e})
     }
     let passerror = '';
@@ -114,55 +113,69 @@ export default function SignUp() {
         }
     }
     function verifiedCallback(token) {
-        console.log("token",token)
         setCapchaTkn(token);
       }
     return (
 		<>
         <Toaster/>
                 <h6 className="text-center mb-1">Register your account</h6>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Full Name (Inter full name as PAN card)</strong></label>
-                    <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Full Name"/>
-                </div>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Email</strong></label>
-                    <input type="text" className="form-control" value={signUpData.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,email:e.target.value})} placeholder="Email"/>
-                </div>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Mobile</strong></label>
-                    <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signUpData.mobile} country={signUpData.code}
-                                        onChange={(e) => getphoneData(e)} />
-                </div>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Password</strong></label>
-                    <div className="input-group">
-                        <input type={passTlg ? "password" : "text"} className="form-control" value={signUpData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onKeyUp={chk_psw} onChange={(e) => setSignUpData({...signUpData,password:e.target.value})} placeholder="Password"/>
-                        <div class="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                <div className="row mt-3">
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1"><strong>Full Name</strong></label>
+                            <input type="text" className="form-control" value={signUpData.username} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,username:e.target.value})} placeholder="Enter full name as PAN card"/>
+                        </div>
                     </div>
-                    <div className="mt-2">
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1"><strong>Email</strong></label>
+                            <input type="text" className="form-control" value={signUpData.email} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onChange={(e) => setSignUpData({...signUpData,email:e.target.value})} placeholder="Email"/>
+                        </div>
+                    </div>
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1"><strong>Password</strong></label>
+                            <div className="input-group">
+                                <input type={passTlg ? "password" : "text"} className="form-control" value={signUpData.password} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} onKeyUp={chk_psw} onChange={(e) => setSignUpData({...signUpData,password:e.target.value})} placeholder="Password"/>
+                                <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1"><strong>Confirm Password</strong></label>
+                            <div className="input-group">
+                                <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={signUpData.cfmPassword} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()}  onChange={(e) => setSignUpData({...signUpData,cfmPassword:e.target.value})} placeholder="Confirm Password"/>
+                                <div className="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}>
+                                    <i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-md-12 mt-2 mb-3">
                         <p className="mb-0 font-12">
                         At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
                         </p>
                     </div>
-                </div>
-                <div className="form-group">
-                    <label className="mb-1"><strong>Confirm Password</strong></label>
-                    <div className="input-group">
-                        <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={signUpData.cfmPassword} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()}  onChange={(e) => setSignUpData({...signUpData,cfmPassword:e.target.value})} placeholder="Confirm Password"/>
-                        <div class="input-group-text" onClick={()=>setCfmpassTlg(!cfmpassTlg)}>
-                            <i className={"fa fa-"+(!cfmpassTlg ? 'eye': 'eye-slash')+""}></i>
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1"><strong>Mobile</strong></label>
+                            <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signUpData.mobile} country={signUpData.code}
+                                                onChange={(e) => getphoneData(e)} />
+                        </div>
+                    </div>
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1"><strong>Referral code (Optional)</strong></label>
+                            <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} readOnly={reffer ? true : false} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
                         </div>
                     </div>
                 </div>
                 <div className="form-group">
-                    <label className="mb-1"><strong>Referral code (Optional)</strong></label>
-                    <input type="text" className="form-control" value={ref} onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} readOnly={reffer ? true : false} onChange={(e) => setRef(e.target.value)} placeholder="Referral Code"/>
-                </div>
-                <div className="form-group">
                     <div className="form-check custom-checkbox mb-3 checkbox-info">
-                        <input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} class="form-check-input"  id="customCheckBox3" required/>
-                        <label className="form-check-label" for="customCheckBox3"><a target="_blank" href="/terms-condition">I agree term of use & privacy, KYC policy</a></label>
+                        <input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} className="form-check-input"  id="customCheckBox3" required/>
+                        <label className="form-check-label" for="customCheckBox3">I agree <a target="_blank" href={"/assets/terms-condition.pdf"}>term of use & privacy</a><a target="_blank" href={"/assets/kyc-condition.pdf"}>, KYC policy</a></label>
                     </div>
                 </div>
                 <SliderCaptcha

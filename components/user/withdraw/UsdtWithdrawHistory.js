@@ -51,7 +51,6 @@ const UsdtWithdrawHistory = (props) =>{
     
     const handlePageClick = (event) => {
         getWithdrawHistory(event.selected)
-        console.log(event)
     };
     const searchdata = () =>{
         setWithdrawHisLoader(true)
@@ -64,10 +63,10 @@ const UsdtWithdrawHistory = (props) =>{
 	},[props.getUsdtWithlist])
     return <>
     {dLoader ? 
-				<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+				<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
                 <div className="row">
-                    <div className="col-md-3">
+                    <div className="col-md-5 col-sm-5 col-xl-3">
                         <div className="form-group">
                             <label className="mb-1"><strong>Date</strong></label>
                             <div>
@@ -75,7 +74,7 @@ const UsdtWithdrawHistory = (props) =>{
                             </div>
                         </div>
                     </div>
-                    <div className="col-md-2">
+                    <div className="col-md-4 col-sm-4 col-xl-2">
                         <div className="form-group">
                             <label className="mb-1"><strong>Status</strong></label>
                             <select className='form-control' value={status} onChange={(e)=>setStatus(e.target.value)}>
@@ -86,11 +85,8 @@ const UsdtWithdrawHistory = (props) =>{
                             </select>
                         </div>
                     </div>
-                    <div className="col-md-2 mb-3">
+                    <div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
                         <button className='btn click-btn btn-common ser-btn' disabled={withdrawHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(withdrawHisLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
-                    </div>
-                    <div className="col-md-3 text-right mb-3">
-                        {/* <WithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>searchdata()}/> */}
                     </div>
 				</div>
                 <div className="earbox">
@@ -109,7 +105,19 @@ const UsdtWithdrawHistory = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span>Amount</span>
-											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.amount} {d.type == 0 ? 'IFV' : 'USDT'}</h5></div>
+											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.amount} USDT</h5></div>
+										</div>
+									</td>
+                                    <td>
+										<div className="w-maxcontent">
+											<span>Fee</span>
+											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.fee} USDT</h5></div>
+										</div>
+									</td>
+                                    <td>
+										<div className="w-maxcontent">
+											<span>Total Amount</span>
+											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.totalAmount} USDT</h5></div>
 										</div>
 									</td>
 									<td>
@@ -130,6 +138,11 @@ const UsdtWithdrawHistory = (props) =>{
 											<div><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
 										</div>
 									</td>
+                                    <td className="text-right">
+                                        {d.invoiceUrl ?
+                                        <a download={true} href={"/invoices/withdraw/"+d.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+                                        :''}
+                                    </td>
 									
 							</tr>
 							})}
@@ -140,6 +153,8 @@ const UsdtWithdrawHistory = (props) =>{
                                     <tr className="text-center">
                                         <th>Date</th>
                                         <th>Amount</th>
+                                        <th>Fee</th>
+                                        <th>Total Amount</th>
                                         <th>Address</th>
                                         <th>Hash</th>
                                         <th>Status</th>
@@ -147,7 +162,7 @@ const UsdtWithdrawHistory = (props) =>{
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td colSpan={5} className="col-md-12 pb-3 pt-3 text-center">
+                                        <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
                                             <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
                                             <p><b className="text-black">History Not Found</b></p>
                                         </td>

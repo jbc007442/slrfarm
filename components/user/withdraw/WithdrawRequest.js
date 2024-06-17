@@ -1,10 +1,14 @@
-import {getAuth, isValidWalletAddress } from "@/utils/comman";
+import {getAuth, isValidWalletAddress,toFloat } from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
+import { useRouter } from "next/router";
+
+
 const WithdrawRequest = (props) =>{
+    const router = useRouter()
     const {authData,setIsLogout,setAuthData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
     const [isTwoFaon,setIsTwoFaon] = useState(false)
@@ -15,11 +19,21 @@ const WithdrawRequest = (props) =>{
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
     const [emailLoader,setEmailLoader] = useState(false)
+    const [whiteAddressList,setWhiteAddressList] = useState([])
+    const [withFee,setWithFee] = useState(0)
+    const [minWithAmt,setMinWithAmt] = useState(0)
     useEffect(()=>{
-        console.log("props",props)
+        setWhiteAddressList(props.whiteAddressList ? props.whiteAddressList : [])
+    },[props.whiteAddressList])
+    useEffect(()=>{
+        setWithdata({...withdata,type:props?.tokenType})
+    },[props?.tokenType])
+    useEffect(()=>{
         if(props.isWithPinSet){
             setWithPinSt(props.isWithPinSet)
         }
+        setWithFee(props?.withFee || 0)
+        setMinWithAmt(props?.minWithAmt || 0)
     },[props])
     useEffect(()=>{
         setIsTwoFaon(authData?.istwofa ? true : false)
@@ -28,7 +42,10 @@ const WithdrawRequest = (props) =>{
     let stinterval = ''
     const [mobilestinterval,setMobilestinterval] = useState()
     const nextMobileResendOtp=()=>{
-        console.log("start time")
+        if(authData?.kycStatus!=1){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
@@ -54,13 +71,15 @@ const WithdrawRequest = (props) =>{
         
     };
     const sendMobileOtp = async() =>{
-        console.log('mobileOtpStatus',mobileOtptime)
+        if(authData?.kycStatus!=1){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -85,6 +104,10 @@ const WithdrawRequest = (props) =>{
     let eint = ''
     const [emailstinterval,setEmailstinterval] = useState()
     const nextEmailResendOtp=()=>{
+        if(authData?.kycStatus!=1){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         let countdown = emailDuration
         const minutes = Math.floor(emailDuration / 60);
         const seconds = countdown % 60;
@@ -110,18 +133,46 @@ const WithdrawRequest = (props) =>{
         
     };
     const sendEmailOtp = async() =>{
-        console.log('emailOtptime',emailOtptime)
+        if(authData?.kycStatus!=1){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         if(emailLoader || emailOtptime){
             return false
         }
+        if(!withdata.address){
+            toast.error("Select Wallet Address")
+            return false
+         }
+         if(!isValidWalletAddress(withdata.address)){
+            toast.error("Invalid Wallet Address")
+            return false
+         }
+         if(!withdata.amount){
+             toast.error("Enter Amount")
+             return false
+         }
+         if(parseFloat(withdata.amount) < parseFloat(minWithAmt)){
+             toast.error("You can withdraw Min "+((withdata.type == '1' ? '$' : '')+minWithAmt+(withdata.type == '0' ? ' IFV' :'' ))+" per transaction")
+             return false
+         }
+         if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
+             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
+             return false
+         }
+         if(withdata.type == '0' && parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
+             toast.error("Your USDT balance is insufficiant for fee")
+             return false
+         }
         setEmailLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:withdata.type == '1' ? "USDT_WITHDRAW" : "IFV_WITHDRAW",
+                otherData:{amount:toFloat(withdata.amount),address:withdata.address}
+
             })
         });
         if(response.status != 200){
@@ -138,6 +189,10 @@ const WithdrawRequest = (props) =>{
         }
     }
     const handleWithMdl = (t) =>{
+        let address=[]
+        if(props?.whiteAddressList){
+            address=props?.whiteAddressList.filter((a)=>a.isWithdrawPrimary == 1)
+        }
         setShowMdl(t ? true : false)
         setEmailOtptime('')
         clearInterval(emailstinterval);
@@ -145,22 +200,20 @@ const WithdrawRequest = (props) =>{
         setMobileOtptime('')
         clearInterval(mobilestinterval)
         setMobilestinterval('')
-        setWithdata({address:'',amount:'',pin:'',emailOtp:'',mtOtp:'',type:''})
+        setWithdata({...withdata,address: address[0]?.address || '',amount:'',pin:'',emailOtp:'',mtOtp:''})
         setAddWAddLoader(false)
     }
-    useEffect(()=>{
-        console.log("emailOtptime ",emailOtptime)
-    },[emailOtptime])
+ 
     const sendWithReq = async() =>{
+        if(authData?.kycStatus!=1){
+            toast.error("Please complete your KYC")
+            return false 
+        }
         if(addWAddLoader){
            return false
         }
-        if(withdata.type == ''){
-            toast.error("Select Token Type")
-            return false
-         }
         if(!withdata.address){
-           toast.error("Enter Wallet Address")
+           toast.error("Select Wallet Address")
            return false
         }
         if(!isValidWalletAddress(withdata.address)){
@@ -171,8 +224,16 @@ const WithdrawRequest = (props) =>{
             toast.error("Enter Amount")
             return false
         }
-        if(parseFloat(withdata.amount) > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
+        if(parseFloat(withdata.amount) < parseFloat(minWithAmt)){
+            toast.error("You can withdraw Min "+((withdata.type == '1' ? '$' : '')+minWithAmt+(withdata.type == '0' ? ' IFV' :'' ))+" per transaction")
+            return false
+        }
+        if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
+            return false
+        }
+        if(withdata.type == '0' && parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
+            toast.error("Your USDT balance is insufficiant for fee")
             return false
         }
         if(!withdata.pin){
@@ -201,7 +262,6 @@ const WithdrawRequest = (props) =>{
         }
         setAddWAddLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-withdrawal-request", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -225,9 +285,9 @@ const WithdrawRequest = (props) =>{
             }
         }else{
             response = await response.json()
-            if(response?.remainIFVBal){
-                if(type == 0){
-                    setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal}})
+            if(response?.remainBal){
+                if(withdata.type == 0){
+                    setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal,USDT:response.remainUsdt}})
                 }else{
                     setAuthData({...authData,balance:{...authData.balance,USDT:response.remainBal}})
 
@@ -239,50 +299,44 @@ const WithdrawRequest = (props) =>{
             
         }
     }
+    
     return <>
-        <button className="btn btn-success p-2 mt-4" onClick={()=>handleWithMdl(true)}>Withdraw Request</button>
+        <button className="btn btn-sm btn-light" onClick={()=> handleWithMdl(true)} >Withdraw {withdata.type == '0' ? 'IFV' : 'USDT'}</button>
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50">Send Withdraw Request</h6>
+				    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "Send "+(withdata.type == '0' ? 'IFV' : 'USDT')+" Withdraw Request"}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-                <div className="col-md-12">
-                    <p><span className="badge badge-cyan">IFV Balance : {authData?.balance?.IFV || 0} IFV</span>  <span className="badge badge-cyan">USDT balance : {authData?.balance?.USDT || 0} USDT</span></p>
-                </div>
-                {!withPinSt ?
+                {!withPinSt || !authData?.state ?
                 <p className="mb-2 deposit-warning">
                     <span className="text-warning">
-                        <i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure.  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
+                        <i className="fa fa-info-circle"></i> {!authData?.state ? "Please fillup your state in profile section." : "Withdrawal password required to make your crypto withdrawals more secure."}  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
                     </span>
                 </p>
                 :''}
-                <div className={"col-md-12 "+(!withPinSt ? 'position-relative' : '')}>
-                    {!withPinSt ? 
+                <div className={"col-md-12 "}>
+                    {!withPinSt || authData?.kycStatus!=1  || !authData?.state ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!withPinSt ? "withopecity" : "")}>
+                    <div className={"row text-start "+(!withPinSt || !authData?.state || authData?.kycStatus!=1 ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
-                                <label className="mb-1"><strong>Token Type</strong></label>
-                                <select className="form-control" placeholder="Enter Wallet Address" value={withdata.type} onChange={(e)=>setWithdata({...withdata,type:e.target.value})}>
-                                    <option value="">All</option>
-                                    <option value="1">USDT</option>
-                                    <option value="0">IFV</option>
+                                <label className="mb-1"><strong>Select Withdraw Address</strong></label>
+                                <select className="form-control" value={withdata.address} onChange={(e)=>setWithdata({...withdata,address:e.target.value})}>
+                                     <option value="">Whitelisted Withdraw Address</option>
+                                     {whiteAddressList.map((a,k)=>{
+                                         return <option key={k} value={a.address}>{a.address}</option>
+                                     })}
                                 </select>
                             </div>
                         </div>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
-                                <label className="mb-1"><strong>Address</strong></label>
-                                <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()} className="form-control" placeholder="Enter Wallet Address" value={withdata.address} onChange={(e)=>setWithdata({...withdata,address:e.target.value})}/>
-                            </div>
-                        </div>
-                        <div className="col-md-12">
-                            <div className="form-group mb-3">
-                                <label className="mb-1"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount</strong></label>
+                                <label className="mb-1 w-100"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount <span className="float-end text-success"><b>Min {withdata.type == '0' ? minWithAmt+' IFV' : '$'+minWithAmt}</b></span></strong></label>
                                 <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                <p className="float-end mb-0">Fee : ${withFee}</p>
                             </div>
                         </div>
                         <div className="col-md-12">
@@ -317,7 +371,7 @@ const WithdrawRequest = (props) =>{
 					Cancel
 				</button>
                 
-                {withPinSt ? 
+                {withPinSt && authData?.kycStatus==1  ? 
 				<button className="btn btn-success btn-sm" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>

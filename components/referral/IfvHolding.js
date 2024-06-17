@@ -35,14 +35,14 @@ const IfvHolding = (props) =>{
 		get_hold_ifv_reward_history(event.selected)
 	};
 	useEffect(()=>{
-		console.log("props.getHoldIfv ",props.getHoldIfv)
+	
        if(props.getHoldIfv){
 		get_hold_ifv_reward_history(0)
 	   }
 	},[props.getHoldIfv])
     return <>
 	{ifvLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
         <div className="earbox">
 			<div className="table-responsive">

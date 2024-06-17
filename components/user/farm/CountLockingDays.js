@@ -4,7 +4,7 @@ import { getAuth } from "@/utils/comman"
 import toast from "react-hot-toast"
 import Swal from 'sweetalert2';
 import {ContextData} from "@/context/authcontext"
-const CountLockingDays = ({lockingEndTime,status,_userfarm,getActiveFarmData,stakeLimit}) =>{
+const CountLockingDays = ({lockingEndTime,status,_userfarm,getActiveFarmData,filledStake}) =>{
     
     const {setIsLogout} = useContext(ContextData)
     const [lockTime,setLockTime] = useState('')
@@ -46,7 +46,7 @@ const CountLockingDays = ({lockingEndTime,status,_userfarm,getActiveFarmData,sta
         }
         Swal.fire({
 			title: 'Are you sure?',  
-			html: `You want to unstake <b>${stakeLimit} LP</b>`,  
+			html: `You want to unstake <b>${filledStake} LP</b>`,  
 			icon: 'warning',  
 			showCancelButton: true,  
 			confirmButtonColor: '#3085d6',  

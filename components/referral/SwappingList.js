@@ -50,7 +50,7 @@ const SwappingList = (props) =>{
 		},[props.getSwaplist])
     return <>
 	{swapLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
         <div className="earbox">
 			<div className="table-responsive">

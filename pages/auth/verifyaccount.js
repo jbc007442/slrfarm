@@ -16,7 +16,6 @@ export default function VerifyAccount() {
     const mobileDuration = 120;
     const [capchaTkn,setCapchaTkn] =useState('')
     function verifiedCallback(token) {
-        console.log("token",token)
         setCapchaTkn(token);
       }
     let stinterval = ''
@@ -42,13 +41,11 @@ export default function VerifyAccount() {
         
     };
     const sendMobileOtp = async() =>{
-        console.log('mobileOtpStatus',mobileOtptime)
         if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-mobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -94,18 +91,16 @@ export default function VerifyAccount() {
         nextEmailResendOtp()
     },[])
     const sendEmailOtp = async() =>{
-        console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
             return false
         }
         setEmailLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-email-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:"VERIFY-ACCOUNT"
             })
         });
         if(response.status != 200){
@@ -144,7 +139,7 @@ export default function VerifyAccount() {
         }
         setVerifyLoader(true)
         let authTkn = getAccountVerifyToken()
-        console.log("authTkn",authTkn)
+      
         let response = await fetch(process.env.API_URL+"verify-account", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},

@@ -7,11 +7,9 @@ import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import WhitelistAddress from "@/components/user/profile/WhitelistAddress";
 import WithdrawalPin from "@/components/user/profile/WithdrawalPin";
+import BankDetails from "@/components/user/profile/Bankdetails";
 export default function Profile() {
     const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
-    useEffect(()=>{
-		setPageLoader(false)
-	},[])
 	const router = useRouter()
     const [gstno,setGstno] = useState('')
     const [nickname,setNickname] = useState('')
@@ -22,7 +20,10 @@ export default function Profile() {
 	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:''})
 	const [changeLoader,setChangeLoader] =useState(false)
 	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
-
+    const [userData,setUserData] =useState()
+    const [bankData,setBankData] =useState()
+    const [stateList,setStateList] =useState()
+    const [stateName,setStateName] =useState()
     const getProfileData = async() =>{
             let authTkn = getAuth()
             let response = await fetch(`${process.env.API_URL}get-profile-data`,{
@@ -40,8 +41,13 @@ export default function Profile() {
                     toast.error(response.message)
                 }
             }else{
+                setPageLoader(false)
                 response = await response.json()
+                setUserData({username:response?.username,mobile:response?.mobile,email:response?.email,stateName:response?.state})
+                setStateName(response?.state)
+                setStateList(response?.stateList || [])
                 setNickname(response?.nickname || '')
+                setBankData(response?.bankData || {})
                 setGstno(response?.gstNo || '')
                 setWithPinSt(response?.isWithPinSet || false)
                 if(response?.nomineeData){
@@ -67,7 +73,7 @@ export default function Profile() {
             lower = /[a-z]/,
             digit = /[0-9]/,
             spchar = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
-            console.log('v',v)
+           
             if(v == '' || v == undefined){
                 $("#er1").addClass('text-danger').removeClass('text-success');
                 $("#er2").addClass('text-danger').removeClass('text-success');
@@ -146,15 +152,52 @@ export default function Profile() {
     const [isUserOnOff,setIsUseronoff] = useState(false)
     const [qrLoader,setQrLoader] = useState(false)
     const [submitLoader,setSubmitLoader] = useState(false)
+    const [submitStateLoader,setSubmitStateLoader] = useState(false)
     const [qrc,setQrc] = useState()
     const [skey,setskey] = useState()
     const [qrcbox,setQrcbox] = useState(false)
     const [otp,setOtp] = useState('')
     useEffect(()=>{
-        console.log("authData",authData)
         setIsonoff(authData?.istwofa ? true : false)
         setIsUseronoff(authData?.istwofa ? true : false)
     },[authData])
+
+    const updateState = async() =>{
+        if(!submitStateLoader){
+            if(stateName == '' || typeof stateName === undefined){
+                toast.error("Select State Name")
+                return false
+            }
+            setSubmitStateLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(`${process.env.API_URL}update-user-state`,{
+                method:"POST",
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body: JSON.stringify({
+                  stateName:stateName
+                })
+              })
+            if(response.status != 200){
+                response = await response.json()
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                    setSubmitStateLoader(false)
+                    toast.error(response.message)
+                }
+            }else{
+                response = await response.json()
+                setUserData({...userData,stateName })
+                setStateName('')
+                setSubmitStateLoader(false)
+                toast.success(response.message)
+                setTimeout(()=>{
+                    router.push('/kyc')
+                },2000)
+            }
+        }
+    }
+
     const getQrcode = async(e) =>{
         if(!qrLoader){
             setIsonoff(e.target.checked)
@@ -238,7 +281,7 @@ export default function Profile() {
     const changeGstno = async() =>{
         if(!gstLoader ){
             if(gstno.trim() == ''){
-                toast.error("Enter GST No.")
+                toast.error("Enter Your GST No.")
                 return false
             }
             if(gstno.trim().length != 15){
@@ -273,7 +316,7 @@ export default function Profile() {
     const addnickname = async() =>{
         if(!nicknameLoader ){
             if(nickname.trim() == ''){
-                toast.error("Enter Nickname")
+                toast.error("Enter Your Nickname")
                 return false
             }
             if(!checkNickname(nickname.trim())){
@@ -341,7 +384,7 @@ export default function Profile() {
             toast.error("Select Document Number")
             return false
         }else if (nomineeData.documentType == '0' && nomineeData.documentNumber.length!=12) { 
-            toast.error("Enter Valid Adhaarcard Number");
+            toast.error("Enter Valid Aadharcard  Number");
              return false 
         }else if (nomineeData.documentType == '1' && nomineeData.documentNumber.length!=10) { 
             toast.error("Enter Valid Pancard Number");
@@ -383,7 +426,6 @@ export default function Profile() {
         }
     }
     const handlePhonNumber = (mobile,code) =>{
-        console.log(mobile,code)
         let n = {...nomineeData,mobile:mobile,code:code?.countryCode,countryDialCode:code?.dialCode}
         setNomineeData({...n})
     }
@@ -396,7 +438,112 @@ export default function Profile() {
 					<h3 className="font-w600 title mb-2 me-auto ">Profile</h3>
 				</div>
 				<div className="row">
-					<div className="col-xl-6">
+					<div className="col-xl-6 col-md-6">
+						<div className="card h-auto">
+							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+								<div>
+									<h4 className="fs-20 text-black">Personal Details</h4>
+								</div>
+							</div>
+							<div className="card-body pt-2">
+							    <div className="basic-form">
+								    <div className="form-group">
+										<label className="mb-1"><strong>Full Name</strong></label>
+                                        <input type="text" className="form-control" value={userData?.username} readOnly disabled />
+									</div>
+                                    
+                                    <div className="form-group">
+										<label className="mb-1"><strong>Email</strong></label>
+                                        <input type="text" className="form-control" value={userData?.email} readOnly disabled />
+									</div>
+                                    <div className="form-group">
+										<label className="mb-1"><strong>Mobile No.</strong></label>
+                                        <input type="text" className="form-control" value={'+'+userData?.mobile} readOnly disabled />
+									</div>
+                                    {!userData?.stateName ? <div className="form-group">
+                                        <label className="mb-1"><strong>State</strong></label>
+                                        <div className="row">
+                                            <div className="col-md-8 col-sm-8  col-8">
+                                                <select  className="form-control" value={stateName} onChange={(e) => setStateName(e.target.value)}>
+                                                    <option value="">Select...</option>
+                                                    {stateList?.map((r,k)=>{
+                                                        return <option key={k} value={r}>{r}</option>
+                                                    })}
+                                                </select>
+                                            </div>
+                                            <div className="col-md-4 col-sm-4  col-4">
+                                                <button className="btn  btn-common" disabled={submitStateLoader} onClick={()=>updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                            </div>
+                                        </div>
+                                    </div> : <div className="form-group">
+										<label className="mb-1"><strong>State</strong></label>
+                                        <input type="text" className="form-control" value={userData?.stateName} readOnly disabled />
+									</div>}
+                                </div>
+							</div>
+							
+						</div>
+					</div>
+                    <div className="col-xl-6 col-md-6">
+						<div className="card">
+                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                <div className="col-md-12">
+                                    <div className="row">
+                                        <div className="col-md-10">
+                                            <h4 className="fs-20 text-black">Two Fector Authentication</h4>
+                                        </div>
+                                        <div className="col-md-2 text-right">
+                                            <div className="custom-control custom-switch">
+                                                <input type="checkbox" className="custom-control-input" checked={isOnOff} id="customSwitch1" onChange={(e) => getQrcode(e)}/>
+                                                <label className="custom-control-label" htmlFor="customSwitch1"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+							</div>
+                            <div className="card-body">
+                                <div className="col-md-12">
+                                    
+                                    {qrcbox &&
+                                    <div className="row">
+                                        {qrcbox && !isUserOnOff ? 
+                                        <div className="col-md-12 text-center">
+                                        <img src={qrc} width="140" alt="" />
+                                        </div>
+                                        : ''}
+                                        <div className="col-md-12">
+                                        {skey ? 
+                                            <div className="text-center mb-4">
+                                                <p className="font-weight-bold mb-3 text-content">
+                                                    Save this below key, This will useful in future if you loss 2FA
+                                                </p>
+                                                <div className="col-md-12 m-auto">
+                                                    <span className="g-secret"><span className="twof-eli">{skey}</span> <span className="cursor-pointer" onClick={()=>copyToClipboard(skey)}><i className="fa fa-copy pl-3 font-weight-bold font-15"></i></span></span>
+                                                    
+                                                </div>
+                                            </div>
+                                            : ''}
+                                            <div className="row form-group">
+                                                <div className="col-md-2 col-sm-2"></div>
+                                                <div className="col-md-6 col-sm-6 col-8">
+                                                    <input type="text" maxLength="6" value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Enter OTP" onKeyDown={e => e.key === 'Enter' &&  verifyOTP()} className="form-control font-weight-bold text-muted"/>
+                                                </div>
+                                                <div className="col-md-4 col-sm-4  col-4 ">
+                                                    <button className="btn  btn-common" disabled={submitLoader} onClick={()=>verifyOTP()}>{submitLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                                </div>
+                                                <div className="col-md-2 col-sm-2 "></div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    }
+                                    <p className="text-muted mt-3">Download Two-fector authentication app in your device, this is to help keep your account secure.</p>
+                                    <p className="text-muted">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-xl-6 col-md-6">
 						<div className="card">
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
 								<div>
@@ -439,101 +586,42 @@ export default function Profile() {
 							
 						</div>
 					</div>
-                    <div className="col-xl-6">
-						<div className="card">
-                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
-                                <div className="col-md-12">
-                                    <div className="row">
-                                        <div className="col-md-10">
-                                            <h4 className="fs-20 text-black">Two Fector Authentication</h4>
-                                        </div>
-                                        <div className="col-md-2 text-right">
-                                            <div className="custom-control custom-switch">
-                                                <input type="checkbox" className="custom-control-input" checked={isOnOff} id="customSwitch1" onChange={(e) => getQrcode(e)}/>
-                                                <label className="custom-control-label" htmlFor="customSwitch1"></label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-							</div>
-                            <div className="card-body">
-                                <div className="col-md-12">
-                                    
-                                    {qrcbox &&
-                                    <div className="row">
-                                        {qrcbox && !isUserOnOff ? 
-                                        <div className="col-md-12 text-center">
-                                        <img src={qrc} width="140" alt="" />
-                                        </div>
-                                        : ''}
-                                        <div className="col-md-12">
-                                        {skey ? 
-                                            <div class="text-center mb-4">
-                                                <p class="font-weight-bold mb-3 text-content">
-                                                    Save this below key, This will useful in future if you loss 2FA
-                                                </p>
-                                                <div className="col-md-12 m-auto">
-                                                    <span className="g-secret"><span className="twof-eli">{skey}</span> <span className="cursor-pointer" onClick={()=>copyToClipboard(skey)}><i className="fa fa-copy pl-3 font-weight-bold font-15"></i></span></span>
-                                                    
-                                                </div>
-                                            </div>
-                                            : ''}
-                                            <div className="row form-group">
-                                                <div className="col-md-2 col-sm-2"></div>
-                                                <div className="col-md-6 col-sm-6 col-8">
-                                                    <input type="text" maxLength="6" value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Enter OTP" onKeyDown={e => e.key === 'Enter' &&  verifyOTP()} className="form-control font-weight-bold text-muted"/>
-                                                </div>
-                                                <div className="col-md-4 col-sm-4  col-4 ">
-                                                    <button className="btn  btn-common" disabled={submitLoader} onClick={()=>verifyOTP()}>{submitLoader && (<i className="spinner-border"></i>)} Submit</button>
-                                                </div>
-                                                <div className="col-md-2 col-sm-2 "></div>
-                                            </div>
-                                            
-                                        </div>
-                                    </div>
-                                    }
-                                    <p className="text-muted mt-3">Download Two-fector authentication app in your device, this is to help keep your account secure.</p>
-                                    <p className="text-muted">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-xl-12">
-						<div className="card">
+                    <div className="col-xl-6 col-md-6">
+						<div className="card h-auto">
                             <div className="row">
-                                <div className="col-md-6">
-                                    <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                <div className="col-md-12">
+                                    <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
                                         <div>
-                                            <h4 className="fs-20 text-black">GST No.</h4>
+                                            <h4 className="fs-20 text-black mb-0">MY GST No.</h4>
                                         </div>
                                     </div>
-                                    <div className="card-body pt-2">
+                                    <div className="card-body pt-2 pb-0">
                                         <div className="basic-form">
                                             <div className="row">
                                                 <div className="col-md-8">
-                                                    <div className="form-group">
-                                                        <input type="text" className="form-control" value={gstno} onKeyDown={e => e.key === 'Enter' &&  changeGstno()} onChange={(e) => setGstno(e.target.value)} placeholder="Enter GST No."/>
+                                                    <div className="form-group mb-2">
+                                                        <input type="text" className="form-control" value={gstno} onKeyDown={e => e.key === 'Enter' &&  changeGstno()} onChange={(e) => setGstno(e.target.value)} placeholder="Enter Your GST No."/>
                                                     </div>
                                                 </div>
                                                 <div className="col-md-4 text-right">
-                                                    <button className="btn  btn-common" onClick={()=>changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+                                                    <button className="btn  btn-common" onClick={()=>changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-md-6">
-                                    <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                <div className="col-md-12">
+                                    <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
                                         <div>
-                                            <h4 className="fs-20 text-black">Nickname</h4>
+                                            <h4 className="fs-20 text-black mb-0">Your Nickname</h4>
                                         </div>
                                     </div>
-                                    <div className="card-body pt-2">
+                                    <div className="card-body pt-2 ">
                                         <div className="basic-form">
                                             <div className="row">
                                                 <div className="col-md-8">
                                                     <div className="form-group">
-                                                        <input type="text" className="form-control" value={nickname} onKeyDown={e => e.key === 'Enter' &&  addnickname()} onChange={(e) => setNickname(e.target.value)} placeholder="Enter Nickname"/>
+                                                        <input type="text" className="form-control" value={nickname} onKeyDown={e => e.key === 'Enter' &&  addnickname()} onChange={(e) => setNickname(e.target.value)} placeholder="Enter Your Nickname"/>
                                                     </div>
                                                 </div>
                                                 <div className="col-md-4 text-right">
@@ -545,6 +633,7 @@ export default function Profile() {
                                 </div>
                             </div>
 						</div>
+                        <WithdrawalPin isWithPinSet={withPinSt}/>
 					</div>
                     <div className="col-xl-12">
 						<div className="card">
@@ -558,7 +647,7 @@ export default function Profile() {
                                     <div className="row">
                                         <div className="col-md-4">
                                             <div className="form-group">
-                                                <label className="mb-1"><strong>Fullname</strong></label>
+                                                <label className="mb-1"><strong>Full Name</strong></label>
                                                 <input type="text" className="form-control" value={nomineeData.fullname} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,fullname:e.target.value})} placeholder="Enter Fullname"/>
                                             </div>
                                         </div>
@@ -622,11 +711,9 @@ export default function Profile() {
 							
 						</div>
 					</div>
-                    <div className="col-xl-5">
-                         <WhitelistAddress/>
-                    </div>
-                    <div className="col-xl-4">
-                         <WithdrawalPin isWithPinSet={withPinSt}/>
+                    <WhitelistAddress userData={userData}/>
+                    <div className="col-xl-6">
+                        <BankDetails bankData={bankData} getProfileData={()=>getProfileData()}/>
                     </div>
 				</div>
 			</div>

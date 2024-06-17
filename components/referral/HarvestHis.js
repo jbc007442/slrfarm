@@ -44,7 +44,7 @@ const HarvestHis = (props) =>{
     
     const handlePageClick = (event) => {
         get_harvest_history(event.selected)
-        console.log(event)
+       
     };
     const searchdata = () =>{
         setHarvestListLoader(true)
@@ -57,20 +57,20 @@ const HarvestHis = (props) =>{
 	},[props.getHarList])
     return <>
     {harLoader ? 
-					<div className="preDataLoader h-300"><i class="fa fa-spin spinner-border"></i></div>
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
         <div className="row">
-                                            <div className="col-md-3">
-                                                <div className="form-group">
-                                                    <label className="mb-1"><strong>Date</strong></label>
-                                                    <div>
-                                                    <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="col-md-2 mb-3">
-                                                <button className='btn click-btn btn-common ser-btn' disabled={harvestListLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestListLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
-                                            </div>
+            <div className="col-md-6 col-sm-7 col-xl-4">
+                <div className="form-group">
+                    <label className="mb-1"><strong>Date</strong></label>
+                    <div>
+                    <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+                    </div>
+                </div>
+            </div>
+            <div className="col-md-4 col-sm-5 col-xl-3 mb-3">
+                <button className='btn click-btn btn-common ser-btn' disabled={harvestListLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestListLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+            </div>
         </div>
         <div className="earbox">
             <div className="table-responsive">
@@ -99,7 +99,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black">{f.totalAmount} INR</h5>
+                                                <span className="mb-0 pt-1 text-black px-1">{f.totalAmount} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -112,7 +112,20 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black">{f.fee} INR</h5>
+                                                <span className="mb-0 pt-1 text-black px-1">{f.fee} INR</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className="w-maxcontent">
+                                        <span className="earboxhead">GST</span>
+                                        <div className="d-flex align-items-center">
+                                            <div className="project-media">
+                                                <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+                                            </div>
+                                            <div className="ml-1">
+                                                <span className="mb-0 pt-1 text-black px-1">{f.gst} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -125,7 +138,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black">{f.tds} INR</h5>
+                                                <span className="mb-0 pt-1 text-black px-1">{f.tds} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -138,10 +151,15 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
+                                                <h5 className="mb-0 pt-1 font-w50 text-black px-1">{f.amount} INR</h5>
                                             </div>
                                         </div>
                                     </div>
+                                </td>
+                                <td className="text-right">
+                                    {f.invoiceUrl ?
+                                    <a download={true} href={"/invoices/harvest/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+                                    :''}
                                 </td>
                         </tr>
                         })}
@@ -154,13 +172,14 @@ const HarvestHis = (props) =>{
                                 <th>Type</th>
                                 <th>Harvest Amount</th>
                                 <th>Fee</th>
+                                <th>GST</th>
                                 <th>TDS</th>
                                 <th>Harvested</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
+                                <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
                                     <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
                                     <p><b className="text-black">History Not Found</b></p>
                                 </td>

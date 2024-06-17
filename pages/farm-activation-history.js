@@ -51,7 +51,6 @@ export default function FarmActivationHistory() {
  
   const handlePageClick = (event) => {
     setPage(event.selected)
-    console.log(event)
   };
   const searchdata = () =>{
     setFarmLoader(true)
@@ -71,7 +70,7 @@ export default function FarmActivationHistory() {
 				<div className="card">
 				    <div className="card-header pb-2 d-block border-0">
 						<div className="row">
-							<div className="col-md-3">
+							<div className="col-md-4 col-sm-5 col-xl-3">
 								<div className="form-group">
 									<label className="mb-1"><strong>Date</strong></label>
 									<div>
@@ -79,7 +78,7 @@ export default function FarmActivationHistory() {
 									</div>
 								</div>
 							</div>
-							<div className="col-md-3">
+							<div className="col-md-3 col-sm-4 col-xl-3">
 								<div className="form-group">
 									<label className="mb-1"><strong>Status</strong></label>
 									<select  value={status} onChange={(e)=>setStatus(e.target.value)} className="form-control">
@@ -91,7 +90,7 @@ export default function FarmActivationHistory() {
 									</select>
 								</div>
 							</div>
-							<div className="col-md-2 mb-3">
+							<div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
 								<button className='btn click-btn btn-common ser-btn' disabled={farmLoader} onClick={()=>searchdata()}><i className={'p-1 '+(farmLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>

@@ -4,7 +4,7 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import {CopyToClipboard} from 'react-copy-to-clipboard';
 import Modal from 'react-bootstrap/Modal';
-const WhitelistAddress = () =>{
+const WhitelistAddress = (props) =>{
     const {setPageLoader,setIsLogout} = useContext(ContextData)
     const [whiteAddress,setWhiteAddress] = useState([])
     const [showMdl,setShowMdl] = useState(false)
@@ -15,6 +15,9 @@ const WhitelistAddress = () =>{
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
     const [emailLoader,setEmailLoader] = useState(false)
+    const [withPrimaryAdd,setWithPrimaryAdd] = useState('')
+    const [depositPrimaryAdd,setDepositPrimaryAdd] = useState('')
+    const [primaryAddresses,setPrimaryAddresses] = useState({deposit:'',withdraw:''})
     const getWhiteListAddress = async() =>{
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"get-whitelist-address", {
@@ -30,6 +33,11 @@ const WhitelistAddress = () =>{
 		  setWhiteAddress(response.data)
 		  setIsTwoFaon(response.istwofa ? true : false)
           setPageLoader(false)
+          let depAdd = response.data?.filter((a)=>a.isDepositPrimary == 1)
+          let withAdd = response.data?.filter((a)=>a.isWithdrawPrimary == 1)
+          setPrimaryAddresses({deposit:(depAdd.length > 0 ? depAdd[0]['address'] : ''),withdraw:(withAdd.length > 0 ? withAdd[0]['address'] : '')})
+          setDepositPrimaryAdd((depAdd.length > 0 ? depAdd[0]['address'] : ''))
+          setWithPrimaryAdd((withAdd.length > 0 ? withAdd[0]['address'] : ''))
 		}else{
 		  response = await response.json()
 		  if(response.message == 'Unauthorized'){
@@ -45,7 +53,6 @@ const WhitelistAddress = () =>{
     let stinterval = ''
     const [mobilestinterval,setMobilestinterval] = useState()
     const nextMobileResendOtp=()=>{
-        console.log("start time")
         let countdown = mobileDuration
         const minutes = Math.floor(mobileDuration / 60);
         const seconds = countdown % 60;
@@ -71,13 +78,11 @@ const WhitelistAddress = () =>{
         
     };
     const sendMobileOtp = async() =>{
-        console.log('mobileOtpStatus',mobileOtptime)
         if(mobileLoader || mobileOtptime){
             return false
         }
         setMobileLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -127,18 +132,25 @@ const WhitelistAddress = () =>{
         
     };
     const sendEmailOtp = async() =>{
-        console.log('emailOtptime',emailOtptime)
         if(emailLoader || emailOtptime){
             return false
         }
+        if(!whitelistData.address){
+            toast.error("Enter web3 or Hardware wallet address ONLY")
+            return false
+        }
+        if(!isValidWalletAddress(whitelistData.address)){
+            toast.error("Invalid Wallet Address")
+            return false
+         }
         setEmailLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                a:0
+                type:"WHITELIST",
+                otherData:{address:whitelistData.address}
             })
         });
         if(response.status != 200){
@@ -166,28 +178,25 @@ const WhitelistAddress = () =>{
         setAddWAddLoader(false)
     }
     useEffect(()=>{
-        console.log("emailOtptime ",emailOtptime)
     },[emailOtptime])
     const SubmitAddress = async() =>{
         if(addWAddLoader){
            return false
         }
-        if(!whitelistData.name){
-           toast.error("Enter Name Of Owner")
-           return false
-        }
-        if(!whitelistData.source){
-           toast.error("Enter Source Name")
-           return false
-        }
         if(!whitelistData.address){
-           toast.error("Enter Wallet Address")
-           return false
+            toast.error("Enter web3 or Hardware wallet address ONLY")
+            return false
         }
         if(!isValidWalletAddress(whitelistData.address)){
-           toast.error("Invalid Wallet Address")
+            toast.error("Invalid Wallet Address")
+            return false
+         }
+        if(!whitelistData.source){
+           toast.error("Select Wallet Type")
            return false
         }
+        
+       
         if(!whitelistData.emailOtp){
             toast.error("Enter Email OTP")
             return false
@@ -206,7 +215,6 @@ const WhitelistAddress = () =>{
         }
         setAddWAddLoader(true)
         let authTkn = getAuth()
-        console.log("authTkn",authTkn)
         let response = await fetch(process.env.API_URL+"add-whitelist-address", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
@@ -234,40 +242,152 @@ const WhitelistAddress = () =>{
             handleWhiteListMdl(false)
             
         }
+    } 
+    const [depPriLoader,setDepPriLoader] = useState(false)
+    const setDepositPrimary = async() =>{
+        if(depPriLoader) return false
+        if(!depositPrimaryAdd){
+            toast.error("Select Address")
+            return false
+        }
+        setDepPriLoader(true)
+        let authTkn = getAuth()
+        let response = await fetch(process.env.API_URL+"set-primary-address", {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                type:1,
+                address:depositPrimaryAdd
+            })
+        });
+        if(response.status != 200){
+            response = await response.json()
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }else{
+                setDepPriLoader(false)
+               toast.error(response.message)
+            }
+        }else{
+            getWhiteListAddress()
+            setDepositPrimaryAdd('')
+            response = await response.json()
+            toast.success(response.message)
+            setDepPriLoader(false)
+            
+        }
+    }
+    const [withPriLoader,setWithPriLoader] = useState(false)
+    const setWithdPrimary = async() =>{
+        if(depPriLoader) return false
+        if(!withPrimaryAdd){
+            toast.error("Select Address")
+            return false
+        }
+        setWithPriLoader(true)
+        let authTkn = getAuth()
+        let response = await fetch(process.env.API_URL+"set-primary-address", {
+            method: 'POST',
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body:JSON.stringify({
+                type:2,
+                address:withPrimaryAdd
+            })
+        });
+        if(response.status != 200){
+            response = await response.json()
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }else{
+                setWithPriLoader(false)
+               toast.error(response.message)
+            }
+        }else{
+            getWhiteListAddress()
+            setWithPrimaryAdd('')
+            response = await response.json()
+            toast.success(response.message)
+            setWithPriLoader(false)
+            
+        }
     }
     return <>
-        <div className="card">
-            <div className="card-header pb-2 d-block  flex-wrap border-0">
-                <div className="row ">
-                    <div className="col-md-7">
-                        <h4 className="fs-20 text-black">Whitelist Addresses</h4>
+        <div className="col-xl-6">
+            <div className="card">
+                <div className="card-header pb-2 d-block  flex-wrap border-0">
+                    <div className="row ">
+                        <div className="col-md-7">
+                            <h4 className="fs-20 text-black">Whitelist Addresses</h4>
+                        </div>
+                        {whiteAddress.length < 10 ?
+                        <div className="col-md-5 text-right">
+                            <button className="btn btn-common p-2" onClick={()=>handleWhiteListMdl(true)}>Add Address</button>
+                        </div>
+                        :''}
                     </div>
-                    {whiteAddress.length < 5 ?
-                    <div className="col-md-5 text-right">
-                        <button className="btn btn-common p-2" onClick={()=>handleWhiteListMdl(true)}>Add Address</button>
-                    </div>
-                    :''}
                 </div>
-            </div>
-            <div className="card-body pt-2 mt-3">
-                <div className="row">
-                    {whiteAddress.map((a,k)=>{
-                        return <div className="col-md-12  mb-3" key={k}>
-                            <span className="whitelistbox d-flex">
-                                <span className="whitelistadd">{a.address + " - " + a.name}</span>
-                                <CopyToClipboard text={a.address} onCopy={() => toast.success("Address Copied")}><span className="whitelistcpy"><i className="fa fa-copy pl-3 cursor-pointer"></i></span></CopyToClipboard></span>
-                        </div>
-                    })}
-                    {whiteAddress.length <= 0 ?
-                        <div className="col-md-12 text-center">
-                            <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-                            <p><b className="text-black">Whitelist Addresses Not Found</b></p>
-                        </div>
-                    :''}
+                <div className="card-body pt-2 mt-3">
+                    <div className="row">
+                        {whiteAddress.map((a,k)=>{
+                            return <div className="col-md-12  mb-3" key={k}>
+                                <span className="whitelistbox d-flex">
+                                    <span className="whitelistadd">{a.address}</span>
+                                    <CopyToClipboard text={a.address} onCopy={() => toast.success("Address Copied")}><span className="whitelistcpy"><i className="fa fa-copy pl-3 cursor-pointer"></i></span></CopyToClipboard></span>
+                            </div>
+                        })}
+                        {whiteAddress.length <= 0 ?
+                            <div className="col-md-12 text-center">
+                                <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+                                <p><b className="text-black">Whitelist Addresses Not Found</b></p>
+                            </div>
+                        :''}
+                    </div>
                 </div>
             </div>
         </div>
-        <Modal show={showMdl} centered>
+        <div className="col-xl-6">
+            <div className="card">
+                <div className="card-header pb-2 d-block  flex-wrap border-0">
+                    <div className="row ">
+                        <div className="col-md-12">
+                            <h4 className="fs-20 text-black">Set Primary Wallet  Address</h4>
+                        </div>
+                    </div>
+                </div>
+                <div className="card-body pt-2 mt-3">
+                    <div className="row">
+                        <div className="form-group mb-3">
+                            <label className="mb-1"><strong>Deposit Primary {primaryAddresses?.deposit ? '('+primaryAddresses?.deposit.substr(0,5)+'.....'+primaryAddresses?.deposit.substr(-5)+')' : ''}</strong></label>
+                            
+                            <select className="form-control" value={depositPrimaryAdd} onChange={(e)=>setDepositPrimaryAdd(e.target.value)}>
+                                <option value="">Select Address</option>
+                                {whiteAddress.map((a)=>{
+                                return <option value={a.address}>{a.address}</option>
+                                })}
+                            </select>
+                        </div>
+                        <div className="text-right">
+                            <button className=" btn  btn-common" onClick={()=>setDepositPrimary()} disabled={depPriLoader || primaryAddresses?.deposit == depositPrimaryAdd}><i className={(depPriLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Set</button>
+                        </div>
+                    </div>
+                    <div className="row mt-2">
+                           <div className="form-group mb-3">
+                                <label className="mb-1"><strong>Withdraw Primary {primaryAddresses?.withdraw ? '('+primaryAddresses?.withdraw.substr(0,5)+'.....'+primaryAddresses?.withdraw.substr(-5)+')' : ''}</strong></label>
+                                <select className="form-control" value={withPrimaryAdd} onChange={(e)=>setWithPrimaryAdd(e.target.value)}>
+                                    <option value="">Select Address</option>
+                                    {whiteAddress.map((a)=>{
+                                    return <option value={a.address}>{a.address}</option>
+                                    })}
+                                </select>
+                            </div>
+                            <div className="text-right">
+                            <button className=" btn  btn-common" onClick={()=>setWithdPrimary()} disabled={withPriLoader ||  primaryAddresses?.withdraw == withPrimaryAdd}><i className={(withPriLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Set</button>
+                            </div>
+                    </div>
+                </div>     
+            </div>
+        </div>
+        <Modal show={showMdl} size="" centered>
 			<Modal.Header>
 			    <div className="text-center">
 				    <h6 className="mb-0 text-black-50">Add Whitelist Address</h6>
@@ -276,31 +396,53 @@ const WhitelistAddress = () =>{
 			<Modal.Body className="pb-1 pt-3">
 				<div className="row text-start">
 					<div className="col-md-12">
-                        <p class="mb-1 deposit-warning"><span class="text-warning font-12"><i class="fa fa-info-circle"></i> You can add personal web3 wallet addresses only, Exchange wallet addresses are not allowed.</span></p>
-                        <div className="form-group mb-3">
-                            <label className="mb-1"><strong>Name Of Owner</strong></label>
-                            <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} className="form-control" placeholder="Enter Name Of Owner" value={whitelistData.name} onChange={(e)=>setWhitelistData({...whitelistData,name:e.target.value})}/>
-                        </div>
-                        <div className="form-group mb-3">
-                            <label className="mb-1"><strong>Source <small>(Ex. Metamask, Trust wallet, OKX, etc...)</small></strong></label>
-                            <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} className="form-control" placeholder="Enter Source Name" value={whitelistData.source} onChange={(e)=>setWhitelistData({...whitelistData,source:e.target.value})}/>
-                        </div>
-                        <div className="form-group mb-3">
-                            <label className="mb-1"><strong>Address</strong></label>
-                            <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} className="form-control" placeholder="Enter Wallet Address" value={whitelistData.address} onChange={(e)=>setWhitelistData({...whitelistData,address:e.target.value})}/>
-                        </div>
-                        
-                        <div className="form-group mb-0">
-                            <label className="mb-1"><strong>Email OTP</strong></label>
-                            <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} maxLength={6} className="form-control" placeholder="Email OTP" value={whitelistData.emailOtp} onChange={(e)=>setWhitelistData({...whitelistData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                            <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
-                        </div>
-                        <div className="form-group">
-                            <label className="mb-1"><strong>{isTwoFaon ? '2FA Code' : 'Mobile OTP'}</strong></label>
-                            <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} maxLength={6} className="form-control" placeholder={isTwoFaon ? '2FA Code' : 'Mobile OTP'} value={whitelistData.mtOtp} onChange={(e)=>setWhitelistData({...whitelistData,mtOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                            {!isTwoFaon ?
-                            <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
-                            :''}
+                        <p className="mb-1 deposit-warning"><span className="text-warning font-12"><i className="fa fa-info-circle"></i> You can add personal web3 wallet addresses only, Exchange wallet addresses are not allowed.</span></p>
+                        <div className="row mt-3">
+                            <div className="col-md-12">
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Enter Your WEB3 Wallet Address</strong></label>
+                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} className="form-control" placeholder="Enter web3 or Hardware wallet address ONLY" value={whitelistData.address} onChange={(e)=>setWhitelistData({...whitelistData,address:e.target.value})}/>
+                                </div>
+                            </div>
+                            <div className="col-md-6">
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Full Name</strong></label>
+                                    <input type="text" readOnly className="form-control"  value={props?.userData?.username}/>
+                                </div>
+                            </div>
+                            <div className="col-md-6">
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Mobile Number</strong></label>
+                                    <input type="text" readOnly className="form-control"  value={props?.userData?.mobile}/>
+                                </div>
+                            </div>
+                            <div className="col-md-12">
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Select Wallet Type</strong></label>
+                                    <select  className="form-control"  value={whitelistData.source} onChange={(e)=>setWhitelistData({...whitelistData,source:e.target.value})}>
+                                    <option value="">Select Wallet</option>
+                                    <option value="TrustWallet">TrustWallet</option>
+                                    <option value="MetaMask">MetaMask</option>
+                                    <option value="Hardware Wallet">Hardware Wallet</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div className="col-md-12">
+                                <div className="form-group mb-0">
+                                    <label className="mb-1"><strong>Email OTP</strong></label>
+                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} maxLength={6} className="form-control" placeholder="Email OTP" value={whitelistData.emailOtp} onChange={(e)=>setWhitelistData({...whitelistData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                    <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
+                                </div>
+                            </div>
+                            <div className="col-md-12">
+                                <div className="form-group">
+                                    <label className="mb-1"><strong>{isTwoFaon ? '2FA Code' : 'Mobile OTP'}</strong></label>
+                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  SubmitAddress()} maxLength={6} className="form-control" placeholder={isTwoFaon ? '2FA Code' : 'Mobile OTP'} value={whitelistData.mtOtp} onChange={(e)=>setWhitelistData({...whitelistData,mtOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                    {!isTwoFaon ?
+                                    <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
+                                    :''}
+                                </div>
+                            </div>
                         </div>
 					</div>
 				</div>
