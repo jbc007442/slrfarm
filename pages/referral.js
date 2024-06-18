@@ -15,6 +15,7 @@ import FarmActivationList from "@/components/referral/FarmActivationList";
 import IfvHolding from "@/components/referral/IfvHolding";
 import VlpHolding from "@/components/referral/VlpHolding";
 import HarvestHis from "@/components/referral/HarvestHis";
+import LpFarming from "@/components/referral/LpFarming";
 export default function Referral() {
         const [tabType, setTabType] = useState(0);  
         const {setPageLoader,setIsLogout,authData,setAuthData } = useContext(ContextData)
@@ -105,6 +106,13 @@ export default function Referral() {
             setGetEarnInr(true)
             setTimeout(()=>{
                 setGetEarnInr(false)
+            },[1000])
+        }
+        const [lpFarming,setLpFarming] = useState(false)
+        const get_lpfarming_history = async() =>{
+            setLpFarming(true)
+            setTimeout(()=>{
+                setLpFarming(false)
             },[1000])
         }
         const [getHoldIfv,setGetHoldIfv] = useState(false)
@@ -357,6 +365,9 @@ export default function Referral() {
                                                 <a className={"nav-link nvsm cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_earninr_history()}} data-toggle="tab"><span className="text-black">Farm Activation</span></a>
                                             </li>
                                             <li className="nav-item">
+                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 6 ? 'active' : '')} onClick={()=>{setTabType(6);get_lpfarming_history()}} data-toggle="tab"><span className="text-black">LP Farming</span></a>
+                                            </li>
+                                            <li className="nav-item">
                                                 <a className={"nav-link nvsm cursor-pointer "+(tabType == 5 ? 'active' : '')} onClick={()=>{setTabType(5);get_harvest_history()}} data-toggle="tab"><span className="text-black">Harvest History</span></a>
                                             </li>
                                         </ul>
@@ -375,6 +386,9 @@ export default function Referral() {
                                             </div>
                                             <div className={"container-fluid tab-pane mb-4 "+(tabType == 4 ? 'active' : '')}>
                                                 <VlpHolding getHoldVlp={getHoldVlp}/>
+                                            </div>
+                                            <div className={"container-fluid tab-pane mb-4 "+(tabType == 6 ? 'active' : '')}>
+                                                <LpFarming lpFarming={lpFarming}/>
                                             </div>
                                             <div className={"container-fluid mb-4 tab-pane "+(tabType == 5 ? 'active' : '')}>
                                                 <HarvestHis getHarList={getHarList}/>

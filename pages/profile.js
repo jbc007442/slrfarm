@@ -17,7 +17,7 @@ export default function Profile() {
 	const [newPassTlg,setNewPassTlg] = useState(true)
 	const [cfmPassTlg,setCfmPassTlg] = useState(true)
 	const [withPinSt,setWithPinSt] = useState(false)
-	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:''})
+	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:'',emailOtp:'',mtOtp:''})
 	const [changeLoader,setChangeLoader] =useState(false)
 	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
     const [userData,setUserData] =useState()
@@ -95,6 +95,118 @@ export default function Profile() {
                 }
             }
         }
+        const [mobileOtptime,setMobileOtptime] = useState('')
+        const [emailOtptime,setEmailOtptime] = useState('')
+        const [mobileLoader,setMobileLoader] = useState(false)
+        const [emailLoader,setEmailLoader] = useState(false)
+        const mobileDuration = 120;
+        let stinterval = ''
+        const [mobilestinterval,setMobilestinterval] = useState()
+        const nextMobileResendOtp=()=>{
+            let countdown = mobileDuration
+            const minutes = Math.floor(mobileDuration / 60);
+            const seconds = countdown % 60;
+            setMobileOtptime(minutes+' : '+seconds+'s')
+            if(stinterval){
+                clearInterval(stinterval);
+                setMobilestinterval('')
+            }
+            stinterval = setInterval(function(){
+                countdown--;
+                const minutes = Math.floor(countdown / 60);
+                const seconds = countdown % 60;
+                setMobileOtptime(minutes+' : '+seconds+'s')      
+                if (countdown <= 0) {
+                  clearInterval(stinterval);
+                  setMobilestinterval('')
+    
+                  setMobileOtptime('')
+    
+                }
+            }, 1000);
+            setMobilestinterval(stinterval)
+            
+        };
+        const sendMobileOtp = async() =>{
+            if(mobileLoader || mobileOtptime){
+                return false
+            }
+            setMobileLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(process.env.API_URL+"send-usermobile-otp", {
+                method: 'POST',
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body:JSON.stringify({
+                    a:0
+                })
+            });
+            if(response.status != 200){
+                response = await response.json()
+                setMobileLoader(false)
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                   toast.error(response.message)
+                }
+            }else{
+                setMobileLoader(false)
+                nextMobileResendOtp()
+            }
+        }
+        const emailDuration = 120;
+        let eint = ''
+        const [emailstinterval,setEmailstinterval] = useState()
+        const nextEmailResendOtp=()=>{
+            let countdown = emailDuration
+            const minutes = Math.floor(emailDuration / 60);
+            const seconds = countdown % 60;
+            setEmailOtptime(minutes+' : '+seconds+'s')
+            if(eint){
+                clearInterval(eint);
+                setEmailstinterval('')
+            }
+            eint = setInterval(function(){
+                countdown--;
+                const minutes = Math.floor(countdown / 60);
+                const seconds = countdown % 60;
+                setEmailOtptime(minutes+' : '+seconds+'s')      
+                if (countdown <= 0) {
+                  clearInterval(eint);
+                  setEmailstinterval('')
+                  setEmailOtptime('')
+    
+                }
+            }, 1000);
+            setEmailstinterval(eint)
+    
+            
+        };
+        const sendEmailOtp = async() =>{
+            if(emailLoader || emailOtptime){
+                return false
+            }
+            setEmailLoader(true)
+            let authTkn = getAuth()
+            let response = await fetch(process.env.API_URL+"send-useremail-otp", {
+                method: 'POST',
+                headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+                body:JSON.stringify({
+                    type:"CHANGE_PASSWORD"
+                })
+            });
+            if(response.status != 200){
+                response = await response.json()
+                setEmailLoader(false)
+                if(response.message == 'Unauthorized'){
+                    setIsLogout(true)
+                }else{
+                   toast.error(response.message)
+                }
+            }else{
+                setEmailLoader(false)
+                nextEmailResendOtp()
+            }
+        }
 	const changePass = async() =>{
 		if(changeLoader){
 			return true
@@ -119,6 +231,22 @@ export default function Profile() {
             toast.error("New password & Confirm password not match")
             return false
         }
+        if(!passData.emailOtp){
+            toast.error("Enter Email OTP")
+            return false
+        }
+        if(passData.emailOtp.length != 6){
+            toast.error("Email OTP length must be 6 digit")
+            return false
+        }
+        if(!passData.mtOtp){
+            toast.error("Enter "+(isUserOnOff ? '2FA Code' : 'Mobile OTP'))
+            return false
+        }
+        if(passData.mtOtp.length != 6){
+            toast.error((isUserOnOff ? '2FA Code' : 'Mobile OTP')+" length must be 6 digit")
+            return false
+        }
 		setChangeLoader(true)
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"change-password", {
@@ -127,6 +255,9 @@ export default function Profile() {
             body:JSON.stringify({
                 currentPass:passData.oldPass,
                 newPass:passData.newPass,
+                mtOtp:passData.mtOtp,
+                emailOtp:passData.emailOtp,
+                isTwofa:isUserOnOff,
             })
         });
         if(response.status != 200){
@@ -141,6 +272,12 @@ export default function Profile() {
             response = await response.json()
             setAuth('')
             toast.success("Password has been reset successfully")
+            setEmailOtptime('')
+            clearInterval(emailstinterval);
+            setEmailstinterval('')
+            setMobileOtptime('')
+            clearInterval(mobilestinterval)
+            setMobilestinterval('')
             setTimeout(()=>{
                 router.push('/auth/login')
             },3000)
@@ -264,6 +401,9 @@ export default function Profile() {
                 setQrcbox(false);
                 setOtp('');
                 setIsUseronoff(response.data)
+                setMobileOtptime('')
+                clearInterval(mobilestinterval)
+                setMobilestinterval('')
                 toast.success(response.message)
             }
         }
@@ -578,6 +718,18 @@ export default function Profile() {
 											<div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(!cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
 										</div>
 									</div>
+                                    <div className="form-group mb-0">
+                                        <label className="mb-1"><strong>Email OTP</strong></label>
+                                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  changePass()} maxLength={6} className="form-control" placeholder="Email OTP" value={passData.emailOtp} onChange={(e)=>setPassData({...passData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                        <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
+                                    </div>
+                                    <div className="form-group">
+                                        <label className="mb-1"><strong>{isUserOnOff ? '2FA Code' : 'Mobile OTP'}</strong></label>
+                                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  changePass()} maxLength={6} className="form-control" placeholder={isUserOnOff ? '2FA Code' : 'Mobile OTP'} value={passData.mtOtp} onChange={(e)=>setPassData({...passData,mtOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                        {!isUserOnOff ?
+                                        <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
+                                        :''}
+                                    </div>
 									<div className="form-group mb-0 text-center m-auto">
 									     <button className="btn  btn-common" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
 									</div>

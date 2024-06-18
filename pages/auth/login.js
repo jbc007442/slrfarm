@@ -263,7 +263,7 @@ export default function SignIn() {
                     <>
                     <h6 className="text-center">OTP Verification</h6>
                     <div>
-                    <p>If you haven't received the OTP,Click 'Resend OTP' to receive OTP on your {signInData.signInBy==1 ? "email" : "mobile"}.</p>
+                    <p>Click 'Resend OTP' If you haven't received OTP on {signInData.signInBy==1 ? "email" : "mobile"}.</p>
                     </div>
                     {signInData.signInBy==1 ? <div className="form-group">
                         <label className="mb-1"><strong>Email OTP</strong></label>

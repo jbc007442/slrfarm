@@ -227,7 +227,7 @@ export default function forgotpassword() {
                 <>
                 <h4 className="text-center mb-4">Reset password</h4>
                 <div>
-                   <p>If you haven't received the OTP,Click 'Resend OTP' to receive OTP on your {forgotpass.signInBy==1 ? "email" : "mobile"}.</p>
+                   <p>Click 'Resend OTP' If you haven't received OTP on {forgotpass.signInBy==1 ? "email" : "mobile"}.</p>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
