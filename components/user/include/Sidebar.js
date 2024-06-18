@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
 const Sidebar = () =>{
-    const {authData} = useContext(ContextData);
+    const {authData,setAuthData} = useContext(ContextData);
     const [showMdl, setShowMdl] = useState(false);
 
     const router = useRouter()
@@ -17,6 +17,8 @@ const Sidebar = () =>{
         if(type == 1){
             setAuth('')
             router.push('/')
+			setAuthData({email:'',username:'',balance:{},referralCode:'',istwofa:0,nickname:'',kycStatus:0,isSetWithPin:'',state:''})
+
         }
     }
    return  <>
