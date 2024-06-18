@@ -83,10 +83,11 @@ export default function Farming() {
 				})
 			});
 			if(response.status == 200){
-				setActivefarmUpd({_id:planList[k]['_farm'],index:k})
+				
 				setActiveFarmLoader(false)
 				response = await response.json()
 				setActiveFarmData({...activeFarmData,[k]:response.data})
+				setActivefarmUpd({_id:planList[k]['_farm'],index:k})
 				console.log("openbox",openbox)
 				openbox[k] = true
 				let updopenbox = openbox.map((o,k1)=>{
@@ -241,6 +242,8 @@ export default function Farming() {
 	}
 	const openFarmdetails = (k) =>{
 		openSubbox[k] = !openSubbox[k]
+		console.log("openSubbox[k]",openSubbox[k])
+		console.log("activeFarmData",activeFarmData[k].list)
 		setOpenSubbox([...openSubbox])
 	}
 	const [harvestLoader,setharvestLoader] = useState()
@@ -321,6 +324,8 @@ export default function Farming() {
 		    response = await response.json()
 			console.log("response?.data?.reward",response?.data?.reward)
             if(response?.data?.reward){
+				console.log("old ",activeFarmData[activefarmUpd.index])
+				console.log("aaaaa ",{...activeFarmData,[activefarmUpd.index]:{...activeFarmData[activefarmUpd.index],totalRemainHarvestEarn:response?.data?.reward}})
                 setActiveFarmData({...activeFarmData,[activefarmUpd.index]:{...activeFarmData[activefarmUpd.index],totalRemainHarvestEarn:response?.data?.reward}})
             }
             
@@ -333,9 +338,9 @@ export default function Farming() {
     }
 	let inter;
 	  useEffect(()=>{
-		console.log("inter",inter)
+		console.log("inter",activeFarmData[activefarmUpd.index])
 		if(inter){clearInterval(inter)}
-		if(activefarmUpd._id && activefarmUpd.index >= 0){
+		if(activefarmUpd._id && activefarmUpd.index >= 0 && activeFarmData[activefarmUpd.index]?.list?.length > 0){
 			inter = setInterval(()=>{
 				getupdatedharvestAmt(1)
 			},5000)
@@ -477,7 +482,7 @@ export default function Farming() {
 															</td>
 											            </tr>
 														{activeFarmData[k]?.list?.length > 0 && openSubbox[k] ?
-														<tr >
+														<tr>
 															<td colSpan={7}>
 																<div className="stakebox">
 																	<table className="table mb-0">
