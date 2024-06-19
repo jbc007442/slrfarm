@@ -4,7 +4,7 @@ const nextConfig = {
   env:{
     API_URL:process.env.API_URL,
     BASE_URL:process.env.BASE_URL,
-    TESTNET:process.env.TESTNET,
+    MODE_TYPE:process.env.MODE_TYPE,
     PAGELIMIT:"10",
     EARNLIMIT:"100",
     TRANSACTIONTYPE:'[{"type":0,"text":"Withdraw"},{"type":1,"text":"Deposit"},{"type":2,"text":"Swap"},{"type":3,"text":"Liquidity"},{"type":4,"text":"Remove liquidity"},{"type":5,"text":"Farm Purchase"},{"type":6,"text":"Stake LP In Farm"},{"type":7,"text":"Get VLP From Team Farm LP Stake"},{"type":8,"text":"Unstake LP from farm"},{"type":9,"text":"Burn VLP because of unstake LP by team"},{"type":10,"text":"Harvest"},{"type":11,"text":"Burn VLP because of Redeem LP"},{"type":13,"text":"Reject Withdrawal"},{"type":14,"text":"Get VLP from referral liquidity"},{"type":15,"text":"Remove VLP from liquididty remove by referral"}]',
