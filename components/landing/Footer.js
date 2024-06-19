@@ -106,6 +106,7 @@ export default function Footer(){
 						<div className="footer-content text-center">
 							<div className="footer-copyright-text">
 								<p>Company@ 2024, Infliv Technology Pvt. Ltd. All Rights Reserved.</p>
+								<p className="monoepo">CIN: U62099CT2024PTC015961 | GSTIN: 22AAHCI5739A1ZX</p>
 							</div>
 						</div>
 					</div>
