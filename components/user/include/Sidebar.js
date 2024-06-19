@@ -16,9 +16,7 @@ const Sidebar = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
-            router.push('/')
-			setAuthData({email:'',username:'',balance:{},referralCode:'',istwofa:0,nickname:'',kycStatus:0,isSetWithPin:'',state:''})
-
+            window.location.href="/"
         }
     }
    return  <>

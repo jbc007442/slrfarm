@@ -17,8 +17,7 @@ const Header = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
-            router.push('/')
-            setAuthData({email:'',username:'',balance:{},referralCode:'',istwofa:0,nickname:'',kycStatus:0,isSetWithPin:'',state:''})
+            window.location.href="/"
         }
     }
     const copyReferral = () =>{
@@ -88,31 +87,12 @@ const Header = () =>{
                     </div>
                 </nav>
 				<div className="sub-header table-responsive">
-                {/* <div className="scroll">
-  <div className="m-scroll">
-    <div>
-      <h1>
-        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
-      </h1>
-      <h1>
-        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
-      </h1>
-      <h1>
-        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
-      </h1>
-      <h1>
-        <span>TEXT </span><span>INFINITE </span><span>SCROLL</span>
-      </h1>
-    </div>
-  </div>
-</div> */}
 					<div className="align-items-center d-flex">
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> INR Balance : <b>{authData?.balance?.INR} INR</b></span>
                         <span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> USDT Balance : <b>{authData?.balance?.USDT} USDT</b></span>
                         <span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> LP Balance : <b>{authData?.balance?.LP} LP</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> VLP Balance : <b>{authData?.balance?.VLP} VLP</b></span>
-						
 					</div>
 				</div>
 			</div>
