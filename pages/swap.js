@@ -195,6 +195,9 @@ export default function Swap() {
 		if(swapLoader || !swapInfo?.userState){
             return false
 		}
+		if(swapInfo.sellTicker == 'INR'){
+			toast.error("Sell order temprary disabled")
+		}
 		if(!swapData.fromAmount || swapData.fromAmount == ''){
            toast.error("Enter "+swapInfo.sellTicker+" amount")
 		   return false
