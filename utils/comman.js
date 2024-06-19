@@ -34,13 +34,13 @@ export  function checkEmail(str){
   }
 
   export function setAccountVerifyToken(token){
-    return setCookie('infaccverify',token,{ path: '/', domain: (process.env.TESTNET == 'false' ? 'slrfarm.infliv.in' : 'localhost') })
+    return setCookie('infaccverify',token,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : 'localhost')) })
   }
   export function getAccountVerifyToken(){
     return getCookie('infaccverify') ? getCookie('infaccverify') : ''
   }
   export function setAuth(token){
-    return setCookie('infivdfweauthck',token,{ path: '/', domain: (process.env.TESTNET == 'false' ? 'slrfarm.infliv.in' : 'localhost') })
+    return setCookie('infivdfweauthck',token,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : 'localhost')) })
   }
   export function getAuth(){
     return getCookie('infivdfweauthck')
