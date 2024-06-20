@@ -165,11 +165,11 @@ export default function forgotpassword() {
             toast.error("New password & Confirm password not match")
             return false
         }
-        if(!resetdata.twoFaOtp){
+        if(isTwoFa && !resetdata.twoFaOtp){
             toast.error("Enter 2Fa Code")
             return false
         }
-        if(resetdata.twoFaOtp.length != 6){
+        if(isTwoFa && resetdata.twoFaOtp.length != 6){
             toast.error("2Fa Code length must be 6 digit")
             return false
         }
@@ -227,7 +227,7 @@ export default function forgotpassword() {
                 <>
                 <h4 className="text-center mb-4">Reset password</h4>
                 <div>
-                   <p>Click 'Resend OTP' If you haven't received OTP on {forgotpass.signInBy==1 ? "email" : "mobile"}.</p>
+                   <p>Click 'Resend OTP' If you haven't received OTP on email.</p>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
