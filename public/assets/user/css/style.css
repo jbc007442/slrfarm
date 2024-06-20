@@ -31171,7 +31171,7 @@ margin-right: 150px;
       padding-right:12px !important;
     }
   }
-  @media (max-width:406px){
+  @media (max-width:320px){
     .mbbal {
       display: none;
     }
