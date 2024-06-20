@@ -31266,9 +31266,9 @@ ul.kyc-guid-ul {
   display: none;
 }
 @media (max-width: 561px) {
-  .swapbal{
+  /*.swapbal{
   display: none;
-  }
+  }*/
   .swapbal-mob{
   display: block;
   }

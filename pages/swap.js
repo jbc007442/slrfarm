@@ -362,10 +362,10 @@ export default function Swap() {
 											<div className="swapover"></div>
 											:''}
 											<div className="row mbbal">
-											    <div className="col-md-12 mb-2 text-center swapbal-mob">
+											    {/*<div className="col-md-12 mb-2 text-center swapbal-mob">
 													<span className="badge me-2 badge-cyan mb-1">Balance : {formatCurrency(swapInfo?.sellCoinBalance)} {swapInfo?.sellTicker}</span>
 													<span className="badge badge-cyan mb-1">Balance : {formatCurrency(swapInfo?.buyCoinBalance)} {swapInfo?.buyTicker}</span>
-												</div>
+												</div>*/}
 												<div className="col-md-12 mb-2 text-center swapbal">
 													<span className="badge me-2 badge-cyan bg-black mb-1"><img src={"/assets/user/images/USDT.png"} className="w-25px"/> BUY&nbsp;&nbsp;  ₹ {formatCurrency(swapInfo?.buyPrice)}</span>
 													<span className="badge badge-cyan bg-black mb-1"><img src={"/assets/user/images/USDT.png"} className="w-25px"/> SELL&nbsp;&nbsp;  ₹ {formatCurrency(swapInfo?.sellPrice)}</span>
