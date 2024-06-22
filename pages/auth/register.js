@@ -52,8 +52,6 @@ export default function SignUp() {
         setRef(reffer)
         },[reffer]);
     const signFirstStep = async() =>{
-        toast.error("Service temporarily unavailable")
-        return false
         if(signUpLoader){
             return false
         }
