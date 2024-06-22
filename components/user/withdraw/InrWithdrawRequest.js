@@ -281,7 +281,7 @@ const InrWithdrawRequest = (props) =>{
                             </div>
                         </div>
                         <div  className="col-md-12 text-center">
-                            <p>Min ₹500 per transaction | Max ₹5L per transaction | Total ₹20 Lakhs per day | Processing time - upto 24 hours (during banking hours and weekdays) | Won't be processed on weekends and banking holidays Fee (inclusive of all taxes): ₹30 per transaction</p>
+                            <p>Min ₹500 per transaction | Max ₹5L per transaction | Total ₹20 Lakhs per day | Processing time - upto 24 hours (during banking hours and weekdays) | Won't be processed on weekends and banking holidays | Fee (inclusive of all taxes): ₹30 per transaction</p>
                         </div>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
