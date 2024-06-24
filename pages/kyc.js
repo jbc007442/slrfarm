@@ -91,9 +91,13 @@ export default function Kyc() {
                         //console.log("token",token)
                         const accessToken = token
                         const workflowId="infliv"
-
-                        const _hyperKycConfig = await new window.HyperKycConfig(accessToken, workflowId, transactionId);
-                        setHyperKycConfig(_hyperKycConfig)
+                        try{
+                            const _hyperKycConfig = await new window.HyperKycConfig(accessToken, workflowId, transactionId);
+                            setHyperKycConfig(_hyperKycConfig)
+                        }catch(err){
+                            console.log(err)
+                            window.location.reload()
+                        }
                     }
                 }
             })()
@@ -137,8 +141,9 @@ export default function Kyc() {
         getKycData()
     },[])
     return ( <>
-        <Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.6.0/src/sdk.min.js" async></Script>
-        
+        {/*<Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.6.0/src/sdk.min.js" async></Script>*/}
+        <Script src="/assets/sdk.min.js" async></Script>
+
 		  <Toaster position="top-right"/>
             <div className="content-body">
                 <div className="container-fluid">
