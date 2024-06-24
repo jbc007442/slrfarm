@@ -96,7 +96,7 @@ export default function Kyc() {
                             setHyperKycConfig(_hyperKycConfig)
                         }catch(err){
                             console.log(err)
-                            window.location.reload()
+                            //window.location.reload()
                         }
                     }
                 }
@@ -141,7 +141,6 @@ export default function Kyc() {
         getKycData()
     },[])
     return ( <>
-        {/*<Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.6.0/src/sdk.min.js" async></Script>*/}
         <Script src="/assets/sdk.min.js" async></Script>
 
 		  <Toaster position="top-right"/>
