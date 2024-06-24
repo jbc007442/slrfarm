@@ -88,7 +88,7 @@ export default function Farming() {
 				response = await response.json()
 				setActiveFarmData({...activeFarmData,[k]:response.data})
 				setActivefarmUpd({_id:planList[k]['_farm'],index:k})
-				console.log("openbox",openbox)
+				//console.log("openbox",openbox)
 				openbox[k] = true
 				let updopenbox = openbox.map((o,k1)=>{
                      if(k == k1){
@@ -242,8 +242,8 @@ export default function Farming() {
 	}
 	const openFarmdetails = (k) =>{
 		openSubbox[k] = !openSubbox[k]
-		console.log("openSubbox[k]",openSubbox[k])
-		console.log("activeFarmData",activeFarmData[k].list)
+		//console.log("openSubbox[k]",openSubbox[k])
+		//console.log("activeFarmData",activeFarmData[k].list)
 		setOpenSubbox([...openSubbox])
 	}
 	const [harvestLoader,setharvestLoader] = useState()
@@ -322,15 +322,15 @@ export default function Farming() {
 	   
 		if(response.status == 200){
 		    response = await response.json()
-			console.log("response?.data?.reward",response?.data?.reward)
+			//console.log("response?.data?.reward",response?.data?.reward)
             if(response?.data?.reward){
-				console.log("old ",activeFarmData[activefarmUpd.index])
-				console.log("aaaaa ",{...activeFarmData,[activefarmUpd.index]:{...activeFarmData[activefarmUpd.index],totalRemainHarvestEarn:response?.data?.reward}})
+				//console.log("old ",activeFarmData[activefarmUpd.index])
+				//console.log("aaaaa ",{...activeFarmData,[activefarmUpd.index]:{...activeFarmData[activefarmUpd.index],totalRemainHarvestEarn:response?.data?.reward}})
                 setActiveFarmData({...activeFarmData,[activefarmUpd.index]:{...activeFarmData[activefarmUpd.index],totalRemainHarvestEarn:response?.data?.reward}})
             }
             
 		}else{
-            console.log("inter",inter)
+            //console.log("inter",inter)
 		   if(inter){
              clearInterval(inter)
            }
@@ -338,7 +338,7 @@ export default function Farming() {
     }
 	let inter;
 	  useEffect(()=>{
-		console.log("inter",activeFarmData[activefarmUpd.index])
+		//console.log("inter",activeFarmData[activefarmUpd.index])
 		if(inter){clearInterval(inter)}
 		if(activefarmUpd._id && activefarmUpd.index >= 0 && activeFarmData[activefarmUpd.index]?.list?.length > 0){
 			inter = setInterval(()=>{

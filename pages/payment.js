@@ -18,7 +18,7 @@ export default function Kyc() {
             headers:{'content-type': 'application/json'},
             body: JSON.stringify({amount:amount,currency:"INR"})
         })
-        console.log("pay response",response)
+        //console.log("pay response",response)
         if(response.status == 200){
             let tokenData = await response.json()
 
@@ -32,7 +32,7 @@ export default function Kyc() {
                 }
             },
             function(response) {
-                console.log("responseeee-----",response)
+                //console.log("responseeee-----",response)
                 if (response.status == "captured") {
                     // response.payment_token_id
                     // response.payment_id
