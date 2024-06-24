@@ -1,6 +1,10 @@
 import { useContext } from "react";
 import {ContextData} from "@/context/authcontext"
 const Header = () =>{
+    const openMenu = () => {
+        $("#navbarDefault").toggleClass("show");
+        $(".navbar-toggler").toggleClass("collapsed");
+    }
     const {authData} = useContext(ContextData)
    return <nav className="navbar navbar-b fixed-top navbar-expand-lg navbar-reduce" id="mainNav">
    <div className="container">
@@ -9,7 +13,7 @@ const Header = () =>{
            <img src="/assets/logo/logo.png" className="black-logo" alt="logo"/>
        </a>
        <p className="betaver betahide"><span>BETA</span><a target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLScqg9Ai3LTe4oHXnCauhqJcYgF67iYVdS85Uyoae5OZn9xk-A/viewform?usp=sf_link"><span className="betaver-link">Share your experience &amp; Suggestions</span></a></p>
-       <button className="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault" aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
+       <button className="navbar-toggler collapsed" type="button" onClick={openMenu} aria-label="Toggle navigation">
            <span></span>
            <span></span>
            <span></span> 
