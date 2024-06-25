@@ -430,10 +430,10 @@ export default function Farming() {
 									</tr>
 									{openbox[k] ?
 										<tr>
-											<td colSpan={8} className="sec-tbl">
+											<td colSpan={8} className="sec-tbl sub-menu-package">
                                                  <table className="mb-0 table">
 													<tbody>
-														<tr>
+														<tr className="sub-menu-package">
 															<td>
 																<div className="w-maxcontent">
 																	<Link href="/liquidity"><button className="btn  btn-outline-dark btn-sm pt-2 pb-2">Get LP</button></Link>

@@ -31273,3 +31273,9 @@ ul.kyc-guid-ul {
   display: block;
   }
 }
+.sec-tbl{
+    border: 1px solid #5bcfc5 !important;
+}
+.sub-menu-package {
+  background-color: #e7f8f6 !important;
+}
