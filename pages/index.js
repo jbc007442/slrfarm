@@ -231,9 +231,9 @@ useEffect(()=>{
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
-								<span className="sitetimebox counter-number pr-4 pl-4">{data?.totalSwap || 0}</span>
+								<span className="sitetimebox pr-4 pl-4">{data?.totalSwap || 0}</span>
 							</div>
-							<h3 className="counter-heading mt-5">Quality Swapping</h3>
+							<h3 className="counter-heading chead">Quality Swapping</h3>
 						</div>
 					</div>
 				</div>
@@ -241,9 +241,9 @@ useEffect(()=>{
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
-								<span className=" sitetimebox counter-number pr-4 pl-4">{data?.totalUser || 0}</span>
+								<span className=" sitetimebox  pr-4 pl-4">{data?.totalUser || 0}</span>
 							</div>
-							<h3 className="counter-heading mt-5">Happy Users</h3>
+							<h3 className="counter-heading chead">Happy Users</h3>
 						</div>
 					</div>
 				</div>
@@ -251,9 +251,9 @@ useEffect(()=>{
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
-								<span className=" sitetimebox counter-number pr-4 pl-4">{'₹'+formatCurrency(data?.lpsdFund)}</span>
+								<span className=" sitetimebox pr-4 pl-4">{'₹'+data?.lpsdFund || 0}</span>
 							</div>
-							<h3 className="counter-heading mt-5">Liquidity</h3>
+							<h3 className="counter-heading chead">Liquidity</h3>
 						</div>
 					</div>
 				</div>
