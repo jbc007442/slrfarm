@@ -15,13 +15,16 @@ const BankDetails = (props) =>{
    
     useEffect(()=>{
         setShowBankSubBtn(props?.bankData?.isEdit ? false : true)
+        setPreBankData()
+    },[props?.bankData])
+    const setPreBankData = ()=>{
         setBankData({bankname:props?.bankData?.bankname,
             account:props?.bankData?.account, 
             accountType:props?.bankData?.type,
             ifsc:props?.bankData?.ifsc,
             emailOtp:'',
             mtOtp:''})
-    },[props?.bankData])
+    }
     useEffect(()=>{
         if(authData?.istwofa == 1){
          setIsTwoFaon(true)
@@ -243,7 +246,7 @@ const BankDetails = (props) =>{
                 {authData?.kycStatus!=1 ? 
                     <div className="withoverlay"></div>
                 : ''}
-                {!showBankSubBtn ?
+                {props.bankData?.status ?
                 <div className="col-md-12 mb-2">
                     <div className="alert alert-success pt-3 pb-3">
                         <h5 className="text-success">Bank account verified</h5>
@@ -303,7 +306,7 @@ const BankDetails = (props) =>{
                         </div>
                     </div>
                     <div className="col-md-12 text-center">
-                    <button className="btn btn-common-cancel mr-2" onClick={()=>setShowBankSubBtn(false)}>Cancel</button>
+                        {!props.bankData?.isShowBtn || showBankSubBtn  && <button className="btn btn-common-cancel mr-2" onClick={()=>{setPreBankData(), setShowBankSubBtn(false)}}>Cancel</button>}
                         <button className="btn btn-common" onClick={()=>submitBankDetails()} disabled={addBankLoader}><i className={(addBankLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
                     </div></>
                     :''}

@@ -10,11 +10,11 @@
 	var wind = $(window);
 	var nav = $('nav');
 	var navHeight = nav.outerHeight();
-	$('.navbar-toggler').on('click', function () {
-		if (!$('#mainNav').hasClass('navbar-reduce')) {
-			$('#mainNav').addClass('navbar-reduce');
-		}
-	});
+	//$('.navbar-toggler').on('click', function () {
+	//	if (!$('#mainNav').hasClass('navbar-reduce')) {
+	//		$('#mainNav').addClass('navbar-reduce');
+	//	}
+	//});
 	// START PRELOADED
     $(window).on('load', function () {
         $('#preloader').fadeOut('slow', function () {

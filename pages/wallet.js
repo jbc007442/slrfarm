@@ -146,8 +146,8 @@ export default function Wallet() {
     const [newBal,setNewBal] = useState()
     useEffect(()=>{
        if(newBal){
-        console.log(newBal)
-        console.log("a--.",authData)
+        //console.log(newBal)
+        //console.log("a--.",authData)
         setAuthData({...authData,balance:newBal})
        }
     },[newBal])
@@ -168,7 +168,7 @@ export default function Wallet() {
             }
             
 		}else{
-            console.log("balInter",balInter)
+            //console.log("balInter",balInter)
 		   if(balInter){
              clearInterval(balInter)
            }

@@ -31,7 +31,7 @@ export default function Kyc() {
      });
 
     async function starOnboarding() {
-        console.log({"authData--":authData})
+        //console.log({"authData--":authData})
 
         if(authData?.state==""){
             toast.error("Please submit your state first")
@@ -50,7 +50,7 @@ export default function Kyc() {
                 toast.error(res1.message)
             }else{
                 const handler = async (HyperKycResult) => {
-                    console.log("HyperKycResult",HyperKycResult)
+                    //console.log("HyperKycResult",HyperKycResult)
                     
                     let response= await fetch(process.env.API_URL+"update-kyc-status", {
                         method: 'POST',
@@ -58,7 +58,7 @@ export default function Kyc() {
                         body:JSON.stringify({status : HyperKycResult.status, transactionId : HyperKycResult.transactionId, errorCode:HyperKycResult?.errorCode, errorMessage: HyperKycResult?.errorMessage})
                     });
                     let res=await response.json()
-                    console.log("res",res)
+                    //console.log("res",res)
                     setKycst(res.status)
                     setResponseStatus({...responseStatus,status:(res.status==2 ? true : false),reason:res.message})
                     setKycResMdl(true)
@@ -86,14 +86,18 @@ export default function Kyc() {
                 }else{
                     token= res?.data?.token ?? ''
                     transactionId= res?.data?.transactionId ?? ''
-                    console.log("----",res, res?.data?.status==-1 , res?.data?.status==0 , res?.data?.status==3)
+                    //console.log("----",res, res?.data?.status==-1 , res?.data?.status==0 , res?.data?.status==3)
                     if(res?.data?.status==-1 || res?.data?.status==0 || res?.data?.status==3){
-                        console.log("token",token)
+                        //console.log("token",token)
                         const accessToken = token
                         const workflowId="infliv"
-
-                        const _hyperKycConfig = await new window.HyperKycConfig(accessToken, workflowId, transactionId);
-                        setHyperKycConfig(_hyperKycConfig)
+                        try{
+                            const _hyperKycConfig = await new window.HyperKycConfig(accessToken, workflowId, transactionId);
+                            setHyperKycConfig(_hyperKycConfig)
+                        }catch(err){
+                            console.log(err)
+                            //window.location.reload()
+                        }
                     }
                 }
             })()
@@ -111,7 +115,7 @@ export default function Kyc() {
 		});
 		if(response.status == 200){
 		    response = await response.json()
-            console.log("authData",authData)
+            //console.log("authData",authData)
             setPageLoader(false)
             setUserInfo({
                 "username":response?.data?.name ? response?.data?.name : "",
@@ -137,8 +141,8 @@ export default function Kyc() {
         getKycData()
     },[])
     return ( <>
-        <Script src="https://hv-camera-web-sg.s3-ap-southeast-1.amazonaws.com/hyperverge-web-sdk@8.6.0/src/sdk.min.js" async></Script>
-        
+        <Script src="/assets/sdk.min.js" async></Script>
+
 		  <Toaster position="top-right"/>
             <div className="content-body">
                 <div className="container-fluid">
