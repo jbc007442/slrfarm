@@ -262,15 +262,25 @@ export default function Referral() {
                                 {refLoader ? 
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
-                                <div className="ai-icon media mt-3">
-                                    <span className="bgl-warning me-3 text-warning">
+                                <><div className="ai-icon media border-bottom pb-2 mt-3">
+                                    <span className="bgl-warning infvbal-span me-3 text-warning">
                                         <span><i className="fa fa-wallet"></i></span>
                                     </span>
                                     <div className="media-body">
-                                        <p className="mb-1 text-warning font-13">IFV Balance</p>
+                                        <p className="mb-1 text-warning font-13">MAIN Balance</p>
                                         <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
                                     </div>
-                                </div>}
+                                </div>
+                                <div className="ai-icon media mt-2">
+                                    <span className="bgl-success infvbal-span me-3 text-success">
+                                        <span><i className="fa fa-wallet"></i></span>
+                                    </span>
+                                    <div className="media-body">
+                                        <p className="mb-1 text-success font-13">PROMO Balance</p>
+                                        <h5 className="mb-0">{authData?.balance?.PROMOIFV} IFV</h5>
+                                    </div>
+                                </div>
+                                </>}
                             </div>
                         </div>
                     </div>

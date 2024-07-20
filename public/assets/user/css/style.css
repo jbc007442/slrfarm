@@ -31279,3 +31279,12 @@ ul.kyc-guid-ul {
 .sub-menu-package {
   background-color: #e7f8f6 !important;
 }
+.infvbal-span {
+    height: 45px !important;
+    width: 45px !important;
+    border-radius: 45px !important;
+    padding: 10px 12px;
+    font-size: 22px !important;
+    min-width: 45px !important;
+    border:none !important;
+}
