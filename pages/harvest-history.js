@@ -82,6 +82,7 @@ export default function HarvestHistory() {
 				<div className="col-md-12">
 					<div className="table-responsive">
 						<table className="table display mb-4 cus-tbl  card-table">
+							<tbody>
 						{harvestData.map((f,k)=>{
 						return <tr key={k}>
 							<td>
@@ -167,6 +168,7 @@ export default function HarvestHistory() {
 							:''}
 								</td>
 					    </tr>
+						
 					})}
 					{harvestData.length <= 0 ?
 						<tr>
@@ -176,7 +178,7 @@ export default function HarvestHistory() {
 							</td>
 						</tr>
 					:''}
-						</table>
+						</tbody></table>
 					</div>
 				</div>
 				{harvestData.length > 0 ? 

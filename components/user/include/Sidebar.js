@@ -90,6 +90,11 @@ const Sidebar = () =>{
 							<span className="nav-text">Harvest History</span>
 						</Link>
 					</li>
+					<li className={router.pathname == "/promo-bonus-history" ? 'mm-active' : ''}><Link href="/promo-bonus-history" className={"ai-icon cursor-pointer "+(router.pathname == "/promo-bonus-history" ? 'mm-active' : '')} aria-expanded="false" >
+				          	<i className="fa fa-gift showicon"></i>
+							<span className="nav-text">Promo Bonus History</span>
+						</Link>
+					</li>
 					<li className={router.pathname == "/transaction-history" ? 'mm-active' : ''}><Link href="/transaction-history" className={"ai-icon cursor-pointer "+(router.pathname == "/transaction-history" ? 'mm-active' : '')} aria-expanded="false" >
 					        <i className="fa fa-history showicon"></i>
 							<span className="nav-text">All Transactions</span>
