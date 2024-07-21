@@ -527,7 +527,7 @@ export default function Swap() {
 										<div className="w-maxcontent">
 											<span>Amount (USDT)</span>
 											<div className="d-flex align-items-center">
-												<div className="project-media">
+												<div className="project-media pt-1">
 													<img src={"/assets/user/images/USDT.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
@@ -540,7 +540,7 @@ export default function Swap() {
 										<div className="w-maxcontent">
 											<span>Price (INR)</span>
 											<div className="d-flex align-items-center">
-												<div className="project-media">
+												<div className="project-media pt-1">
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
@@ -553,7 +553,7 @@ export default function Swap() {
 										<div className="w-maxcontent">
 											<span>Trade Total</span>
 											<div className="d-flex align-items-center">
-												<div className="project-media">
+												<div className="project-media pt-1">
 													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">

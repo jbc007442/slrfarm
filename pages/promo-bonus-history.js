@@ -8,7 +8,7 @@ import {ContextData} from "@/context/authcontext"
 export default function PromoBonusHistory() {
   const {setPageLoader,setIsLogout} = useContext(ContextData)
   const [promoBonusData,setPromoBonusData] = useState([])
-  const [harvestLoader,setHarvestLoader] = useState(false)
+  const [promoLoader,setPromoLoader] = useState(false)
   const [page, setPage] = useState(0);  
   const [type, setType] = useState('');  
   const [promoType, setPromoType] = useState('');  
@@ -16,7 +16,7 @@ export default function PromoBonusHistory() {
   let sdate = new Date(moment().subtract(1, 'year'));
   let edate = new Date()
   const [dateRange, setDateRange] = useState([sdate,edate]); 
-  const getHarvestData = async() =>{
+  const getPromoBonusData = async() =>{
 	let authTkn = getAuth()
     let response = await fetch(process.env.API_URL+"get-promobonus-history", {
       method: 'POST',
@@ -34,7 +34,7 @@ export default function PromoBonusHistory() {
     setPageLoader(false)
     if(response.status == 200){
       response = await response.json()
-      setHarvestLoader(false)
+      setPromoLoader(false)
       setPromoBonusData(response.data.promoBonusData)
       setTotalPage(response.data.totalPage)
     }else{
@@ -45,21 +45,22 @@ export default function PromoBonusHistory() {
     }
   }
   useEffect(()=>{
-    getHarvestData()
+    getPromoBonusData()
   },[page])
  
   const handlePageClick = (event) => {
     setPage(event.selected)
   };
   const searchdata = () =>{
-    setHarvestLoader(true)
+    setPromoLoader(true)
     if(page > 0){
       setPage(0)
     }else{
-      getHarvestData()
+      getPromoBonusData()
     }
   }
   let promoDataType = (process?.env?.PROMOIFV_BONUS_TYPE ? JSON.parse(process.env.PROMOIFV_BONUS_TYPE) : [])
+  console.log({promoDataType})
     return (
 		<>
         <div className="content-body">
@@ -101,7 +102,7 @@ export default function PromoBonusHistory() {
 								</div>
 							</div>
 							<div className="col-md-3 col-sm-6 col-xl-2 mb-3">
-								<button className='btn click-btn btn-common ser-btn' disabled={harvestLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+								<button className='btn click-btn btn-common ser-btn' disabled={promoLoader} onClick={()=>searchdata()}><i className={'p-1 '+(promoLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
 					</div>
@@ -114,7 +115,7 @@ export default function PromoBonusHistory() {
 						return <tr key={k}>
 							<td>
 								<div className="w-maxcontent">
-									<span>Date</span>
+									<span className="earboxhead">Date</span>
 									<div className="text-dark"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
 								</div>
 							</td>
@@ -126,7 +127,7 @@ export default function PromoBonusHistory() {
 							</td>
 							<td>
 								<div className="w-maxcontent">
-									<span>IFV Amount</span>
+									<span className="earboxhead">IFV Amount</span>
 									<div className="d-flex align-items-center">
 										<div className="ms-1">
 											<h5 className="mb-0 pt-1 font-w50 text-black">{f.ifvAmount} IFV</h5>
@@ -136,7 +137,7 @@ export default function PromoBonusHistory() {
 							</td>
 							<td>
 								<div className="w-maxcontent">
-									<span>INR Amount</span>
+									<span className="earboxhead">INR Amount</span>
 									<div className="d-flex align-items-center">
 										<div className="ms-1">
 											<h5 className="mb-0 pt-1 font-w50 text-black">{f.inrAmount} INR</h5>
@@ -146,8 +147,8 @@ export default function PromoBonusHistory() {
 							</td>
 							<td>
 								<div className="w-maxcontent">
-									<span>Action</span>
-									<div className="text-dark">{promoDataType.filter((t=>t.type == f.promoType))?.text || '-'}</div>
+									<span className="earboxhead">Action</span>
+									<div className="text-dark">{promoDataType.filter((t=>t.type == f.promoType))[0]?.text || '-'}</div>
 								</div>
 							</td>
 							
