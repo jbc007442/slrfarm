@@ -31296,3 +31296,9 @@ ul.kyc-guid-ul {
   padding-left: 8px;
   padding-right: 8px;
 }
+.tooltip-inner{
+text-align: left !important;
+}
+.tooltip-inner > ul > li{
+  list-style: inside !important;
+}

@@ -31,9 +31,10 @@ const {pageLoader} = useContext(ContextData)
           <Footer/>
      </div>
      <script src="/assets/user/vendor/global/global.min.js"></script>
-        <script src="/assets/user/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
-        <script src="/assets/user/js/custom.js"></script>
-        <script src="/assets/user/js/deznav-init.js"></script> 
+      <script src="/assets/user/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+      <script src="/assets/user/js/custom.js"></script>
+      <script src="/assets/user/js/deznav-init.js"></script> 
+      
    </>
      
    
