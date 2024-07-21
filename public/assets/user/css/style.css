@@ -31288,3 +31288,11 @@ ul.kyc-guid-ul {
     min-width: 45px !important;
     border:none !important;
 }
+.promobalp{
+  background: #5bcfc545;
+  border-radius: 3px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
