@@ -97,7 +97,6 @@ export default function PromoBonusHistory() {
 										{promoDataType.map((t)=>{
 											return <option value={t.type}>{t.text}</option>
 										})}
-										<option value="0">Get</option>
 									</select>
 								</div>
 							</div>

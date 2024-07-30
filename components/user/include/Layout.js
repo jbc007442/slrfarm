@@ -19,7 +19,7 @@ const {pageLoader} = useContext(ContextData)
       <link rel="stylesheet" href="/assets/vendor/chartist/css/chartist.min.css" />
       <link href="/assets/user/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet" />
       <link href="/assets/user/css/style.css" rel="stylesheet" />
-
+      <link href="/assets/landing/font-awesome.min.css" rel="stylesheet"/>
 
       </Head>
       <div id="loader" style={{display:(pageLoader ? "block" : "none")}}></div>

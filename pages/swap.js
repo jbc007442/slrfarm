@@ -264,18 +264,23 @@ export default function Swap() {
 
 	const [showPromoMdl,setShowPromoMdl] = useState(false)
 	const [followStatus,setFollowStatus] = useState({_t:0,_tg:0,_i:0,_y:0})
+	const [rloader,setRloader] = useState(false)
 	useEffect(()=>{
 		let getCnt = localStorage.getItem("sctpreiinfstliwchneivw")
 		getCnt = getCnt ? JSON.parse(getCnt) : {}
 		setFollowStatus({_t:(getCnt?._t || 0),_tg:(getCnt?._tg || 0),_i:(getCnt?._i || 0),_y:(getCnt?._y || 0)})
 		setShowPromoMdl(true)
 	},[])
-	const fllowSocial = async(t) =>{
+	const fllowSocial = async(t,swapvar) =>{
 		let getCnt = localStorage.getItem("sctpreiinfstliwchneivw")
 		getCnt = getCnt ? JSON.parse(getCnt) : {}
 		console.log({getCnt})
 		let _v = t == 1 ? "_t" : (t == 2 ? "_tg" : (t == 3 ? "_i" : "_y"))
 		if(parseInt(getCnt[_v]) >= 2){
+			if(rloader){
+				return false
+			}
+			setRloader(true)
 			let authTkn = getAuth()
 			let response = await fetch(process.env.API_URL+"follow-social-channel", {
 				method: 'POST',
@@ -285,12 +290,15 @@ export default function Swap() {
 				})
 				});
 				if(response.status == 200){
+					setRloader(false)
 					getCnt[_v] = "-1"
 					followStatus[_v] = "-1"
 					setFollowStatus({...followStatus})
+					setSwapInfo({...swapInfo,promoReward:{...swapInfo.promoReward,[swapvar]:true}})
 				    response = await response.json()
 				    toast.success(response.message)
 				}else{
+					setRloader(false)
 					response = await response.json()
 					if(response.message == 'Unauthorized'){
 						setIsLogout(true)
@@ -709,8 +717,8 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.kycVerify ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.kycVerify ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">Get ₹200 worth bonus IFV</h6>
-							<button className="btn btn-sm btn-success mt-2 promobtn">Verify KYC</button>
+							<h6 className="font-14 font-w600 mb-2 text-black">Get ₹{swapInfo?.promoIfvAmtData?.KYC_PROMO_AMOUNT} worth bonus IFV</h6>
+							{!swapInfo?.promoReward?.kycVerify ? <Link href="/kyc"><button className="btn btn-sm btn-success mt-2 promobtn">Verify KYC</button></Link> : ''}
 							</div>
 						</div>
 					</div>
@@ -718,8 +726,10 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.swapSell ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.swapSell ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">First Sell 10 USDT+ & Get ₹200 worth bonus IFV</h6>
-							<button className="btn btn-sm btn-success mt-2 promobtn">Sell Now</button>
+							<h6 className="font-14 font-w600 mb-2 text-black">First Sell {swapInfo?.promoIfvAmtData?.SWAP_LIMIT_PROMOBAL} USDT+ & Get ₹{swapInfo?.promoIfvAmtData?.SWAP_PROMO_AMOUNT} worth bonus IFV</h6>
+							{!swapInfo?.promoReward?.swapSell ?
+							<button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Sell Now</button>
+							:''}
 							</div>
 						</div>
 					</div>
@@ -727,8 +737,8 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.swapBuy ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.swapBuy ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">First Buy 10 USDT+ & Get ₹200 worth bonus IFV</h6>
-							<button className="btn btn-sm btn-success mt-2 promobtn">Buy Now</button>
+							<h6 className="font-14 font-w600 mb-2 text-black">First Buy {swapInfo?.promoIfvAmtData?.SWAP_LIMIT_PROMOBAL} USDT+ & Get ₹{swapInfo?.promoIfvAmtData?.SWAP_PROMO_AMOUNT} worth bonus IFV</h6>
+							{!swapInfo?.promoReward?.swapBuy ? <button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Buy Now</button> : ''}
 							</div>
 						</div>
 					</div>
@@ -736,7 +746,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.refKycVerify ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.refKycVerify ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">“300 IFV” token to KYC verified by Referral</h6>
+							<h6 className="font-14 font-w600 mb-2 text-black">“{swapInfo?.promoIfvAmtData?.KYC_SP_PROMO_AMOUNT} IFV” token to KYC verified by Referral</h6>
 							</div>
 						</div>
 					</div>
@@ -744,10 +754,14 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followTwitter ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followTwitter ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">Follow Twitter & Get ₹100 worth bonus IFV</h6>
-							{followStatus._t != "-1" || !swapInfo?.promoReward?.followTwitter ?
-							<a  href={followStatus._t  >= "2" ? "#" : "https://x.com/inflivexchange"}><button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>fllowSocial(1)}><i className="fa fa-twitter"></i> {followStatus._t  >= "2" ? "Check" : "Follow"}</button></a>
-							:''}
+							<h6 className="font-13 font-w600 mb-2 text-black">Follow Twitter & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth bonus IFV</h6>
+							{swapInfo?.promoReward?.followTwitter ? 
+								<button className="btn btn-sm btn-twitter mt-2 promobtn"><i className="fa fa-twitter"></i> Following</button>
+							: 
+								<a  href={followStatus._t  >= "2" ? "#" : "https://x.com/inflivexchange"}><button className="btn btn-sm btn-twitter mt-2 promobtn" onClick={()=>fllowSocial(1,"followTwitter")}><i className="fa fa-twitter"></i> {followStatus._t  >= "2" ? "Get Reward" : "Follow"}</button></a>
+
+							}
+							
 							</div>
 						</div>
 					</div>
@@ -755,10 +769,14 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followTelegram ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followTelegram ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">Follow Telegram & Get ₹100 worth bonus IFV</h6>
-							{followStatus._tg != "-1" || !swapInfo?.promoReward?.followTelegram ?
-							<a  href={followStatus._tg  >= "2" ? "#" : "https://t.me/inflivexchange"}><button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>fllowSocial(2)}><i className="fa fa-twitter"></i> {followStatus._tg  >= "2" ? "Check" : "Follow"}</button></a>
-							:''}
+							<h6 className="font-13 font-w600 mb-2 text-black">Follow Telegram & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth bonus IFV</h6>
+							{swapInfo?.promoReward?.followTelegram ?
+								<button className="btn btn-sm btn-tumblr  mt-2 promobtn"><i className="fa fa-telegram"></i> Joined</button>
+							: 
+								<a  href={followStatus._tg  >= "2" ? "#" : "https://t.me/inflivexchange"}><button className="btn btn-sm btn-tumblr  mt-2 promobtn" onClick={()=>fllowSocial(2,"followTelegram")}><i className="fa fa-telegram"></i> {followStatus._tg  >= "2" ? "Get Reward" : "Join"}</button></a>
+
+							}
+							
 							</div>
 						</div>
 					</div>
@@ -766,10 +784,14 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followInstagram ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followInstagram ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">Follow Instagram & Get ₹100 worth bonus IFV</h6>
-							{followStatus._i != "-1" || !swapInfo?.promoReward?.followInstagram ?
-							<a  href={followStatus._i  >= "2" ? "#" : "https://x.com/inflivexchange"}><button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>fllowSocial(3)}><i className="fa fa-twitter"></i> {followStatus._i  >= "2" ? "Check" : "Follow"}</button></a>
-							:''}
+							<h6 className="font-13 font-w600 mb-2 text-black">Follow Instagram & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth bonus IFV</h6>
+							{swapInfo?.promoReward?.followInstagram ?
+								<button className="btn btn-sm btn-instagram  mt-2 promobtn" ><i className="fa fa-instagram "></i> Following</button>
+							: 
+								<a  href={followStatus._i  >= "2" ? "#" : "https://x.com/inflivexchange"}><button className="btn btn-sm btn-instagram  mt-2 promobtn" onClick={()=>fllowSocial(3,"followInstagram")}><i className="fa fa-instagram "></i> {followStatus._i  >= "2" ? "Get Reward" : "Follow"}</button></a>
+
+							}
+							
 							</div>
 						</div>
 					</div>
@@ -777,10 +799,14 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followYoutube ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followYoutube ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">Follow Youtube & Get ₹100 worth bonus IFV</h6>
-							{followStatus._y != "-1" || !swapInfo?.promoReward?.followYoutube ?
-							<a  href={followStatus._y  >= "2" ? "#" : "https://www.youtube.com/@InflivExchange"}><button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>fllowSocial(4)}><i className="fa fa-twitter"></i> {followStatus._y  >= "2" ? "Check" : "Follow"}</button></a>
-							:''}
+							<h6 className="font-13 font-w600 mb-2 text-black">Follow Youtube & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth bonus IFV</h6>
+							{swapInfo?.promoReward?.followYoutube ? 
+							<button className="btn btn-sm btn-youtube mt-2 promobtn"><i className="fa  fa-youtube-play"></i> Subscribed</button>
+							: 
+							<a  href={followStatus._y  >= "2" ? "#" : "https://www.youtube.com/@InflivExchange"}><button className="btn btn-sm btn-youtube mt-2 promobtn" onClick={()=>fllowSocial(4,"followYoutube")}><i className="fa  fa-youtube-play"></i> {followStatus._y  >= "2" ? "Get Reward" :"Subscribe"}</button></a>
+
+							}
+							
 							</div>
 						</div>
 					</div>
