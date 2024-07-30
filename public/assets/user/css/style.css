@@ -31302,3 +31302,35 @@ text-align: left !important;
 .tooltip-inner > ul > li{
   list-style: inside !important;
 }
+.user-box {
+    width: 35px;
+    height: 35px;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    margin-top: -39px !important;
+
+}
+.userbox-success {
+  box-shadow: 0 5px 5px rgb(76 175 80 / 19%);
+  color: #e2ffe3;
+  background: #68cf29;
+}
+.promobox-success{
+  border: #68cf29 1px dashed;
+}
+.promobtn{
+  padding: 4px 12px;
+    border-radius: 3px;
+}
+.userbox-secondary {
+  box-shadow: 0 5px 5px rgb(229 229 229 / 17%);
+  color: #efefef;
+  background: #d4d4d4;
+}
+.promobox-secondary {
+  border: #c6c5c5 1px dashed;
+}
