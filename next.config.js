@@ -14,7 +14,12 @@ const nextConfig = {
     EXPURL:process.env.EXPURL,
     MOTHER_WALLET:process.env.MOTHER_WALLET,
     SITESTARTDATE:process.env.SITESTARTDATE,
-    MIGRATEIFV:process.env.MIGRATEIFV
+    MIGRATEIFV:process.env.MIGRATEIFV,
+    TWITTER:"https://x.com/inflivexchange",
+    TELEGRAM:"https://t.me/inflivexchange",
+    INSTAGRAM:"",
+    YOUTUBE:"https://www.youtube.com/@InflivExchange",
+    FACEBOOK:"https://www.facebook.com/profile.php?id=61560458518242"
   }
 }
 

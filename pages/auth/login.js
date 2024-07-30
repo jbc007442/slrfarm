@@ -158,6 +158,7 @@ export default function SignIn() {
                 setAuth(response?.data?.token)
                 setAuthData({email:response?.data?.email})
                 toast.success("Login successfully")
+                localStorage.setItem("sctpreiinfstliwchneivw","")
                 setTimeout(()=>{
                     window.location.href='/swap'
                 },100)
@@ -196,6 +197,7 @@ export default function SignIn() {
             setAuth(response?.data?.token)
             setAuthData({email:response?.data?.email})
             toast.success("Login successfully")
+            localStorage.setItem("sctpreiinfstliwchneivw","")
             setTimeout(()=>{
                 window.location.href='/swap'
             },100)

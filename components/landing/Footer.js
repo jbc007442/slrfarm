@@ -51,13 +51,13 @@ export default function Footer(){
 							</a>
 							<p>Infliv is India's most secure peer liquid crypto exchange with satisfied customers buy-sell USDT at the best prices, also users can contribute to the liquidity pool to earn rewards.</p>
 							<ul className="footer-social-icon">
-							<li><a target="_blank" href="https://t.me/inflivexchange"><i className="fa fa-telegram"></i></a>
+							<li><a target="_blank" href={process.env.TELEGRAM}><i className="fa fa-telegram"></i></a>
 								</li>
-								<li><a target="_blank" href="https://www.facebook.com/profile.php?id=61560458518242"><i className="fa fa-facebook-f"></i></a>
+								<li><a target="_blank" href={process.env.FACEBOOK}><i className="fa fa-facebook-f"></i></a>
 								</li>
-								<li><a target="_blank" href="https://www.youtube.com/@InflivExchange"><i className="fa fa-youtube"></i></a>
+								<li><a target="_blank" href={process.env.YOUTUBE}><i className="fa fa-youtube"></i></a>
 								</li>
-								<li><a target="_blank" href="https://x.com/inflivexchange"><i className="fa fa-twitter"></i></a>
+								<li><a target="_blank" href={process.env.TWITTER}><i className="fa fa-twitter"></i></a>
 								</li>
 								
 								
