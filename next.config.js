@@ -10,14 +10,14 @@ const nextConfig = {
     TRANSACTIONTYPE:'[{"type":0,"text":"Withdraw"},{"type":1,"text":"Deposit"},{"type":2,"text":"Swap"},{"type":3,"text":"Liquidity"},{"type":4,"text":"Remove liquidity"},{"type":5,"text":"Farm Purchase"},{"type":6,"text":"Stake LP In Farm"},{"type":7,"text":"Get VLP From Team Farm LP Stake"},{"type":8,"text":"Unstake LP from farm"},{"type":9,"text":"Burn VLP because of unstake LP by team"},{"type":10,"text":"Harvest"},{"type":11,"text":"Burn VLP because of Redeem LP"},{"type":13,"text":"Reject Withdrawal"},{"type":14,"text":"Get VLP from referral liquidity"},{"type":15,"text":"Remove VLP from liquididty remove by referral"}]',
     RELATIONTYPE:'["Mother","Father","Husband","Spouse","Son","Daughter","Other"]',
     VERIFICATIONDOCTYPE:'["Aadharcard","Pancard"]',
-    PROMOIFV_BONUS_TYPE:'[{"type":0,"text":"Self Buy"},{"type":1,"text":"Self Sell"},{"type":2,"text":"KYC Verification"},{"type":3,"text":"Refferal KYC Verification"},{"type":4,"text":"Redeem PROMO IFV due to Buy via Self"},{"type":5,"text":"Redeem PROMO IFV due to Sell via Self"},{"type":6,"text":"Redeem PROMO IFV due to Buy via refferal"},{"type":7,"text":"Redeem PROMO IFV due to Sell via refferal"},{"type":8,"text":"Follow Twitter"},{"type":9,"text":"Follow Telegram"},{"type":10,"text":"Follow Instagram"},{"type":11,"text":"Follow Youtube"}]',
+    PROMOIFV_BONUS_TYPE:'[{"type":0,"text":"Self Buy"},{"type":1,"text":"Self Sell"},{"type":2,"text":"KYC Verification"},{"type":3,"text":"Refferal KYC Verification"},{"type":4,"text":"Redeem PROMO IFV due to Buy via Self"},{"type":5,"text":"Redeem PROMO IFV due to Sell via Self"},{"type":6,"text":"Redeem PROMO IFV due to Buy via refferal"},{"type":7,"text":"Redeem PROMO IFV due to Sell via refferal"},{"type":8,"text":"Follow Twitter"},{"type":9,"text":"Join Telegram"},{"type":10,"text":"Follow Instagram"},{"type":11,"text":"Subscribe Youtube"}]',
     EXPURL:process.env.EXPURL,
     MOTHER_WALLET:process.env.MOTHER_WALLET,
     SITESTARTDATE:process.env.SITESTARTDATE,
     MIGRATEIFV:process.env.MIGRATEIFV,
     TWITTER:"https://x.com/inflivexchange",
     TELEGRAM:"https://t.me/inflivexchange",
-    INSTAGRAM:"",
+    INSTAGRAM:"https://www.instagram.com/inflivex/",
     YOUTUBE:"https://www.youtube.com/@InflivExchange",
     FACEBOOK:"https://www.facebook.com/profile.php?id=61560458518242"
   }
