@@ -84,7 +84,6 @@ export default function FarmActivationHistory() {
 									<select  value={status} onChange={(e)=>setStatus(e.target.value)} className="form-control">
 										<option value="">All</option>
 										<option value="1">Active</option>
-										<option value="2">Expired</option>
 										<option value="3">Eligable for Unstake</option>
 										<option value="4">Unstaked</option>
 									</select>

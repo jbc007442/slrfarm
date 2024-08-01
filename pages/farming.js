@@ -180,11 +180,15 @@ export default function Farming() {
 		}
 	}
 	
-	const handleFillStakeMdl=(t,name='',remainStake='',userFarm='',farmKey=-1)=>{
+	const handleFillStakeMdl=(t,name='',remainStake='',userFarm='',fillPeriodEndOn=0,farmKey=-1)=>{
 		setFillStakeLoader(false)
         if(t == 1){
-			setCfmStakeData({remainStake:remainStake,farmName:name,userfarmId:userFarm,farmKey})
-			setFillStakeMdl(true)
+			if(fillPeriodEndOn > get_currenttime()){
+				setCfmStakeData({remainStake:remainStake,farmName:name,userfarmId:userFarm,farmKey})
+				setFillStakeMdl(true)
+			}else{
+				toast.error("Your fillup validity time is expired")
+			}
 		}else{
 			setCfmStakeData({remainStake:'',farmName:'',userfarmId:'',farmKey:-1})
 			setFillStakeMdl(false)
@@ -531,8 +535,8 @@ export default function Farming() {
 																				</td>
 																				<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																					<div className="w-maxcontent">
-																						{f.remainStake > 0 && f.fillPeriodEndOn > get_currenttime() ? 
-																							<button className="btn btn-warning light mt-1 btn-sm pt-2 pb-2" onClick={()=>handleFillStakeMdl(1,s.name,f.remainStake,f._userfarm,k)} >Stake {f.ticker}</button>
+																						{f.remainStake > 0 && f.fillPeriodEndOn > get_currenttime() && f.isValidForFill ? 
+																							<button className="btn btn-warning light mt-1 btn-sm pt-2 pb-2" onClick={()=>handleFillStakeMdl(1,s.name,f.remainStake,f._userfarm,f.fillPeriodEndOn,k)} >Stake {f.ticker}</button>
 																						
 																						:
 																						<>
