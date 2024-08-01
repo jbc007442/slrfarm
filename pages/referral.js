@@ -28,6 +28,8 @@ export default function Referral() {
         const [earnStatus,setEarnStatus] = useState(true)
         const [activeTimer,setActiveTimer] = useState('')
         const [intVer,setIntVer] = useState()
+	    const [showPromoMdl,setShowPromoMdl] = useState(false)
+
         function updateRemainingTime(endTimeInSeconds) {
             var currentTimeInSeconds = Math.floor(Date.now() / 1000);
             var timeDifferenceInSeconds = endTimeInSeconds - currentTimeInSeconds;
@@ -85,6 +87,7 @@ export default function Referral() {
             }
         }
         useEffect(()=>{
+            setShowPromoMdl(true)
             get_referraldata()
         },[])
         const [getSwaplist,setGetSwaplist] = useState(false)
@@ -263,20 +266,20 @@ export default function Referral() {
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
                                 <><div className="ai-icon media border-bottom pb-2 mt-3">
-                                    <span className="bgl-warning infvbal-span me-3 text-warning">
-                                        <span><i className="fa fa-wallet"></i></span>
-                                    </span>
-                                    <div className="media-body">
-                                        <p className="mb-1 text-warning font-13">MAIN Balance</p>
-                                        <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
-                                    </div>
-                                </div>
-                                <div className="ai-icon media mt-2">
                                     <span className="bgl-success infvbal-span me-3 text-success">
                                         <span><i className="fa fa-wallet"></i></span>
                                     </span>
                                     <div className="media-body">
-                                        <p className="mb-1 text-success font-13">PROMO Balance</p>
+                                        <p className="mb-1 text-success font-13">MAIN Balance</p>
+                                        <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
+                                    </div>
+                                </div>
+                                <div className="ai-icon media mt-2">
+                                    <span className="bgl-warning infvbal-span me-3 text-warning">
+                                        <span><i className="fa fa-wallet"></i></span>
+                                    </span>
+                                    <div className="media-body">
+                                        <p className="mb-1 text-warning font-13">PROMO Balance</p>
                                         <h5 className="mb-0">{authData?.balance?.PROMOIFV} IFV</h5>
                                     </div>
                                 </div>
@@ -439,6 +442,25 @@ export default function Referral() {
                <button className='btn  btn-sm btn-success' disabled={harvestTeamRewardLoader} onClick={()=>harvestTeamrewardAmt()}><i className={(harvestTeamRewardLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
 
 				</div>
+			</Modal.Body>
+        </Modal>
+
+        <Modal show={showPromoMdl} size="sm" centered  backdrop="static" onHide={()=>setShowPromoMdl(false)}>
+			<Modal.Header closeButton>
+                 <h5>Get PROMO Airdrop</h5>
+			</Modal.Header>
+			<Modal.Body>
+				<div className="row">
+					<div className="col-xl-12 col-sm-12">
+						<div className="card card-coin promobox-secondary">
+							<div className="card-body pl-1 pr-1 text-center">
+							<h6 className="font-14 font-w600 mb-2 text-black">“300 IFV” token to KYC verified by Referral</h6>
+							<button className="btn btn-sm btn-youtube mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Close</button>
+							</div>
+						</div>
+					</div>
+			   </div>
+			   
 			</Modal.Body>
         </Modal>
         </>	 
