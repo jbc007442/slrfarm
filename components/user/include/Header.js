@@ -95,7 +95,7 @@ const Header = () =>{
                 </nav>
 				<div className="sub-header table-responsive">
 					<div className="align-items-center d-flex">
-						<span className="badge badge-warning light me-1"><i className="fa fa-wallet"></i> PROMO Balance <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="<ul><li style='list-style: inside'>To Earn ₹1000 worth of IFV tokens:</li><li style='list-style: inside'>Complete KYC, first Swap (≥10usdt), Social follow, and Refer.</li><li style='list-style: inside'>Redeemable for 1000 IFVs (by yourself) and 30 IFVs (by referrer) on each swap of 10usdt or more.</li></ul>"></i> : <b>{authData?.balance?.PROMOIFV} IFV</b></span>
+						<span className="badge badge-warning light me-1"><i className="fa fa-wallet"></i> PROMO Balance <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="<ul><li style='list-style: inside'>To Earn ₹1000 worth of IFV tokens:</li><li style='list-style: inside'>Complete KYC, first Swap (≥10 usdt), Social follow, and Refer.</li><li style='list-style: inside'>Redeemable for 1000 IFVs (by yourself) and 30 IFVs (by referrer) on each swap of 10 usdt or more.</li></ul>"></i> : <b>{authData?.balance?.PROMOIFV} IFV</b></span>
 						<span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> INR Balance : <b>{authData?.balance?.INR} INR</b></span>
                         <span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> USDT Balance : <b>{authData?.balance?.USDT} USDT</b></span>
                         <span className="badge badge-success light me-1"><i className="fa fa-wallet"></i> IFV Balance : <b>{authData?.balance?.IFV} IFV</b></span>
