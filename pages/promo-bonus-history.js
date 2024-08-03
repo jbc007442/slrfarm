@@ -136,7 +136,7 @@ export default function PromoBonusHistory() {
 							</td>
 							<td>
 								<div className="w-maxcontent">
-									<span className="earboxhead">₹ Amount</span>
+									<span className="earboxhead">₹ Value</span>
 									<div className="d-flex align-items-center">
 										<div className="ms-1">
 											<h5 className="mb-0 pt-1 font-w50 text-black">{f.inrAmount} INR</h5>
