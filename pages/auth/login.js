@@ -171,7 +171,7 @@ export default function SignIn() {
             return false
         }
         if(!twofaotp){
-           toast.error("Enter Two Fector Authentication Code")
+           toast.error("Enter Two Factor Authentication Code")
            return false
         } 
         if(twofaotp.length != 6){

@@ -275,7 +275,7 @@ export default function Security() {
                                 <div className="col-md-12">
                                     <div className="row">
                                         <div className="col-md-10">
-                                            <h4 className="fs-20 text-black">Two Fector Authentication</h4>
+                                            <h4 className="fs-20 text-black">Two Factor Authentication</h4>
                                         </div>
                                         <div className="col-md-2 text-right">
                                             <div className="custom-control custom-switch">
@@ -322,7 +322,7 @@ export default function Security() {
                                         </div>
                                     </div>
                                     }
-                                    <p className="text-muted mt-3">Download Two-fector authentication app in your device, this is to help keep your account secure.</p>
+                                    <p className="text-muted mt-3">Download Two-Factor authentication app in your device, this is to help keep your account secure.</p>
                                     <p className="text-muted">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
                                 </div>
                             </div>
