@@ -324,10 +324,15 @@ const WhitelistAddress = (props) =>{
                             <button className="btn btn-common p-2" onClick={()=>handleWhiteListMdl(true)}>Add Address</button>
                         </div>
                         :''}
+                        {whiteAddress.length <= 0 ?
+                        <div className="col-md-12">
+                            <p className="text-danger"><i className="fa fa-info-circle mb-0"></i> You need to whitelist your crypto wallet address to deposit.</p>
+                        </div>: ''}
                     </div>
                 </div>
                 <div className="card-body pt-2 mt-3">
                     <div className="row">
+                       
                         {whiteAddress.map((a,k)=>{
                             return <div className="col-md-12  mb-3" key={k}>
                                 <span className="whitelistbox d-flex">
@@ -351,6 +356,9 @@ const WhitelistAddress = (props) =>{
                     <div className="row ">
                         <div className="col-md-12">
                             <h4 className="fs-20 text-black">Set Primary Wallet  Address</h4>
+                            {!primaryAddresses?.deposit || !primaryAddresses?.withdraw ?
+                               <p className="text-danger"><i className="fa fa-info-circle mb-0"></i> You need to set a primary wallet address before {!primaryAddresses?.deposit && !primaryAddresses?.withdraw ? 'deposit & withdrawal' : (!primaryAddresses?.deposit ? 'deposit' : 'withdrawal')}.</p>
+                            : ''}
                         </div>
                     </div>
                 </div>

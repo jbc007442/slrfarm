@@ -14,7 +14,7 @@ const WithdrawRequest = (props) =>{
     const [isTwoFaon,setIsTwoFaon] = useState(false)
     const [withPinSt,setWithPinSt] = useState(false)
     const [addWAddLoader,setAddWAddLoader] = useState(false)
-    const [withdata,setWithdata] = useState({address:'',amount:'',pin:'',emailOtp:'',mtOtp:'',type:''})
+    const [withdata,setWithdata] = useState({address:'',amount:'',pin:'',emailOtp:'',mtOtp:'',type:'',terms:false})
     const [mobileOtptime,setMobileOtptime] = useState('')
     const [emailOtptime,setEmailOtptime] = useState('')
     const [mobileLoader,setMobileLoader] = useState(false)
@@ -200,7 +200,7 @@ const WithdrawRequest = (props) =>{
         setMobileOtptime('')
         clearInterval(mobilestinterval)
         setMobilestinterval('')
-        setWithdata({...withdata,address: address[0]?.address || '',amount:'',pin:'',emailOtp:'',mtOtp:''})
+        setWithdata({...withdata,address: address[0]?.address || '',amount:'',pin:'',emailOtp:'',mtOtp:'',terms:false})
         setAddWAddLoader(false)
     }
  
@@ -337,6 +337,12 @@ const WithdrawRequest = (props) =>{
                                 <label className="mb-1 w-100"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount <span className="float-end text-success"><b>Min {withdata.type == '0' ? minWithAmt+' IFV' : '$'+minWithAmt}</b></span></strong></label>
                                 <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
                                 <p className="float-end mb-0">Fee : ${withFee}</p>
+                            </div>
+                            <div className="form-group">
+                                <div className="form-check custom-checkbox mb-3 checkbox-info">
+                                <input type="checkbox" checked={withdata.terms ? true : false} onChange={(e)=>setWithdata({...withdata,terms:e.target.checked})} className="form-check-input mt-3"  id="customCheckBox3" required/>
+                                <label className="form-check-label" for="customCheckBox3">Withdrawals are approved within a 30-minute cycle, between 9am to 9pm.</label>
+                                </div>
                             </div>
                         </div>
                         <div className="col-md-12">
