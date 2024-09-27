@@ -35,6 +35,10 @@ const MyPassiveEarning = (props) =>{
 	const [harMdl,setHarMdl] = useState(false)
 	const [harvestDetail,setHarvestDetail] = useState({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
 	const handleHarMdl = (t) =>{
+		if(t == 1 && parseFloat(referralData?.totalAmount) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
+			toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+			return false
+		}
 		setHarMdl(t == 1 ? true : false)
 		setHarvestLoader(false)
 		let service = toFloat((referralData?.totalAmount * 15) / 100)
@@ -51,7 +55,10 @@ const MyPassiveEarning = (props) =>{
 		if(harvestLoader || !referralData?.totalAmount){
 			return false
 		}
-	
+		if(parseFloat(referralData?.totalAmount) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
+			toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+			return false
+		}
 		let authTkn = getAuth()
 		setHarvestLoader(true)
 		let response = await fetch(process.env.API_URL+"harvest-reward", {

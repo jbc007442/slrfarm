@@ -67,7 +67,7 @@ export default function SignUp() {
         }else if(!checkEmail(signUpData.email)){
             toast.error("Invalid email")
             return false
-        }else if(signUpData.mobile == ''){
+        }else if(signUpData.mobile == '' || signUpData.mobile.length < 10){
             toast.error("Enter mobile number")
             return false
         }else if(signUpData.password == ''){
@@ -161,7 +161,7 @@ export default function SignUp() {
                     <div className="col-md-6">
                         <div className="form-group">
                             <label className="mb-1"><strong>Mobile</strong></label>
-                            <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signUpData.mobile} country={signUpData.code}
+                            <PhoneInput countryCodeEditable={false} searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signUpData.mobile} country={signUpData.code}
                                                 onChange={(e) => getphoneData(e)} />
                         </div>
                     </div>

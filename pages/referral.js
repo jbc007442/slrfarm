@@ -136,6 +136,10 @@ export default function Referral() {
         const [harMdl,setHarMdl] = useState(false)
         const [harvestDetail,setHarvestDetail] = useState({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
         const handleHarMdl = (t) =>{
+            if(t == 1 && parseFloat(teamFarmActiveAmt) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
+                toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+                return false
+            }
             setHarMdl(t == 1 ? true : false)
             setHarvestTeamRewardLoader(false)
             let service = toFloat((teamFarmActiveAmt * 15) / 100)
@@ -151,6 +155,10 @@ export default function Referral() {
         }
         const harvestTeamrewardAmt = async() =>{
             if(harvestTeamRewardLoader || !teamFarmActiveAmt){
+                return false
+            }
+            if(parseFloat(teamFarmActiveAmt) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
+                toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
                 return false
             }
             let authTkn = getAuth()
@@ -455,7 +463,7 @@ export default function Referral() {
 						<div className="card card-coin promobox-secondary">
 							<div className="card-body pl-1 pr-1 text-center">
 							<h6 className="font-14 font-w600 mb-2 text-black">“300 IFV” token to KYC verified by Referral</h6>
-							<button className="btn btn-sm btn-youtube mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Close</button>
+							<button className="btn btn-sm btn-youtube mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Share Refer Link</button>
 							</div>
 						</div>
 					</div>

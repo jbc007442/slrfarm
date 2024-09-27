@@ -19,7 +19,8 @@ const nextConfig = {
     TELEGRAM:"https://t.me/inflivexchange",
     INSTAGRAM:"https://www.instagram.com/inflivex/",
     YOUTUBE:"https://www.youtube.com/@InflivExchange",
-    FACEBOOK:"https://www.facebook.com/profile.php?id=61560458518242"
+    FACEBOOK:"https://www.facebook.com/profile.php?id=61560458518242",
+    MINIMUM_HARVEST_AMOUNT:"100"
   }
 }
 
