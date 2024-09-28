@@ -236,6 +236,10 @@ const WithdrawRequest = (props) =>{
             toast.error("Your USDT balance is insufficiant for fee")
             return false
         }
+        if(!withdata.terms){
+            toast.error("Please accept Withdrawals condition for approval")
+            return false
+        }
         if(!withdata.pin){
             toast.error("Enter Pin")
             return false
@@ -340,8 +344,8 @@ const WithdrawRequest = (props) =>{
                             </div>
                             <div className="form-group">
                                 <div className="form-check custom-checkbox mb-3 checkbox-info">
-                                <input type="checkbox" checked={withdata.terms ? true : false} onChange={(e)=>setWithdata({...withdata,terms:e.target.checked})} className="form-check-input mt-3"  id="customCheckBox3" required/>
-                                <label className="form-check-label" for="customCheckBox3">Withdrawals are approved within a 30-minute cycle, between 9am to 9pm.</label>
+                                <input type="checkbox" checked={withdata.terms ? true : false} onChange={(e)=>setWithdata({...withdata,terms:e.target.checked})} className="br-primary cursor-pointer form-check-input mt-3"  id="customCheckBox3" required/>
+                                <label className="form-check-label cursor-pointer  text-primary" for="customCheckBox3">Withdrawals are approved within a 30-minute cycle, between 9am to 9pm.</label>
                                 </div>
                             </div>
                         </div>
