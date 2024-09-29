@@ -715,7 +715,7 @@ export default function Swap() {
         </Modal>
 		<Modal show={showPromoMdl} size="lg" centered  backdrop="static" onHide={()=>setShowPromoMdl(false)}>
 			<Modal.Header closeButton>
-                 <h5>Get ₹1000 worth of IFV token PROMO Airdrop</h5>
+                 <h5>Get ₹100 worth of IFV token PROMO Airdrop</h5>
 			</Modal.Header>
 			<Modal.Body>
 				<div className="row">

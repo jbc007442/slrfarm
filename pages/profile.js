@@ -19,7 +19,7 @@ export default function Profile() {
 	const [withPinSt,setWithPinSt] = useState(false)
 	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:'',emailOtp:'',mtOtp:''})
 	const [changeLoader,setChangeLoader] =useState(false)
-	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
+	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'+91',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
     const [userData,setUserData] =useState()
     const [bankData,setBankData] =useState()
     const [stateList,setStateList] =useState()
