@@ -14,7 +14,7 @@ export default function SignIn() {
     const [signInStep,setSignInStep] =useState(1)
     const [signInLoader,setSignInLoader] =useState(false)
     const [passTlg,setPassTlg] =useState(true)
-    const [signInData,setSignInData] =useState({signInBy:1, email:'',mobile:'',code:'in',password:''})
+    const [signInData,setSignInData] =useState({signInBy:1, email:'',mobile:'+91',code:'in',password:''})
     const [otpLoader,setOtpLoader] = useState(false)
     const [otptime,setOtptime] = useState('')
     const [otp,setOtp] = useState('')
@@ -232,7 +232,7 @@ export default function SignIn() {
                                 <div className="tab-pane fade" id="profile1">
                                     <div className="form-group">
                                         <label className="mb-1"><strong>Mobile</strong></label>
-                                        <PhoneInput searchclassName={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signInData.mobile} country={signInData.code}
+                                        <PhoneInput countryCodeEditable={false} searchclassName={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={signInData.mobile} country={signInData.code}
                                                             onChange={(e) => getphoneData(e)} />
                                     </div>
                                 </div>
