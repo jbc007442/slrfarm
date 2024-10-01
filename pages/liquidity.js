@@ -646,26 +646,36 @@ export default function Liquidity() {
 													<div className="w-maxcontent">
 														<span>Amount(INR)</span>
 														<div className="d-flex align-items-center">
+														{s.pair == 'USDT-USDT' ? 
+															<h5>-</h5>
+															:
+															<>
 															<div className="mt-1 project-media">
 																	<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
-																</div>
-																<div className="ms-1">
-																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.amount1 : s.amount2} INR</h5>
-																</div>
 															</div>
+															<div className="ms-1">
+																<h5 className="mb-0 pt-1 font-w50 text-black">{s.pair == 'INR-INR' ? s.totalAmount : (s.ticker == 'INR' ? s.amount1 : s.amount2)} INR</h5>
+															</div></>}
+														</div>
 													</div>
 												</td>
 												<td>
 													<div className="w-maxcontent">
 														<span>Amount(USDT)</span>
 														<div className="d-flex align-items-center">
+															{s.pair == 'INR-INR' ? 
+															<h5>-</h5>
+															:
+															<>
 															<div className="mt-1 project-media">
-																	<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
-																</div>
-																<div className="ms-1">
-																	<h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'USDT' ? s.amount1 : s.amount2} USDT <small className="font-12">(₹{s.inrPrice} Each)</small></h5>
-																</div>
+																<img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
 															</div>
+															<div className="ms-1">
+																<h5 className="mb-0 pt-1 font-w50 text-black">{s.pair == 'USDT-USDT' ? toFloat(s.amount1 + s.amount2) : (s.ticker == 'USDT' ? s.amount1 : s.amount2)} USDT <small className="font-12">(₹{s.inrPrice} Each)</small></h5>
+															</div></>
+															}
+																
+														</div>
 													</div>
 												</td>
 												<td>
