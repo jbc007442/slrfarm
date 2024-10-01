@@ -345,7 +345,7 @@ const WithdrawRequest = (props) =>{
                             <div className="form-group">
                                 <div className="form-check custom-checkbox mb-3 checkbox-info">
                                 <input type="checkbox" checked={withdata.terms ? true : false} onChange={(e)=>setWithdata({...withdata,terms:e.target.checked})} className="br-primary cursor-pointer form-check-input mt-3"  id="customCheckBox3" required/>
-                                <label className="form-check-label cursor-pointer  text-primary" for="customCheckBox3">Withdrawals are approved within a 30-minute cycle, between 9am to 9pm.</label>
+                                <label className="form-check-label cursor-pointer text-green" for="customCheckBox3">Withdrawals are approved within a 30-minute cycle, between 9am to 9pm.</label>
                                 </div>
                             </div>
                         </div>

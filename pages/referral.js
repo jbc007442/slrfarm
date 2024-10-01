@@ -218,7 +218,7 @@ export default function Referral() {
                                                 {authData?.kycStatus==1 ? <span className="reflinkbox">
                                                     <span className="reflink">Referral Link : {process.env.BASE_URL+"auth/register?ref="+referralCode}</span>
                                                     <CopyToClipboard text={process.env.BASE_URL+"auth/register?ref="+referralCode} onCopy={() => toast.success("Referral Link Copied")}><span className="text-center cursor-pointer"><i className="fa fa-copy"></i></span></CopyToClipboard>
-                                                </span> : <Link href="/kyc" className="text-custom font-14 font-w600"><span>Verify KYC to get your refer link</span></Link>}
+                                                </span> : <Link href="/kyc" className="text-custom font-14 font-w600"><span className="btn btn-twitter btn-sm">Verify KYC to get your refer link</span></Link>}
                                             </p>
                                         </div>
                                     </div>
@@ -463,8 +463,8 @@ export default function Referral() {
 					<div className="col-xl-12 col-sm-12">
 						<div className="card card-coin promobox-secondary">
 							<div className="card-body pl-1 pr-1 text-center">
-							<h6 className="font-14 font-w600 mb-2 text-black">“300 IFV” token to KYC verified by Referral</h6>
-							<button className="btn btn-sm btn-youtube mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Share Refer Link</button>
+							<h6 className="font-14 font-w600 mb-2 text-black">“200 IFV” token to KYC verified by Referral</h6>
+							<button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Share Refer Link</button>
 							</div>
 						</div>
 					</div>

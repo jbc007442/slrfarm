@@ -19,7 +19,7 @@ export default function Profile() {
 	const [withPinSt,setWithPinSt] = useState(false)
 	const [passData,setPassData] =useState({oldPass:'',newPass:'',cfmPass:'',emailOtp:'',mtOtp:''})
 	const [changeLoader,setChangeLoader] =useState(false)
-	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
+	const [nomineeData,setNomineeData] =useState({email:'',fullname:'',mobile:'+91',code:'',countryDialCode:'',documentType:'',documentNumber:'',relation:'',dob:''})
     const [userData,setUserData] =useState()
     const [bankData,setBankData] =useState()
     const [stateList,setStateList] =useState()
@@ -510,7 +510,7 @@ export default function Profile() {
         }else if(nomineeData.relation == ''){
             toast.error("Select Relation")
             return false
-        }else if(nomineeData.mobile == ''){
+        }else if(nomineeData.mobile == '' || nomineeData.mobile.length < 10){
             toast.error("Enter Mobile")
             return false
         }else if(nomineeData.mobile == nomineeData.countryDialCode){
@@ -824,7 +824,7 @@ export default function Profile() {
                                         <div className="col-md-4">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Mobile</strong></label>
-                                                <PhoneInput searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={nomineeData.mobile} 
+                                                <PhoneInput countryCodeEditable={false} searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={nomineeData.mobile} 
                                                  onChange={(value, country) => handlePhonNumber(value, country)} />         
                                             </div>
                                         </div>
