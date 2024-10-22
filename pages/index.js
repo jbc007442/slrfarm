@@ -88,7 +88,7 @@ useEffect(()=>{
 			<div className="row">
 			    <div className="col-lg-5 col-md-12 mimage">
 					<div className="home-content-image">
-						<img src="/assets/landing/home-front.png" alt="home images"/>
+						<img src="/assets/landing/home-screen.gif" alt="home images"/>
 					</div>
 				</div>
 				<div className="col-lg-7 col-md-12">
@@ -112,7 +112,7 @@ useEffect(()=>{
 				</div>
 				<div className="col-lg-5 col-md-12 dimage">
 					<div className="home-content-image">
-						<img src="/assets/landing/home-front.png" alt="home images"/>
+						<img src="/assets/landing/home-screen.gif" alt="home images"/>
 					</div>
 				</div>
 			</div>
