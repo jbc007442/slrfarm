@@ -86,8 +86,10 @@ useEffect(()=>{
 },[faqData])
 const [stmodel,setStmodel] = useState(false)
 useEffect(()=>{
+	if(authData?.email){
 	setStmodel(true)
-},[])
+	}
+},[authData])
 const setShowPromoMdl = (t) =>{
 	setStmodel(t)
 }
