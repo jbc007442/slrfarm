@@ -1,27 +1,23 @@
-import { useEffect, useState,useContext } from "react"
+import { useEffect, useState } from "react"
 import $ from 'jquery'
 import Link from "next/link";
-import {formatCurrency} from '@/utils/comman'
-import Modal from 'react-bootstrap/Modal';
-import {ContextData} from "@/context/authcontext"
 
 export default function Home() {
-	const {authData} = useContext(ContextData)
 	const [data,setData] = useState()
-const [faqData,setFaqData] = useState()
-  useEffect(()=>{
-	if(faqData?.length > 0){
-		// $('.accordion').find('.accordion-title').on('click', function(){
-		// 	// Adds Active Class
-		// 	$(this).toggleClass('active');
-		// 	// Expand or Collapse This Panel
-		// 	$(this).next().slideToggle('slow');
-		// 	// Hide The Other Panels
-		// 	// $('.accordion-content').not($(this).next()).slideUp('slow');
-		// 	// Removes Active Class From Other Titles
-		// 	$('.accordion-title').not($(this)).removeClass('active');		
-		// 	$('.accordion-content').not($(this)).css({'display':'none'});		
-		// });
+	const [faqData,setFaqData] = useState()
+  	useEffect(()=>{
+		if(faqData?.length > 0){
+			// $('.accordion').find('.accordion-title').on('click', function(){
+			// 	// Adds Active Class
+			// 	$(this).toggleClass('active');
+			// 	// Expand or Collapse This Panel
+			// 	$(this).next().slideToggle('slow');
+			// 	// Hide The Other Panels
+			// 	// $('.accordion-content').not($(this).next()).slideUp('slow');
+			// 	// Removes Active Class From Other Titles
+			// 	$('.accordion-title').not($(this)).removeClass('active');		
+			// 	$('.accordion-content').not($(this)).css({'display':'none'});		
+			// });
 	}
   },[faqData])
 
@@ -84,15 +80,7 @@ useEffect(()=>{
 		});
    }
 },[faqData])
-const [stmodel,setStmodel] = useState(false)
-useEffect(()=>{
-	if(authData?.email){
-	setStmodel(true)
-	}
-},[authData])
-const setShowPromoMdl = (t) =>{
-	setStmodel(t)
-}
+
   return (
 	
     <>
@@ -487,82 +475,6 @@ const setShowPromoMdl = (t) =>{
 			</div>
 		</div>
 	</section>
-	<Modal show={stmodel}  centered  backdrop="static" >
-			<Modal.Body className="pb-2">
-				<div className="row pb-3 sthead">
-					<div className="col-xl-11">
-						<div className="font-w50">Complete mandatory step to continue
-						</div>
-					</div>
-					<div className="col-xl-1">
-						<div className="text-center cursor-pointer" onClick={()=>setShowPromoMdl(false)}><i className="fa fa-close"></i>
-						</div>
-					</div>
-			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50 text-info"><Link href="/kyc">KYC Verification
-						</Link></div>
-					</div>
-					<div className="col-xl-2">
-						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.kycStatus == 1 ? " status-cmp" : "")}></i>
-						</div>
-					</div>
-			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50  text-info"><Link href="/profile">My State</Link>
-						</div>
-					</div>
-					<div className="col-xl-2">
-						<div className="text-center"><i className={"status-task fa fa-check-circle"+(authData?.state ? " status-cmp" : "")}></i>
-						</div>
-					</div>
-			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50  text-info"><Link href="/profile">Bank A/C Verification</Link>
-						</div>
-					</div>
-					<div className="col-xl-2">
-						<div className="text-center"><i className={"status-task fa fa-check-circle"+(authData?.bankVerify ? " status-cmp" : "")}></i>
-						</div>
-					</div>
-			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50 text-info"><Link href="/profile">Whitelist Crypto Address</Link>
-						</div>
-					</div>
-					<div className="col-xl-2">
-						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.whitelistCrypto ? " status-cmp" : "")}></i>
-						</div>
-					</div>
-			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50  text-info"><Link href="/profile">Set Primary Wallet Address</Link>
-						</div>
-					</div>
-					<div className="col-xl-2">
-						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.whitePrimaryAdd ? " status-cmp" : "")}></i>
-						</div>
-					</div>
-			   </div>
-			   <div className="row m-t35 align-items-center">
-					<div className="col-xl-10">
-						<div className="font-w50  text-info"><Link href="/profile">Set a Withdrawal Password</Link>
-						</div>
-					</div>
-					<div className="col-xl-2">
-						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.isSetWithPin ? " status-cmp" : "")}></i>
-						</div>
-					</div>
-			   </div>
-			   
-			</Modal.Body>
-        </Modal>
-
     </>
   )
 }
