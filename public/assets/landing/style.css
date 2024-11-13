@@ -2325,23 +2325,3 @@ margin-right: 0.4375rem; }
 		margin-top:15px;
 	 }
  }
- .status-task{
-	background: #d8d8d8;
-    border-radius: 50%;
-    padding: 10px 11px;
-    color: white;
-    font-size: 20px;
- }
- .status-cmp{
-	background: green !important;
- }
- .stborder{
-	align-items: center;
-    border-bottom: #53d5cf75 1px solid;
-    padding-bottom: 5px;
-    margin-bottom: 5px;
- }
- .sthead{
-	border-bottom: #dcdedf 1px solid;
-    margin-bottom: 10px;
- }

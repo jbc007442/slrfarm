@@ -276,7 +276,9 @@ export default function Swap() {
 			let getCnt = localStorage.getItem("sctpreiinfstliwchneivw")
 			getCnt = getCnt ? JSON.parse(getCnt) : {}
 			setFollowStatus({_t:(getCnt?._t || 0),_tg:(getCnt?._tg || 0),_i:(getCnt?._i || 0),_y:(getCnt?._y || 0)})
-		    setShowPromoMdl(Object.values(swapInfo?.promoReward || {}).includes(0) ? true : false)
+			setTimeout(()=>{
+				setShowPromoMdl(Object.values(swapInfo?.promoReward || {}).includes(0) ? true : false)
+			},100)
 		}
 	},[promoFlag])
 	const fllowSocial = async(t,swapvar) =>{
@@ -836,71 +838,71 @@ export default function Swap() {
 		<Modal show={stmodel}  centered  backdrop="static" >
 			<Modal.Body className="pb-2">
 				<div className="row pb-3 sthead">
-					<div className="col-xl-11">
-						<div className="font-w50">Complete mandatory step to continue
+					<div className="col-11">
+						<div className="text-dark font-w600 font-17">Complete mandatory step to continue
 						</div>
 					</div>
-					<div className="col-xl-1">
-						<div className="text-center cursor-pointer" onClick={()=>setShowPromoMdl2(false)}><i className="fa fa-close"></i>
+					<div className="col-1">
+						<div className="text-center cursor-pointer" onClick={()=>setShowPromoMdl2(false)}><i className="fa fa-times"></i>
 						</div>
 					</div>
 			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50 text-info"><Link href="/kyc">KYC Verification
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/kyc">KYC Verification
 						</Link></div>
 					</div>
-					<div className="col-xl-2">
+					<div className="col-2">
 						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.kycStatus == 1 ? " status-cmp" : "")}></i>
 						</div>
 					</div>
 			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50  text-info"><Link href="/profile">My State</Link>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">My State</Link>
 						</div>
 					</div>
-					<div className="col-xl-2">
+					<div className="col-2">
 						<div className="text-center"><i className={"status-task fa fa-check-circle"+(authData?.state ? " status-cmp" : "")}></i>
 						</div>
 					</div>
 			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50  text-info"><Link href="/profile">Bank A/C Verification</Link>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">Bank A/C Verification</Link>
 						</div>
 					</div>
-					<div className="col-xl-2">
+					<div className="col-2">
 						<div className="text-center"><i className={"status-task fa fa-check-circle"+(authData?.bankVerify ? " status-cmp" : "")}></i>
 						</div>
 					</div>
 			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50 text-info"><Link href="/profile">Whitelist Crypto Address</Link>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">Whitelist Crypto Address</Link>
 						</div>
 					</div>
-					<div className="col-xl-2">
+					<div className="col-2">
 						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.whitelistCrypto ? " status-cmp" : "")}></i>
 						</div>
 					</div>
 			   </div>
-			   <div className="row m-t35 stborder">
-					<div className="col-xl-10">
-						<div className="font-w50  text-info"><Link href="/profile">Set Primary Wallet Address</Link>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">Set Primary Wallet Address</Link>
 						</div>
 					</div>
-					<div className="col-xl-2">
+					<div className="col-2">
 						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.whitePrimaryAdd ? " status-cmp" : "")}></i>
 						</div>
 					</div>
 			   </div>
-			   <div className="row m-t35 align-items-center">
-					<div className="col-xl-10">
-						<div className="font-w50  text-info"><Link href="/profile">Set a Withdrawal Password</Link>
+			   <div className="row m-t25 align-items-center">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">Set a Withdrawal Password</Link>
 						</div>
 					</div>
-					<div className="col-xl-2">
+					<div className="col-2">
 						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.isSetWithPin ? " status-cmp" : "")}></i>
 						</div>
 					</div>
