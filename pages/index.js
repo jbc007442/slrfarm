@@ -111,7 +111,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-6 col-md-12 dimage">
+				<div className="col-lg-6 col-md-12 dimage p-0">
 					<div className="home-content-image">
 						<img src="/assets/landing/home-screen.gif" alt="home images"/>
 					</div>
