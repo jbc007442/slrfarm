@@ -92,7 +92,7 @@ useEffect(()=>{
 						<img src="/assets/landing/home-screen.gif" alt="home images"/>
 					</div>
 				</div>
-				<div className="col-lg-7 col-md-12">
+				<div className="col-lg-6 col-md-12">
 					<div className="home-content z-index position-relative">
 						<h1><span className="landing-home-blue">भारत का</span> <span className="landing-home-primary">Live</span> <br/><span className="text-warning">
 						<span className="landing-home-primary">& Transparent </span>
@@ -111,7 +111,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-5 col-md-12 dimage">
+				<div className="col-lg-6 col-md-12 dimage">
 					<div className="home-content-image">
 						<img src="/assets/landing/home-screen.gif" alt="home images"/>
 					</div>
