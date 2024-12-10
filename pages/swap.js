@@ -899,7 +899,7 @@ export default function Swap() {
 			   </div>
 			   <div className="row m-t25 align-items-center">
 					<div className="col-10">
-						<div className="text-info"><Link href="/profile">Set a Withdrawal Password</Link>
+						<div className="text-info"><Link href="/security">Set a Withdrawal Password</Link>
 						</div>
 					</div>
 					<div className="col-2">
