@@ -52,14 +52,14 @@ function getTimeDifference(startDate) {
         seconds: seconds
     };
 }
-const [stTimer,setStTimer] = useState('')
-function updateCounter(startDate) {
-    var timeDifference = getTimeDifference(startDate);
-    setStTimer([timeDifference.days >= 10 ? timeDifference.days : '0'+timeDifference.days,
-		timeDifference.hours >= 10 ? timeDifference.hours : '0'+timeDifference.hours,
-		timeDifference.minutes >= 10 ? timeDifference.minutes : '0'+timeDifference.minutes,
-		timeDifference.seconds >= 10 ? timeDifference.seconds : '0'+timeDifference.seconds]);
-}
+const [stTimer,setStTimer] = useState(['00','00','00','00'])
+//function updateCounter(startDate) {
+//    var timeDifference = getTimeDifference(startDate);
+//    setStTimer([timeDifference.days >= 10 ? timeDifference.days : '0'+timeDifference.days,
+//		timeDifference.hours >= 10 ? timeDifference.hours : '0'+timeDifference.hours,
+//		timeDifference.minutes >= 10 ? timeDifference.minutes : '0'+timeDifference.minutes,
+//		timeDifference.seconds >= 10 ? timeDifference.seconds : '0'+timeDifference.seconds]);
+//}
 
 setInterval(function() {
     updateCounter(startDate);
@@ -197,7 +197,7 @@ useEffect(()=>{
 	<section className="counter-area section-padding">
 		<div className="container">
 			<div className="row">
-				<div className="col-lg-3 col-md-6 counter-item">
+				{/*<div className="col-lg-3 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div className="row">
@@ -227,8 +227,8 @@ useEffect(()=>{
 							<h3 className="counter-heading mt-3">Exchange Launching</h3>
 						</div>
 					</div>
-				</div>
-				<div className="col-lg-3 col-md-6 counter-item">
+				</div>*/}
+				<div className="col-lg-4 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
@@ -238,7 +238,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-3 col-md-6 counter-item">
+				<div className="col-lg-4 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
@@ -248,7 +248,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-3 col-md-6 counter-item">
+				<div className="col-lg-4 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
