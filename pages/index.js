@@ -228,7 +228,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>*/}
-				<div className="col-lg-4 col-md-6 counter-item">
+				<div className="col-lg-6 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
@@ -238,7 +238,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-4 col-md-6 counter-item">
+				<div className="col-lg-6 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
@@ -248,7 +248,7 @@ useEffect(()=>{
 						</div>
 					</div>
 				</div>
-				<div className="col-lg-4 col-md-6 counter-item">
+				{/*<div className="col-lg-4 col-md-6 counter-item">
 					<div className="single-counter">
 						<div className="counter-contents">
 							<div>
@@ -257,7 +257,7 @@ useEffect(()=>{
 							<h3 className="counter-heading chead">Liquidity</h3>
 						</div>
 					</div>
-				</div>
+				</div>*/}
 			</div>
 		</div>
 	</section>
