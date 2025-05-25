@@ -220,10 +220,10 @@ export default function Wallet() {
                                     <h4 className="mb-3 wh4">Market Price</h4>                                    
                                 </div>
                                 <div className="row">
-                                    <div className="col-6 border-right-warning">
+                                    <div className="col-6">
                                         <p className="mb-0  text-right"><span className="font-17 font-w600 text-black">USDT: </span><span className="font-17 font-w600 text-success">₹{marketPrice?.usdt || 0}</span></p>
                                     </div>
-                                    <div className="col-6">
+                                    <div className="col-6 d-none">
                                     <p className="mb-0 text-left"><span className="font-17 font-w600 text-black">IFV: </span><span className="font-17 font-w600 text-success">₹{marketPrice?.ifv || 0}</span></p>
                                     </div>
                                 </div>
