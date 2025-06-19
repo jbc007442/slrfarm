@@ -231,6 +231,7 @@ const InrDepositRequest = (props) =>{
                                 <h3>Do not pay via UPI for this deposit</h3>
                                 <p className="font-17 mt-3">Please deposit funds only via NEFT, RTGS or IMPS. DO NOT use UPI apps such as GooglePay, PhonePe, Paytm, BHIM, etc.</p>
                                 <p className="font-17 mt-3">Note: UPI deposits will be rejected and refunded within 15 days.  Infliv will not be responsible for any loss of funds sent via UPI.</p>
+                                <button className="btn btn-danger btn-sm btn-block m-2 w-auto">IMPS, NEFT & RTGS Deposit reflect in INR wallet within 48 hours</button>
                             </div>
                             <div className="col-md-8 m-auto mb-3">
                                 <button className="btn btn-success btn-sm btn-block" onClick={()=>{setAknDepMdl(false);setAkApp(true)}}>I ACKNOWLEDGE THIS</button>
