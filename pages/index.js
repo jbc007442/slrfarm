@@ -61,9 +61,9 @@ const [stTimer,setStTimer] = useState(['00','00','00','00'])
 //		timeDifference.seconds >= 10 ? timeDifference.seconds : '0'+timeDifference.seconds]);
 //}
 
-setInterval(function() {
-    updateCounter(startDate);
-}, 1000); 
+//setInterval(function() {
+//    updateCounter(startDate);
+//}, 1000); 
 useEffect(()=>{
    if(faqData?.length > 0){
 		$(function() {
