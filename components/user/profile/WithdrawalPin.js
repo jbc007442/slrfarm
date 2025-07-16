@@ -147,16 +147,16 @@ const WithdrawalPin = (props) =>{
         if(addWAddLoader){
            return false
         }
-        if(withPinData.isChangePin){
-            if(!withPinData.oldPin){
-                toast.error("Enter Old Pin")
-                return false
-             }
-             if(withPinData.oldPin.length != 4){
-                 toast.error("Withdraw Old Pin length must be 4 digit")
-                 return false
-             }
-        }
+        //if(withPinData.isChangePin){
+        //    if(!withPinData.oldPin){
+        //        toast.error("Enter Old Pin")
+        //        return false
+        //     }
+        //     if(withPinData.oldPin.length != 4){
+        //         toast.error("Withdraw Old Pin length must be 4 digit")
+        //         return false
+        //     }
+        //}
         if(!withPinData.pin){
            toast.error("Enter "+(withPinData.isChangePin ? 'New ' : '')+"Pin")
            return false
@@ -192,7 +192,7 @@ const WithdrawalPin = (props) =>{
                 mtOtp:withPinData.mtOtp,
                 isTwofa:isTwoFaon,
                 isChangePin:withPinData.isChangePin,
-                oldPin:withPinData.oldPin
+                //oldPin:withPinData.oldPin
             })
         });
         if(response.status != 200){
@@ -241,12 +241,12 @@ const WithdrawalPin = (props) =>{
 			<Modal.Body className="pb-1 pt-3">
 				<div className="row text-start">
 					<div className="col-md-12">
-                        {withPinData.isChangePin ? 
+                        {/*{withPinData.isChangePin ? 
                            <div className="form-group mb-3">
                                 <label className="mb-1"><strong>Old Pin</strong></label>
                                 <input type="text" onKeyDown={e => e.key === 'Enter' &&  setWithPin()} maxLength={4} className="form-control" placeholder="Enter Old Pin" value={withPinData.oldPin} onChange={(e)=>setWithPinData({...withPinData,oldPin:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
                             </div>
-                        : ''}
+                        : ''}*/}
                         <div className="form-group mb-3">
                             <label className="mb-1"><strong>{withPinData.isChangePin ? 'New' : ''} Pin</strong></label>
                             <input type="text" onKeyDown={e => e.key === 'Enter' &&  setWithPin()} maxLength={4} className="form-control" placeholder={"Enter "+(withPinData.isChangePin ? 'New ' : '')+"Pin"} value={withPinData.pin} onChange={(e)=>setWithPinData({...withPinData,pin:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
