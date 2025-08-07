@@ -45,8 +45,7 @@ export default function Swap() {
 			}
 			let totalPay = toFloat(amount + sellFee)
 			let totalGet = toFloat(amt - buyFee)
-			
-		   setSwapData({...swapData,fromAmount:amount,toAmount:amt,sellFee:toFloat(sellFee),buyFee:toFloat(buyFee),totalGet:totalGet,totalPay:totalPay})
+		   setSwapData({...swapData,fromAmount:toFloat(amount-toFloat(sellFee)),toAmount:amt,sellFee:toFloat(sellFee),buyFee:toFloat(buyFee),totalGet:totalGet,totalPay:totalPay})
 		}else{
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amount > 0){
@@ -323,8 +322,8 @@ export default function Swap() {
 	}
 
 	useEffect(()=>{
-		if(authData?.email){
-		setStmodel(true)
+		if(authData?.email && (authData?.kycStatus!=1 || !authData?.state || !authData?.bankVerify || !authData?.whitelistCrypto || !authData?.whitePrimaryAdd || !authData?.isSetWithPin)){
+			setStmodel(true)
 		}
 	},[authData])
 	const setShowPromoMdl2 = (t) =>{

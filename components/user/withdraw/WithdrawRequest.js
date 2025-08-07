@@ -339,7 +339,10 @@ const WithdrawRequest = (props) =>{
                         <div className="col-md-12">
                             <div className="form-group mb-3">
                                 <label className="mb-1 w-100"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount <span className="float-end text-success"><b>Min {withdata.type == '0' ? minWithAmt+' IFV' : '$'+minWithAmt}</b></span></strong></label>
-                                <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                <div className="input-group">
+                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control border-end-0" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                    <div className="input-group-text cursor-pointer text-primary" onClick={()=>setWithdata({...withdata,amount:(withdata.type == '0' ? authData?.balance?.IFV : authData?.balance?.USDT)})}><b>Max</b></div>
+                                </div>
                                 <p className="float-end mb-0">Fee : ${withFee}</p>
                             </div>
                             <div className="form-group">

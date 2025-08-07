@@ -286,7 +286,10 @@ const InrWithdrawRequest = (props) =>{
                         <div className="col-md-12">
                             <div className="form-group mb-3">
                                 <label className="mb-1"><strong>INR Amount</strong></label><span className="float-end"><b className="text-success">AVAILABLE BALANCE : ₹{authData?.balance?.INR}</b></span>
-                                <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                <div className="input-group">
+                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control border-end-0" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                    <div className="input-group-text cursor-pointer text-primary" onClick={()=>setWithdata({...withdata,amount:authData?.balance?.INR})}><b>Max</b></div>
+                                </div>
                             </div>
                         </div>
                         <div className="col-md-12">

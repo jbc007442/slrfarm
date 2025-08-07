@@ -492,7 +492,7 @@ export default function Profile() {
     let reletives = JSON.parse(process?.env?.RELATIONTYPE) || []
     let docType = JSON.parse(process?.env?.VERIFICATIONDOCTYPE) || []
     const changeNominee = async() =>{
-        if(nomineeLoader){
+        if(nomineeLoader || authData?.kycStatus!=1){
             return false
         }
         if(nomineeData.fullname == ''){
@@ -792,9 +792,16 @@ export default function Profile() {
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
 								<div>
 									<h4 className="fs-20 text-black">Nominee Details</h4>
+                                    {authData?.kycStatus!=1 ?
+                                    <div className="col-md-12">
+                                        <h4 className="mb-0 text-black-50"><span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></h4>
+                                    </div> :''}
 								</div>
 							</div>
-							<div className="card-body pt-2">
+							<div className={"card-body pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
+                                {authData?.kycStatus!=1 ? 
+                                    <div className="withoverlay"></div>
+                                : ''}
 							    <div className="basic-form">
                                     <div className="row">
                                         <div className="col-md-4">

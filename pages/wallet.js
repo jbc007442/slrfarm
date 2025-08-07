@@ -13,6 +13,8 @@ import InrWithdrawHistory from "@/components/user/withdraw/InrWithdrawHistory";
 import InrWithdrawRequest from "@/components/user/withdraw/InrWithdrawRequest";
 import { getAuth, formatCurrency } from "@/utils/comman";
 import InrDepositRequest from "@/components/user/deposit/InrDepositRequest";
+import AddWhitelistAddress from "@/components/user/profile/AddWhitelistAddress";
+
 import Link from "next/link";
 
 export default function Wallet() {
@@ -25,6 +27,9 @@ export default function Wallet() {
     const [whiteAddressList,setWhiteAddressList] = useState([])
     const [bankData,setBankData] = useState([])
     const [marketPrice,setMarketPrice] = useState({usdt:0,ifv:0})
+    const [userData,setUserData] =useState()
+    const [addWltMdl,setAddWltMdl] = useState(false)
+    
     const getWalletData = async() =>{
         let authTkn = getAuth()
         let response = await fetch(`${process.env.API_URL}get-wallet-data`,{
@@ -42,8 +47,11 @@ export default function Wallet() {
                 toast.error(response.message)
             }
         }else{
+            
             setPageLoader(false)
             response = await response.json()
+            console.log({authData})
+            setUserData({username:authData?.username, mobile:response?.data?.userMobile})
             setWalletData({depositPrimaryAdd:response?.data?.depositPrimaryAdd,
                 usdtWithFee:response?.data?.usdtWithFee,
                 minUsdtWithAmt:response?.data?.minUsdtWithAmt,
@@ -57,7 +65,7 @@ export default function Wallet() {
     useEffect(()=>{
         getWalletData()
         get_inr_with_history()
-    },[])
+    },[authData?.username])
     const [isDeposit,setisDeposit] = useState(false)
     const getWhiteListAddress = async() =>{
 		let authTkn = getAuth()
@@ -209,7 +217,7 @@ export default function Wallet() {
                                 <div className="row">
                                     <h4 className="mb-3 wh4">Whitelist Crypto Address <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."></i></h4>                                    
                                 </div>
-                                <div><a href="/profile"><button className="btn btn-sm btn-success col-md-8 mr-auto">Add Wallet Address</button></a></div>
+                                <div><button className="btn btn-sm btn-success col-md-8 mr-auto" onClick={()=>{setAddWltMdl(true)}}>Add Wallet Address</button></div>
                             </div>
 						</div>
 					</div>
@@ -392,6 +400,8 @@ export default function Wallet() {
 				</button>
 			</Modal.Footer>
         </Modal>
+
+        <AddWhitelistAddress showMdl={addWltMdl} setShowMdl={setAddWltMdl} userData={userData}  />
        
         </>	 
     )
