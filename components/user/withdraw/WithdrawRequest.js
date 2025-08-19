@@ -22,6 +22,8 @@ const WithdrawRequest = (props) =>{
     const [whiteAddressList,setWhiteAddressList] = useState([])
     const [withFee,setWithFee] = useState(0)
     const [minWithAmt,setMinWithAmt] = useState(0)
+    const [ifvUsdtPrice,setIfvUsdtPrice] = useState(0)
+    const [ifvWithRule,setIfvWithRule] = useState({})
     useEffect(()=>{
         setWhiteAddressList(props.whiteAddressList ? props.whiteAddressList : [])
     },[props.whiteAddressList])
@@ -34,6 +36,8 @@ const WithdrawRequest = (props) =>{
         }
         setWithFee(props?.withFee || 0)
         setMinWithAmt(props?.minWithAmt || 0)
+        setIfvUsdtPrice(props?.ifvUsdtPrice)
+        setIfvWithRule(props?.ifvWithRule)
     },[props])
     useEffect(()=>{
         setIsTwoFaon(authData?.istwofa ? true : false)
@@ -132,6 +136,47 @@ const WithdrawRequest = (props) =>{
 
         
     };
+    const withdrawalValidation = () =>{
+        if(!withdata.address){
+            toast.error("Select Wallet Address")
+            return false
+         }
+        if(!isValidWalletAddress(withdata.address)){
+            toast.error("Invalid Wallet Address")
+            return false
+         }
+         if(!withdata.amount){
+             toast.error("Enter Amount")
+             return false
+         }
+         if(withdata.type == '1' && parseFloat(withdata.amount) < parseFloat(minWithAmt)){
+             toast.error("You can withdraw Min $"+minWithAmt+" per transaction")
+             return false
+         }
+         if(withdata.type == '0'){
+            if(parseFloat(ifvWithRule.minAmt) > parseFloat(withdata.amount)){
+                toast.error("You can withdrwal Min "+ifvWithRule.minAmt+" IFV per transaction")
+                return false
+            }
+            if(parseFloat(ifvWithRule.maxAmt) < parseFloat(withdata.amount)){
+                toast.error("You can withdrwal Max "+ifvWithRule.maxAmt+" IFV per transaction")
+                return false
+            }
+            if(parseFloat(authData?.balance?.IFV) < parseFloat(ifvWithRule.minBalance)){
+                toast.error("IFV balance is insufficiant")
+                return false
+            }
+            if(parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
+                toast.error("Your USDT balance is insufficiant for fee")
+                return false
+            }
+         }
+         
+         if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
+             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
+             return false
+         }
+    }
     const sendEmailOtp = async() =>{
         if(authData?.kycStatus!=1){
             toast.error("Please complete your KYC")
@@ -140,30 +185,9 @@ const WithdrawRequest = (props) =>{
         if(emailLoader || emailOtptime){
             return false
         }
-        if(!withdata.address){
-            toast.error("Select Wallet Address")
-            return false
-         }
-         if(!isValidWalletAddress(withdata.address)){
-            toast.error("Invalid Wallet Address")
-            return false
-         }
-         if(!withdata.amount){
-             toast.error("Enter Amount")
-             return false
-         }
-         if(parseFloat(withdata.amount) < parseFloat(minWithAmt)){
-             toast.error("You can withdraw Min "+((withdata.type == '1' ? '$' : '')+minWithAmt+(withdata.type == '0' ? ' IFV' :'' ))+" per transaction")
-             return false
-         }
-         if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
-             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
-             return false
-         }
-         if(withdata.type == '0' && parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
-             toast.error("Your USDT balance is insufficiant for fee")
-             return false
-         }
+        
+         withdrawalValidation()
+         
         setEmailLoader(true)
         let authTkn = getAuth()
         let response = await fetch(process.env.API_URL+"send-useremail-otp", {
@@ -212,30 +236,7 @@ const WithdrawRequest = (props) =>{
         if(addWAddLoader){
            return false
         }
-        if(!withdata.address){
-           toast.error("Select Wallet Address")
-           return false
-        }
-        if(!isValidWalletAddress(withdata.address)){
-           toast.error("Invalid Wallet Address")
-           return false
-        }
-        if(!withdata.amount){
-            toast.error("Enter Amount")
-            return false
-        }
-        if(parseFloat(withdata.amount) < parseFloat(minWithAmt)){
-            toast.error("You can withdraw Min "+((withdata.type == '1' ? '$' : '')+minWithAmt+(withdata.type == '0' ? ' IFV' :'' ))+" per transaction")
-            return false
-        }
-        if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
-            toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
-            return false
-        }
-        if(withdata.type == '0' && parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
-            toast.error("Your USDT balance is insufficiant for fee")
-            return false
-        }
+        withdrawalValidation()
         if(!withdata.terms){
             toast.error("Please accept Withdrawals condition for approval")
             return false
@@ -266,18 +267,23 @@ const WithdrawRequest = (props) =>{
         }
         setAddWAddLoader(true)
         let authTkn = getAuth()
+        let bodyData = {
+            address:withdata.address,
+            amount:withdata.amount,
+            pin:withdata.pin,
+            emailOtp:withdata.emailOtp,
+            mtOtp:withdata.mtOtp,
+            type:withdata.type,
+            isTwofa:isTwoFaon
+            
+        }
+        if(withdata.type == '0'){
+            bodyData.ifvUsdtPrice=ifvUsdtPrice
+        }
         let response = await fetch(process.env.API_URL+"send-withdrawal-request", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
-            body:JSON.stringify({
-                address:withdata.address,
-                amount:withdata.amount,
-                pin:withdata.pin,
-                emailOtp:withdata.emailOtp,
-                mtOtp:withdata.mtOtp,
-                type:withdata.type,
-                isTwofa:isTwoFaon
-            })
+            body:JSON.stringify(bodyData)
         });
         if(response.status != 200){
             response = await response.json()
