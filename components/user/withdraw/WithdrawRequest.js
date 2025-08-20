@@ -31,13 +31,15 @@ const WithdrawRequest = (props) =>{
         setWithdata({...withdata,type:props?.tokenType})
     },[props?.tokenType])
     useEffect(()=>{
+        console.log("upprops")
         if(props.isWithPinSet){
             setWithPinSt(props.isWithPinSet)
         }
         setWithFee(props?.withFee || 0)
-        setMinWithAmt(props?.minWithAmt || 0)
-        setIfvUsdtPrice(props?.ifvUsdtPrice)
-        setIfvWithRule(props?.ifvWithRule)
+        props?.minWithAmt ? setMinWithAmt(props?.minWithAmt || 0) : ''
+        props?.ifvUsdtPrice ? setIfvUsdtPrice(props?.ifvUsdtPrice) : ''
+        props?.ifvWithRule ? setIfvWithRule({...props?.ifvWithRule,isIfvReqPending:ifvWithRule?.isIfvReqPending == 1 ? 1 : props?.ifvWithRule.isIfvReqPending}) :''
+        
     },[props])
     useEffect(()=>{
         setIsTwoFaon(authData?.istwofa ? true : false)
@@ -176,6 +178,7 @@ const WithdrawRequest = (props) =>{
              toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
              return false
          }
+         return true
     }
     const sendEmailOtp = async() =>{
         if(authData?.kycStatus!=1){
@@ -186,7 +189,10 @@ const WithdrawRequest = (props) =>{
             return false
         }
         
-         withdrawalValidation()
+        let isSuccess = withdrawalValidation()
+        if(!isSuccess){
+            return false
+        }
          
         setEmailLoader(true)
         let authTkn = getAuth()
@@ -213,6 +219,7 @@ const WithdrawRequest = (props) =>{
         }
     }
     const handleWithMdl = (t) =>{
+        console.log({ifvWithRule})
         let address=[]
         if(props?.whiteAddressList){
             address=props?.whiteAddressList.filter((a)=>a.isWithdrawPrimary == 1)
@@ -236,7 +243,10 @@ const WithdrawRequest = (props) =>{
         if(addWAddLoader){
            return false
         }
-        withdrawalValidation()
+        let isSuccess = withdrawalValidation()
+        if(!isSuccess){
+            return false
+        }
         if(!withdata.terms){
             toast.error("Please accept Withdrawals condition for approval")
             return false
@@ -297,12 +307,13 @@ const WithdrawRequest = (props) =>{
             response = await response.json()
             if(response?.remainBal){
                 if(withdata.type == 0){
+                    setIfvWithRule({...ifvWithRule,isIfvReqPending:1})
                     setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal,USDT:response.remainUsdt}})
                 }else{
                     setAuthData({...authData,balance:{...authData.balance,USDT:response.remainBal}})
-
                 }
             }
+            
             toast.success(response.message)
             props.refreshWithHis()
             handleWithMdl(false)
@@ -315,22 +326,21 @@ const WithdrawRequest = (props) =>{
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "Send "+(withdata.type == '0' ? 'IFV' : 'USDT')+" Withdraw Request"}</h6>
+				    <h6 className="mb-0 text-black-50">
+                        {authData?.kycStatus!=1 ? 
+                        <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> :
+                        (!authData?.state ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please fillup your state in profile section.</span> :
+                        (!withPinSt ? <span className="text-warning"><i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> :
+                        (ifvWithRule?.isIfvReqPending ? <span className="text-warning"><i className="fa fa-info-circle"></i> Your IFV withdrawal request is currently pending</span>:
+                        "Send "+(withdata.type == '0' ? 'IFV' : 'USDT')+" Withdraw Request")))}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
-                {!withPinSt || !authData?.state ?
-                <p className="mb-2 deposit-warning">
-                    <span className="text-warning">
-                        <i className="fa fa-info-circle"></i> {!authData?.state ? "Please fillup your state in profile section." : "Withdrawal password required to make your crypto withdrawals more secure."}  <Link href="/profile"><b className="text-warning">Click Here</b></Link>
-                    </span>
-                </p>
-                :''}
                 <div className={"col-md-12 "}>
-                    {!withPinSt || authData?.kycStatus!=1  || !authData?.state ? 
+                    {!withPinSt || authData?.kycStatus!=1  || !authData?.state || ifvWithRule?.isIfvReqPending == 1 ? 
                         <div className="withoverlay"></div>
                     : ''}
-                    <div className={"row text-start "+(!withPinSt || !authData?.state || authData?.kycStatus!=1 ? "withopecity" : "")}>
+                    <div className={"row text-start "+(!withPinSt || !authData?.state || authData?.kycStatus!=1 || ifvWithRule?.isIfvReqPending == 1 ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
                                 <label className="mb-1"><strong>Select Withdraw Address</strong></label>
@@ -344,10 +354,10 @@ const WithdrawRequest = (props) =>{
                         </div>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
-                                <label className="mb-1 w-100"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount <span className="float-end text-success"><b>Min {withdata.type == '0' ? minWithAmt+' IFV' : '$'+minWithAmt}</b></span></strong></label>
+                                <label className="mb-1 w-100"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount <span className="float-end text-success"><b>Min {withdata.type == '0' ? ifvWithRule?.minAmt+' IFV' : '$'+minWithAmt}</b></span></strong></label>
                                 <div className="input-group">
                                     <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control border-end-0" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                                    <div className="input-group-text cursor-pointer text-primary" onClick={()=>setWithdata({...withdata,amount:(withdata.type == '0' ? authData?.balance?.IFV : authData?.balance?.USDT)})}><b>Max</b></div>
+                                    <div className="input-group-text cursor-pointer text-primary" onClick={()=>setWithdata({...withdata,amount:(withdata.type == '0' ? (ifvWithRule?.maxAmt < authData?.balance?.IFV ? ifvWithRule?.maxAmt : authData?.balance?.IFV) : authData?.balance?.USDT)})}><b>Max</b></div>
                                 </div>
                                 <p className="float-end mb-0">Fee : ${withFee}</p>
                             </div>
@@ -390,7 +400,7 @@ const WithdrawRequest = (props) =>{
 					Cancel
 				</button>
                 
-                {withPinSt && authData?.kycStatus==1  ? 
+                {withPinSt && authData?.kycStatus==1 && authData?.state && ifvWithRule?.isIfvReqPending != 1  ? 
 				<button className="btn btn-success btn-sm" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>

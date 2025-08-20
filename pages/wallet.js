@@ -276,7 +276,7 @@ export default function Wallet() {
                                     <h4 className="mb-3 wh4"><i className="fa fa-wallet mr-2"></i>IFV Balance <span className="float-end">{formatCurrency(authData?.balance.IFV)} IFV</span></h4>
                                 </div>
                                 <div className="col-md-12  text-center">
-                                <WithdrawRequest withFee = {walletData?.ifvWithFee} minWithAmt = {walletData?.minIfvWithAmt} ifvUsdtPrice={walletData?.ifvUsdtPrice} ifvWithRule={walletData?.ifvWithRule} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()} tokenType="0"/>
+                                <WithdrawRequest withFee = {walletData?.ifvWithFee} ifvUsdtPrice={walletData?.ifvUsdtPrice} ifvWithRule={walletData?.ifvWithRule} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()} tokenType="0"/>
                                     <button className="btn btn-sm btn-success ml-11" disabled={!isDeposit} onClick={()=>{setDepCoin('IFV');setShowMdl(isDeposit ? true : false)}}>Deposit IFV</button>
                                 </div>
                             </div>
