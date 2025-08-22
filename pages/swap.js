@@ -24,7 +24,7 @@ export default function Swap() {
 
 	let feeAmt = 0.005
 	let gstAmt = 0.0009
-	const calAmount = (type,amount) =>{
+	const calAmount = (type,amount, iType="T") =>{ //"T" = typing , "M" = max
 		let pairArr=swapData.pair.split('-');
         if(type == 1){
 			let sellFee = 0
@@ -45,7 +45,8 @@ export default function Swap() {
 			}
 			let totalPay = toFloat(amount + sellFee)
 			let totalGet = toFloat(amt - buyFee)
-		   setSwapData({...swapData,fromAmount:toFloat(amount-toFloat(sellFee)),toAmount:amt,sellFee:toFloat(sellFee),buyFee:toFloat(buyFee),totalGet:totalGet,totalPay:totalPay})
+			console.log({amount, fromAmount:(iType=="M" ? toFloat(amount-toFloat(sellFee)) : amount), sellFee})
+		   setSwapData({...swapData, fromAmount:(iType=="M" ? toFloat(amount-toFloat(sellFee)) : amount), toAmount:amt, sellFee:toFloat(sellFee),buyFee:toFloat(buyFee),totalGet:totalGet,totalPay:totalPay})
 		}else{
 			let buyFee = 0
 			if(pairArr[0] != "INR" && amount > 0){
@@ -464,7 +465,7 @@ export default function Swap() {
 															<div className="form-group">
 																<div className="input-group">
 																	<input type="text" className="form-control swaptobox" value={swapData.fromAmount} onChange={(e)=>calAmount(1,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0" />
-																	<div className="input-group-text swaptomax cursor-pointer text-primary" onClick={()=>calAmount(1,swapInfo.sellLimit)}><b>Max</b></div>
+																	<div className="input-group-text swaptomax cursor-pointer text-primary" onClick={()=>calAmount(1,swapInfo.sellLimit, 'M')}><b>Max</b></div>
 
 																</div>
 																{swapData?.sellFee > 0 ?
