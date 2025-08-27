@@ -222,11 +222,12 @@ export default function Swap() {
 			return false
 		}
 		 if(parseFloat(swapData.fromAmount) > parseFloat(swapInfo.sellCoinBalance)){
-			toast.error(swapInfo.sellTicker+" balance is insufficiant")
+			toast.error(swapInfo.sellTicker+" balance is insufficient")
 			return false
 		 }
 		 if(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0) > parseFloat(swapInfo.sellCoinBalance)){
-			toast.error(swapInfo.sellTicker+" fee balance is insufficiant")
+			console.log({fa:swapData.fromAmount,sf:swapData.sellFee,scb:swapInfo.sellCoinBalance}, parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0), parseFloat(swapInfo.sellCoinBalance))
+			toast.error(swapInfo.sellTicker+" fee balance is insufficient")
 			return false
 		 }
 		let authTkn = getAuth()

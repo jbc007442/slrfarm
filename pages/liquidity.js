@@ -120,12 +120,12 @@ export default function Liquidity() {
 			return false
 		}
 		if(parseFloat(liqData.amount / 2) > parseFloat(liqInfo.coinBalance)){
-			toast.error(liqInfo.ticker+" balance is insufficiant")
+			toast.error(liqInfo.ticker+" balance is insufficient")
 			setShowMdl(false)
 			return false
 		 }
 		if(parseFloat(liqData.liqAmount) > parseFloat(liqInfo.LiqCoinBalance)){
-			toast.error(liqInfo.LiqCoinTicker+" balance is insufficiant")
+			toast.error(liqInfo.LiqCoinTicker+" balance is insufficient")
 			setShowMdl(false)
 			return false
 		}
@@ -194,7 +194,7 @@ export default function Liquidity() {
            return false
 		}
 		if(!removeLpData?.isEnough){
-			toast.error("system wallet balance is insufficiant")
+			toast.error("system wallet balance is insufficient")
 			return false
 		 }
 		if(!removeLpAmt || removeLpAmt == ''){
@@ -202,7 +202,7 @@ export default function Liquidity() {
            return false
 		}
 		if(liqInfo?.LPBalance < parseFloat(removeLpAmt)){
-			toast.error("Your LP balance is insufficiant")
+			toast.error("Your LP balance is insufficient")
             return false
 		}
 		if(parseFloat(removeLpAmt) < 0.1){
@@ -259,11 +259,11 @@ export default function Liquidity() {
 				return false
 			}
 			if(parseFloat(liqData.amount / 2) > parseFloat(liqInfo.coinBalance)){
-				toast.error(liqInfo.ticker+" balance is insufficiant")
+				toast.error(liqInfo.ticker+" balance is insufficient")
 				return false
 			 }
 			if(parseFloat(liqData.liqAmount) > parseFloat(liqInfo.LiqCoinBalance)){
-				toast.error(liqInfo.LiqCoinTicker+" balance is insufficiant")
+				toast.error(liqInfo.LiqCoinTicker+" balance is insufficient")
 				return false
 			}
 			setShowMdl(true)
@@ -278,7 +278,7 @@ export default function Liquidity() {
     const [removeLpAmt,setRemoveLpAmt] = useState('')
 	const openRemoveLpCfmModal = (t) =>{
 		if(parseFloat(liqInfo?.sysInrWallet) <= 0 && parseFloat(liqInfo?.sysUsdtWallet) <= 0){
-			toast.error("system wallet balance is insufficiant")
+			toast.error("system wallet balance is insufficient")
 			return false
 		 }
 		setRemoveLpData({INR:0,USDT:0,isEnough:false,isBalType:0})
@@ -329,7 +329,7 @@ export default function Liquidity() {
 			}
 			setRemoveLpData({INR:getInr,USDT:getUsdt,isEnough:isEnough,isBalType:isBalType})
 			if(!isEnough){
-               toast.error("system wallet balance is insufficiant")
+               toast.error("system wallet balance is insufficient")
 			   return false
 			}
 		}else{
