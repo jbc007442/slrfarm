@@ -221,15 +221,15 @@ export default function Swap() {
 			toast.error("You must be buy maximum "+swapInfo.buyLimit+" "+swapInfo.buyTicker)
 			return false
 		}
-		 if(parseFloat(swapData.fromAmount) > parseFloat(swapInfo.sellCoinBalance)){
+		if(parseFloat(swapData.fromAmount) > parseFloat(swapInfo.sellCoinBalance)){
 			toast.error(swapInfo.sellTicker+" balance is insufficient")
 			return false
-		 }
-		 if(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0) > parseFloat(swapInfo.sellCoinBalance)){
-			console.log({fa:swapData.fromAmount,sf:swapData.sellFee,scb:swapInfo.sellCoinBalance}, parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0), parseFloat(swapInfo.sellCoinBalance))
+		}
+		let totalAmt=toFloat(parseFloat(swapData.fromAmount) + parseFloat(swapData.sellFee ? swapData.sellFee : 0))
+		if(totalAmt > parseFloat(swapInfo.sellCoinBalance)){
 			toast.error(swapInfo.sellTicker+" fee balance is insufficient")
 			return false
-		 }
+		}
 		let authTkn = getAuth()
 		setSwapLoader(true)
 		let response = await fetch(process.env.API_URL+"create-swap", {
