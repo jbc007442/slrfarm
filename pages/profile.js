@@ -1,4 +1,4 @@
-import { checkNickname, getAuth, setAuth,checkEmail, checkFullname } from "@/utils/comman";
+import { checkNickname, getAuth, setAuth,checkEmail, checkFullname, setCookieData } from "@/utils/comman";
 import { useRouter } from "next/router";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
@@ -271,6 +271,7 @@ export default function Profile() {
         }else{
             response = await response.json()
             setAuth('')
+            setCookieData("openAirdropPopup",'false')
             toast.success("Password has been reset successfully")
             setEmailOtptime('')
             clearInterval(emailstinterval);
@@ -569,6 +570,33 @@ export default function Profile() {
         let n = {...nomineeData,mobile:mobile,code:code?.countryCode,countryDialCode:code?.dialCode}
         setNomineeData({...n})
     }
+
+    const [file, setFile] = useState(null);
+    const handleFileChange = (e) => {
+        setFile(e.target.files[0]);
+    };
+
+  const handleSubmit = async () => {
+    if (!file) return alert("Please select a file.");
+
+    const formData = new FormData();
+    formData.append("itrFile", file);
+    let authTkn = getAuth()
+    try {
+      const res = await fetch(`${process.env.API_URL}upload-itr-file`, {
+        method: "POST",
+         headers:{'Authentication':'Bearer '+authTkn},
+        body: formData,
+      });
+
+      if (res.ok) {
+        alert("File uploaded successfully!");
+        setFile(null);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -624,6 +652,43 @@ export default function Profile() {
 							
 						</div>
 					</div>
+                    <div className="col-xl-6 col-md-6">
+						<div className="card h-auto">
+                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                <div className="col-md-12">
+                                    <div className="row">
+                                        <div className="col-md-12">
+                                            <h4 className="fs-20 text-black">Upgrade Super Trader</h4>
+                                            <p className="mb-0">Upload your ITR file for become super trader.</p>
+                                        </div>
+                                    </div>
+                                </div>
+							</div>
+                            <div className="card-body pt-2">
+                                <div className=" text-center">                   
+                                    <div className={"uploadPopup col-md-8 mx-auto"}>
+                                        <div>
+                                            <label htmlFor="file-upload" className={"uploadLabel"}>
+                                            <img src={"/assets/user/images/"+(file ? "ITRfile.jpg" : "file-upload-icon.svg")} alt="Upload File" className={"uploadImage"} />
+                                            </label>
+                                            <input
+                                            id="file-upload"
+                                            type="file"
+                                            onChange={handleFileChange}
+                                            style={{ display: "none" }}
+                                            />
+                                             {file && <p className={"selectedFile"}>{file.name}</p>}
+                                        </div>
+                                       
+                                    </div>
+                                    <div className="col-md-12 text-center mt-3">
+                                      <button className="btn btn-common" onClick={() => handleSubmit()}>Upgrade Super Trade</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <WithdrawalPin isWithPinSet={withPinSt}/>
+                    </div>
                     <div className="col-xl-6 col-md-6">
 						<div className="card">
                             <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
@@ -785,7 +850,7 @@ export default function Profile() {
                                 </div>
                             </div>
 						</div>
-                        <WithdrawalPin isWithPinSet={withPinSt}/>
+                        
 					</div>
                     <div className="col-xl-12">
 						<div className="card">

@@ -1,6 +1,6 @@
 import { useContext,useState } from "react";
 import {ContextData} from "@/context/authcontext"
-import { setAuth } from "@/utils/comman";
+import { setAuth, setCookieData } from "@/utils/comman";
 import { useRouter } from "next/router";
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
@@ -16,6 +16,7 @@ const Sidebar = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
+			setCookieData("openAirdropPopup",'false')
             window.location.href="/"
         }
     }
@@ -96,10 +97,10 @@ const Sidebar = () =>{
 						</Link>
 					</li>
                     <li className="nav-label first">Profile</li>
-                    <li className={router.pathname == "/kyc" ? 'mm-active' : ''}><a href="/kyc" className={"ai-icon cursor-pointer "+(router.pathname == "/kyc" ? 'mm-active' : '')} aria-expanded="false" >
+                    <li className={router.pathname == "/kyc" ? 'mm-active' : ''}><Link href="/kyc" className={"ai-icon cursor-pointer "+(router.pathname == "/kyc" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-151-check"></i>
 							<span className="nav-text">KYC</span>
-						</a>
+						</Link>
 					</li>
                     <li className={router.pathname == "/profile" ? 'mm-active' : ''}><Link href="/profile" className={"ai-icon cursor-pointer "+(router.pathname == "/profile" ? 'mm-active' : '')} aria-expanded="false" >
 							<i className="flaticon-028-user-1"></i>

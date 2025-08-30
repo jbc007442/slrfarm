@@ -1,6 +1,6 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
-import { getAuth, toFloat,dateconvert,dateconverttime, filterdate, formatCurrency } from "@/utils/comman"
+import { getAuth, toFloat,dateconvert,dateconverttime, filterdate, formatCurrency, getCookieData, setCookieData } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
@@ -182,6 +182,9 @@ export default function Swap() {
 			setSwapDataLoader(false)
 			if(promoFlag == 0){
 			   setPromoFlag(1)
+			   let getCnt = localStorage.getItem("sctpreiinfstliwchneivw")
+				getCnt = getCnt ? JSON.parse(getCnt) : {}
+				setFollowStatus({_t:(getCnt?._t || 0),_tg:(getCnt?._tg || 0),_i:(getCnt?._i || 0),_y:(getCnt?._y || 0)})
 			}
 			
 			
@@ -272,15 +275,16 @@ export default function Swap() {
 	const [followStatus,setFollowStatus] = useState({_t:0,_tg:0,_i:0,_y:0})
 	const [rloader,setRloader] = useState(false)
 	useEffect(()=>{
-		if(promoFlag == 1 && swapInfo){
-			let getCnt = localStorage.getItem("sctpreiinfstliwchneivw")
-			getCnt = getCnt ? JSON.parse(getCnt) : {}
-			setFollowStatus({_t:(getCnt?._t || 0),_tg:(getCnt?._tg || 0),_i:(getCnt?._i || 0),_y:(getCnt?._y || 0)})
-			setTimeout(()=>{
-				setShowPromoMdl(Object.values(swapInfo?.promoReward || {}).includes(0) ? true : false)
-			},100)
+		if(authData?.email && swapInfo){
+			console.log({"aaaaa ->":authData,swapInfo})
+			if(authData?.email && (authData?.kycStatus!=1 || !authData?.state || !authData?.bankVerify || !authData?.whitelistCrypto || !authData?.whitePrimaryAdd || !authData?.isSetWithPin)){
+				setStmodel(true)
+			}
+			if(authData?.kycStatus != 1 && getCookieData('openAirdropPopup') != "true" && Object.values(swapInfo?.promoReward || {}).includes(0)){
+				setShowPromoMdl(true)
+			}
 		}
-	},[promoFlag])
+	},[authData,swapInfo?.promoReward])
 	const fllowSocial = async(t,swapvar) =>{
 		let getCnt = localStorage.getItem("sctpreiinfstliwchneivw")
 		getCnt = getCnt ? JSON.parse(getCnt) : {}
@@ -322,13 +326,13 @@ export default function Swap() {
 		localStorage.setItem("sctpreiinfstliwchneivw",JSON.stringify(getCnt))
 	}
 
-	useEffect(()=>{
-		if(authData?.email && (authData?.kycStatus!=1 || !authData?.state || !authData?.bankVerify || !authData?.whitelistCrypto || !authData?.whitePrimaryAdd || !authData?.isSetWithPin)){
-			setStmodel(true)
-		}
-	},[authData])
+	
 	const setShowPromoMdl2 = (t) =>{
 		setStmodel(t)
+	}
+	const closeAirdropModel = () =>{
+		setShowPromoMdl(false)
+		setCookieData("openAirdropPopup",'true')
 	}
     return (
 		<>
@@ -726,7 +730,7 @@ export default function Swap() {
 			   
 			</Modal.Body>
         </Modal>
-		<Modal show={showPromoMdl} size="lg" centered  backdrop="static" onHide={()=>setShowPromoMdl(false)}>
+		<Modal show={showPromoMdl} size="lg" centered  backdrop="static" onHide={()=>closeAirdropModel()}>
 			<Modal.Header closeButton>
                  <h5>Get ₹100 worth of IFV token PROMO Airdrop</h5>
 			</Modal.Header>

@@ -1,4 +1,4 @@
-import { getAuth, setAuth } from "@/utils/comman";
+import { getAuth, setAuth, setCookieData } from "@/utils/comman";
 import { useRouter } from "next/router";
 import { createContext, useEffect, useState } from "react";
 export const ContextData = createContext();
@@ -23,6 +23,7 @@ function Authcontext({ children }) {
         response = await response.json()
         if(response?.message == 'Unauthorized'){
             setAuth('')
+            setCookieData("openAirdropPopup",'false')
             router.push('/auth/login')
         }
       }
@@ -35,6 +36,7 @@ function Authcontext({ children }) {
     useEffect(()=>{
       if(isLogout){
         setAuth('')
+        setCookieData("openAirdropPopup",'false')
         router.push('/auth/login')
       }
     },[isLogout])

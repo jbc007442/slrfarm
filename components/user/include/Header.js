@@ -1,11 +1,12 @@
 import { useContext,useEffect,useState } from "react";
 import {ContextData} from "@/context/authcontext"
 import Link from "next/link";
-import { setAuth } from "@/utils/comman";
+import { setAuth, setCookieData } from "@/utils/comman";
 import { useRouter } from "next/router";
 import Modal from 'react-bootstrap/Modal';
 import copy from 'copy-text-to-clipboard';
 import toast, { Toaster } from 'react-hot-toast';
+import RetailerForm from "../amlFormData/RetailerForm";
 const Header = () =>{
 	const {authData,setAuthData} = useContext(ContextData);
     const [showMdl, setShowMdl] = useState(false);
@@ -17,6 +18,7 @@ const Header = () =>{
         setShowMdl(false)
         if(type == 1){
             setAuth('')
+            setCookieData("openAirdropPopup",'false')
             window.location.href="/"
         }
     }
@@ -36,6 +38,7 @@ const Header = () =>{
               });
         },[100])
     },[])
+    
    return  (
    <>
    <Toaster position="top-right"/>
@@ -105,6 +108,7 @@ const Header = () =>{
 				</div>
 			</div>
         </div>
+        <RetailerForm/> 
         <Modal show={showMdl}>
         <Modal.Body><div className="text-center"><h6 className="mb-0">Are you sure,You want to logout ?</h6></div></Modal.Body>
         <Modal.Footer className="justify-content-center">

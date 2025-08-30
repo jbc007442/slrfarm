@@ -1,4 +1,4 @@
-import {getAuth, setAuth} from "@/utils/comman";
+import {getAuth, setAuth, setCookieData} from "@/utils/comman";
 import { useRouter } from "next/router";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
@@ -116,6 +116,7 @@ export default function Security() {
         }else{
             response = await response.json()
             setAuth('')
+            setCookieData("openAirdropPopup",'false')
             toast.success("Password has been reset successfully")
             setTimeout(()=>{
                 router.push('/auth/login')

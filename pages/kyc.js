@@ -6,6 +6,7 @@ import Modal from 'react-bootstrap/Modal';
 var _ = require('lodash');
 import Link from "next/link";
 import Script from "next/script";
+import RetailerForm from "@/components/user/amlFormData/RetailerForm";
 
 export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
@@ -69,7 +70,7 @@ export default function Kyc() {
     }
     
 	
-    
+    const [amlData,setAmlData] = useState({})
     useEffect(()=>{
         if(authData?.email && authData?.state!=""){
             let token
@@ -101,6 +102,9 @@ export default function Kyc() {
                     }
                 }
             })()
+        }
+        if(authData?.amlData?.status == 1){
+            setAmlData(authData?.amlData)
         }
     },[authData])
     
@@ -158,16 +162,20 @@ export default function Kyc() {
                                         {userInfo?.kycRejectReason && kycst == 3 ? <div className="mt-2"><span className="mt-2"><span className="text-black">Remark:</span> {userInfo.kycRejectReason}</span></div> : ''}
                                     </div>
                                 </div>
-                                {kycst != 1 ?
                                 <div className="col-sm-6 p-0 text-end">
-                                    <button type="button" className="btn btn-common" disabled={kycst == 2} onClick={()=> setShowMdl(true)}>
-                                        {kycst==-1 ? "Apply For KYC" : "Retry KYC"}
-                                    </button>
+                                    {authData?.amlData?.status != 1 ?
+                                    <RetailerForm showBtn={true}/> : ''}
+                                    {kycst != 1 ?
+                                        <button type="button" className="ml-11 btn btn-common" disabled={kycst == 2} onClick={()=> setShowMdl(true)}>
+                                            {kycst==-1 ? "Apply For KYC" : "Retry KYC"}
+                                        </button>
+                                    :''}
                                 </div>
-                                :''}
                             </div>
+                            
                         </div>
                     </div>
+                    
                     {[1,2,3].includes(kycst) ?
                     <div className="card">
 							<div className="card-body">
@@ -271,6 +279,44 @@ export default function Kyc() {
 							
 					</div>
                     :''}
+                    {authData?.amlData?.status == 1 ?
+                    <div className="card">
+						<div className="card-body">
+							<div className="basic-form">
+                                <div className="row">
+                                    <div className="col-md-12 mb-3">
+                                        <h5 className="text-black">AML Datails</h5>
+                                        {authData?.amlData?.pep ? <p className="mb-0">PEP (Politically Exposed Person)</p> : ''}
+                                    </div>
+                                    <div className="col-md-3">
+                                        <div className="form-group">
+                                            <label><strong>Occupation</strong></label>
+                                            <input type="text"  readOnly value={amlData.occupation} className="form-control" disabled />
+                                        </div>
+                                    </div>
+                                    <div className="col-md-3">
+                                        <div className="form-group">
+                                            <label><strong>Title Industry / Nature Of Work</strong></label>
+                                            {amlData.otherIndustry ? <input type="text"  readOnly value={amlData.otherIndustry} className="form-control" disabled /> : <input type="text"  readOnly value={amlData.industry} className="form-control" disabled />}
+
+                                        </div>
+                                    </div>
+                                    <div className="col-md-3">
+                                        <div className="form-group">
+                                            <label><strong>Source of Fund</strong></label>
+                                            <input type="text"  readOnly value={amlData.sourceOfFund} className="form-control" disabled />
+                                        </div>
+                                    </div>
+                                    <div className="col-md-3">
+                                        <div className="form-group">
+                                            <label><strong>Income Range</strong></label>
+                                            <input type="text"  readOnly value={amlData.incomeRange} className="form-control" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>:''}
                 </div>
             </div>
             <Modal show={showMdl} centered onHide={()=>setShowMdl(false)} size="lg" >

@@ -42,6 +42,12 @@ export  function checkEmail(str){
   export function setAuth(token){
     return setCookie('infivdfweauthck',token,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (process.env.MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : 'localhost')) })
   }
+  export function setCookieData(name,value){
+    return setCookie(name,value,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (process.env.MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : 'localhost')) })
+  }
+  export function getCookieData(name){
+    return getCookie(name) ? getCookie(name) : ''
+  }
   export function getAuth(){
     return getCookie('infivdfweauthck')
   }
