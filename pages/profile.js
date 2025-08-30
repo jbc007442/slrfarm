@@ -295,9 +295,14 @@ export default function Profile() {
     const [skey,setskey] = useState()
     const [qrcbox,setQrcbox] = useState(false)
     const [otp,setOtp] = useState('')
+    const [itrFileData,setItrFileData] = useState({})
     useEffect(()=>{
         setIsonoff(authData?.istwofa ? true : false)
         setIsUseronoff(authData?.istwofa ? true : false)
+        setItrFileData({itrFile:authData?.amlData?.itrFile || "",
+            itrStatus:authData?.amlData?.itrFile ? authData?.amlData?.itrStatus : -1,
+            itrRejectReason:authData?.amlData?.itrStatus == 2 ? (authData?.amlData?.itrRejectReason || '') : ''
+        })
     },[authData])
 
     const updateState = async() =>{
@@ -573,28 +578,50 @@ export default function Profile() {
 
     const [file, setFile] = useState(null);
     const handleFileChange = (e) => {
+        const file = e.target.files[0];
+        if (file.type !== "application/pdf") {
+            toast.error("Only PDF files are allowed.");
+            return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+            toast.error("File size must be less than 10 MB.");
+            return;
+        }
         setFile(e.target.files[0]);
     };
-
+    const [itrFileLoader,setItrFileLoader] = useState(false)
   const handleSubmit = async () => {
-    if (!file) return alert("Please select a file.");
-
+    if (!file) return toast.error("Please select a file.");
+    setItrFileLoader(true)
     const formData = new FormData();
     formData.append("itrFile", file);
     let authTkn = getAuth()
     try {
-      const res = await fetch(`${process.env.API_URL}upload-itr-file`, {
+      let response = await fetch(`${process.env.API_URL}upload-itr-file`, {
         method: "POST",
          headers:{'Authentication':'Bearer '+authTkn},
         body: formData,
       });
 
-      if (res.ok) {
-        alert("File uploaded successfully!");
-        setFile(null);
-      }
+     if(response.status != 200){
+            response = await response.json()
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }else{
+                toast.error(response.message)
+            }
+        }else{
+            response = await response.json()
+            toast.success(response.message)
+            setFile("")
+            setItrFileData({itrFile:response?.data?.itrFile || "",
+            itrStatus:0
+        })
+        }
     } catch (err) {
       console.error(err);
+    }finally{
+        setItrFileLoader(false)
     }
   };
     return (
@@ -653,13 +680,37 @@ export default function Profile() {
 						</div>
 					</div>
                     <div className="col-xl-6 col-md-6">
+                        
 						<div className="card h-auto">
-                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                            {authData?.amlData?.itrStatus == 1 && itrFileData?.itrFile ?
+                            <><div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
                                 <div className="col-md-12">
                                     <div className="row">
                                         <div className="col-md-12">
-                                            <h4 className="fs-20 text-black">Upgrade Super Trader</h4>
-                                            <p className="mb-0">Upload your ITR file for become super trader.</p>
+                                            <h4 className="fs-20 text-black">ITR File</h4>
+                                        </div>
+                                    </div>
+                                </div>
+							</div>
+                            <div className="card-body pt-2">
+                                <div className="col-md-12 text-center">
+                                    <embed src={"/kyc/itrfile/"+itrFileData?.itrFile} type="application/pdf" class="w-full h-64 rounded border" />
+                                </div>
+                                <div className="col-md-12 text-center mt-2">
+                                     <a href={"/kyc/itrfile/"+itrFileData?.itrFile} download
+                                            className="btn btn-common">
+                                            <i className="fa fa-download"></i> Download
+                                        </a>
+                                </div>
+
+                            </div></>
+                             :
+                            <><div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                <div className="col-md-12">
+                                    <div className="row">
+                                        <div className="col-md-12">
+                                            <h4 className="fs-20 text-black">Upgrade Super Trader {[0,2].includes(itrFileData?.itrStatus) ? <small className={"font-13 "+(itrFileData?.itrStatus == 0 ? 'text-warning' : 'text-danger')}>{itrFileData?.itrStatus == 0 ? '(Pending)' : '(Rejected)'}</small> : ""}</h4>
+                                            <p className={"mb-0 "+(itrFileData?.itrStatus == 0 ? 'text-warning' : (itrFileData?.itrStatus == 2 ? "text-danger" : ""))}>{itrFileData?.itrStatus == 0 ? 'Waiting for admin aprroval.' :  itrFileData?.itrStatus == 2 ? itrFileData.itrRejectReason : "Upload your ITR file for become super trader."}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -682,10 +733,11 @@ export default function Profile() {
                                        
                                     </div>
                                     <div className="col-md-12 text-center mt-3">
-                                      <button className="btn btn-common" onClick={() => handleSubmit()}>Upgrade Super Trade</button>
+                                      <button className="btn btn-common" onClick={() => handleSubmit()} disabled={itrFileLoader}>{itrFileLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} {itrFileData?.itrStatus == 2 || itrFileData?.itrStatus == 0 ? "Update ITR File" : "Upgrade Super Trade"}</button>
                                     </div>
                                 </div>
-                            </div>
+                            </div></>
+                            }
                         </div>
                         <WithdrawalPin isWithPinSet={withPinSt}/>
                     </div>
