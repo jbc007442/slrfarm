@@ -165,17 +165,17 @@ const WithdrawRequest = (props) =>{
                 return false
             }
             if(parseFloat(authData?.balance?.IFV) < parseFloat(ifvWithRule.minBalance)){
-                toast.error("IFV balance is insufficiant")
+                toast.error("IFV balance is insufficient")
                 return false
             }
             if(parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
-                toast.error("Your USDT balance is insufficiant for fee")
+                toast.error("Your USDT balance is insufficient for fee")
                 return false
             }
          }
          
          if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
-             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficiant")
+             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficient")
              return false
          }
          return true

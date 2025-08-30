@@ -61,7 +61,7 @@ export default function Farming() {
 		    let gstFee = gstPerc > 0 ? toFloat((fee * gstPerc) / 100) : 0
 			setCfmData({fee:fee,gst:gstFee,totalFee:toFloat(fee + gstFee),farmName:name,farmId:planList[index]['_farm'],farmKey:index})
 			if(toFloat(authData?.balance?.INR) < toFloat(fee + gstFee)){
-                toast.error("INR balance is insufficiant")
+                toast.error("INR balance is insufficient")
 				return false
 			}
 		    setShowMdl(true)
@@ -211,7 +211,7 @@ export default function Farming() {
 			return false
 		}
 		if(parseFloat(stakeAmt) > parseFloat(authData?.balance?.LP)){
-			toast.error("Your LP balance is insufficiant")
+			toast.error("Your LP balance is insufficient")
 			return false
 		}
 		setFillStakeLoader(true)

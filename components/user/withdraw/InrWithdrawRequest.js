@@ -130,7 +130,7 @@ const InrWithdrawRequest = (props) =>{
             return false
         }
         if(parseFloat(withdata.amount) > parseFloat(authData?.balance?.INR)){
-            toast.error("Your INR balance is insufficiant")
+            toast.error("Your INR balance is insufficient")
             return false
         }
         setEmailLoader(true)
@@ -181,7 +181,7 @@ const InrWithdrawRequest = (props) =>{
             return false
         }
         if(parseFloat(withdata.amount) > parseFloat(authData?.balance?.INR)){
-            toast.error("Your INR balance is insufficiant")
+            toast.error("Your INR balance is insufficient")
             return false
         }
         if(!withdata.remark){

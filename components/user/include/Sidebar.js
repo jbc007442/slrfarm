@@ -123,7 +123,11 @@ const Sidebar = () =>{
 							<span className="nav-text">Level View</span>
 						</Link>
 					</li>
-					
+					<li><a href="mailto:care@infliv.in" className="ai-icon cursor-pointer" aria-expanded="false">
+							<i className="fa fa-at"></i>
+							<span className="nav-text">Support</span>
+						</a>
+					</li>
                     <li><a  className="ai-icon cursor-pointer" aria-expanded="false" onClick={()=>logout()}>
 							<i className="fa fa-sign-out-alt"></i>
 							<span className="nav-text">Logout</span>
