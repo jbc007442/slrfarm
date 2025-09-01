@@ -630,7 +630,21 @@ export default function Profile() {
         <div className="content-body">
 			<div className="container-fluid">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-2 me-auto ">Profile</h3>
+					<h3 className="font-w600 title mb-2 mt-1 mr-2 ">Profile </h3>
+                    {authData?.userRole == 2 ? 
+                    <span className="badge-supertrader text-white">
+                        <i className="fas fa-crown  mr-1"></i> Super Trader
+                    </span>
+                    : (authData?.userRole == 1 ?
+                    <span className="badge-retailer text-white">
+                        <i className="fas fa-store mr-1"></i> Retail Trader
+                    </span>
+                    :
+                    <span className="badge-trader text-white">
+                        <i className="fas fa-user-tie mr-1"></i> Trader
+                    </span>
+                    )}
+                    
 				</div>
 				<div className="row">
 					<div className="col-xl-6 col-md-6">
@@ -694,10 +708,10 @@ export default function Profile() {
 							</div>
                             <div className="card-body pt-2">
                                 <div className="col-md-12 text-center">
-                                    <embed src={"/kyc/itrfile/"+itrFileData?.itrFile} type="application/pdf" class="w-full h-64 rounded border" />
+                                    <embed src={"liveness/kyc/itrfile/"+itrFileData?.itrFile} type="application/pdf" class="w-full h-64 rounded border" />
                                 </div>
                                 <div className="col-md-12 text-center mt-2">
-                                     <a href={"/kyc/itrfile/"+itrFileData?.itrFile} download
+                                     <a href={"liveness/kyc/itrfile/"+itrFileData?.itrFile} download
                                             className="btn btn-common">
                                             <i className="fa fa-download"></i> Download
                                         </a>

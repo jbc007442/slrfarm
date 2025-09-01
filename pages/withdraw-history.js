@@ -6,7 +6,7 @@ import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
-import WithdrawRequest from "@/components/user/withdraw/WithdrawRequest";
+import WithdrawRequest from "@/components/user/withdraw/IfvWithdrawRequest";
 import Link from "next/link";
 export default function WithdrawHistory() {
 	const {setPageLoader,setIsLogout,authData} = useContext(ContextData)

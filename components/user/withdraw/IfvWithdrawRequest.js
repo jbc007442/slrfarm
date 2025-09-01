@@ -7,8 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 
 
-const WithdrawRequest = (props) =>{
-    const router = useRouter()
+const IfvWithdrawRequest = (props) =>{
     const {authData,setIsLogout,setAuthData} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
     const [isTwoFaon,setIsTwoFaon] = useState(false)
@@ -21,22 +20,17 @@ const WithdrawRequest = (props) =>{
     const [emailLoader,setEmailLoader] = useState(false)
     const [whiteAddressList,setWhiteAddressList] = useState([])
     const [withFee,setWithFee] = useState(0)
-    const [minWithAmt,setMinWithAmt] = useState(0)
     const [ifvUsdtPrice,setIfvUsdtPrice] = useState(0)
     const [ifvWithRule,setIfvWithRule] = useState({})
     useEffect(()=>{
         setWhiteAddressList(props.whiteAddressList ? props.whiteAddressList : [])
     },[props.whiteAddressList])
+    
     useEffect(()=>{
-        setWithdata({...withdata,type:props?.tokenType})
-    },[props?.tokenType])
-    useEffect(()=>{
-        console.log("upprops")
         if(props.isWithPinSet){
             setWithPinSt(props.isWithPinSet)
         }
         setWithFee(props?.withFee || 0)
-        props?.minWithAmt ? setMinWithAmt(props?.minWithAmt || 0) : ''
         props?.ifvUsdtPrice ? setIfvUsdtPrice(props?.ifvUsdtPrice) : ''
         props?.ifvWithRule ? setIfvWithRule({...props?.ifvWithRule,isIfvReqPending:ifvWithRule?.isIfvReqPending == 1 ? 1 : props?.ifvWithRule.isIfvReqPending}) :''
         
@@ -151,31 +145,26 @@ const WithdrawRequest = (props) =>{
              toast.error("Enter Amount")
              return false
          }
-         if(withdata.type == '1' && parseFloat(withdata.amount) < parseFloat(minWithAmt)){
-             toast.error("You can withdraw Min $"+minWithAmt+" per transaction")
-             return false
-         }
-         if(withdata.type == '0'){
-            if(parseFloat(ifvWithRule.minAmt) > parseFloat(withdata.amount)){
-                toast.error("You can withdrwal Min "+ifvWithRule.minAmt+" IFV per transaction")
-                return false
-            }
-            if(parseFloat(ifvWithRule.maxAmt) < parseFloat(withdata.amount)){
-                toast.error("You can withdrwal Max "+ifvWithRule.maxAmt+" IFV per transaction")
-                return false
-            }
-            if(parseFloat(authData?.balance?.IFV) < parseFloat(ifvWithRule.minBalance)){
-                toast.error("IFV balance is insufficient")
-                return false
-            }
-            if(parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
-                toast.error("Your USDT balance is insufficient for fee")
-                return false
-            }
-         }
          
-         if(parseFloat(withdata.amount)  > (withdata.type == '0' ? parseFloat(authData?.balance?.IFV) : parseFloat(authData?.balance?.USDT))){
-             toast.error("Your "+(withdata.type == '0' ? 'IFV' : 'USDT')+" balance is insufficient")
+        if(parseFloat(ifvWithRule.minAmt) > parseFloat(withdata.amount)){
+            toast.error("You can withdrwal Min "+ifvWithRule.minAmt+" IFV per transaction")
+            return false
+        }
+        if(parseFloat(ifvWithRule.maxAmt) < parseFloat(withdata.amount)){
+            toast.error("You can withdrwal Max "+ifvWithRule.maxAmt+" IFV per transaction")
+            return false
+        }
+        if(parseFloat(authData?.balance?.IFV) < parseFloat(ifvWithRule.minBalance)){
+            toast.error("IFV balance is insufficient")
+            return false
+        }
+        if(parseFloat(authData?.balance?.USDT) < parseFloat(withFee)){
+            toast.error("Your USDT balance is insufficient for fee")
+            return false
+        }
+         
+         if(parseFloat(withdata.amount)  > (parseFloat(authData?.balance?.IFV))){
+             toast.error("Your IFV balance is insufficient")
              return false
          }
          return true
@@ -200,7 +189,7 @@ const WithdrawRequest = (props) =>{
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
-                type:withdata.type == '1' ? "USDT_WITHDRAW" : "IFV_WITHDRAW",
+                type:"IFV_WITHDRAW",
                 otherData:{amount:toFloat(withdata.amount),address:withdata.address}
 
             })
@@ -283,14 +272,12 @@ const WithdrawRequest = (props) =>{
             pin:withdata.pin,
             emailOtp:withdata.emailOtp,
             mtOtp:withdata.mtOtp,
-            type:withdata.type,
             isTwofa:isTwoFaon
             
         }
-        if(withdata.type == '0'){
-            bodyData.ifvUsdtPrice=ifvUsdtPrice
-        }
-        let response = await fetch(process.env.API_URL+"send-withdrawal-request", {
+        bodyData.ifvUsdtPrice=ifvUsdtPrice
+        
+        let response = await fetch(process.env.API_URL+"send-ifv-withdrawal-request", {
             method: 'POST',
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify(bodyData)
@@ -306,12 +293,8 @@ const WithdrawRequest = (props) =>{
         }else{
             response = await response.json()
             if(response?.remainBal){
-                if(withdata.type == 0){
-                    setIfvWithRule({...ifvWithRule,isIfvReqPending:1})
-                    setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal,USDT:response.remainUsdt}})
-                }else{
-                    setAuthData({...authData,balance:{...authData.balance,USDT:response.remainBal}})
-                }
+                setIfvWithRule({...ifvWithRule,isIfvReqPending:1})
+                setAuthData({...authData,balance:{...authData.balance,IFV:response.remainBal,USDT:response.remainUsdt}})
             }
             
             toast.success(response.message)
@@ -322,7 +305,7 @@ const WithdrawRequest = (props) =>{
     }
     
     return <>
-        <button className="btn btn-sm btn-light" onClick={()=> handleWithMdl(true)} >Withdraw {withdata.type == '0' ? 'IFV' : 'USDT'}</button>
+        <button className="btn btn-sm btn-light" onClick={()=> handleWithMdl(true)} >Withdraw IFV</button>
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">
@@ -332,7 +315,7 @@ const WithdrawRequest = (props) =>{
                         (!authData?.state ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please fillup your state in profile section.</span> :
                         (!withPinSt ? <span className="text-warning"><i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> :
                         (ifvWithRule?.isIfvReqPending ? <span className="text-warning"><i className="fa fa-info-circle"></i> Your IFV withdrawal request is currently pending</span>:
-                        "Send "+(withdata.type == '0' ? 'IFV' : 'USDT')+" Withdraw Request")))}</h6>
+                        "Send IFV Withdraw Request")))}</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body className="pb-1 pt-3">
@@ -354,10 +337,10 @@ const WithdrawRequest = (props) =>{
                         </div>
                         <div className="col-md-12">
                             <div className="form-group mb-3">
-                                <label className="mb-1 w-100"><strong>{withdata.type == '0' ? 'IFV' : 'USDT'} Amount <span className="float-end text-success"><b>Min {withdata.type == '0' ? ifvWithRule?.minAmt+' IFV' : '$'+minWithAmt}</b></span></strong></label>
+                                <label className="mb-1 w-100"><strong>IFV Amount <span className="float-end text-success"><b>Min {ifvWithRule?.minAmt+' IFV'}</b></span></strong></label>
                                 <div className="input-group">
                                     <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()}  className="form-control border-end-0" placeholder="Enter Amount" value={withdata.amount} onChange={(e)=>setWithdata({...withdata,amount:e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                                    <div className="input-group-text cursor-pointer text-primary" onClick={()=>setWithdata({...withdata,amount:(withdata.type == '0' ? (ifvWithRule?.maxAmt < authData?.balance?.IFV ? ifvWithRule?.maxAmt : authData?.balance?.IFV) : authData?.balance?.USDT)})}><b>Max</b></div>
+                                    <div className="input-group-text cursor-pointer text-primary" onClick={()=>setWithdata({...withdata,amount:(ifvWithRule?.maxAmt < authData?.balance?.IFV ? ifvWithRule?.maxAmt : authData?.balance?.IFV)})}><b>Max</b></div>
                                 </div>
                                 <p className="float-end mb-0">Fee : ${withFee}</p>
                             </div>
@@ -409,4 +392,4 @@ const WithdrawRequest = (props) =>{
         </Modal>
     </>
  }
- export default WithdrawRequest
+ export default IfvWithdrawRequest

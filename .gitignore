@@ -39,4 +39,5 @@ package-lock.json
 .history/*
 .lh/*
 public/invoices/*
+public/liveness/*
 .env
