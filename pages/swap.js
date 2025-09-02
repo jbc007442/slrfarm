@@ -278,10 +278,10 @@ export default function Swap() {
 	useEffect(()=>{
 		if(authData?.email && swapInfo){
 			console.log({"aaaaa ->":authData,swapInfo})
-			if(authData?.email && (authData?.kycStatus!=1 || !authData?.state || !authData?.bankVerify || !authData?.whitelistCrypto || !authData?.whitePrimaryAdd || !authData?.isSetWithPin)){
+			if(authData?.email && authData?.amlData?.status == 1 && (authData?.kycStatus!=1 || !authData?.state || !authData?.bankVerify || !authData?.whitelistCrypto || !authData?.whitePrimaryAdd || !authData?.isSetWithPin)){
 				setStmodel(true)
 			}
-			if(authData?.kycStatus != 1 && getCookieData('openAirdropPopup') != "true" && Object.values(swapInfo?.promoReward || {}).includes(0)){
+			if(authData?.amlData?.status == 1 && getCookieData('openAirdropPopup') != "true" && Object.values(swapInfo?.promoReward || {}).includes(0)){
 				setShowPromoMdl(true)
 			}
 		}
