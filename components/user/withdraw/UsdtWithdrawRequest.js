@@ -215,7 +215,7 @@ const UsdtWithdrawRequest = (props) =>{
         setMobileOtptime('')
         clearInterval(mobilestinterval)
         setMobilestinterval('')
-        setWithdata({...withdata,address: address[0]?.address || '',amount:'',pin:'',emailOtp:'',mtOtp:'',terms:false})
+        setWithdata({...withdata,address: address[0]?.address || '',amount:'',pin:'',emailOtp:'',mtOtp:'',terms:false,remark:""})
         setAddWAddLoader(false)
     }
  
