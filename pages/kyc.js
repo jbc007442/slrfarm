@@ -163,8 +163,8 @@ export default function Kyc() {
                                     </div>
                                 </div>
                                 <div className="col-sm-6 p-0 text-end">
-                                    {authData?.amlData?.status != 1 ?
-                                    <RetailerForm showBtn={true}/> : ''}
+                                    {/* {authData?.amlData?.status != 1 && kycst == 1 ?
+                                    <RetailerForm showBtn={true}/> : ''} */}
                                     {kycst != 1 ?
                                         <button type="button" className="ml-11 btn btn-common" disabled={kycst == 2} onClick={()=> setShowMdl(true)}>
                                             {kycst==-1 ? "Apply For KYC" : "Retry KYC"}
