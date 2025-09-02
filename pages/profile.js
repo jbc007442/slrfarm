@@ -708,7 +708,7 @@ export default function Profile() {
 							</div>
                             <div className="card-body pt-2">
                                 <div className="col-md-12 text-center">
-                                    <embed src={"liveness/kyc/itrfile/"+itrFileData?.itrFile} type="application/pdf" class="w-full h-64 rounded border" />
+                                    <embed src={"liveness/kyc/itrfile/"+itrFileData?.itrFile} type="application/pdf" class="w-100 h-64 rounded border" />
                                 </div>
                                 <div className="col-md-12 text-center mt-2">
                                      <a href={"liveness/kyc/itrfile/"+itrFileData?.itrFile} download
