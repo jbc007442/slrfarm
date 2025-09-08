@@ -590,7 +590,11 @@ export default function Profile() {
         setFile(e.target.files[0]);
     };
     const [itrFileLoader,setItrFileLoader] = useState(false)
+
   const handleSubmit = async () => {
+    if(authData?.kycStatus!=1){
+        return false
+    }
     if (!file) return toast.error("Please select a file.");
     setItrFileLoader(true)
     const formData = new FormData();
@@ -729,7 +733,10 @@ export default function Profile() {
                                     </div>
                                 </div>
 							</div>
-                            <div className="card-body pt-2">
+                            <div className={"card-body pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
+                                {authData?.kycStatus!=1 ? 
+                                    <div className="withoverlay"></div>
+                                : ''}
                                 <div className=" text-center">                   
                                     <div className={"uploadPopup col-md-8 mx-auto"}>
                                         <div>
