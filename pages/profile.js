@@ -696,9 +696,68 @@ export default function Profile() {
 							</div>
 							
 						</div>
+                        <div className="card h-auto">
+                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                                <div className="col-md-12">
+                                    <div className="row">
+                                        <div className="col-md-10">
+                                            <h4 className="fs-20 text-black">Two Factor Authentication</h4>
+                                        </div>
+                                        <div className="col-md-2 text-right">
+                                            <div className="custom-control custom-switch">
+                                                <input type="checkbox" className="custom-control-input" checked={isOnOff} id="customSwitch1" onChange={(e) => getQrcode(e)}/>
+                                                <label className="custom-control-label" htmlFor="customSwitch1"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+							</div>
+                            <div className="card-body">
+                                <div className="col-md-12">
+                                    
+                                    {qrcbox &&
+                                    <div className="row">
+                                        {qrcbox && !isUserOnOff ? 
+                                        <div className="col-md-12 text-center">
+                                        <img src={qrc} width="140" alt="" />
+                                        </div>
+                                        : ''}
+                                        <div className="col-md-12">
+                                        {skey ? 
+                                            <div className="text-center mb-4">
+                                                <p className="font-weight-bold mb-3 text-content">
+                                                    Save this below key, This will useful in future if you loss 2FA
+                                                </p>
+                                                <div className="col-md-12 m-auto">
+                                                    <span className="g-secret"><span className="twof-eli">{skey}</span> <span className="cursor-pointer" onClick={()=>copyToClipboard(skey)}><i className="fa fa-copy pl-3 font-weight-bold font-15"></i></span></span>
+                                                    
+                                                </div>
+                                            </div>
+                                            : ''}
+                                            <div className="row form-group">
+                                                <div className="col-md-2 col-sm-2"></div>
+                                                <div className="col-md-6 col-sm-6 col-8">
+                                                    <input type="text" maxLength="6" value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Enter OTP" onKeyDown={e => e.key === 'Enter' &&  verifyOTP()} className="form-control font-weight-bold text-muted"/>
+                                                </div>
+                                                <div className="col-md-4 col-sm-4  col-4 ">
+                                                    <button className="btn  btn-common" disabled={submitLoader} onClick={()=>verifyOTP()}>{submitLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                                </div>
+                                                <div className="col-md-2 col-sm-2 "></div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    }
+                                    <p className="text-muted mt-3">Download Two-Factor authentication app in your device, this is to help keep your account secure.</p>
+                                    <p className="text-muted">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <WithdrawalPin isWithPinSet={withPinSt}/>
+                        <BankDetails bankData={bankData} getProfileData={()=>getProfileData()}/>
 					</div>
                     <div className="col-xl-6 col-md-6">
-                        
+                        {authData?.amlData?.status == 1 ? 
 						<div className="card h-auto">
                             {authData?.amlData?.itrStatus == 1 && itrFileData?.itrFile ?
                             <><div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
@@ -759,70 +818,8 @@ export default function Profile() {
                                 </div>
                             </div></>
                             }
-                        </div>
-                        <WithdrawalPin isWithPinSet={withPinSt}/>
-                    </div>
-                    <div className="col-xl-6 col-md-6">
-						<div className="card">
-                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
-                                <div className="col-md-12">
-                                    <div className="row">
-                                        <div className="col-md-10">
-                                            <h4 className="fs-20 text-black">Two Factor Authentication</h4>
-                                        </div>
-                                        <div className="col-md-2 text-right">
-                                            <div className="custom-control custom-switch">
-                                                <input type="checkbox" className="custom-control-input" checked={isOnOff} id="customSwitch1" onChange={(e) => getQrcode(e)}/>
-                                                <label className="custom-control-label" htmlFor="customSwitch1"></label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-							</div>
-                            <div className="card-body">
-                                <div className="col-md-12">
-                                    
-                                    {qrcbox &&
-                                    <div className="row">
-                                        {qrcbox && !isUserOnOff ? 
-                                        <div className="col-md-12 text-center">
-                                        <img src={qrc} width="140" alt="" />
-                                        </div>
-                                        : ''}
-                                        <div className="col-md-12">
-                                        {skey ? 
-                                            <div className="text-center mb-4">
-                                                <p className="font-weight-bold mb-3 text-content">
-                                                    Save this below key, This will useful in future if you loss 2FA
-                                                </p>
-                                                <div className="col-md-12 m-auto">
-                                                    <span className="g-secret"><span className="twof-eli">{skey}</span> <span className="cursor-pointer" onClick={()=>copyToClipboard(skey)}><i className="fa fa-copy pl-3 font-weight-bold font-15"></i></span></span>
-                                                    
-                                                </div>
-                                            </div>
-                                            : ''}
-                                            <div className="row form-group">
-                                                <div className="col-md-2 col-sm-2"></div>
-                                                <div className="col-md-6 col-sm-6 col-8">
-                                                    <input type="text" maxLength="6" value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Enter OTP" onKeyDown={e => e.key === 'Enter' &&  verifyOTP()} className="form-control font-weight-bold text-muted"/>
-                                                </div>
-                                                <div className="col-md-4 col-sm-4  col-4 ">
-                                                    <button className="btn  btn-common" disabled={submitLoader} onClick={()=>verifyOTP()}>{submitLoader && (<i className="spinner-border"></i>)} Submit</button>
-                                                </div>
-                                                <div className="col-md-2 col-sm-2 "></div>
-                                            </div>
-                                            
-                                        </div>
-                                    </div>
-                                    }
-                                    <p className="text-muted mt-3">Download Two-Factor authentication app in your device, this is to help keep your account secure.</p>
-                                    <p className="text-muted">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-xl-6 col-md-6">
-						<div className="card">
+                        </div> : ''}
+                        <div className="card h-auto">
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
 								<div>
 									<h4 className="fs-20 text-black">Change Password</h4>
@@ -875,9 +872,8 @@ export default function Profile() {
 							</div>
 							
 						</div>
-					</div>
-                    <div className="col-xl-6 col-md-6">
-						<div className="card h-auto">
+                        
+                         <div className="card h-auto">
                             <div className="row">
                                 <div className="col-md-12">
                                     <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
@@ -923,8 +919,7 @@ export default function Profile() {
                                 </div>
                             </div>
 						</div>
-                        
-					</div>
+                    </div>
                     <div className="col-xl-12">
 						<div className="card">
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
@@ -1009,9 +1004,7 @@ export default function Profile() {
 						</div>
 					</div>
                     <WhitelistAddress userData={userData}/>
-                    <div className="col-xl-6">
-                        <BankDetails bankData={bankData} getProfileData={()=>getProfileData()}/>
-                    </div>
+                    
 				</div>
 			</div>
 		</div></>	 

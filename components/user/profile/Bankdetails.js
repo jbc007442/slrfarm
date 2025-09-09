@@ -220,7 +220,7 @@ const BankDetails = (props) =>{
         }
     } 
     return <>
-        <div className="card">
+        <div className="card h-auto">
             <div className="card-header pb-2 d-block  flex-wrap border-0">
            
                 <div className="row">
