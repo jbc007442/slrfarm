@@ -21,6 +21,7 @@ const RetailerForm = (props) =>{
     const industries = process.env?.RETAILER_INDUSTRI ? JSON.parse(process.env?.RETAILER_INDUSTRI) : [];
     const sourcesOfFund = process.env?.RETAILER_SOURCEOFINCOME ? JSON.parse(process.env?.RETAILER_SOURCEOFINCOME) : [];
     const incomeRanges = process.env?.RETAILER_INCOMERANGE ? JSON.parse(process.env?.RETAILER_INCOMERANGE) : [];
+    const occ_noneed_ind = process.env.RETAILER_NONEED_IND ? JSON.parse(process.env.RETAILER_NONEED_IND) : [];
     const handleChange = (field, value) => {
         setRetailData((prev) => ({
         ...prev,
@@ -62,7 +63,7 @@ const RetailerForm = (props) =>{
                 toast.error("Please select Occupation");
                 return false;
             }
-            if (!retailData.industry) {
+            if (occ_noneed_ind.includes(retailData.occupation) && !retailData.industry) {
                 toast.error("Please select Industry / Nature of Work");
                 return false;
             }
@@ -159,6 +160,7 @@ const RetailerForm = (props) =>{
                 ))}
                 </select>
             </div>
+            {occ_noneed_ind.includes(retailData.occupation) ?
             <div className="form-group mb-3">
                 <label className="mb-1 w-100"><strong>Title Industry / Nature Of Work</strong></label>
                 <select
@@ -182,7 +184,7 @@ const RetailerForm = (props) =>{
                     className="form-control mt-2"
                     />
                 )}
-            </div>
+            </div> : ''}
             
             <div className="form-group mb-3">
                 <label className="mb-1 w-100"><strong>Source of Fund</strong></label>
