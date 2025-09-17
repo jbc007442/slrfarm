@@ -106,7 +106,7 @@ const RetailerForm = (props) =>{
             if (response.status === 200) {
                 response = await response.json();
                 toast.success(response.message)
-                setAuthData({...authData,amlData:{...retailData,status:0}})
+                setAuthData({...authData,userRole:1,amlData:{...retailData,status:1}})
                 setShowMdl(false)
             } else {
                 response = await response.json();
@@ -140,8 +140,6 @@ const RetailerForm = (props) =>{
        <Modal.Header>
             <div>
                 <h5 className="mb-0">AML Data</h5>
-                {retailData?.status == 0 ? <p className="mb-0 text-warning">Waiting for admin approval</p> : ''}
-                {retailData?.status == 2 ? <div><p className="mb-0 text-danger">Rejected : {retailData?.rejectReason}</p></div> : ''}
             </div>
         </Modal.Header>
         <Modal.Body>

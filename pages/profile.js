@@ -787,7 +787,7 @@ export default function Profile() {
                                     <div className="row">
                                         <div className="col-md-12">
                                             <h4 className="fs-20 text-black">Upgrade Super Trader {[0,2].includes(itrFileData?.itrStatus) ? <small className={"font-13 "+(itrFileData?.itrStatus == 0 ? 'text-warning' : 'text-danger')}>{itrFileData?.itrStatus == 0 ? '(Pending)' : '(Rejected)'}</small> : ""}</h4>
-                                            <p className={"mb-0 "+(itrFileData?.itrStatus == 0 ? 'text-warning' : (itrFileData?.itrStatus == 2 ? "text-danger" : ""))}>{itrFileData?.itrStatus == 0 ? 'Waiting for admin aprroval.' :  itrFileData?.itrStatus == 2 ? itrFileData.itrRejectReason : "Upload your ITR file for become super trader."}</p>
+                                            <p className={"mb-0 "+(itrFileData?.itrStatus == 0 ? 'text-warning' : (itrFileData?.itrStatus == 2 ? "text-danger" : ""))}>{itrFileData?.itrStatus == 0 ? 'Waiting for aprroval.' :  itrFileData?.itrStatus == 2 ? itrFileData.itrRejectReason : "Upload your ITR file for become super trader."}</p>
                                         </div>
                                     </div>
                                 </div>
