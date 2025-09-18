@@ -517,7 +517,7 @@ export default function Swap() {
 														</div>
 														<div className="row">
 															<div className="col-md-7 col-6">
-																<span className="text-dark mkp swapfeefont">Market Price : <b className="text-black">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{swapInfo?.marketPrice}</b></span>
+																<span className="text-dark mkp swapfeefont">Market Price : <b className="text-black">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{toFloat(swapInfo?.marketPrice)}</b></span>
 															</div>
 															<div className="col-md-5 col-6 text-right tswap">
 																<p className="text-black mkp swapfeefont">Swap fee : <b>0.5%+GST</b></p>
