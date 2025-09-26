@@ -8,51 +8,44 @@ export default function Home() {
         <div className="header-sticky">
           <nav className="navbar navbar-expand-lg">
             <div className="container">
-              {/* Logo Start */}
-              <a className="navbar-brand" href="/">
-                <img src="https://infliv.io/logo.png" alt="Logo" width={120} height={40} />
-              </a>
-              {/* Logo End */}
-
-              {/* Main Menu Start */}
-              <div className="collapse navbar-collapse main-menu">
-                            <div className="nav-menu-wrapper">
-                                <ul className="navbar-nav mr-auto" id="menu">
-                                    <li className="nav-item submenu"><Link className="nav-link" href="/">Home</Link>
-                                        <ul>
-                                            <li className="nav-item"><Link className="nav-link" href="/">Home - Main</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/">Home - Image</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/">Home - Video</Link></li>
-                                        </ul>
-                                    </li>                                
-                                    <li className="nav-item"><Link className="nav-link" href="/about">About Us</Link></li>
-                                    <li className="nav-item"><Link className="nav-link" href="/services">Services</Link></li>
-                                    <li className="nav-item"><Link className="nav-link" href="/blog">Blog</Link></li>
-                                    <li className="nav-item submenu"><Link className="nav-link" href="#">Pages</Link>
-                                        <ul>                                        
-                                            <li className="nav-item"><Link className="nav-link" href="/services/service-details">Service Details</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/blog/blog-details">Blog Details</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/projects">Projects</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/projects/project-details">Projects details</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/team">Our Team</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/team/team-details">Team Details</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/testimonials">Testimonials</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/gallery/image">Image Gallery</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/gallery/video">Video Gallery</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/faqs">FAQs</Link></li>
-                                            <li className="nav-item"><Link className="nav-link" href="/404">404</Link></li>
-                                        </ul>
-                                    </li>
-                                    <li className="nav-item"><Link className="nav-link" href="/contact">Contact Us</Link></li>                   
+                <Link className="navbar-brand" href="/">
+                    <img src="/assets/images/logo/logo.png" alt="Logo" width={120} height={40} />
+                </Link>
+                <div className="collapse navbar-collapse main-menu">
+                    <div className="nav-menu-wrapper">
+                        <ul className="navbar-nav mr-auto" id="menu">
+                            <li className="nav-item submenu"><Link className="nav-link" href="/">Home</Link>
+                                <ul>
+                                    <li className="nav-item"><Link className="nav-link" href="/">Home - Main</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/">Home - Image</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/">Home - Video</Link></li>
                                 </ul>
-                            </div>
-                            
-                            {/* Header Btn Start */}
-                            <div className="header-btn">
-                                <Link href="/contact" className="btn-primary-grediant">Get Started</Link>
-                            </div>
-                            {/* Header Btn End */}
-              </div>
+                            </li>                                
+                            <li className="nav-item"><Link className="nav-link" href="/about">About Us</Link></li>
+                            <li className="nav-item"><Link className="nav-link" href="/services">Services</Link></li>
+                            <li className="nav-item"><Link className="nav-link" href="/blog">Blog</Link></li>
+                            <li className="nav-item submenu"><Link className="nav-link" href="#">Pages</Link>
+                                <ul>                                        
+                                    <li className="nav-item"><Link className="nav-link" href="/services/service-details">Service Details</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/blog/blog-details">Blog Details</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/projects">Projects</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/projects/project-details">Projects details</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/team">Our Team</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/team/team-details">Team Details</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/testimonials">Testimonials</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/gallery/image">Image Gallery</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/gallery/video">Video Gallery</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/faqs">FAQs</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" href="/404">404</Link></li>
+                                </ul>
+                            </li>
+                            <li className="nav-item"><Link className="nav-link" href="/contact">Contact Us</Link></li>                   
+                        </ul>
+                    </div>
+                    <div className="header-btn">
+                        <Link href="/contact" className="btn-primary-grediant">Get Started</Link>
+                    </div>
+                </div>
               {/* Main Menu End */}
               <div className="navbar-toggle"></div>
             </div>
@@ -81,67 +74,7 @@ export default function Home() {
 
                             {/* Hero Company Slider Start */}
                             <div className="hero-company-slider">
-                                <p>Already chosen by the leaders</p>
-
-                                <div className="swiper">
-                                    <div className="swiper-wrapper">
-                                        {/* Company Logo Start */}
-                                        <div className="swiper-slide">
-                                            <div className="company-logo">
-                                                <Image src="/assets/images/company-logo-1.svg" alt="Company Logo 1" width={120} height={40} />
-                                            </div>
-                                        </div>
-                                        {/* Company Logo End */}
-
-                                        {/* Company Logo Start */}
-                                        <div className="swiper-slide">
-                                            <div className="company-logo">
-                                                <Image src="/assets/images/company-logo-2.svg" alt="Company Logo 2" width={120} height={40} />
-                                            </div>
-                                        </div>
-                                        {/* Company Logo End */}
-
-                                        {/* Company Logo Start */}
-                                        <div className="swiper-slide">
-                                            <div className="company-logo">
-                                                <Image src="/assets/images/company-logo-3.svg" alt="Company Logo 3" width={120} height={40} />
-                                            </div>
-                                        </div>
-                                        {/* Company Logo End */}
-                                        
-                                        {/* Company Logo Start */}
-                                        <div className="swiper-slide">
-                                            <div className="company-logo">
-                                                <Image src="/assets/images/company-logo-4.svg" alt="Company Logo 4" width={120} height={40} />
-                                            </div>
-                                        </div>
-                                        {/* Company Logo End */}
-                                        
-                                        {/* Company Logo Start */}
-                                        <div className="swiper-slide">
-                                            <div className="company-logo">
-                                                <Image src="/assets/images/company-logo-1.svg" alt="Company Logo 1" width={120} height={40} />
-                                            </div>
-                                        </div>
-                                        {/* Company Logo End */}
-                                        
-                                        {/* Company Logo Start */}
-                                        <div className="swiper-slide">
-                                            <div className="company-logo">
-                                                <Image src="/assets/images/company-logo-2.svg" alt="Company Logo 2" width={120} height={40} />
-                                            </div>
-                                        </div>
-                                        {/* Company Logo End */}
-
-                                        {/* Company Logo Start */}
-                                        <div className="swiper-slide">
-                                            <div className="company-logo">
-                                                <Image src="/assets/images/company-logo-3.svg" alt="Company Logo 3" width={120} height={40} />
-                                            </div>
-                                        </div>
-                                        {/* Company Logo End */}
-                                    </div>
-                                </div>
+                               
                             </div>
                             {/* Hero Company Slider End */}
                         </div>
@@ -174,38 +107,32 @@ export default function Home() {
                                 <path d="M379.5 268C379.5 343.97 321.715 405.5 250.5 405.5C179.285 405.5 121.5 343.97 121.5 268C121.5 192.03 179.285 130.5 250.5 130.5C321.715 130.5 379.5 192.03 379.5 268Z" stroke="url(#sro_paint3)"></path>
                                 <defs>
                                     <linearGradient id="sro_paint0" x1="250.5" y1="0" x2="250.5" y2="455" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0" stop-color="#2A246D"></stop>
-                                    <stop offset="1" stop-color="#2A246D" stop-opacity="0"></stop>
+                                    <stop offset="0" stopColor="#2A246D"></stop>
+                                    <stop offset="1" stopColor="#2A246D" stopOpacity="0"></stop>
                                     </linearGradient>
                                     <linearGradient id="sro_paint1" x1="250.5" y1="40" x2="250.5" y2="455" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0" stop-color="#2A246D"></stop>
-                                    <stop offset="1" stop-color="#2A246D" stop-opacity="0"></stop>
+                                    <stop offset="0" stopColor="#2A246D"></stop>
+                                    <stop offset="1" stopColor="#2A246D" stopOpacity="0"></stop>
                                     </linearGradient>
                                     <linearGradient id="sro_paint2" x1="250.5" y1="81" x2="250.5" y2="455" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0" stop-color="#2A246D"></stop>
-                                    <stop offset="1" stop-color="#2A246D" stop-opacity="0"></stop>
+                                    <stop offset="0" stopColor="#2A246D"></stop>
+                                    <stop offset="1" stopColor="#2A246D" stopOpacity="0"></stop>
                                     </linearGradient>
                                     <linearGradient id="sro_paint3" x1="250.5" y1="130" x2="250.5" y2="406" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0" stop-color="#2A246D"></stop>
-                                    <stop offset="1" stop-color="#2A246D" stop-opacity="0"></stop>
+                                    <stop offset="0" stopColor="#2A246D"></stop>
+                                    <stop offset="1" stopColor="#2A246D" stopOpacity="0"></stop>
                                     </linearGradient>
                                 </defs>
                                 </svg>
                             </div>
                             <div className="coin_image text-center">
-                                <img src="https://html.xpressbuddy.com/coinpay/assets/images/about/about_image.svg" alt="About Image"/>
+                                <img src="/assets/images/landing/about_image.svg" alt="About Image"/>
                             </div>
 
                         </div>
                     </div>
                     
                 </div>
-            </div>
-            <div className="decoration_item shape_shadow_1">
-                <img src="https://html.xpressbuddy.com/coinpay/assets/images/shapes/shape_poligon.svg" alt="Shape Color Shadow"/>
-            </div>
-            <div className="decoration_item shape_shadow_2">
-                <img src="https://html.xpressbuddy.com/coinpay/assets/images/shapes/shape_poligon.svg" alt="Shape Color Shadow"/>
             </div>
         </div>
         <div className="our-services">
@@ -224,7 +151,7 @@ export default function Home() {
                         <div className="guten-NiZyDI">
                             <div className="guten-column-wrapper">
                                 <div>
-                                    <h3 className=" mb-3">
+                                    <h3 className="iconbox_title mb-3">
                                         Register
                                     </h3>
                                     <div className="mb-0">
@@ -277,11 +204,11 @@ export default function Home() {
         </div>
         <div className="d-none featured-sec">
             <div className="container">
-            <div class="main-fetured-item">
-                <div class="row">
-                    <div class="col-md-4 wow fadeInUp" data-wow-duration="1.5s">
-                        <div class="single-feaured-item">
-                            <h3 class="feature-title">
+            <div className="main-fetured-item">
+                <div className="row">
+                    <div className="col-md-4 wow fadeInUp" data-wow-duration="1.5s">
+                        <div className="single-feaured-item">
+                            <h3 className="feature-title">
                                 Lowest Transaction Cost
                             </h3>
                             <p>
@@ -289,9 +216,9 @@ export default function Home() {
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-4 wow fadeInUp" data-wow-duration="2s">
-                        <div class="single-feaured-item">
-                            <h3 class="feature-title">
+                    <div className="col-md-4 wow fadeInUp" data-wow-duration="2s">
+                        <div className="single-feaured-item">
+                            <h3 className="feature-title">
                                 Safe Smart Contracts 
                             </h3>
                             <p>
@@ -299,9 +226,9 @@ export default function Home() {
                             </p>
                         </div>
                     </div>
-                    <div class="col-md-4 wow fadeInUp" data-wow-duration="2.5s">
-                        <div class="single-feaured-item">
-                            <h3 class="feature-title">
+                    <div className="col-md-4 wow fadeInUp" data-wow-duration="2.5s">
+                        <div className="single-feaured-item">
+                            <h3 className="feature-title">
                                 Fast Blockchain Protocol
                             </h3>
                             <p>
@@ -311,8 +238,8 @@ export default function Home() {
                     </div>
                 </div>
             </div>
-            <div class="featured-poligonal-img wow fadeInUp" data-wow-duration="1.5s">
-                <img class="poligonal-img" src="https://html.xpeedstudio.com/trypto/assets/images/feature/poligonal.png" alt=""/>
+            <div className="featured-poligonal-img wow fadeInUp" data-wow-duration="1.5s">
+                <img className="poligonal-img" src="/assets/images/landing/poligonal.png" alt=""/>
             </div>
             </div>
         </div>
@@ -332,25 +259,25 @@ export default function Home() {
             <div className="bg-effect aos-init aos-animate"></div>
             <div className="container">
                 <div className="row g-md-5 g-4">
-                    <div className="col-lg-6 order-lg-0 order-1">
+                    <div className="col-lg-6 order-lg-0 order-1 wow fadeInUp">
                         <div className="about-content">
                             <div>
                                 <div className="title1">
                                     <span className="number-pattern">01.</span>
                                     <h2 className="text-white mb-4">Assets Security</h2>
                                 </div>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Robust Protection:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Robust Protection:</h6>
                                 <p> We employ state-of-the-art security measures to safeguard your digital assets. Our platform integrates advanced encryption technologies, ensuring that your funds and personal information are protected against unauthorized access.</p>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Cold Storage:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Cold Storage:</h6>
                                 <p> A significant portion of our users' digital assets is stored in cold storage wallets. This offline storage method greatly reduces the risk of hacking and theft, as assets are not accessible via the internet.</p>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Two-Factor Authentication (2FA):</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Two-Factor Authentication (2FA):</h6>
                                 <p> For an added layer of security, we require two-factor authentication for all accounts. This means that in addition to your password, a second form of verification is needed to access your account, providing double the protection.</p>
                             </div>
                         </div>
                     </div>
-                    <div className="col-lg-6">
+                    <div className="col-lg-6 wow fadeInUp">
                         <div className="about-img">
-                            <img src="https://www.infliv.in/assets/landing/img/assets-security.png" className="img-fluid" alt="about"/>
+                            <img src="/assets/images/landing/assets-security.png" className="img-fluid" alt="about"/>
                         </div>
                     </div>
                 </div>
@@ -360,21 +287,21 @@ export default function Home() {
             <div className="bg-effect aos-init aos-animate" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="500"></div>
             <div className="container">
                 <div className="row g-md-5 g-4">
-                    <div className="col-lg-6">
+                    <div className="col-lg-6 wow fadeInUp">
                         <div className="about-img">
-                            <img src="https://www.infliv.in/assets/landing/img/high-performance.png" className="img-fluid" alt="about"/>
+                            <img src="/assets/images/landing/high-performance.png" className="img-fluid" alt="about"/>
                         </div>
                     </div>
-                    <div className="col-lg-6 order-lg-0 order-1">
+                    <div className="col-lg-6 order-lg-0 order-1 wow fadeInUp">
                         <div className="about-content">
                             <div>
                                 <div className="title1">
                                     <span className="number-pattern">02.</span>
                                     <h2 className="text-white mb-4">High Performance</h2>
                                 </div>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Speed and Reliability:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Speed and Reliability:</h6>
                                 <p> Infliv Exchange is engineered for speed, handling millions of transactions seamlessly. Our platform ensures that your trades are executed in real-time, without lag, allowing you to take advantage of market movements as they happen.</p>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Scalability:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Scalability:</h6>
                                 <p> As the crypto market grows, so does our platform. We are designed to scale with increasing demand, ensuring that performance remains smooth and uninterrupted, even during peak trading hours.</p>
                             </div>
                         </div>
@@ -387,23 +314,23 @@ export default function Home() {
             <div className="bg-effect aos-init aos-animate" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="500"></div>
             <div className="container">
                 <div className="row g-md-5 g-4">
-                    <div className="col-lg-6 order-lg-0 order-1">
+                    <div className="col-lg-6 order-lg-0 order-1 wow fadeInUp">
                         <div className="about-content">
                             <div>
                                 <div className="title1">
                                     <span className="number-pattern">03.</span>
                                     <h2 className="text-white mb-4">Trade with Secure</h2>
                                 </div>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Secure Trading Environment:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Secure Trading Environment:</h6>
                                 <p> Beyond safeguarding your assets, we ensure that every trade you make is secure. Our trading engine is built with industry-leading security protocols to prevent fraudulent activities and ensure fair trading practices.</p>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Continuous Monitoring:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Continuous Monitoring:</h6>
                                 <p> Our security team continuously monitors the platform for suspicious activity. We employ sophisticated detection techniques to identify and mitigate risks promptly, ensuring a secure trading environment for all users.</p>
                             </div>
                         </div>
                     </div>
-                    <div className="col-lg-6">
+                    <div className="col-lg-6 wow fadeInUp">
                         <div className="about-img">
-                            <img src="https://www.infliv.in/assets/landing/img/trading.png" className="img-fluid" alt="about"/>
+                            <img src="/assets/images/landing/trading.png" className="img-fluid" alt="about"/>
                         </div>
                     </div>
                 </div>
@@ -413,23 +340,23 @@ export default function Home() {
             <div className="bg-effect aos-init aos-animate" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="500"></div>
             <div className="container">
                 <div className="row g-md-5 g-4">
-                    <div className="col-lg-6">
+                    <div className="col-lg-6 wow fadeInUp">
                         <div className="about-img">
-                            <img src="https://www.infliv.in/assets/landing/img/team.png" className="img-fluid" alt="about"/>
+                            <img src="/assets/images/landing/team.png" className="img-fluid" alt="about"/>
                         </div>
                     </div>
-                    <div className="col-lg-6 order-lg-0 order-1">
+                    <div className="col-lg-6 order-lg-0 order-1 wow fadeInUp">
                         <div className="about-content">
                             <div>
                                 <div className="title1">
                                     <span className="number-pattern">04.</span>
                                     <h2 className="text-white mb-4">Professional Team</h2>
                                 </div>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Expertise and Experience:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Expertise and Experience:</h6>
                                 <p> InflivExchangeis backed by a team of professionals with deep expertise in blockchain technology, cybersecurity, and financial markets. Our team's extensive experience ensures that the platform remains at the forefront of the cryptocurrency exchange industry.</p>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Dedicated Support:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Dedicated Support:</h6>
                                 <p> Our professional team is not just about managing the platform; we're also here to support you. Whether you have a query about a transaction or need guidance on navigating the platform, our dedicated customer support team is available 24/7 to assist you.</p>
-                                <h6 className="mb-1"><img src="https://themes.pixelstrap.net/mega_bot/assets/svg/tick.svg" class="img-fluid" alt="tick"/> Continuous Innovation:</h6>
+                                <h6 className="mb-1"><img src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick"/> Continuous Innovation:</h6>
                                 <p> We believe in constant improvement and innovation. Our team is always working on new features and enhancements to ensure that InflivExchange remains a leader in the cryptocurrency exchange space, providing our users with the best possible buy experience.</p>
                             </div>
                         </div>
@@ -439,7 +366,7 @@ export default function Home() {
             </div>
         </section>
         <div className="our-testimonials position-relative">
-        <div className="commu-rew"><img src="https://themes.pixelstrap.net/mega_bot/assets/images/feature-bg.png"/>
+        <div className="commu-rew"><img src="/assets/images/landing/feature-bg.png"/>
        </div>
             <div className="container">
                 <div className="row section-row">
@@ -451,7 +378,7 @@ export default function Home() {
                     </div>
                 </div>
                 <div className="row m-auto justify-content-center">
-                    <div className="col-lg-4">
+                    <div className="col-lg-4 wow fadeInUp">
                         <div className="testimonial-slider">
                             <div className="swiper">
                                 <div className="swiper-wrapper">
@@ -483,7 +410,7 @@ export default function Home() {
                             </div>
                         </div>   
                     </div>
-                    <div className="col-lg-4">
+                    <div className="col-lg-4 wow fadeInUp">
                         <div className="testimonial-slider">
                             <div className="swiper">
                                 <div className="swiper-wrapper">
@@ -507,7 +434,7 @@ export default function Home() {
                             </div>
                         </div>   
                     </div>
-                    <div className="col-lg-4">
+                    <div className="col-lg-4 wow fadeInUp">
                         <div className="testimonial-slider">
                             <div className="swiper">
                                 <div className="swiper-wrapper">
@@ -531,7 +458,7 @@ export default function Home() {
                             </div>
                         </div>   
                     </div>
-                    <div className="col-lg-4">
+                    <div className="col-lg-4 wow fadeInUp">
                         <div className="testimonial-slider">
                             <div className="swiper">
                                 <div className="swiper-wrapper">
@@ -555,7 +482,7 @@ export default function Home() {
                             </div>
                         </div>   
                     </div>
-                    <div className="col-lg-4">
+                    <div className="col-lg-4 wow fadeInUp">
                         <div className="testimonial-slider">
                             <div className="swiper">
                                 <div className="swiper-wrapper">
@@ -586,7 +513,7 @@ export default function Home() {
                 <div className="row">
                     <div className="col-lg-6">
                         <div className="faqs-content">
-                            <div class="section-title">
+                            <div className="section-title">
                                 <h3 className="wow fadeInUp">faq's</h3>
                                 <h2 className="wow fadeInUp" data-wow-delay="0.2s" data-cursor="-opaque">Find answers to the most common <br/><span>questions</span> about our platform</h2>
                             </div>
