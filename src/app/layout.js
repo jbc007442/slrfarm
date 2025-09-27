@@ -6,6 +6,8 @@ import "../../public/assets/css/all.min.css"
 import "../../public/assets/css/animate.css"
 import "../../public/assets/css/magnific-popup.css"
 import "../../public/assets/css/custom.css"
+import { Navbar } from '@/components/includes/Navbar';
+
 import Script from "next/Script"
 export default function RootLayout({ children }) {
   return (
@@ -27,7 +29,10 @@ export default function RootLayout({ children }) {
 	
     </head>
     <body>
+      <Navbar/>
       {children}
+      <div id="cursor"></div>
+      <div id="cursor-border"></div>
       <Script src="/assets/js/jquery-3.7.1.min.js"></Script>
       <Script src="/assets/js/bootstrap.min.js"></Script>
       <Script src="/assets/js/validator.min.js"></Script>
