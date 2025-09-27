@@ -1,4 +1,5 @@
 
+'use client'
 import "../../public/assets/css/bootstrap.min.css"
 import "../../public/assets/css/slicknav.min.css"
 import "../../public/assets/css/swiper-bundle.min.css"
@@ -9,6 +10,8 @@ import "../../public/assets/css/custom.css"
 import { Navbar } from '@/components/includes/Navbar';
 
 import Script from "next/Script"
+import Footer from "@/components/includes/Footer"
+import Authcontext from "@/context/authcontext"
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -29,8 +32,11 @@ export default function RootLayout({ children }) {
 	
     </head>
     <body>
+      <Authcontext>
       <Navbar/>
       {children}
+      <Footer/>
+      </Authcontext>
       <div id="cursor"></div>
       <div id="cursor-border"></div>
       <Script src="/assets/js/jquery-3.7.1.min.js"></Script>

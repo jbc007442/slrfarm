@@ -27,22 +27,19 @@ export function FeaturesSection() {
                     <h2 className="text-white mb-4 wow fadeInUp" data-wow-delay="0.4s">Assets Security</h2>
                   </div>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.5s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Robust Protection:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Robust Protection:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="0.6s">
                     We employ state-of-the-art security measures to safeguard your digital assets. Our platform integrates advanced encryption technologies, ensuring that your funds and personal information are protected against unauthorized access.
                   </p>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.7s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Cold Storage:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />  Cold Storage:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="0.8s">
                     A significant portion of our users&apos; digital assets is stored in cold storage wallets. This offline storage method greatly reduces the risk of hacking and theft, as assets are not accessible via the internet.
                   </p>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.9s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Two-Factor Authentication (2FA):
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Two-Factor Authentication (2FA):
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="1.0s">
                     For an added layer of security, we require two-factor authentication for all accounts. This means that in addition to your password, a second form of verification is needed to access your account, providing double the protection.
@@ -75,15 +72,13 @@ export function FeaturesSection() {
                     <h2 className="text-white mb-4 wow fadeInUp" data-wow-delay="0.5s">High Performance</h2>
                   </div>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.6s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Speed and Reliability:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Speed and Reliability:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="0.7s">
                     Infliv Exchange is engineered for speed, handling millions of transactions seamlessly. Our platform ensures that your trades are executed in real-time, without lag, allowing you to take advantage of market movements as they happen.
                   </p>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.8s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Scalability:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Scalability:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="0.9s">
                     As the crypto market grows, so does our platform. We are designed to scale with increasing demand, ensuring that performance remains smooth and uninterrupted, even during peak trading hours.
@@ -106,15 +101,13 @@ export function FeaturesSection() {
                     <h2 className="text-white mb-4 wow fadeInUp" data-wow-delay="0.4s">Trade with Secure</h2>
                   </div>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.5s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Secure Trading Environment:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Secure Trading Environment:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="0.6s">
                     Beyond safeguarding your assets, we ensure that every trade you make is secure. Our trading engine is built with industry-leading security protocols to prevent fraudulent activities and ensure fair trading practices.
                   </p>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.7s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Continuous Monitoring:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Continuous Monitoring:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="0.8s">
                     Our security team continuously monitors the platform for suspicious activity. We employ sophisticated detection techniques to identify and mitigate risks promptly, ensuring a secure trading environment for all users.
@@ -147,22 +140,19 @@ export function FeaturesSection() {
                     <h2 className="text-white mb-4 wow fadeInUp" data-wow-delay="0.5s">Professional Team</h2>
                   </div>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.6s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Expertise and Experience:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Expertise and Experience:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="0.7s">
                     InflivExchange is backed by a team of professionals with deep expertise in blockchain technology, cybersecurity, and financial markets. Our team&apos;s extensive experience ensures that the platform remains at the forefront of the cryptocurrency exchange industry.
                   </p>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="0.8s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Dedicated Support:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Dedicated Support:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="0.9s">
                     Our professional team is not just about managing the platform; we&apos;re also here to support you. Whether you have a query about a transaction or need guidance on navigating the platform, our dedicated customer support team is available 24/7 to assist you.
                   </p>
                   <h6 className="mb-1 wow fadeInUp" data-wow-delay="1.0s">
-                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} />
-                    Continuous Innovation:
+                    <Image src="/assets/images/landing/tick.svg" className="img-fluid" alt="tick" width={20} height={20} /> Continuous Innovation:
                   </h6>
                   <p className="wow fadeInUp" data-wow-delay="1.1s">
                     We believe in constant improvement and innovation. Our team is always working on new features and enhancements to ensure that InflivExchange remains a leader in the cryptocurrency exchange space, providing our users with the best possible buy experience.
