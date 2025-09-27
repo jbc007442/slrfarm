@@ -6438,7 +6438,7 @@ header.main-header .header-sticky.active{
     background-size: cover;
 }
 .mainPage{
-    padding: 160px 10px 128px 10px;
+    padding: 170px 10px 128px 10px;
     background-repeat: no-repeat;
     background-size: cover;
     background: url('/assets/images/landing/bg-element.jpg');
@@ -6447,7 +6447,7 @@ header.main-header .header-sticky.active{
 .subheading{
     font-weight: 400;
     color: aliceblue;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
 .react-tel-input .form-control {
     position: relative;

@@ -50,7 +50,7 @@ export default function Footer(){
 						<div className="footer-logo">
 							<Image src="/assets/images/logo/logo.png" alt="Footer Logo" width={150} height={50} /> {/* Adjust width/height as needed */}
 						</div>
-						<p className="mt-2">Infliv is India's most secure peer liquid crypto exchange with satisfied customers buy-sell USDT at the best prices, also users can contribute to the liquidity pool to earn rewards.</p>
+						<p className="mt-2">Infliv is India&apos;s most secure peer liquid crypto exchange with satisfied customers buy-sell USDT at the best prices, also users can contribute to the liquidity pool to earn rewards.</p>
 					</div>
 				</div>
 
@@ -80,7 +80,7 @@ export default function Footer(){
 						</p>
 					</div>
 					<div className="footer-links footer-privacy-policy mt-4">
-					<h3 className="wow fadeInUp" data-wow-delay="1.6s">Subscribe Newsletter's</h3>
+					<h3 className="wow fadeInUp" data-wow-delay="1.6s">Subscribe Newsletter&apos;s</h3>
 					{/* Footer Newsletter Form Start */}
 					<div className="footer-newsletter-form">
 						<div className="form-group">
@@ -103,11 +103,14 @@ export default function Footer(){
 					</div>
 					{/* Footer Links End */}
 				</div>
-
-				<div className="col-lg-12 wow fadeInUp" data-wow-delay="1.9s">
+				<div className="col-lg-12 wow fadeInUp mt-3" data-wow-delay="1.6s"><div><span className="text-warning">Disclaimer:</span> Cryptocurrency are subject to highly risky investment ideas, here always made security, market, technical, hack and legal risks.
+					 Do it at your own risk and never invest more money you can&apos;t afford to lose, the prices fluctuate on market demand and supply, Infliv does not guarantee any returns.
+					  Use Infliv&apos;s services at your own risk.</div></div>
+				<div className="col-lg-12 wow fadeInUp" data-wow-delay="1.7s">
 					{/* Footer Copyright Text Start */}
 					<div className="footer-copyright-text">
-					<p>Copyright © 2025 All Rights Reserved.</p>
+					<p>Company@ {new Date().getFullYear()}, Infliv Technology Pvt. Ltd. All Rights Reserved.</p>
+					<p>CIN: U62099CT2024PTC015961 | GSTIN: 22AAHCI5739A1ZX</p>
 					</div>
 					{/* Footer Copyright Text End */}
 				</div>

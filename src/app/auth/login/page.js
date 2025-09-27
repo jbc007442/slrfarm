@@ -330,14 +330,10 @@ export default function SignIn() {
                             <div className="section-title section-title-center">
                             <h3 className="wow fadeInUp">OTP Verification</h3>
                             <h6 className="wow fadeInUp mb-5 subheading" data-wow-delay="0.2s" data-cursor="-opaque">
-                           Login to your account using your email or mobile number along with your secure password.
+                               Click &apos;Resend OTP&apos; If you haven&apos;t received OTP on {signInData.signInBy === 1 ? 'email' : 'mobile'}.
                             </h6>
                             </div>
                         </div>
-                    </div>
-                    <h6 className="text-center"></h6>
-                    <div>
-                        <p>Click 'Resend OTP' If you haven't received OTP on {signInData.signInBy === 1 ? 'email' : 'mobile'}.</p>
                     </div>
                     {signInData.signInBy === 1 ? (
                         <div className="form-group">

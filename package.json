@@ -9,8 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@tokensuite/react-slider-captcha-v2-core": "^1.1.5",
-    "@tokensuite/react-slider-captcha-v2-react": "^1.1.4",
     "cookies-next": "^6.1.0",
     "ethereum-address": "^0.0.4",
     "moment": "^2.30.1",

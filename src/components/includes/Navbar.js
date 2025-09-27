@@ -86,7 +86,7 @@ export function Navbar() {
                 </ul>
               </div>
               <div className="header-btn">
-                <Link href="/contact" className="btn-primary-grediant">Get Started</Link>
+                <Link href="/auth/login" className="btn-primary-grediant">Login</Link>
               </div>
             </div>
             <div className="navbar-toggle"></div>
