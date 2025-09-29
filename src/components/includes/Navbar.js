@@ -1,8 +1,11 @@
 'use client'
 import Link from 'next/link';
 import Image from 'next/image';
+import { useContext } from 'react';
+import {ContextData} from "@/context/authcontext"
 
 export function Navbar() {
+  const {authData} = useContext(ContextData)
   return (
     <header className="main-header">
       <div className="header-sticky">
@@ -20,73 +23,90 @@ export function Navbar() {
               <div className="nav-menu-wrapper">
                 <ul className="navbar-nav mr-auto" id="menu">
                   <li className="nav-item submenu">
-                    <Link className="nav-link" href="/">Home</Link>
+                    <Link className="nav-link" href="#">Trade</Link>
                     <ul>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/">Home - Main</Link>
+                        <Link className="nav-link" href="/swap">Swap</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/">Home - Image</Link>
-                      </li>
-                      <li className="nav-item">
-                        <Link className="nav-link" href="/">Home - Video</Link>
+                        <Link className="nav-link" href="/swap/trade-history">Trade History</Link>
                       </li>
                     </ul>
-                  </li>
-                  <li className="nav-item">
-                    <Link className="nav-link" href="/about">About Us</Link>
-                  </li>
-                  <li className="nav-item">
-                    <Link className="nav-link" href="/services">Services</Link>
-                  </li>
-                  <li className="nav-item">
-                    <Link className="nav-link" href="/blog">Blog</Link>
                   </li>
                   <li className="nav-item submenu">
-                    <Link className="nav-link" href="#">Pages</Link>
+                    <Link className="nav-link" href="#">Wallet</Link>
                     <ul>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/services/service-details">Service Details</Link>
+                        <Link className="nav-link" href="/wallet">Wallet Details</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/blog/blog-details">Blog Details</Link>
+                        <Link className="nav-link" href="/deposit-history">Deposit History</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/projects">Projects</Link>
+                        <Link className="nav-link" href="/withdraw-history">Withdraw History</Link>
+                      </li>
+                    </ul>
+                  </li>
+                  <li className="nav-item submenu">
+                    <Link className="nav-link" href="#">Farm</Link>
+                    <ul>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="/services/service-details">Farming</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/projects/project-details">Projects details</Link>
+                        <Link className="nav-link" href="/farm-activation-history">Farm Activation</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/team">Our Team</Link>
-                      </li>
-                      <li className="nav-item">
-                        <Link className="nav-link" href="/team/team-details">Team Details</Link>
-                      </li>
-                      <li className="nav-item">
-                        <Link className="nav-link" href="/testimonials">Testimonials</Link>
-                      </li>
-                      <li className="nav-item">
-                        <Link className="nav-link" href="/gallery/image">Image Gallery</Link>
-                      </li>
-                      <li className="nav-item">
-                        <Link className="nav-link" href="/gallery/video">Video Gallery</Link>
-                      </li>
-                      <li className="nav-item">
-                        <Link className="nav-link" href="/faqs">FAQs</Link>
-                      </li>
-                      <li className="nav-item">
-                        <Link className="nav-link" href="/404">404</Link>
+                        <Link className="nav-link" href="/harvest-history">Harvest History</Link>
                       </li>
                     </ul>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" href="/contact">Contact Us</Link>
+                    <Link className="nav-link" href="/liquidity">Liquidity</Link>
+                  </li>
+                  <li className="nav-item submenu">
+                    <Link className="nav-link" href="#">Referral</Link>
+                    <ul>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="/referral">Referral Details</Link>
+                      </li>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="/services/service-details">Level View</Link>
+                      </li>
+                    </ul>
+                  </li>
+                  <li className="nav-item submenu">
+                    <Link className="nav-link" href="#">Profile</Link>
+                    <ul>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="/kyc">KYC</Link>
+                      </li>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="/profile">Profile</Link>
+                      </li>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="/security">Security</Link>
+                      </li>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="mailto:care@infliv.in">Support</Link>
+                      </li>
+                    </ul>
+                  </li>
+                  <li className="nav-item submenu">
+                    <Link className="nav-link" href="#">History</Link>
+                    <ul>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="/promo-bonus-history">Promo Bonus History</Link>
+                      </li>
+                      <li className="nav-item">
+                        <Link className="nav-link" href="/transaction-history">Transaction History</Link>
+                      </li>
+                    </ul>
                   </li>
                 </ul>
               </div>
               <div className="header-btn">
-                <Link href="/auth/login" className="btn-primary-grediant">Login</Link>
+                {authData?.email  ? <Link href="/swap" className="btn-primary-grediant">{authData?.email.substr(0,5)}...</Link> : <Link href="/auth/login" className="btn-primary-grediant">Login</Link>}
               </div>
             </div>
             <div className="navbar-toggle"></div>

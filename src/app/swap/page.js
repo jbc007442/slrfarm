@@ -1,3 +1,4 @@
+'use client'
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
 import { getAuth, toFloat,dateconvert,dateconverttime, filterdate, formatCurrency, getCookieData, setCookieData } from "@/utils/comman"
@@ -338,54 +339,62 @@ export default function Swap() {
     return (
 		<>
 		<Toaster position="top-right"/>
-        <div className="content-body">
-			<div className="container-fluid">
+        <div className='mainPage'>
+			<div className="container">
 				<div className="row">
 					<div className="col-xl-7">
 					    <div className="row">
 						    <div className="col-md-12">
 							    <div className="card">
-								    <div className="card-header">
-										<h4 className="mb-0">Market Trade History</h4>
-									</div>
 									{swapMarketLoader ? 
 									    <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 									: 
-									<div className="card-body tbl-markethis customscroll pt-2 pb-0">
-										<div className="table-responsive">
+									<>
+									<div className="row">
+                                        <div className="col-lg-12">
+                                            <div className="section-title section-title-center">
+                                            <h3 className="wow fadeInUp text-grediant">Market History</h3>
+                                            <h6 className="wow fadeInUp subheading mb-3" data-wow-delay="0.2s" data-cursor="-opaque">
+                                            showcasing real-time swap activity on our platform. Stay updated with transparent trade history, reflecting competitive rates and seamless exchanges.
+                                            </h6>
+                                            </div>
+                                        </div>
+                                    </div>
+									<div className="card-body customscroll pt-2 pb-0">
+										<div className="table-responsive wow fadeInUp" data-wow-delay="0.3s">
 											<table className="table-striped table shadow-hover card-table border-no tbl-btn short-one mb-0">
 												<thead>
 													<tr>
-														<td className="text-black"><div className="w-maxcontent"><b>Time</b></div></td>
-														<td className="text-black"><div className="w-maxcontent"><b>Price</b></div></td>
-														<td className="text-black"><div className="w-maxcontent"><b>Volume</b></div></td>
-														<td className="text-black"><div className="w-maxcontent"><b>Oder</b></div></td>
-														<td className="text-black"><div className="w-maxcontent"><b>State</b></div></td>
+														<td><div className="w-maxcontent"><b>Time</b></div></td>
+														<td><div className="w-maxcontent"><b>Price</b></div></td>
+														<td><div className="w-maxcontent"><b>Volume</b></div></td>
+														<td><div className="w-maxcontent"><b>Oder</b></div></td>
+														<td><div className="w-maxcontent"><b>State</b></div></td>
 													</tr>
 												</thead>
 												<tbody>
 													{marketTradeList.map((s,k)=>{
 														return <tr key={k}>
 															<td>
-															<div className="w-maxcontent"><span className="text-black">{dateconverttime(s.date)}</span></div>
+															<div className="w-maxcontent"><span>{dateconverttime(s.date)}</span></div>
 															</td>
 															<td>
 																<div className="align-items-center d-flex w-maxcontent">
 																	<div>
-																		<img src={"/assets/user/images/INR.png"}  className="wp-25" alt=""/>
+																		<img src={"/assets/images/INR.png"}  className="wp-25" alt=""/>
 																	</div>
 																	<div className="ms-1">
-																		<span className="font-w50 mb-0 text-black">{s.inrPrice}</span>
+																		<span className="font-w50 mb-0">{s.inrPrice}</span>
 																	</div>
 																</div>
 															</td>
 															<td>
 																<div className="align-items-center d-flex w-maxcontent">
 																	<div>
-																		<img src={"/assets/user/images/USDT.png"}  className="wp-25" alt=""/>
+																		<img src={"/assets/images/USDT.png"}  className="wp-25" alt=""/>
 																	</div>
 																	<div className="ms-1">
-																		<span className="font-w50 mb-0 text-black">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount}</span>
+																		<span className="font-w50 mb-0  ">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount}</span>
 																	</div>
 																</div>
 															</td>
@@ -393,7 +402,7 @@ export default function Swap() {
 																<div className="w-maxcontent"><span className={"text-"+(s.buyTicker == 'INR' ? 'danger' : 'success')}>{s.buyTicker == 'INR' ? "Sell" : "Buy"}</span></div>
 															</td>
 															<td>
-																<div className="w-maxcontent"><span className="text-black">{s.state}</span></div>
+																<div className="w-maxcontent"><span className=" ">{s.state}</span></div>
 															</td>
 															
 														</tr>
@@ -401,8 +410,8 @@ export default function Swap() {
 													{marketTradeList.length <= 0 ?
 														<tr>
 															<td colSpan={5} className="text-center bg-white">
-																<img src="/assets/user/images/nodata.jpg" className="pt-5 pb-5 nodataimg"/>
-																<p><b className="text-black">History Not Found</b></p>
+																<img src="/assets/images/nodata.jpg" className="pt-5 pb-5 nodataimg"/>
+																<p><b className=" ">History Not Found</b></p>
 															</td>
 														</tr>
 													:''}
@@ -410,6 +419,7 @@ export default function Swap() {
 											</table>
 										</div>
 									</div>
+									</>
 									}
 								</div>
 							</div>
@@ -419,13 +429,22 @@ export default function Swap() {
 						<div className="row">
 						    <div className="col-md-12">
 								<div className="card">
-									<div className="card-header">
-										<h4 className="mb-0">Swap {swapInfo?.pair}</h4>
-									</div>
+									
 									{swapDataLoader ? 
 									    <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 									: 
-									<div className="card-body pt-3 pb-4">
+									<>
+									<div className="row">
+                                        <div className="col-lg-12">
+                                            <div className="section-title section-title-center">
+                                            <h3 className="wow fadeInUp text-grediant">Swap {swapInfo?.pair}</h3>
+                                            <h6 className="wow fadeInUp subheading mb-3" data-wow-delay="0.2s" data-cursor="-opaque">
+                                            Forgot your password? Enter your email to receive a one-time password (OTP) and securely reset your account.
+                                            </h6>
+                                            </div>
+                                        </div>
+                                    </div>
+									<div className="card-body wow fadeInUp"  data-wow-delay="0.2s" data-cursor="-opaque">
 										{!swapInfo?.userState ?
 												<p className="deposit-warning">
 													<span className="text-warning">
@@ -443,18 +462,17 @@ export default function Swap() {
 													<span className="badge badge-cyan mb-1">Balance : {formatCurrency(swapInfo?.buyCoinBalance)} {swapInfo?.buyTicker}</span>
 												</div>*/}
 												<div className="col-md-12 mb-2 text-center swapbal">
-													<span className="badge me-2 badge-cyan bg-black mb-1"><img src={"/assets/user/images/USDT.png"} className="w-25px"/> BUY&nbsp;&nbsp;  ₹ {formatCurrency(swapInfo?.buyPrice)}</span>
-													<span className="badge badge-cyan bg-black mb-1"><img src={"/assets/user/images/USDT.png"} className="w-25px"/> SELL&nbsp;&nbsp;  ₹ {formatCurrency(swapInfo?.sellPrice)}</span>
+													<span className="badge badge-trader mb-1 me-2"><img src={"/assets/images/USDT.png"} className="w-25px"/> BUY&nbsp;&nbsp;  ₹ {formatCurrency(swapInfo?.buyPrice)}</span>
+													<span className="badge badge-trader mb-1 me-2"><img src={"/assets/images/USDT.png"} className="w-25px"/> SELL&nbsp;&nbsp;  ₹ {formatCurrency(swapInfo?.sellPrice)}</span>
 												</div>
 											</div>
 											<div className="row">
 												<div className="swap-subbox col-md-12">
-													<div className="p-4 p-sm-5 p-md-6">
+													<div className="p-4">
 														<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
 															<h5>From</h5>
-															<div className="d-flex align-items-center gap-2">
-															<i className="fa fa-wallet walleticon"></i>
-															<span className="badge badge-warning badge-sm light">Limit : <b> {formatCurrency(swapInfo?.sellLimit)} {swapInfo?.sellTicker}</b>
+															<div className="d-flex align-items-center swaplimitbox">
+															<span>Limit : <b> {formatCurrency(swapInfo?.sellLimit)} {swapInfo?.sellTicker}</b>
 															</span>
 															</div>
 														</div>
@@ -462,7 +480,7 @@ export default function Swap() {
 															<div className="text-end">
 															<p className="me-2">
 																<span>
-																<img src={"/assets/user/images/"+swapInfo?.sellTicker+".png"} className="w-30"/>
+																<img src={"/assets/images/"+swapInfo?.sellTicker+".png"} className="w-40px"/>
 																<span className="shidetext"> {swapInfo?.sellTicker}</span>
 																</span>
 															</p>
@@ -474,7 +492,7 @@ export default function Swap() {
 
 																</div>
 																{swapData?.sellFee > 0 ?
-																<div className="mt-1 text-black text-end"><span className="mkp swapfeefont">Swap fee : <b>{formatCurrency(swapData?.sellFee)} {swapInfo?.sellTicker}</b></span></div>
+																<div className="mt-1 text-white text-end"><span className="mkp swapfeefont">Swap fee : <b>{formatCurrency(swapData?.sellFee)} {swapInfo?.sellTicker}</b></span></div>
 																:''}
 															</div>
 														</div>
@@ -483,17 +501,16 @@ export default function Swap() {
 												<div className="swap-icon">
 													<div className="px-2 py-3 rounded-5">
 													<span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}>
-														{pairLoader ? <i className="fa fa-spin spinner-border"></i> : <img className="swapicon" src="/assets/user/images/swap.png"/>}
+														{pairLoader ? <i className="fa fa-spin spinner-border"></i> : <img className="swapicon" src="/assets/images/swap.png"/>}
 														</span>
 													</div>
 												</div>
 												<div className="swap-subbox col-md-12">
-													<div className="p-4 p-sm-5 p-md-6">
+													<div className="p-4">
 														<div className="d-flex align-items-center gap-3 justify-content-between mb-3">
 															<h5>To</h5>
-															<div className="d-flex align-items-center gap-2">
-																<i className="fa fa-wallet walleticon"></i>
-																<span className="badge badge-success badge-sm light">Buy Limit : <b>{formatCurrency(swapInfo?.buyLimit)} {swapInfo?.buyTicker}</b>
+															<div className="d-flex align-items-center swaplimitbox">
+																<span>Buy Limit : <b>{formatCurrency(swapInfo?.buyLimit)} {swapInfo?.buyTicker}</b>
 																</span>
 															</div>
 														</div>
@@ -501,7 +518,7 @@ export default function Swap() {
 															<div className="mt-2 text-end">
 															<p className="mb-1">
 																<span>
-																<img src={"/assets/user/images/"+swapInfo?.buyTicker+".png"} className="w-30"/>
+																<img src={"/assets/images/"+swapInfo?.buyTicker+".png"} className="w-40px"/>
 																<span className="shidetext"> {swapInfo?.buyTicker}</span>
 																</span>
 															</p>
@@ -511,92 +528,95 @@ export default function Swap() {
 																	<input type="text" className=" form-control" value={swapData.toAmount} onChange={(e)=>calAmount(2,e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="0"/>
 																</div>
 																{swapData?.buyFee > 0 ?
-																<div className="mt-1 text-black text-end"><span className="mkp swapfeefont">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></span></div>
+																<div className="mt-1 text-white text-end"><span className="mkp swapfeefont">Swap fee : <b>{swapData?.buyFee} {swapInfo?.buyTicker}</b></span></div>
 																:''}
 															</div>
 														</div>
 														<div className="row">
 															<div className="col-md-7 col-6">
-																<span className="text-dark mkp swapfeefont">Market Price : <b className="text-black">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{toFloat(swapInfo?.marketPrice)}</b></span>
+																<span className="text-white mkp swapfeefont">Market Price : <b className="text-white">{swapInfo?.sellTicker == 'INR' ? '₹' : '$'}1 = {swapInfo?.sellTicker == 'INR' ? '$' : '₹'}{toFloat(swapInfo?.marketPrice)}</b></span>
 															</div>
 															<div className="col-md-5 col-6 text-right tswap">
-																<p className="text-black mkp swapfeefont">Swap fee : <b>0.5%+GST</b></p>
+																<p className="text-white mkp swapfeefont">Swap fee : <b>0.5%+GST</b></p>
 															</div>
 														</div>
 														{swapData.fromAmount > 0 && swapData.toAmount > 0 ?
 															<div className="col-md-12">
 																{swapInfo?.sellTicker == 'INR' ? 
-																<p className="text-black font-12 swapfeefont mb-0">You will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> in which fee & tax additionally</p>
+																<p className="text-white font-12 swapfeefont mb-0">You will get <b>{swapData.toAmount} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> in which fee & tax additionally</p>
 
-																: <p className="text-black font-12 swapfeefont mb-0">Here you will get <b>{toFloat(swapData.toAmount - swapData.buyFee)} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
+																: <p className="text-white font-12 swapfeefont mb-0">Here you will get <b>{toFloat(swapData.toAmount - swapData.buyFee)} {swapInfo?.buyTicker}</b> by swapping <b>{swapData.fromAmount} {swapInfo?.sellTicker}</b> after fees & taxation</p>
 															}
 															</div>
 															:''}
 													</div>
 												</div>
 											</div>
-											<div className="col-md-12 text-center mt-3">
-												<button className='btn  btn-common w-100' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
+											<div className="col-md-4 m-auto text-center mt-3">
+												<button className='btn-primary-grediant w-100' disabled={swapLoader} onClick={()=>swapCoin()}><i className={(swapLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Swap</button>
 											</div>
 										</div>
-									</div>
+									</div></>
                                     }
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h4 className="font-w600 title mb-2 me-auto">My Trade History</h4>
-				</div>
-				<div className="card">
-					<div className="card-header pb-2 d-block border-0">
-						<div className="row">
+				<div className="card mt-5">
+					{swapListLoader ? 
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
+						: 
+					<>
+					<div className="row">
+						<div className="col-lg-12">
+							<div className="section-title section-title-center">
+							<h3 className="wow fadeInUp text-grediant"  data-wow-delay="0.2s" >My Trade History</h3>
+							</div>
+						</div>
+					</div>
+					<div className="pb-2">
+						<div className="row wow fadeInUp"  data-wow-delay="0.3s" >
 							<div className="col-xl-3 col-md-4 col-sm-5">
 								<div className="form-group">
 									<label className="mb-1"><strong>Date</strong></label>
 									<div>
-									<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+									<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateformat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
 									</div>
 								</div>
 							</div>
 							<div className="col-xl-2 col-md-3 col-sm-4">
-							     <div className="form-group">
+								<div className="form-group">
 									<label className="mb-1"><strong>Type</strong></label>
 									<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
 									<option value="">All</option>
 									{swapTypes.map((s,k)=>{
-										return <option value={s}>{s.toUpperCase()}</option>
+										return <option key={k} value={s}>{s.toUpperCase()}</option>
 									})}
 									
 									</select>
 								</div>
 							</div>
 							<div className="col-xl-2 col-md-3 col-sm-3 mb-3">
-								<button className='btn click-btn btn-common ser-btn' disabled={swapHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+								<button className='btn-default btn-highlighted ser-btn' disabled={swapHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
 					</div>
-				</div>
-				<div className="col-md-12">
-				    {swapListLoader ? 
-					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
-						: 
 					<div className="table-responsive">
 						<table className="table display mb-4 cus-tbl  card-table">
 							<tbody>
 							{swapList.map((s,k)=>{
-								return <tr key={k}>
+								return <tr className="wow fadeInUp" data-wow-delay={`${(k + 1) * 0.3}s`} key={k}>
 									<td>
 										<div className="w-maxcontent">
 											<span>Date</span>
-											<div className="text-dark"><b>{dateconvert(s.date)}</b></div>
+											<div className="tblrowdate"><b>{dateconvert(s.date)}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span>Swap For</span>
-											<div className={s.sellTicker == 'INR' ? 'text-success' : 'text-danger'}><b>{s.sellTicker == 'INR' ? 'Buy' : 'Sell'}</b></div>
+											<div className={"mt-6px"}><b className={(s.sellTicker == 'INR' ? 'badge-sm badge-success' : 'badge-sm badge-danger')}>{s.sellTicker == 'INR' ? 'Buy' : 'Sell'}</b></div>
 										</div>
 									</td>
 									<td>
@@ -604,10 +624,10 @@ export default function Swap() {
 											<span>Amount (USDT)</span>
 											<div className="d-flex align-items-center">
 												<div className="project-media pt-1">
-													<img src={"/assets/user/images/USDT.png"} className="w-25px h-25px" alt=""/>
+													<img src={"/assets/images/USDT.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
+													<h5 className="mb-0 pt-1 tblamount">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
 												</div>
 											</div>
 										</div>
@@ -617,10 +637,10 @@ export default function Swap() {
 											<span>Price (INR)</span>
 											<div className="d-flex align-items-center">
 												<div className="project-media pt-1">
-													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+													<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.inrPrice} INR</h5>
+													<h5 className="mb-0 pt-1 tblamount">{s.inrPrice} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -630,18 +650,18 @@ export default function Swap() {
 											<span>Trade Total</span>
 											<div className="d-flex align-items-center">
 												<div className="project-media pt-1">
-													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+													<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.totalTrade} INR</h5>
+													<h5 className="mb-0 pt-1 tblamount">{s.totalTrade} INR</h5>
 												</div>
 											</div>
 										</div>
 									</td>
 									<td>
 										<div className="text-right w-maxcontent">
-										<button className="btn btn-sm btn-dark" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
-										<a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn btn-sm light btn-info"><i className="fa fa-download"></i></span></a>	
+										<button className="btn-default btn-sm" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
+										<a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn-download-sm btn"><i className="fa fa-download"></i></span></a>	
 
 										</div>
 									</td>
@@ -650,18 +670,20 @@ export default function Swap() {
 							{swapList.length <= 0 ?
 								<tr>
 									<td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
-										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-										<p><b className="text-black">Trade History Not Found</b></p>
+										<img src="/assets/images/nodata.jpg" className="nodataimg"/>
+										<p><b className=" ">Trade History Not Found</b></p>
 									</td>
 								</tr>
 							:''}
 							</tbody>
 						</table>
 					</div>
-                    }
+					</>
+					}
 				</div>
+				
 				{swapList.length > 0 ? 
-						<div className="col-xl-12">
+						<div className="col-xl-12 page-pagination">
 							<ReactPaginate
 								breakLabel="..."
 								nextLabel=">"
@@ -670,14 +692,8 @@ export default function Swap() {
 								pageCount={totalPage}
 								previousLabel="<"
 								renderOnZeroPageCount={null}
-								containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
-								pageClassName="page-item"
-								pageLinkClassName="page-link"
-								previousLinkClassName="page-link"
-								nextLinkClassName="page-link"
+								containerClassName="pagination "
 								activeClassName="active"
-								previousClassName="page-item page-indicator"
-								nextClassName="page-item page-indicator"
 								/>
 						</div>:''}
 				
@@ -741,7 +757,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.kycVerify ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.kycVerify ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">Get ₹{swapInfo?.promoIfvAmtData?.KYC_PROMO_AMOUNT} worth PROMO IFV</h6>
+							<h6 className="font-14 font-w600 mb-2  ">Get ₹{swapInfo?.promoIfvAmtData?.KYC_PROMO_AMOUNT} worth PROMO IFV</h6>
 							{!swapInfo?.promoReward?.kycVerify ? <Link href="/kyc"><button className="btn btn-sm btn-success mt-2 promobtn">Verify KYC</button></Link> : ''}
 							</div>
 						</div>
@@ -750,7 +766,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.swapSell ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.swapSell ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">First Sell {swapInfo?.promoIfvAmtData?.SWAP_LIMIT_PROMOBAL} USDT+ & Get ₹{swapInfo?.promoIfvAmtData?.SWAP_PROMO_AMOUNT} worth PROMO IFV</h6>
+							<h6 className="font-14 font-w600 mb-2  ">First Sell {swapInfo?.promoIfvAmtData?.SWAP_LIMIT_PROMOBAL} USDT+ & Get ₹{swapInfo?.promoIfvAmtData?.SWAP_PROMO_AMOUNT} worth PROMO IFV</h6>
 							{!swapInfo?.promoReward?.swapSell ?
 							<button className="btn btn-sm btn-youtube mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Sell Now</button>
 							:''}
@@ -761,7 +777,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.swapBuy ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.swapBuy ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">First Buy {swapInfo?.promoIfvAmtData?.SWAP_LIMIT_PROMOBAL} USDT+ & Get ₹{swapInfo?.promoIfvAmtData?.SWAP_PROMO_AMOUNT} worth PROMO IFV</h6>
+							<h6 className="font-14 font-w600 mb-2  ">First Buy {swapInfo?.promoIfvAmtData?.SWAP_LIMIT_PROMOBAL} USDT+ & Get ₹{swapInfo?.promoIfvAmtData?.SWAP_PROMO_AMOUNT} worth PROMO IFV</h6>
 							{!swapInfo?.promoReward?.swapBuy ? <button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Buy Now</button> : ''}
 							</div>
 						</div>
@@ -770,7 +786,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.refKycVerify ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.refKycVerify ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-14 font-w600 mb-2 text-black">“{swapInfo?.promoIfvAmtData?.KYC_SP_PROMO_AMOUNT} IFV” token to KYC verified by Referral</h6>
+							<h6 className="font-14 font-w600 mb-2  ">“{swapInfo?.promoIfvAmtData?.KYC_SP_PROMO_AMOUNT} IFV” token to KYC verified by Referral</h6>
 							<Link href="/referral"><button className="btn btn-sm btn-twitter mt-2 promobtn">Referr</button></Link>
 							</div>
 						</div>
@@ -779,7 +795,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followTwitter ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followTwitter ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-13 font-w600 mb-2 text-black">Follow Twitter & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
+							<h6 className="font-13 font-w600 mb-2  ">Follow Twitter & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
 							{swapInfo?.promoReward?.followTwitter ? 
 								<button className="btn btn-sm btn-twitter mt-2 promobtn cursor-not-allowed"><i className="mdi mdi-twitter"></i> Following</button>
 							: 
@@ -794,7 +810,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followTelegram ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followTelegram ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-13 font-w600 mb-2 text-black">Join Telegram & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
+							<h6 className="font-13 font-w600 mb-2  ">Join Telegram & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
 							{swapInfo?.promoReward?.followTelegram ?
 								<button className="btn btn-sm btn-tumblr  mt-2 promobtn cursor-not-allowed"><i className="mdi mdi-telegram"></i> Joined</button>
 							: 
@@ -809,7 +825,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followInstagram ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followInstagram ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-13 font-w600 mb-2 text-black">Follow Instagram & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
+							<h6 className="font-13 font-w600 mb-2  ">Follow Instagram & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
 							{swapInfo?.promoReward?.followInstagram ?
 								<button className="btn btn-sm btn-instagram  mt-2 promobtn cursor-not-allowed" ><i className="mdi mdi-instagram"></i> Following</button>
 							: 
@@ -824,7 +840,7 @@ export default function Swap() {
 						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followYoutube ? "success" : "secondary")}>
 							<div className="card-body pl-1 pr-1 text-center">
 							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followYoutube ? "success" : "secondary")}><i className="fa fa-check-circle"></i></p>
-							<h6 className="font-13 font-w600 mb-2 text-black">Subscribe Youtube & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
+							<h6 className="font-13 font-w600 mb-2  ">Subscribe Youtube & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
 							{swapInfo?.promoReward?.followYoutube ? 
 							<button className="btn btn-sm btn-youtube mt-2 promobtn cursor-not-allowed"><i className="mdi mdi-youtube"></i> Subscribed</button>
 							: 

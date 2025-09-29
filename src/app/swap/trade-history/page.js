@@ -1,3 +1,4 @@
+"use client"
 import { useContext, useEffect, useState } from "react"
 import {ContextData} from "@/context/authcontext"
 import { getAuth, dateconvert, filterdate, toFloat } from "@/utils/comman"
@@ -70,19 +71,27 @@ export default function Trade() {
 	}
     return (
 		<>
-        <div className="content-body">
-			<div className="container-fluid">
-				<div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h4 className="font-w600 title mb-2 me-auto">My Trade History</h4>
-				</div>
+        <div className='mainPage'>
+			<div className="container">
 				<div className="card">
-					<div className="card-header pb-2 d-block border-0">
-						<div className="row">
+					{swapListLoader ? 
+					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
+					: 
+					<>
+					<div className="row">
+						<div className="col-lg-12">
+							<div className="section-title section-title-center">
+							<h3 className="wow fadeInUp text-grediant"  data-wow-delay="0.2s">My Trade History</h3>
+							</div>
+						</div>
+					</div>
+					<div className="pb-2">
+						<div className="row wow fadeInUp"  data-wow-delay="0.3s">
 							<div className="col-md-5 col-sm-5 col-xl-3">
 								<div className="form-group">
 									<label className="mb-1"><strong>Date</strong></label>
 									<div>
-									<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+									<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateformat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
 									</div>
 								</div>
 							</div>
@@ -92,48 +101,43 @@ export default function Trade() {
 									<select className='form-control' value={type} onChange={(e)=>setType(e.target.value)}>
 									<option value="">All</option>
 									{swapTypes.map((s,k)=>{
-										return <option value={s}>{s.toUpperCase()}</option>
+										return <option key={k} value={s}>{s.toUpperCase()}</option>
 									})}
 									
 									</select>
 								</div>
 							</div>
 							<div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
-								<button className='btn click-btn btn-common ser-btn' disabled={swapHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+								<button className='btn-default btn-highlighted ser-btn' disabled={swapHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 						</div>
 					</div>
-				</div>
-				<div className="col-md-12">
-				    {swapListLoader ? 
-					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
-						: 
 					<div className="table-responsive">
 						<table className="table display mb-4 cus-tbl  card-table">
 							<tbody>
 							{swapList.map((s,k)=>{
-								return <tr key={k}>
+								return <tr key={k} className="wow fadeInUp" data-wow-delay={`${(k + 1) * 0.3}s`}>
 									<td>
 										<div className="w-maxcontent">
 											<span>Date</span>
-											<div className="text-dark"><b>{dateconvert(s.date)}</b></div>
+											<div className="tblrowdate"><b>{dateconvert(s.date)}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span>Swap For</span>
-											<div className={s.sellTicker == 'INR' ? 'text-success' : 'text-danger'}><b>{s.sellTicker == 'INR' ? 'Buy' : 'Sell'}</b></div>
+											<div className={"mt-6px"}><b className={(s.sellTicker == 'INR' ? 'badge-sm badge-success' : 'badge-sm badge-danger')}>{s.sellTicker == 'INR' ? 'Buy' : 'Sell'}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span>Amount (USDT)</span>
 											<div className="d-flex align-items-center">
-												<div className="project-media">
-													<img src={"/assets/user/images/USDT.png"} className="w-25px h-25px" alt=""/>
+												<div className="project-media pt-1">
+													<img src={"/assets/images/USDT.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
+													<h5 className="mb-0 pt-1 tblamount">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
 												</div>
 											</div>
 										</div>
@@ -142,11 +146,11 @@ export default function Trade() {
 										<div className="w-maxcontent">
 											<span>Price (INR)</span>
 											<div className="d-flex align-items-center">
-												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+												<div className="project-media pt-1">
+													<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.inrPrice} INR</h5>
+													<h5 className="mb-0 pt-1 tblamount">{s.inrPrice} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -155,19 +159,19 @@ export default function Trade() {
 										<div className="w-maxcontent">
 											<span>Trade Total</span>
 											<div className="d-flex align-items-center">
-												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+												<div className="project-media pt-1">
+													<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.totalTrade} INR</h5>
+													<h5 className="mb-0 pt-1 tblamount">{s.totalTrade} INR</h5>
 												</div>
 											</div>
 										</div>
 									</td>
 									<td>
 										<div className="text-right w-maxcontent">
-										<button className="btn btn-sm btn-dark" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
-										<a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn btn-sm light btn-info"><i className="fa fa-download"></i></span></a>	
+										<button className="btn-default btn-sm" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
+										<a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn-download-sm btn"><i className="fa fa-download"></i></span></a>	
 
 										</div>
 									</td>
@@ -184,10 +188,12 @@ export default function Trade() {
 							</tbody>
 						</table>
 					</div>
-                    }
+					</>
+					}
 				</div>
+				
 				{swapList.length > 0 ? 
-						<div className="col-xl-12">
+						<div className="col-xl-12 page-pagination">
 							<ReactPaginate
 								breakLabel="..."
 								nextLabel=">"
@@ -196,14 +202,8 @@ export default function Trade() {
 								pageCount={totalPage}
 								previousLabel="<"
 								renderOnZeroPageCount={null}
-								containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
-								pageClassName="page-item"
-								pageLinkClassName="page-link"
-								previousLinkClassName="page-link"
-								nextLinkClassName="page-link"
+								containerClassName="pagination "
 								activeClassName="active"
-								previousClassName="page-item page-indicator"
-								nextClassName="page-item page-indicator"
 								/>
 						</div>:''}
 				
