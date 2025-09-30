@@ -19,7 +19,7 @@
   margin-top: 19px;
 }
 .nodataimg{
-  width: 220px;
+  width: 250px;
 }
 .table th{
   padding-top: 20px !important;
@@ -1273,24 +1273,19 @@ background: #59d8d20f;
   padding-top: 10px;
   padding-bottom: 10px;
 }
-.fribox{
-	background:white;
-	border-radius: 5px;
-}
 .fdboxtab{
-	background: #fff;
     border-radius: 5px;
     font-size: 17px;
     padding: 10px 0px;
-    color: black;
-    border: #59d8d2 1px solid;
     text-align: center;
 	cursor: pointer;
+  border: 1px solid #1e37d5b8;
+  border-radius: 45px;
 }
 .fdboxtab-active,.fdboxtab:hover{
 	color: white;
-	background:#000;
-	border: #000 1px solid;
+  background: #0f0254;
+  
 }
 .mr-2{
   margin-right: 12px;

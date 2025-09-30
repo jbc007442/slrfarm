@@ -40,10 +40,10 @@ export function Navbar() {
                         <Link className="nav-link" href="/wallet">Wallet Details</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/deposit-history">Deposit History</Link>
+                        <Link className="nav-link" href="/wallet/deposit-history">Deposit History</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/withdraw-history">Withdraw History</Link>
+                        <Link className="nav-link" href="/wallet/withdraw-history">Withdraw History</Link>
                       </li>
                     </ul>
                   </li>
@@ -51,7 +51,7 @@ export function Navbar() {
                     <Link className="nav-link" href="#">Farm</Link>
                     <ul>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/services/service-details">Farming</Link>
+                        <Link className="nav-link" href="/farming">Farming</Link>
                       </li>
                       <li className="nav-item">
                         <Link className="nav-link" href="/farm-activation-history">Farm Activation</Link>

@@ -92,7 +92,7 @@ const IfvHolding = (props) =>{
 					<tbody>
 						<tr>
 							<td colSpan={3} className="col-md-12 pb-3 pt-3 text-center">
-								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+								<img src="/assets/images/nodata.png" className="nodataimg"/>
 								<p><b className="text-black">History Not Found</b></p>
 							</td>
 						</tr>

@@ -305,7 +305,7 @@ const IfvWithdrawRequest = (props) =>{
     }
     
     return <>
-        <button className="btn btn-sm btn-light" onClick={()=> handleWithMdl(true)} >Withdraw IFV</button>
+        <button className="btn-default" onClick={()=> handleWithMdl(true)} >Withdraw IFV</button>
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div className="text-center">

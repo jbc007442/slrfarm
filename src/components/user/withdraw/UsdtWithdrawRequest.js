@@ -308,7 +308,7 @@ const UsdtWithdrawRequest = (props) =>{
     }
     
     return <>
-        <button className="btn btn-sm btn-light" onClick={()=> handleWithMdl(true)} >Withdraw USDT</button>
+        <button className="btn-sm btn-default" onClick={()=> handleWithMdl(true)} >Withdraw USDT</button>
         <Modal show={showMdl} centered>
 			<Modal.Header>
 			    <div>

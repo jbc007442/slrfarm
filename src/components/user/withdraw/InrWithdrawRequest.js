@@ -248,7 +248,7 @@ const InrWithdrawRequest = (props) =>{
     }
     
     return <>
-        <button className="btn btn-sm btn-light" onClick={()=>handleWithMdl(true)}>Withdraw INR</button>
+        <button className="btn-default btn-sm" onClick={()=>handleWithMdl(true)}>Withdraw INR</button>
         <Modal show={showMdl} centered className="cusmdl" >
 			<Modal.Header>
 			    <div className="text-center">

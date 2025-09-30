@@ -134,7 +134,7 @@ export default function FarmActivationHistory() {
 								{farmData.length <= 0 ?
 									<tr>
 										<td colSpan={4} className="col-md-12 pb-3 pt-3 text-center">
-											<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+											<img src="/assets/images/nodata.png" className="nodataimg"/>
 											<p><b className="text-black">Farm History Not Found</b></p>
 										</td>
 									</tr>

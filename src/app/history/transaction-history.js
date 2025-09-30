@@ -149,7 +149,7 @@ export default function TransactionHistory() {
 											{transData.length <= 0 ? 
 												<tr>
 												<td colSpan="5" className='text-center'>
-													<img className='nodataimg' src="/assets/user/images/nodata.jpg"/>
+													<img className='nodataimg' src="/assets/images/nodata.png"/>
 													<p><b>Transaction Not Found</b></p>
 												</td>
 												</tr>

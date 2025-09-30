@@ -140,7 +140,7 @@ const WhitelistAddress = (props) =>{
                         })}
                         {whiteAddress.length <= 0 ?
                             <div className="col-md-12 text-center">
-                                <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+                                <img src="/assets/images/nodata.png" className="nodataimg"/>
                                 <p><b className="text-black">Whitelist Addresses Not Found</b></p>
                             </div>
                         :''}

@@ -1,3 +1,4 @@
+"use client"
 import { useState,useContext, useEffect} from "react"
 import { toast,Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
@@ -199,44 +200,44 @@ export default function Wallet() {
     return (
 		<>
 		<Toaster position="top-right"/>
-        <div className="content-body">
-			<div className="container-fluid">
+        <div className='mainPage'>
+			<div className="container">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
 					<h3 className="font-w600 title mb-2 me-auto ">Wallet Balances</h3>
 				</div>
 				<div className="row">
-                    <div className="col-md-6  col-xl-4">
+                    <div className="col-md-6 mb-3 col-xl-4">
 						<div className="card">
-                            <div className="card-body pt-2 mt-3">
+                            <div className="card-body">
                                 <div className="row">
-                                    <h4 className="mb-3 wh4">Total Portfolio Value <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="This is the current value of your total portfolio, e.i. The value of your crypto holding plus the INR balance in your wallet."></i></h4>
+                                    <h5 className="mb-4 wh4"><span className="text-grediant">Total Portfolio Value</span> <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="This is the current value of your total portfolio, e.i. The value of your crypto holding plus the INR balance in your wallet."></i></h5>
                                     <h5>₹{formatCurrency(authData?.balance.portfolio)}</h5>
                                 </div>
                             </div>
 						</div>
 					</div>
-                    <div className="col-md-6  col-xl-4">
+                    <div className="col-md-6 mb-3 col-xl-4">
 						<div className="card">
-                            <div className="card-body pt-2 mt-3">
+                            <div className="card-body">
                                 <div className="row">
-                                    <h4 className="mb-3 wh4">Whitelist Crypto Address <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."></i></h4>                                    
+                                    <h5 className="mb-2 wh4"><span className="text-grediant">Whitelist Crypto Address</span> <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."></i></h5>                                    
                                 </div>
-                                <div><button className="btn btn-sm btn-success col-md-8 mr-auto" onClick={()=>{setAddWltMdl(true)}}>Add Wallet Address</button></div>
+                                <div><button className="btn-primary-grediant btn-sm" onClick={()=>{setAddWltMdl(true)}}>Add Wallet Address</button></div>
                             </div>
 						</div>
 					</div>
-                    <div className="col-md-6  col-xl-4">
+                    <div className="col-md-6 mb-3 col-xl-4">
 						<div className="card">
-                            <div className="card-body pt-2 mt-3">
+                            <div className="card-body">
                                 <div className="row">
-                                    <h4 className="mb-3 wh4">Market Price</h4>                                    
+                                    <h5 className="mb-4 wh4"><span className="text-grediant">Market Price</span></h5>                                    
                                 </div>
                                 <div className="row">
                                     <div className="col-6 border-right-warning">
-                                        <p className="mb-0  text-right"><span className="font-17 font-w600 text-black">USDT: </span><span className="font-17 font-w600 text-success">₹{marketPrice?.usdt || 0}</span></p>
+                                        <p className="mb-0  text-right"><span className="font-17 font-w600 text-white">USDT: </span><span className="font-17 font-w600 text-info">₹{marketPrice?.usdt || 0}</span></p>
                                     </div>
                                     <div className="col-6">
-                                    <p className="mb-0 text-left"><span className="font-17 font-w600 text-black">IFV: </span><span className="font-17 font-w600 text-success">₹{marketPrice?.ifv || 0}</span></p>
+                                    <p className="mb-0 text-left"><span className="font-17 font-w600 text-white">IFV: </span><span className="font-17 font-w600 text-info">₹{marketPrice?.ifv || 0}</span></p>
                                     </div>
                                 </div>
                             </div>
@@ -244,11 +245,11 @@ export default function Wallet() {
 					</div>
 				</div>
                 <div className="row">
-                    <div className="col-xl-4 col-md-6">
+                    <div className="col-xl-4 mb-3 col-md-6">
 						<div className="card">
-                            <div className="card-body pt-2 mt-3">
+                            <div className="card-body">
                                 <div className="row">
-                                    <h4 className="mb-3 wh4"><i className="fa fa-wallet mr-2"></i>INR Balance <span className="float-end">₹{formatCurrency(authData?.balance.INR)}</span></h4>
+                                    <h5 className="mb-3 wh4"><i className="fa fa-wallet mr-2"></i><span className="text-purple-light">INR Balance</span> <span className="float-end">₹{formatCurrency(authData?.balance.INR)}</span></h5>
                                 </div>
                                 <div className="col-md-12  text-center">
                                     <InrWithdrawRequest bankData={bankData} isWithPinSet={withPinSt} refreshWithHis = {()=>get_inr_with_history()}/>
@@ -257,28 +258,28 @@ export default function Wallet() {
                             </div>
 						</div>
 					</div>
-                    <div className="col-xl-4 col-md-6">
+                    <div className="col-xl-4 mb-3 col-md-6">
 						<div className="card">
-                            <div className="card-body pt-2 mt-3">
+                            <div className="card-body">
                                 <div className="row">
-                                    <h4 className="mb-3 wh4"><i className="fa fa-wallet mr-2"></i>USDT Balance <span className="float-end">{formatCurrency(authData?.balance.USDT)} USDT</span></h4>
+                                    <h5 className="mb-3 wh4"><i className="fa fa-wallet mr-2"></i><span className="text-purple-light">USDT Balance</span> <span className="float-end">{formatCurrency(authData?.balance.USDT)} USDT</span></h5>
                                 </div>
                                 <div className="col-md-12  text-center">
                                     <UsdtWithdrawRequest withFee = {walletData?.usdtWithFee} usdtWithRule = {walletData?.usdtWithRule} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()}/>
-                                    <button className="btn btn-sm btn-success ml-11" disabled={!isDeposit} onClick={()=>{setDepCoin('USDT');setShowMdl(isDeposit ? true : false)}}>Deposit USDT</button>
+                                    <button className="btn-sm btn-blue ml-11" disabled={!isDeposit} onClick={()=>{setDepCoin('USDT');setShowMdl(isDeposit ? true : false)}}>Deposit USDT</button>
                                 </div>
                             </div>
 						</div>
 					</div>
-                    <div className="col-xl-4 col-md-6">
+                    <div className="col-xl-4 mb-3 col-md-6">
 						<div className="card">
-                            <div className="card-body pt-2 mt-3">
+                            <div className="card-body">
                                 <div className="row">
-                                    <h4 className="mb-3 wh4"><i className="fa fa-wallet mr-2"></i>IFV Balance <span className="float-end">{formatCurrency(authData?.balance.IFV)} IFV</span></h4>
+                                    <h5 className="mb-3 wh4"><i className="fa fa-wallet mr-2"></i><span className="text-purple-light">IFV Balance</span> <span className="float-end">{formatCurrency(authData?.balance.IFV)} IFV</span></h5>
                                 </div>
                                 <div className="col-md-12  text-center">
                                 <IfvWithdrawRequest withFee = {walletData?.ifvWithFee} ifvUsdtPrice={walletData?.ifvUsdtPrice} ifvWithRule={walletData?.ifvWithRule} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_ifv_with_history()}/>
-                                    <button className="btn btn-sm btn-success ml-11" disabled={!isDeposit} onClick={()=>{setDepCoin('IFV');setShowMdl(isDeposit ? true : false)}}>Deposit IFV</button>
+                                    <button className="btn-sm btn-blue ml-11" disabled={!isDeposit} onClick={()=>{setDepCoin('IFV');setShowMdl(isDeposit ? true : false)}}>Deposit IFV</button>
                                 </div>
                             </div>
 						</div>
@@ -289,68 +290,66 @@ export default function Wallet() {
                         <div className="card-body">
                             <div className="row">
                                 <div className="col-lg-12">
-                                    <div className="fribox">
-                                        <div className="col-md-12">
-                                            <div className="row pb-4">
-                                                <div className={"col-5 col-md-4 col-sm-5 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>{setFdType(0);setTabType(0);get_inr_with_history()}}>
-                                                    <div><span>Withdraw History</span></div>
+                                    <div className="col-md-12">
+                                        <div className="row pb-4">
+                                            <div className={"col-5 col-md-4 col-sm-5 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>{setFdType(0);setTabType(0);get_inr_with_history()}}>
+                                                <div><span className="text-grediant">Withdraw History</span></div>
+                                            </div>
+                                            <div className={"col-5 col-md-4 col-sm-5 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>{setFdType(1);setTabType(0);get_inr_dep_history()}}>
+                                                <div><span className="text-grediant">Deposit History</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {fdType == 0 ?
+                                        <div className="col-lg-12">
+                                            <ul className="nav nav-tabs tsm mb-4 m-auto align-content-center justify-content-center" role="tablist">
+                                                <li className="nav-item">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_with_history()}} data-toggle="tab"><span>INR Withdraw History</span></a>
+                                                </li>
+                                                <li className="nav-item">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_usdt_with_history()}} data-toggle="tab"><span>USDT Withdraw History</span></a>
+                                                </li>
+                                                <li className="nav-item">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_ifv_with_history()}} data-toggle="tab"><span>IFV Withdraw History</span></a>
+                                                </li>
+                                            </ul>
+                                            <div className="tab-content">
+                                            <div className={"container-fluid  tab-pane"+(tabType == 0 ? 'active' : '')}>
+                                                    <InrWithdrawHistory getInrWithlist={getInrWithlist}/>
                                                 </div>
-                                                <div className={"col-5 col-md-4 col-sm-5 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>{setFdType(1);setTabType(0);get_inr_dep_history()}}>
-                                                    <div><span>Deposit History</span></div>
+                                                <div className={"container-fluid   tab-pane"+(tabType == 1 ? 'active' : '')}>
+                                                    <UsdtWithdrawHistory getUsdtWithlist={getUsdtWithlist}/>
+                                                </div>
+                                                <div className={"container-fluid   tab-pane"+(tabType == 2 ? 'active' : '')}>
+                                                    <IfvWithdrawHistory getIfvWithlist={getIfvWithlist}/>
                                                 </div>
                                             </div>
                                         </div>
-                                        {fdType == 0 ?
-                                            <div className="col-lg-12">
-                                                <ul className="nav nav-tabs tsm" role="tablist">
-                                                    <li className="nav-item">
-                                                        <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_with_history()}} data-toggle="tab"><span className="text-black">INR Withdraw History</span></a>
-                                                    </li>
-                                                    <li className="nav-item">
-                                                        <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_usdt_with_history()}} data-toggle="tab"><span className="text-black">USDT Withdraw History</span></a>
-                                                    </li>
-                                                    <li className="nav-item">
-                                                        <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_ifv_with_history()}} data-toggle="tab"><span className="text-black">IFV Withdraw History</span></a>
-                                                    </li>
-                                                </ul>
-                                                <div className="tab-content">
+                                    : 
+                                        <div className="col-lg-12">
+                                            <ul className="nav nav-tabs tsm" role="tablist">
+                                                <li className="nav-item">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_dep_history()}} data-toggle="tab"><span className="text-black">INR Deposit History</span></a>
+                                                </li>
+                                                <li className="nav-item">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_usdt_dep_history()}} data-toggle="tab"><span className="text-black">USDT Deposit History</span></a>
+                                                </li>
+                                                <li className="nav-item">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_ifv_dep_history()}} data-toggle="tab"><span className="text-black">IFV Deposit History</span></a>
+                                                </li>
+                                            </ul>
+                                            <div className="tab-content">
                                                 <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
-                                                        <InrWithdrawHistory getInrWithlist={getInrWithlist}/>
-                                                    </div>
-                                                    <div className={"container-fluid  mb-4 tab-pane"+(tabType == 1 ? 'active' : '')}>
-                                                        <UsdtWithdrawHistory getUsdtWithlist={getUsdtWithlist}/>
-                                                    </div>
-                                                    <div className={"container-fluid  mb-4 tab-pane"+(tabType == 2 ? 'active' : '')}>
-                                                        <IfvWithdrawHistory getIfvWithlist={getIfvWithlist}/>
-                                                    </div>
+                                                    <InrDepositHistory getInrDeplist={getInrDeplist}/>
+                                                </div>
+                                                <div className={"container-fluid  mb-4 tab-pane"+(tabType == 1 ? 'active' : '')}>
+                                                    <UsdtDepositHistory getUsdtDeplist={getUsdtDeplist}/>
+                                                </div>
+                                                <div className={"container-fluid  mb-4 tab-pane"+(tabType == 2 ? 'active' : '')}>
+                                                    <IfvDepositHistory getIfvDeplist={getIfvDeplist}/>
                                                 </div>
                                             </div>
-                                        : 
-                                            <div className="col-lg-12">
-                                                <ul className="nav nav-tabs tsm" role="tablist">
-                                                    <li className="nav-item">
-                                                        <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_dep_history()}} data-toggle="tab"><span className="text-black">INR Deposit History</span></a>
-                                                    </li>
-                                                    <li className="nav-item">
-                                                        <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_usdt_dep_history()}} data-toggle="tab"><span className="text-black">USDT Deposit History</span></a>
-                                                    </li>
-                                                    <li className="nav-item">
-                                                        <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_ifv_dep_history()}} data-toggle="tab"><span className="text-black">IFV Deposit History</span></a>
-                                                    </li>
-                                                </ul>
-                                                <div className="tab-content">
-                                                    <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
-                                                        <InrDepositHistory getInrDeplist={getInrDeplist}/>
-                                                    </div>
-                                                    <div className={"container-fluid  mb-4 tab-pane"+(tabType == 1 ? 'active' : '')}>
-                                                        <UsdtDepositHistory getUsdtDeplist={getUsdtDeplist}/>
-                                                    </div>
-                                                    <div className={"container-fluid  mb-4 tab-pane"+(tabType == 2 ? 'active' : '')}>
-                                                        <IfvDepositHistory getIfvDeplist={getIfvDeplist}/>
-                                                    </div>
-                                                </div>
-                                            </div>}
-                                    </div>
+                                        </div>}
                                 </div>
                             </div>
                         </div>
@@ -390,7 +389,7 @@ export default function Wallet() {
                             <h6 className="text-danger"><i className="fa fa-info-circle"></i> Disclaimer </h6>
                             <ul className="text-black">
                                 <li>• {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
-                                <li>• If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
+                                <li>• If you don&apos;t <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
                                 <li>• Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
                                 <li>• Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
                             </ul>

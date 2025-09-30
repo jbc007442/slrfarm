@@ -180,7 +180,7 @@ export default function Trade() {
 							{swapList.length <= 0 ?
 								<tr>
 									<td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
-										<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+										<img src="/assets/images/nodata.png" className="nodataimg"/>
 										<p><b className="text-black">Trade History Not Found</b></p>
 									</td>
 								</tr>

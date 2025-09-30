@@ -156,7 +156,7 @@ export default function PromoBonusHistory() {
 					{promoBonusData.length <= 0 ?
 						<tr>
 							<td colSpan={5} className="pb-3 pt-3 text-center">
-								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
+								<img src="/assets/images/nodata.png" className="nodataimg"/>
 								<p><b className="text-black">Promo Bonus History Not Found</b></p>
 							</td>
 						</tr>

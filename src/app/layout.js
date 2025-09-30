@@ -41,7 +41,7 @@ export default function RootLayout({ children }) {
       <div id="cursor"></div>
       <div id="cursor-border"></div>
       <Script src="/assets/js/jquery-3.7.1.min.js"></Script>
-      <Script src="/assets/js/bootstrap.min.js"></Script>
+      <Script defer src="/assets/js/bootstrap.min.js"></Script>
       <Script src="/assets/js/validator.min.js"></Script>
       <Script src="/assets/js/jquery.slicknav.js"></Script>
       <Script src="/assets/js/swiper-bundle.min.js"></Script>

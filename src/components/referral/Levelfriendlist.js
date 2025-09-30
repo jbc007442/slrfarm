@@ -125,7 +125,7 @@ const Levelfriendlist = () =>{
                             {fdData.length <= 0 ? 
 												<tr>
 												<td colSpan="6" className='bg-white text-center'>
-													<img className='nodataimg' src="/assets/user/images/nodata.jpg"/>
+													<img className='nodataimg' src="/assets/images/nodata.png"/>
 													<p><b>Level Friends Not Found</b></p>
 												</td>
 												</tr>

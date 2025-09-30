@@ -111,7 +111,7 @@ const Myfriendlist = () =>{
                             {fdData.length <= 0 ? 
 												<tr>
 												<td colSpan="5" className='bg-white text-center'>
-													<img className='nodataimg' src="/assets/user/images/nodata.jpg"/>
+													<img className='nodataimg' src="/assets/images/nodata.png"/>
 													<p><b>Friends Not Found</b></p>
 												</td>
 												</tr>

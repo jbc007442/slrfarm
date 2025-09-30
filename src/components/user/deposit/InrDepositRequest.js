@@ -4,9 +4,9 @@ import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import Flatpickr from "react-flatpickr";
-import { useRouter } from "next/router";
 
 import copy from 'copy-text-to-clipboard';
+import { useRouter } from "next/navigation";
 const InrDepositRequest = (props) =>{
     const router = useRouter()
 
@@ -119,7 +119,7 @@ const InrDepositRequest = (props) =>{
     }
     return <>
     <Toaster position="top-right"/>
-           <button className="btn btn-sm btn-success ml-11" onClick={()=>checkVBankverify()}>Deposit INR</button>
+           <button className="btn-sm btn-blue ml-11" onClick={()=>checkVBankverify()}>Deposit INR</button>
 
         <Modal show={inrDepMdl} size="xl" backdrop="static" centered onHide={()=>{handleDepData();setInrDepMdl(false)}}>
 			<Modal.Header>

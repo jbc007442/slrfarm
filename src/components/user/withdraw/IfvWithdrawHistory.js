@@ -71,7 +71,7 @@ const IfvWithdrawHistory = (props) =>{
                         <div className="form-group">
                             <label className="mb-1"><strong>Date</strong></label>
                             <div>
-                            <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+                            <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateformat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
                             </div>
                         </div>
                     </div>
@@ -87,88 +87,78 @@ const IfvWithdrawHistory = (props) =>{
                         </div>
                     </div>
                     <div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
-                        <button className='btn click-btn btn-common ser-btn' disabled={withdrawHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(withdrawHisLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
+                        <button className='btn-default btn-highlighted  ser-btn' disabled={withdrawHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(withdrawHisLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
                     </div>
 				</div>
-                <div className="earbox">
-                    <div className="table-responsive">
-                        <table className="table display mb-0 cus-tbl  card-table">
-                            {withList.length > 0 ? 
-                                <tbody>
-                                    {withList.map((d,k)=>{
-								return <tr key={k}>
-									<td>
-										<div className="w-maxcontent">
-											<span>Date</span>
-											<div className="text-dark"><b>{dateconvert(d.date)}</b></div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span>Amount</span>
-											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.amount} IFV</h5></div>
-										</div>
-									</td>
-                                    <td>
-										<div className="w-maxcontent">
-											<span>Fee</span>
-											<div><h5 className="mb-0 pt-1 font-w50 text-black">{d.fee} USDT</h5></div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span>Address</span>
-											<div><Link href={process.env.EXPURL+"address/"+d.address} className="mb-0 pt-1 font-w50 text-primary" target="_blank"><b>{d.address.substr(0,5)+'.....'+d.address.substr(-5)}</b></Link></div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span>Hash</span>
-											<div>{d.hash ? <Link href={process.env.EXPURL+"tx/"+d.hash} className="mb-0 pt-1 font-w50 text-primary" target="_blank"><b>{d.hash.substr(0,5)+'.....'+d.hash.substr(-5)}</b></Link> : '-' }</div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span>Status</span>
-											<div><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
-										</div>
-									</td>
-                                    <td className="text-right">
-                                        {d.invoiceUrl ?
-                                        <a download={true} href={"/invoices/withdraw/"+d.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
-                                        :''}
+                <div className="table-responsive">
+                    <table className="table display mb-0 cus-tbl  card-table">
+                        {withList.length > 0 ? 
+                            <tbody>
+                                {withList.map((d,k)=>{
+                            return <tr key={k}>
+                                <td>
+                                    <div className="w-maxcontent">
+                                        <span>Date</span>
+                                        <div className="tblrowdate"><b>{dateconvert(d.date)}</b></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className="w-maxcontent">
+                                        <span>Amount</span>
+                                        <div><h5 className="tblamount pt-1">{d.amount} IFV</h5></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className="w-maxcontent">
+                                        <span>Fee</span>
+                                        <div><h5 className="tblamount pt-1">{d.fee} USDT</h5></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className="w-maxcontent">
+                                        <span>Address</span>
+                                        <div className="pt-1"><Link href={process.env.EXPURL+"address/"+d.address} className="text-primary" target="_blank"><b>{d.address.substr(0,5)+'.....'+d.address.substr(-5)}</b></Link></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className="w-maxcontent">
+                                        <span>Hash</span>
+                                        <div className="pt-1">{d.hash ? <Link href={process.env.EXPURL+"tx/"+d.hash} className="text-primary" target="_blank"><b>{d.hash.substr(0,5)+'.....'+d.hash.substr(-5)}</b></Link> : '-' }</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div className="w-maxcontent">
+                                        <span>Status</span>
+                                        <div className="pt-1"><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
+                                    </div>
+                                </td>
+                                <td className="text-right">
+                                    {d.invoiceUrl ?
+                                    <a download={true} href={"/invoices/withdraw/"+d.invoiceUrl}><span className="btn-download-sm btn"><i className="fa fa-download"></i></span></a>	
+                                    :''}
+                                </td>
+                                
+                        </tr>
+                        })}
+                            </tbody>
+                        :''}
+                        {withList.length <= 0 ?
+                            <>
+                            <tbody>
+                                <tr>
+                                    <td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
+                                        <img src="/assets/images/nodata.png" className="nodataimg"/>
+                                        <p><b>History Not Found</b></p>
                                     </td>
-									
-							</tr>
-							})}
-                                </tbody>
-                            :''}
-                            {withList.length <= 0 ?
-                                <><thead>
-                                    <tr className="text-center">
-                                        <th>Date</th>
-                                        <th>Amount</th>
-                                        <th>Fee</th>
-                                        <th>Address</th>
-                                        <th>Hash</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
-                                            <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-                                            <p><b className="text-black">History Not Found</b></p>
-                                        </td>
-                                    </tr>
-                                </tbody></>
-                            :''}
-                            
-                            
-                        </table>
-                    </div>
+                                </tr>
+                            </tbody></>
+                        :''}
+                        
+                        
+                    </table>
                 </div>
         {withList.length > 0 ? 
+        <div className="col-xl-12 page-pagination">
                     <ReactPaginate
                         breakLabel="..."
                         nextLabel=">"
@@ -177,15 +167,9 @@ const IfvWithdrawHistory = (props) =>{
                         pageCount={totalPage}
                         previousLabel="<"
                         renderOnZeroPageCount={null}
-                        containerClassName="float-end mt-4 pagination pagination-sm pagination-gutter pagination-primary"
-                        pageClassName="page-item"
-                        pageLinkClassName="page-link"
-                        previousLinkClassName="page-link"
-                        nextLinkClassName="page-link"
+                        containerClassName="pagination "
                         activeClassName="active"
-                        previousClassName="page-item page-indicator"
-                        nextClassName="page-item page-indicator"
-                        />
+                        /></div>
                 :''}</>}
     </>
  }
