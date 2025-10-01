@@ -1,3 +1,4 @@
+'use client'
 import { useEffect,useState,useContext  } from "react"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
@@ -57,29 +58,29 @@ export default function HarvestHistory() {
   }
     return (
 		<>
-        <div className="content-body">
-			<div className="container-fluid">
-			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-2 me-auto ">Harvest History</h3>
-				</div>
+        <div className='mainPage'>
+			<div className="container">
 				<div className="card">
-				    <div className="card-header pb-2 d-block border-0">
-						<div className="row">
-							<div className="col-md-5 col-sm-6 col-xl-3">
-								<div className="form-group">
-									<label className="mb-1"><strong>Date</strong></label>
-									<div>
-									<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
-									</div>
-								</div>
-							</div>
-							<div className="col-md-3 col-sm-6 col-xl-2 mb-3">
-								<button className='btn click-btn btn-common ser-btn' disabled={harvestLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+					<div className="row">
+						<div className="col-lg-12">
+							<div className="section-title section-title-center">
+							<h3 className="wow fadeInUp text-grediant"  data-wow-delay="0.2s">Harvest History</h3>
 							</div>
 						</div>
 					</div>
-				</div>
-				<div className="col-md-12">
+					<div className="row">
+						<div className="col-md-5 col-sm-6 col-xl-3">
+							<div className="form-group">
+								<label className="mb-1"><strong>Date</strong></label>
+								<div>
+								<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+								</div>
+							</div>
+						</div>
+						<div className="col-md-3 col-sm-6 col-xl-2 mb-3">
+							<button className='btn-default btn-highlighted ser-btn' disabled={harvestLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+						</div>
+					</div>
 					<div className="table-responsive">
 						<table className="table display mb-4 cus-tbl  card-table">
 							<tbody>
@@ -88,24 +89,24 @@ export default function HarvestHistory() {
 							<td>
 								<div className="w-maxcontent">
 									<span>Date</span>
-									<div className="text-dark"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
+									<div className="tblrowdate"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>Date : {dateconvert(f.date)}</b></div>
 								</div>
 							</td>
 							<td>
 								<div className="w-maxcontent">
 									<span className="earboxhead">Type</span>
-									<div className="text-dark">{f.type == 2 ? "Farm Level Earning Harvest" : (f.type == 1 ? "Passive Earning Harvest" : (f.type == 0 ? "Farm Earning Harvest" : "-"))}</div>
+									<div className="pt-1">{f.type == 2 ? "Farm Level Earning Harvest" : (f.type == 1 ? "Passive Earning Harvest" : (f.type == 0 ? "Farm Earning Harvest" : "-"))}</div>
 								</div>
 							</td>
 							<td>
 								<div className="w-maxcontent">
 									<span>Harvest Amount</span>
-									<div className="d-flex align-items-center">
+									<div className="d-flex align-items-center pt-1">
 										<div className="project-media">
-											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 										</div>
 										<div className="ms-1">
-											<h5 className="mb-0 pt-1 font-w50 text-black">{f.totalAmount} INR</h5>
+											<h5 className="tblamount">{f.totalAmount} INR</h5>
 										</div>
 									</div>
 								</div>
@@ -113,12 +114,12 @@ export default function HarvestHistory() {
 							<td>
 								<div className="w-maxcontent">
 									<span>Fee</span>
-									<div className="d-flex align-items-center">
+									<div className="d-flex align-items-center pt-1">
 										<div className="project-media">
-											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 										</div>
 										<div className="ms-1">
-											<h5 className="mb-0 pt-1 font-w50 text-black">{f.fee} INR</h5>
+											<h5 className="tblamount">{f.fee} INR</h5>
 										</div>
 									</div>
 								</div>
@@ -126,12 +127,12 @@ export default function HarvestHistory() {
 							<td>
 								<div className="w-maxcontent">
 									<span>GST</span>
-									<div className="d-flex align-items-center">
+									<div className="d-flex align-items-center pt-1">
 										<div className="project-media">
-											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 										</div>
 										<div className="ms-1">
-											<h5 className="mb-0 pt-1 font-w50 text-black">{f.gst} INR</h5>
+											<h5 className="tblamount">{f.gst} INR</h5>
 										</div>
 									</div>
 								</div>
@@ -139,12 +140,12 @@ export default function HarvestHistory() {
 							<td>
 								<div className="w-maxcontent">
 									<span>TDS</span>
-									<div className="d-flex align-items-center">
+									<div className="d-flex align-items-center pt-1">
 										<div className="project-media">
-											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 										</div>
 										<div className="ms-1">
-											<h5 className="mb-0 pt-1 font-w50 text-black">{f.tds} INR</h5>
+											<h5 className="tblamount">{f.tds} INR</h5>
 										</div>
 									</div>
 								</div>
@@ -152,19 +153,19 @@ export default function HarvestHistory() {
 							<td>
 								<div className="w-maxcontent">
 									<span>Harvested</span>
-									<div className="d-flex align-items-center">
+									<div className="d-flex align-items-center pt-1">
 										<div className="project-media">
-											<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+											<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 										</div>
 										<div className="ms-1">
-											<h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
+											<h5 className="tblamount">{f.amount} INR</h5>
 										</div>
 									</div>
 								</div>
 							</td>
 							<td className="text-right">
 							{f.invoiceUrl ?
-								<a download={true} href={"/invoices/harvest/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+								<a download={true} href={"/invoices/harvest/"+f.invoiceUrl}><span className="btn-download-sm btn"><i className="fa fa-download"></i></span></a>	
 							:''}
 								</td>
 					    </tr>
@@ -174,7 +175,7 @@ export default function HarvestHistory() {
 						<tr>
 							<td colSpan={8} className="pb-3 pt-3 text-center">
 								<img src="/assets/images/nodata.png" className="nodataimg"/>
-								<p><b className="text-black">Harvest History Not Found</b></p>
+								<p><b>Harvest History Not Found</b></p>
 							</td>
 						</tr>
 					:''}
@@ -182,7 +183,7 @@ export default function HarvestHistory() {
 					</div>
 				</div>
 				{harvestData.length > 0 ? 
-						<div className="col-xl-12">
+						<div className="col-xl-12 page-pagination">
 							<ReactPaginate
 								breakLabel="..."
 								nextLabel=">"
@@ -191,14 +192,8 @@ export default function HarvestHistory() {
 								pageCount={totalPage}
 								previousLabel="<"
 								renderOnZeroPageCount={null}
-								containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
-								pageClassName="page-item"
-								pageLinkClassName="page-link"
-								previousLinkClassName="page-link"
-								nextLinkClassName="page-link"
+								containerClassName="pagination"
 								activeClassName="active"
-								previousClassName="page-item page-indicator"
-								nextClassName="page-item page-indicator"
 								/>
 						</div>:''}
 				

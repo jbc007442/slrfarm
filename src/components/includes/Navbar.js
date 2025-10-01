@@ -54,10 +54,10 @@ export function Navbar() {
                         <Link className="nav-link" href="/farming">Farming</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/farm-activation-history">Farm Activation</Link>
+                        <Link className="nav-link" href="/farming/farm-activation-history">Farm Activation</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/harvest-history">Harvest History</Link>
+                        <Link className="nav-link" href="/farming/harvest-history">Harvest History</Link>
                       </li>
                     </ul>
                   </li>

@@ -1,3 +1,4 @@
+'use client'
 import { useEffect,useState,useContext  } from "react"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
@@ -62,72 +63,72 @@ export default function FarmActivationHistory() {
   }
     return (
 		<>
-        <div className="content-body">
-			<div className="container-fluid">
-			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h4 className="font-w600 title mb-2 me-auto ">Farm Activation History</h4>
-				</div>
+        <div className='mainPage'>
+			<div className="container">
 				<div className="card">
-				    <div className="card-header pb-2 d-block border-0">
-						<div className="row">
-							<div className="col-md-4 col-sm-5 col-xl-3">
-								<div className="form-group">
-									<label className="mb-1"><strong>Date</strong></label>
-									<div>
-									<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
-									</div>
-								</div>
-							</div>
-							<div className="col-md-3 col-sm-4 col-xl-3">
-								<div className="form-group">
-									<label className="mb-1"><strong>Status</strong></label>
-									<select  value={status} onChange={(e)=>setStatus(e.target.value)} className="form-control">
-										<option value="">All</option>
-										<option value="1">Active</option>
-										<option value="3">Eligable for Unstake</option>
-										<option value="4">Unstaked</option>
-									</select>
-								</div>
-							</div>
-							<div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
-								<button className='btn click-btn btn-common ser-btn' disabled={farmLoader} onClick={()=>searchdata()}><i className={'p-1 '+(farmLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+					<div className="row">
+						<div className="col-lg-12">
+							<div className="section-title section-title-center">
+							<h3 className="wow fadeInUp text-grediant"  data-wow-delay="0.2s">Farm Activation History</h3>
 							</div>
 						</div>
 					</div>
-				</div>
-				<div className="col-md-12">
+					<div className="row">
+						<div className="col-md-4 col-sm-5 col-xl-3">
+							<div className="form-group">
+								<label className="mb-1"><strong>Date</strong></label>
+								<div>
+								<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+								</div>
+							</div>
+						</div>
+						<div className="col-md-3 col-sm-4 col-xl-3">
+							<div className="form-group">
+								<label className="mb-1"><strong>Status</strong></label>
+								<select  value={status} onChange={(e)=>setStatus(e.target.value)} className="form-control">
+									<option value="">All</option>
+									<option value="1">Active</option>
+									<option value="3">Eligable for Unstake</option>
+									<option value="4">Unstaked</option>
+								</select>
+							</div>
+						</div>
+						<div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
+							<button className='btn-default btn-highlighted ser-btn' disabled={farmLoader} onClick={()=>searchdata()}><i className={'p-1 '+(farmLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+						</div>
+					</div>
 					<div className="table-responsive">
 						<table className="table display mb-4 cus-tbl card-table">
-                            <tbody>
-							    {farmData.map((f,k)=>{
+							<tbody>
+								{farmData.map((f,k)=>{
 									return <tr key={k}>
 										<td>
 											<div className="w-maxcontent">
 												<span>Date</span>
-												<div className="text-dark"><b>{dateconvert(f.date)}</b></div>
+												<div className="tblrowdate"><b>{dateconvert(f.date)}</b></div>
 											</div>
 										</td>
 										<td>
 											<div className="w-maxcontent">
 												<span>Farm Name</span>
-												<div className="text-dark"><b>{f.name}</b></div>
+												<div className="pt-1"><b>{f.name}</b></div>
 											</div>
 										</td>
 										<td>
 											<div className="w-maxcontent">
 												<span>Price (INR)</span>
-												<div className="d-flex align-items-center">
+												<div className="d-flex align-items-center pt-1">
 													<div className="project-media">
-														<img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
+														<img src={"/assets/images/INR.png"} className="w-25px h-25px" alt=""/>
 													</div>
 													<div className="ms-1">
-														<h5 className="mb-0 pt-1 font-w50 text-black">{f.amount} INR</h5>
+														<h5 className="tblamount">{f.amount} INR</h5>
 													</div>
 												</div>
 											</div>
 										</td>
 										<td className="text-right">
-											<a download={true} href={"/invoices/farm/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
+											<a download={true} href={"/invoices/farm/"+f.invoiceUrl}><span className="btn-download-sm btn"><i className="fa fa-download"></i></span></a>	
 										</td>
 								</tr>
 								})}
@@ -135,7 +136,7 @@ export default function FarmActivationHistory() {
 									<tr>
 										<td colSpan={4} className="col-md-12 pb-3 pt-3 text-center">
 											<img src="/assets/images/nodata.png" className="nodataimg"/>
-											<p><b className="text-black">Farm History Not Found</b></p>
+											<p><b>Farm History Not Found</b></p>
 										</td>
 									</tr>
 								:''}
@@ -143,8 +144,9 @@ export default function FarmActivationHistory() {
 						</table>
 					</div>
 				</div>
+				
 				{farmData.length > 0 ? 
-						<div className="col-xl-12">
+						<div className="col-xl-12 page-pagination">
 							<ReactPaginate
 								breakLabel="..."
 								nextLabel=">"
@@ -153,14 +155,8 @@ export default function FarmActivationHistory() {
 								pageCount={totalPage}
 								previousLabel="<"
 								renderOnZeroPageCount={null}
-								containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
-								pageClassName="page-item"
-								pageLinkClassName="page-link"
-								previousLinkClassName="page-link"
-								nextLinkClassName="page-link"
+								containerClassName="pagination"
 								activeClassName="active"
-								previousClassName="page-item page-indicator"
-								nextClassName="page-item page-indicator"
 								/>
 						</div>:''}
 				
