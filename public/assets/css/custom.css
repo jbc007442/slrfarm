@@ -6645,3 +6645,16 @@ strong{
 .text-purple-light{
     color: #cd96fa;
 }
+.form-control:disabled {
+    background-color: #42267ae6;
+    opacity: 0.8;
+}
+.br-radius-10px{
+    border-radius: 10px;
+}
+.alert-success
+ {
+    --bs-alert-color: var(--bs-success-text-emphasis);
+    --bs-alert-bg: #3d2378;
+    --bs-alert-border-color: #203eb8;
+ }

@@ -1,3 +1,4 @@
+'use client'
 import {getAuth, setAuth, setCookieData} from "@/utils/comman";
 import { useRouter } from "next/router";
 import { useState,useContext,useEffect  } from "react"

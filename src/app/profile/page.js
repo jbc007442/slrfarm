@@ -1,5 +1,6 @@
+'use client'
 import { checkNickname, getAuth, setAuth,checkEmail, checkFullname, setCookieData } from "@/utils/comman";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
@@ -631,8 +632,8 @@ export default function Profile() {
     return (
 		<>
 		<Toaster position="top-right"/>
-        <div className="content-body">
-			<div className="container-fluid">
+        <div className='mainPage'>
+			<div className="container">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
 					<h3 className="font-w600 title mb-2 mt-1 mr-2 ">Profile </h3>
                     {authData?.userRole == 2 ? 
@@ -652,56 +653,55 @@ export default function Profile() {
 				</div>
 				<div className="row">
 					<div className="col-xl-6 col-md-6">
-						<div className="card h-auto">
-							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
-								<div>
-									<h4 className="fs-20 text-black">Personal Details</h4>
-								</div>
-							</div>
-							<div className="card-body pt-2">
-							    <div className="basic-form">
-								    <div className="form-group">
-										<label className="mb-1"><strong>Full Name</strong></label>
-                                        <input type="text" className="form-control" value={userData?.username} readOnly disabled />
-									</div>
-                                    
-                                    <div className="form-group">
-										<label className="mb-1"><strong>Email</strong></label>
-                                        <input type="text" className="form-control" value={userData?.email} readOnly disabled />
-									</div>
-                                    <div className="form-group">
-										<label className="mb-1"><strong>Mobile No.</strong></label>
-                                        <input type="text" className="form-control" value={'+'+userData?.mobile} readOnly disabled />
-									</div>
-                                    {!userData?.stateName ? <div className="form-group">
-                                        <label className="mb-1"><strong>State</strong></label>
-                                        <div className="row">
-                                            <div className="col-md-8 col-sm-8  col-8">
-                                                <select  className="form-control" value={stateName} onChange={(e) => setStateName(e.target.value)}>
-                                                    <option value="">Select...</option>
-                                                    {stateList?.map((r,k)=>{
-                                                        return <option key={k} value={r}>{r}</option>
-                                                    })}
-                                                </select>
-                                            </div>
-                                            <div className="col-md-4 col-sm-4  col-4">
-                                                <button className="btn  btn-common" disabled={submitStateLoader} onClick={()=>updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
-                                            </div>
-                                        </div>
-                                    </div> : <div className="form-group">
-										<label className="mb-1"><strong>State</strong></label>
-                                        <input type="text" className="form-control" value={userData?.stateName} readOnly disabled />
-									</div>}
+						<div className="card h-auto mb-3">
+							<div className="row">
+                                <div className="col-lg-12">
+                                    <div className="section-title section-title-center">
+                                    <h3 className="wow fadeInUp text-grediant"  data-wow-delay="0.2s">Profile Details</h3>
+                                    </div>
                                 </div>
-							</div>
-							
+                            </div>
+                            <div className="col-md-12">
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Full Name</strong></label>
+                                    <input type="text" className="form-control" value={userData?.username} readOnly disabled />
+                                </div>
+                                
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Email</strong></label>
+                                    <input type="text" className="form-control" value={userData?.email} readOnly disabled />
+                                </div>
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Mobile No.</strong></label>
+                                    <input type="text" className="form-control" value={'+'+userData?.mobile} readOnly disabled />
+                                </div>
+                                {!userData?.stateName ? <div className="form-group">
+                                    <label className="mb-1"><strong>State</strong></label>
+                                    <div className="row">
+                                        <div className="col-md-8 col-sm-8  col-8">
+                                            <select  className="form-control" value={stateName} onChange={(e) => setStateName(e.target.value)}>
+                                                <option value="">Select...</option>
+                                                {stateList?.map((r,k)=>{
+                                                    return <option key={k} value={r}>{r}</option>
+                                                })}
+                                            </select>
+                                        </div>
+                                        <div className="col-md-4 col-sm-4  col-4">
+                                            <button className="btn-sm btn-default" disabled={submitStateLoader} onClick={()=>updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                        </div>
+                                    </div>
+                                </div> : <div className="form-group">
+                                    <label className="mb-1"><strong>State</strong></label>
+                                    <input type="text" className="form-control" value={userData?.stateName} readOnly disabled />
+                                </div>}
+                            </div>
 						</div>
-                        <div className="card h-auto">
-                            <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
+                        <div className="card h-auto mb-3">
+                            <div className="pb-2  d-sm-flex flex-wrap">
                                 <div className="col-md-12">
                                     <div className="row">
                                         <div className="col-md-10">
-                                            <h4 className="fs-20 text-black">Two Factor Authentication</h4>
+                                            <h4 className="mb-0 text-grediant">Two Factor Authentication</h4>
                                         </div>
                                         <div className="col-md-2 text-right">
                                             <div className="custom-control custom-switch">
@@ -712,45 +712,43 @@ export default function Profile() {
                                     </div>
                                 </div>
 							</div>
-                            <div className="card-body">
-                                <div className="col-md-12">
-                                    
-                                    {qrcbox &&
-                                    <div className="row">
-                                        {qrcbox && !isUserOnOff ? 
-                                        <div className="col-md-12 text-center">
-                                        <img src={qrc} width="140" alt="" />
+                            <div className="col-md-12">
+                                
+                                {qrcbox &&
+                                <div className="row">
+                                    {qrcbox && !isUserOnOff ? 
+                                    <div className="col-md-12 text-center mt-3">
+                                        <img src={qrc} width="140" alt="" className="br-radius-10px" />
+                                    </div>
+                                    : ''}
+                                    <div className="col-md-12">
+                                    {skey ? 
+                                        <div className="text-center mb-4">
+                                            <p className="mb-3 mt-3 text-info">
+                                                Save this below key, This will useful in future if you loss 2FA
+                                            </p>
+                                            <div className="col-md-12 m-auto">
+                                                <span className="g-secret"><span className="twof-eli">{skey}</span> <span className="cursor-pointer" onClick={()=>copyToClipboard(skey)}><i className="fa fa-copy pl-3 font-weight-bold font-15"></i></span></span>
+                                                
+                                            </div>
                                         </div>
                                         : ''}
-                                        <div className="col-md-12">
-                                        {skey ? 
-                                            <div className="text-center mb-4">
-                                                <p className="font-weight-bold mb-3 text-content">
-                                                    Save this below key, This will useful in future if you loss 2FA
-                                                </p>
-                                                <div className="col-md-12 m-auto">
-                                                    <span className="g-secret"><span className="twof-eli">{skey}</span> <span className="cursor-pointer" onClick={()=>copyToClipboard(skey)}><i className="fa fa-copy pl-3 font-weight-bold font-15"></i></span></span>
-                                                    
-                                                </div>
+                                        <div className="row form-group">
+                                            <div className="col-md-2 col-sm-2"></div>
+                                            <div className="col-md-6 col-sm-6 col-8">
+                                                <input type="text" maxLength="6" value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Enter OTP" onKeyDown={e => e.key === 'Enter' &&  verifyOTP()} className="form-control font-weight-bold text-muted"/>
                                             </div>
-                                            : ''}
-                                            <div className="row form-group">
-                                                <div className="col-md-2 col-sm-2"></div>
-                                                <div className="col-md-6 col-sm-6 col-8">
-                                                    <input type="text" maxLength="6" value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} placeholder="Enter OTP" onKeyDown={e => e.key === 'Enter' &&  verifyOTP()} className="form-control font-weight-bold text-muted"/>
-                                                </div>
-                                                <div className="col-md-4 col-sm-4  col-4 ">
-                                                    <button className="btn  btn-common" disabled={submitLoader} onClick={()=>verifyOTP()}>{submitLoader && (<i className="spinner-border"></i>)} Submit</button>
-                                                </div>
-                                                <div className="col-md-2 col-sm-2 "></div>
+                                            <div className="col-md-4 col-sm-4  col-4 ">
+                                                <button className="btn-primary-grediant" disabled={submitLoader} onClick={()=>verifyOTP()}>{submitLoader && (<i className="spinner-border"></i>)} Submit</button>
                                             </div>
-                                            
+                                            <div className="col-md-2 col-sm-2 "></div>
                                         </div>
+                                        
                                     </div>
-                                    }
-                                    <p className="text-muted mt-3">Download Two-Factor authentication app in your device, this is to help keep your account secure.</p>
-                                    <p className="text-muted">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
                                 </div>
+                                }
+                                <p className="mt-3 mb-1 text-light">Download Two-Factor authentication app in your device, this is to help keep your account secure.</p>
+                                <p className=" text-light">Emergency Backup Code Make a note of this code and keep it somewhere safe. If you lose access to your device you will need this code to register a new device.</p>
                             </div>
                         </div>
                         <WithdrawalPin isWithPinSet={withPinSt}/>
@@ -758,18 +756,16 @@ export default function Profile() {
 					</div>
                     <div className="col-xl-6 col-md-6">
                         {authData?.amlData?.status == 1 ? 
-						<div className="card h-auto">
+						<div className="card h-auto mb-3">
                             {authData?.amlData?.itrStatus == 1 && itrFileData?.itrFile ?
-                            <><div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
-                                <div className="col-md-12">
-                                    <div className="row">
-                                        <div className="col-md-12">
-                                            <h4 className="fs-20 text-black">ITR File</h4>
-                                        </div>
+                            <><div className="row">
+                                <div className="col-lg-12">
+                                    <div className="section-title section-title-center">
+                                        <h3 className="wow fadeInUp text-grediant mb-2">ITR File</h3>
                                     </div>
                                 </div>
-							</div>
-                            <div className="card-body pt-2">
+                            </div>
+                            <div className="pt-2">
                                 <div className="col-md-12 text-center">
                                     <embed src={"liveness/kyc/itrfile/"+itrFileData?.itrFile} type="application/pdf" class="w-100 h-64 rounded border" />
                                 </div>
@@ -782,17 +778,18 @@ export default function Profile() {
 
                             </div></>
                              :
-                            <><div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
-                                <div className="col-md-12">
-                                    <div className="row">
-                                        <div className="col-md-12">
-                                            <h4 className="fs-20 text-black">Upgrade Super Trader {[0,2].includes(itrFileData?.itrStatus) ? <small className={"font-13 "+(itrFileData?.itrStatus == 0 ? 'text-warning' : 'text-danger')}>{itrFileData?.itrStatus == 0 ? '(Pending)' : '(Rejected)'}</small> : ""}</h4>
-                                            <p className={"mb-0 "+(itrFileData?.itrStatus == 0 ? 'text-warning' : (itrFileData?.itrStatus == 2 ? "text-danger" : ""))}>{itrFileData?.itrStatus == 0 ? 'Waiting for aprroval.' :  itrFileData?.itrStatus == 2 ? itrFileData.itrRejectReason : "Upload your ITR file for become super trader."}</p>
-                                        </div>
+                            <>
+                            <div className="row">
+                                <div className="col-lg-12">
+                                    <div className="section-title section-title-center">
+                                        <h3 className="wow fadeInUp text-grediant mb-2">Upgrade Super Trader</h3>
+                                        <h6 className="wow fadeInUp subheading mb-3" data-wow-delay="0.2s" data-cursor="-opaque">
+                                        {itrFileData?.itrStatus == 0 ? 'Waiting for aprroval.' :  itrFileData?.itrStatus == 2 ? itrFileData.itrRejectReason : "Upload your ITR file for become super trader."}
+                                        </h6>
                                     </div>
                                 </div>
-							</div>
-                            <div className={"card-body pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
+                            </div>
+                            <div className={" pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
                                 {authData?.kycStatus!=1 ? 
                                     <div className="withoverlay"></div>
                                 : ''}
@@ -813,73 +810,71 @@ export default function Profile() {
                                        
                                     </div>
                                     <div className="col-md-12 text-center mt-3">
-                                      <button className="btn btn-common" onClick={() => handleSubmit()} disabled={itrFileLoader}>{itrFileLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} {itrFileData?.itrStatus == 2 || itrFileData?.itrStatus == 0 ? "Update ITR File" : "Upgrade Super Trade"}</button>
+                                      <button className="btn-primary-grediant" onClick={() => handleSubmit()} disabled={itrFileLoader}>{itrFileLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} {itrFileData?.itrStatus == 2 || itrFileData?.itrStatus == 0 ? "Update ITR File" : "Upgrade Super Trade"}</button>
                                     </div>
                                 </div>
                             </div></>
                             }
                         </div> : ''}
-                        <div className="card h-auto">
-							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
-								<div>
-									<h4 className="fs-20 text-black">Change Password</h4>
-								</div>
-							</div>
-							<div className="card-body pt-2">
-							    <div className="basic-form">
-								    <div className="form-group">
-										<label className="mb-1"><strong>Current Password</strong></label>
-										<div className="input-group">
-											<input type={passTlg ? "password" : "text"} className="form-control" value={passData.oldPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,oldPass:e.target.value})} placeholder="Enter Current Password"/>
-											<div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
-									</div>
-									<div className="form-group">
-										<label className="mb-1"><strong>New Password</strong></label>
-										<div className="input-group">
-											<input type={newPassTlg ? "password" : "text"} onKeyUp={chk_psw} className="form-control" value={passData.newPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,newPass:e.target.value})} placeholder="Enter New Password"/>
-											<div className="input-group-text" onClick={()=>setNewPassTlg(!newPassTlg)}><i className={"fa fa-"+(!newPassTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
-										<div className="mt-2">
-											<p>
-											At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
-											</p>
-										</div>
-									</div>
-									<div className="form-group">
-										<label className="mb-1"><strong>Confirm Password</strong></label>
-										<div className="input-group">
-											<input type={cfmPassTlg ? "password" : "text"} className="form-control" value={passData.cfmPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,cfmPass:e.target.value})} placeholder="Enter Confirm Password"/>
-											<div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(!cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
-									</div>
-                                    <div className="form-group mb-0">
-                                        <label className="mb-1"><strong>Email OTP</strong></label>
-                                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  changePass()} maxLength={6} className="form-control" placeholder="Email OTP" value={passData.emailOtp} onChange={(e)=>setPassData({...passData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                                        <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
+                        <div className="card h-auto mb-3">
+							<div className="row">
+                                <div className="col-lg-12">
+                                    <div className="section-title section-title-center">
+                                        <h3 className="wow fadeInUp text-grediant mb-2">Change Password</h3>
                                     </div>
-                                    <div className="form-group">
-                                        <label className="mb-1"><strong>{isUserOnOff ? '2FA Code' : 'Mobile OTP'}</strong></label>
-                                        <input type="text" onKeyDown={e => e.key === 'Enter' &&  changePass()} maxLength={6} className="form-control" placeholder={isUserOnOff ? '2FA Code' : 'Mobile OTP'} value={passData.mtOtp} onChange={(e)=>setPassData({...passData,mtOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                                        {!isUserOnOff ?
-                                        <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
-                                        :''}
-                                    </div>
-									<div className="form-group mb-0 text-center m-auto">
-									     <button className="btn  btn-common" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
-									</div>
                                 </div>
-							</div>
+                            </div>
+                            <div className="mt-4">
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Current Password</strong></label>
+                                    <div className="input-group">
+                                        <input type={passTlg ? "password" : "text"} className="form-control" value={passData.oldPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,oldPass:e.target.value})} placeholder="Enter Current Password"/>
+                                        <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                                    </div>
+                                </div>
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>New Password</strong></label>
+                                    <div className="input-group">
+                                        <input type={newPassTlg ? "password" : "text"} onKeyUp={chk_psw} className="form-control" value={passData.newPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,newPass:e.target.value})} placeholder="Enter New Password"/>
+                                        <div className="input-group-text" onClick={()=>setNewPassTlg(!newPassTlg)}><i className={"fa fa-"+(!newPassTlg ? 'eye': 'eye-slash')+""}></i></div>
+                                    </div>
+                                    <div className="mt-2">
+                                        <p className="mb-0 text-white">
+                                        At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Confirm Password</strong></label>
+                                    <div className="input-group">
+                                        <input type={cfmPassTlg ? "password" : "text"} className="form-control" value={passData.cfmPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,cfmPass:e.target.value})} placeholder="Enter Confirm Password"/>
+                                        <div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(!cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
+                                    </div>
+                                </div>
+                                <div className="form-group mb-0">
+                                    <label className="mb-1"><strong>Email OTP</strong></label>
+                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  changePass()} maxLength={6} className="form-control" placeholder="Email OTP" value={passData.emailOtp} onChange={(e)=>setPassData({...passData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                    <div className={"mt-1 text-end text-info "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
+                                </div>
+                                <div className="form-group">
+                                    <label className="mb-1"><strong>{isUserOnOff ? '2FA Code' : 'Mobile OTP'}</strong></label>
+                                    <input type="text" onKeyDown={e => e.key === 'Enter' &&  changePass()} maxLength={6} className="form-control" placeholder={isUserOnOff ? '2FA Code' : 'Mobile OTP'} value={passData.mtOtp} onChange={(e)=>setPassData({...passData,mtOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
+                                    {!isUserOnOff ?
+                                    <div className={"mt-1 text-end text-info "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
+                                    :''}
+                                </div>
+                                <div className="form-group mb-0 text-center m-auto">
+                                        <button className="btn-primary-grediant" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+                                </div>
+                            </div>
 							
 						</div>
                         
-                         <div className="card h-auto">
+                         <div className="card h-auto mb-3">
                             <div className="row">
                                 <div className="col-md-12">
-                                    <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
-                                        <div>
-                                            <h4 className="fs-20 text-black mb-0">MY GST No.</h4>
-                                        </div>
+                                    <div className="d-sm-flex">
+                                        <h5 className="mb-0 text-grediant">MY GST No.</h5>
                                     </div>
                                     <div className="card-body pt-2 pb-0">
                                         <div className="basic-form">
@@ -890,17 +885,15 @@ export default function Profile() {
                                                     </div>
                                                 </div>
                                                 <div className="col-md-4 text-right">
-                                                    <button className="btn  btn-common" onClick={()=>changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
+                                                    <button className="btn-primary-grediant" onClick={()=>changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div className="col-md-12">
-                                    <div className="card-header pb-1 d-block d-sm-flex flex-wrap border-0">
-                                        <div>
-                                            <h4 className="fs-20 text-black mb-0">Your Nickname</h4>
-                                        </div>
+                                    <div className="d-sm-flex">
+                                        <h5 className="mb-0 text-grediant">Your Nickname</h5>
                                     </div>
                                     <div className="card-body pt-2 ">
                                         <div className="basic-form">
@@ -911,7 +904,7 @@ export default function Profile() {
                                                     </div>
                                                 </div>
                                                 <div className="col-md-4 text-right">
-                                                    <button className="btn  btn-common" onClick={()=>addnickname()} disabled={nicknameLoader}>{nicknameLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
+                                                    <button className="btn-primary-grediant" onClick={()=>addnickname()} disabled={nicknameLoader}>{nicknameLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -919,31 +912,32 @@ export default function Profile() {
                                 </div>
                             </div>
 						</div>
+                        <WhitelistAddress userData={userData}/>
                     </div>
                     <div className="col-xl-12">
 						<div className="card">
-							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
-								<div>
-									<h4 className="fs-20 text-black">Nominee Details</h4>
-                                    {authData?.kycStatus!=1 ?
-                                    <div className="col-md-12">
-                                        <h4 className="mb-0 text-black-50"><span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></h4>
-                                    </div> :''}
-								</div>
-							</div>
-							<div className={"card-body pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
+                            <div className="row">
+                                <div className="col-lg-12">
+                                    <div className="section-title section-title-center">
+                                    <h3 className="wow fadeInUp text-grediant mb-2"  data-wow-delay="0.2s">Nominee Details</h3>
+                                    <h6 className="wow fadeInUp subheading" data-wow-delay="0.2s" data-cursor="-opaque">
+									<i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></h6>
+                                    </div>
+                                </div>
+                            </div>
+							<div className={"mt-5 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
                                 {authData?.kycStatus!=1 ? 
                                     <div className="withoverlay"></div>
                                 : ''}
 							    <div className="basic-form">
                                     <div className="row">
-                                        <div className="col-md-4">
+                                        <div className="col-md-4 mb-3">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Full Name</strong></label>
                                                 <input type="text" className="form-control" value={nomineeData.fullname} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,fullname:e.target.value})} placeholder="Enter Fullname"/>
                                             </div>
                                         </div>
-                                        <div className="col-md-4">
+                                        <div className="col-md-4 mb-3">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Relation</strong></label>
                                                 <select  className="form-control" value={nomineeData.relation} onChange={(e) => setNomineeData({...nomineeData,relation:e.target.value})}>
@@ -955,20 +949,20 @@ export default function Profile() {
                                                 </select>
                                             </div>
                                         </div>
-                                        <div className="col-md-4">
+                                        <div className="col-md-4 mb-3">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Email</strong></label>
                                                 <input type="text" className="form-control" value={nomineeData.email} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,email:e.target.value})} placeholder="Enter Email"/>
                                             </div>
                                         </div>
-                                        <div className="col-md-4">
+                                        <div className="col-md-4 mb-3">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Mobile</strong></label>
                                                 <PhoneInput countryCodeEditable={false} searchclass={true}  className="w-100" onKeyDown={e => e.key === 'Enter' &&  signFirstStep()} value={nomineeData.mobile} 
                                                  onChange={(value, country) => handlePhonNumber(value, country)} />         
                                             </div>
                                         </div>
-                                        <div className="col-md-4">
+                                        <div className="col-md-4 mb-3">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Document Type</strong></label>
                                                 <select className="form-control" value={nomineeData.documentType} onChange={(e) => setNomineeData({...nomineeData,documentType:e.target.value})}>
@@ -980,14 +974,14 @@ export default function Profile() {
                                                 </select>
                                             </div>
                                         </div>
-                                        <div className="col-md-4">
+                                        <div className="col-md-4 mb-3">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Document Number</strong></label>
                                                 <input type="text" className="form-control" value={nomineeData.documentNumber} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,documentNumber:e.target.value})} placeholder="Enter Document Number"/>
                                             </div>
                                         </div>
                                         
-                                        <div className="col-md-4">
+                                        <div className="col-md-4 mb-3">
                                             <div className="form-group">
                                                 <label className="mb-1"><strong>Date Of Birth</strong></label>
                                                 <input type="date" className="form-control" value={nomineeData.dob} onKeyDown={e => e.key === 'Enter' &&  changeNominee()} onChange={(e) => setNomineeData({...nomineeData,dob:e.target.value})} placeholder="Select..."/>
@@ -995,15 +989,15 @@ export default function Profile() {
                                             </div>
                                         </div>
                                     </div>
-									<div className="form-group mb-0 text-center m-auto mt-3">
-									     <button className="btn  btn-common" onClick={()=>changeNominee()} disabled={nomineeLoader}>{nomineeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
+									<div className="text-center m-auto">
+									     <button className="btn-primary-grediant" onClick={()=>changeNominee()} disabled={nomineeLoader}>{nomineeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
 									</div>
                                 </div>
 							</div>
 							
 						</div>
 					</div>
-                    <WhitelistAddress userData={userData}/>
+                    
                     
 				</div>
 			</div>

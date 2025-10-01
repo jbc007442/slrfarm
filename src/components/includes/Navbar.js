@@ -96,10 +96,10 @@ export function Navbar() {
                     <Link className="nav-link" href="#">History</Link>
                     <ul>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/promo-bonus-history">Promo Bonus History</Link>
+                        <Link className="nav-link" href="/history/promo-bonus-history">Promo Bonus History</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/transaction-history">Transaction History</Link>
+                        <Link className="nav-link" href="/history/transaction-history">Transaction History</Link>
                       </li>
                     </ul>
                   </li>

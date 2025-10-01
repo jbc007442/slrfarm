@@ -1,3 +1,4 @@
+'use client'
 import { getAuth} from "@/utils/comman";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
@@ -6,7 +7,6 @@ import Modal from 'react-bootstrap/Modal';
 var _ = require('lodash');
 import Link from "next/link";
 import Script from "next/script";
-import RetailerForm from "@/components/user/amlFormData/RetailerForm";
 
 export default function Kyc() {
     const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
@@ -185,7 +185,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label><strong>Your Name</strong></label>
-                                            <input type="text"  readOnly value={userInfo.username} className="form-control" readOnly disabled />
+                                            <input type="text"  readOnly value={userInfo.username} className="form-control"  disabled />
                                         </div>
                                     </div>
                                     :''}

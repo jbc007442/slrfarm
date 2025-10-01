@@ -353,10 +353,10 @@ export default function Swap() {
 									<div className="row">
                                         <div className="col-lg-12">
                                             <div className="section-title section-title-center">
-                                            <h3 className="wow fadeInUp text-grediant">Market History</h3>
-                                            <h6 className="wow fadeInUp subheading mb-3" data-wow-delay="0.2s" data-cursor="-opaque">
-                                            showcasing real-time swap activity on our platform. Stay updated with transparent trade history, reflecting competitive rates and seamless exchanges.
-                                            </h6>
+												<h3 className="wow fadeInUp text-grediant">Market History</h3>
+												<h6 className="wow fadeInUp subheading mb-3" data-wow-delay="0.2s" data-cursor="-opaque">
+												showcasing real-time swap activity on our platform. Stay updated with transparent trade history, reflecting competitive rates and seamless exchanges.
+												</h6>
                                             </div>
                                         </div>
                                     </div>

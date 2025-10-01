@@ -110,16 +110,16 @@ const WhitelistAddress = (props) =>{
         }
     }
     return <>
-        <div className="col-xl-6">
+        <div className="col-xl-12 mb-3 ">
             <div className="card">
                 <div className="card-header pb-2 d-block  flex-wrap border-0">
                     <div className="row ">
                         <div className="col-md-7">
-                            <h4 className="fs-20 text-black">Whitelist Addresses</h4>
+                            <h4 className="text-grediant">Whitelist Addresses</h4>
                         </div>
                         {whiteAddress.length < 10 ?
                         <div className="col-md-5 text-right">
-                            <button className="btn btn-common p-2" onClick={()=>setShowMdl(true)}>Add Address</button>
+                            <button className="btn-blue" onClick={()=>setShowMdl(true)}>Add Address</button>
                         </div>
                         :''}
                         {whiteAddress.length <= 0 ?
@@ -141,22 +141,22 @@ const WhitelistAddress = (props) =>{
                         {whiteAddress.length <= 0 ?
                             <div className="col-md-12 text-center">
                                 <img src="/assets/images/nodata.png" className="nodataimg"/>
-                                <p><b className="text-black">Whitelist Addresses Not Found</b></p>
+                                <p><b>Whitelist Addresses Not Found</b></p>
                             </div>
                         :''}
                     </div>
                 </div>
             </div>
         </div>
-        <div className="col-xl-6">
+        <div className="col-xl-12">
             <div className="card">
-                <div className="card-header pb-2 d-block  flex-wrap border-0">
-                    <div className="row ">
-                        <div className="col-md-12">
-                            <h4 className="fs-20 text-black">Set Primary Wallet  Address</h4>
-                            {!primaryAddresses?.deposit || !primaryAddresses?.withdraw ?
-                               <p className="text-danger"><i className="fa fa-info-circle mb-0"></i> You need to set a primary wallet address before {!primaryAddresses?.deposit && !primaryAddresses?.withdraw ? 'deposit & withdrawal' : (!primaryAddresses?.deposit ? 'deposit' : 'withdrawal')}.</p>
-                            : ''}
+                <div className="row">
+                    <div className="col-lg-12">
+                        <div className="section-title section-title-center">
+                            <h3 className="wow fadeInUp text-grediant mb-2">Set Primary Wallet  Address</h3>
+                             {!primaryAddresses?.deposit || !primaryAddresses?.withdraw ? <h6 className="wow fadeInUp subheading mb-3" data-wow-delay="0.2s" data-cursor="-opaque">
+                            <i className="fa fa-info-circle mb-0"></i> You need to set a primary wallet address before {!primaryAddresses?.deposit && !primaryAddresses?.withdraw ? 'deposit & withdrawal' : (!primaryAddresses?.deposit ? 'deposit' : 'withdrawal')}.
+                            </h6> :''}
                         </div>
                     </div>
                 </div>
@@ -167,8 +167,8 @@ const WhitelistAddress = (props) =>{
                             
                             <select className="form-control" value={depositPrimaryAdd} onChange={(e)=>setDepositPrimaryAdd(e.target.value)}>
                                 <option value="">Select Address</option>
-                                {whiteAddress.map((a)=>{
-                                return <option value={a.address}>{a.address}</option>
+                                {whiteAddress.map((a,k)=>{
+                                return <option key={k} value={a.address}>{a.address}</option>
                                 })}
                             </select>
                         </div>

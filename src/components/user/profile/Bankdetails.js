@@ -220,28 +220,23 @@ const BankDetails = (props) =>{
         }
     } 
     return <>
-        <div className="card h-auto">
-            <div className="card-header pb-2 d-block  flex-wrap border-0">
-           
-                <div className="row">
-                    
-                    <div className="col-md-6 col-6">
-                        <h4 className="fs-20 text-black banktitsm">Bank Account</h4>
-                    </div>
-                    {props.bankData?.isEdit && !showBankSubBtn && props.bankData?.isShowBtn && authData?.kycStatus==1 ?
-                        <div className="col-md-6 col-6 text-right">
-                            <button className="btn btn-success btn-snbank btn-sm" onClick={()=>setShowBankSubBtn(true)}>Edit Bank Account</button>
-                        </div>
-                    :''}
+        <div className="card h-auto mb-3">
+            <div className="row">
+                <div className="col-md-6 col-6">
+                    <h4 className="text-grediant">Bank Account</h4>
                 </div>
-                {authData?.kycStatus!=1 ?
-                    <div className="col-md-12">
-                        <h4 className="mb-0 text-black-50"><span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></h4>
+                {props.bankData?.isEdit && !showBankSubBtn && props.bankData?.isShowBtn && authData?.kycStatus==1 ?
+                    <div className="col-md-6 col-6 text-right">
+                        <button className="btn btn-blue" onClick={()=>setShowBankSubBtn(true)}>Edit Bank Account</button>
                     </div>
                 :''}
             </div>
-           
-            <div className={"card-body pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
+            {authData?.kycStatus!=1 ?
+                <div className="col-md-12">
+                    <h4 className="mb-0 text-black-50"><span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></h4>
+                </div>
+            :''}
+            <div className={"pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
                 
                 {authData?.kycStatus!=1 ? 
                     <div className="withoverlay"></div>
@@ -250,7 +245,7 @@ const BankDetails = (props) =>{
                 <div className="col-md-12 mb-2">
                     <div className="alert alert-success pt-3 pb-3">
                         <h5 className="text-success">Bank account verified</h5>
-                        <p className="text-dark mb-1">You can now make deposits & withdrawals</p>
+                        <p className="text-info mb-1">You can now make deposits & withdrawals</p>
                     </div>
                 </div>
                 :''}
@@ -293,7 +288,7 @@ const BankDetails = (props) =>{
                         <div className="form-group mb-0">
                             <label className="mb-1"><strong>Email OTP</strong></label>
                             <input type="text" onKeyDown={e => e.key === 'Enter' &&  submitBankDetails()} maxLength={6} className="form-control" placeholder="Email OTP" value={bankData.emailOtp} onChange={(e)=>setBankData({...bankData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                            <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
+                            <div className={"mt-1 text-end text-info "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
                         </div>
                     </div>
                     <div className="col-md-6">
@@ -301,13 +296,13 @@ const BankDetails = (props) =>{
                             <label className="mb-1"><strong>{isTwoFaon ? '2FA Code' : 'Mobile OTP'}</strong></label>
                             <input type="text" onKeyDown={e => e.key === 'Enter' &&  submitBankDetails()} maxLength={6} className="form-control" placeholder={isTwoFaon ? '2FA Code' : 'Mobile OTP'} value={bankData.mtOtp} onChange={(e)=>setBankData({...bankData,mtOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
                             {!isTwoFaon ?
-                            <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
+                            <div className={"mt-1 text-end text-info "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
                             :''}
                         </div>
                     </div>
-                    <div className="col-md-12 text-center">
-                        {!props.bankData?.isShowBtn || showBankSubBtn  && <button className="btn btn-common-cancel mr-2" onClick={()=>{setPreBankData(), setShowBankSubBtn(false)}}>Cancel</button>}
-                        <button className="btn btn-common" onClick={()=>submitBankDetails()} disabled={addBankLoader}><i className={(addBankLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
+                    <div className="col-md-12 text-center mt-3">
+                        {!props.bankData?.isShowBtn || showBankSubBtn  && <button className="btn-blue mr-2" onClick={()=>{setPreBankData(), setShowBankSubBtn(false)}}>Cancel</button>}
+                        <button className="btn-primary-grediant" onClick={()=>submitBankDetails()} disabled={addBankLoader}><i className={(addBankLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit</button>
                     </div></>
                     :''}
                 </div>

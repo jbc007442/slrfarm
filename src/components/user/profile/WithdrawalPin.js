@@ -211,24 +211,19 @@ const WithdrawalPin = (props) =>{
         }
     }
     return <>
-        <div className="card h-auto">
-            <div className="card-header pb-2 d-block  flex-wrap border-0">
-                <div className="row ">
-                    <div className="col-md-12">
-                        <h4 className="fs-20 text-black">Set a withdrawal password to continue</h4>
+        <div className="card h-auto mb-3">
+            <div className="row">
+                <div className="col-lg-12">
+                    <div className="section-title section-title-center">
+                        <h3 className="wow fadeInUp text-grediant mb-2"  data-wow-delay="0.2s">Set a withdrawal password to continue</h3>
+                        <h6 className="wow fadeInUp subheading mb-3" data-wow-delay="0.2s" data-cursor="-opaque">
+												This is required to make your inr and crypto withdrawals more secure.</h6>
                     </div>
                 </div>
             </div>
-            <div className="card-body pt-2">
-                <div className="row">
-                    <div className="col-md-12">
-                        <p>This is required to make your inr and crypto withdrawals more secure.</p>
-                    </div>
-                </div>
-                <div className="row">
-                    <div className="col-md-12 text-center">
-                        <button className="btn btn-common" onClick={()=>handleWithpinMdl(1)}>{withPinData.isChangePin ? 'Change' : 'Set'} Pin</button>
-                    </div>
+            <div className="row">
+                <div className="col-md-12 text-center">
+                    <button className="btn-default" onClick={()=>handleWithpinMdl(1)}>{withPinData.isChangePin ? 'Change' : 'Set'} Pin</button>
                 </div>
             </div>
         </div>

@@ -1,3 +1,4 @@
+'use client'
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
 import { dateconvert, filterdate,getAuth, setAuth, toFloat } from "@/utils/comman"
@@ -5,7 +6,6 @@ import toast, { Toaster } from "react-hot-toast"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
-import Swal from 'sweetalert2';
 import moment from 'moment';
 import Modal from 'react-bootstrap/Modal';
 export default function Liquidity() {
@@ -347,8 +347,8 @@ export default function Liquidity() {
     return (
 		<>
 		<Toaster position="top-right"/>
-        <div className="content-body">
-			<div className="container-fluid">
+        <div className='mainPage'>
+			<div className="container">
 			    <div className="form-head  mb-1 d-flex flex-wrap align-items-center">
 					<h4 className="font-w600 title  me-auto ">Liquidity</h4>
 				</div>
@@ -590,7 +590,7 @@ export default function Liquidity() {
 												<div className="form-group">
 													<label className="mb-1"><strong>Date</strong></label>
 													<div>
-													<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+													<Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateformat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
 													</div>
 												</div>
 											</div>

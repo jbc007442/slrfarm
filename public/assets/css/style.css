@@ -1009,13 +1009,13 @@ margin-bottom: 1px;
   white-space: nowrap;
   width: 90%;
 }
-.whitelistbox{
-  background: #f0f8ff75;
-  border-radius: 5px;
-  padding: 9px 6px;
-  border: #47d9cc40 1px solid;
-  color: #34bdb6 !important;
-  box-shadow: 0 0px 30px rgb(201 201 201 / 16%);
+.whitelistbox{    
+  background: #f0f8ff30;
+    border-radius: 5px;
+    padding: 9px 6px;
+    border: #6494f054 1px solid;
+    color: #a6b8ff !important;
+    box-shadow: 0 0px 30px rgb(201 201 201 / 16%);
   width: 100%;
 }
 .whitelistcpy{
@@ -2028,7 +2028,7 @@ border: #34bdb6 1px solid;
   margin-top: 15px;
   padding: 20px;
   border: 1px dashed #aaa;
-  background-color: #fafafa;
+  background-color: #2b0e68;
   border-radius: 8px;
   max-width: 100%;
 }
