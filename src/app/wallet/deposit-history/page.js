@@ -68,7 +68,7 @@ export default function DepositHistory() {
     }
     return (
 		<>
-		<Toaster position="top-right"/>
+		 
         <div className='mainPage'>
 			<div className="container">
 				<div className="card">

@@ -631,7 +631,7 @@ export default function Profile() {
   };
     return (
 		<>
-		<Toaster position="top-right"/>
+		 
         <div className='mainPage'>
 			<div className="container">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">

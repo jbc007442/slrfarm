@@ -174,12 +174,12 @@ export default function VerifyAccount() {
                 <div className="form-group">
                     <label className="mb-1"><strong>Mobile OTP</strong></label>
                     <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} maxLength={6} className="form-control" placeholder="Mobile OTP" value={otpData.mobileOtp} onChange={(e)=>setOtpData({...otpData,mobileOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                    <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Resend OTP'} {mobileOtptime}</span></div>
+                    <div className={"mt-1 text-end text-info "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Resend OTP'} {mobileOtptime}</span></div>
                 </div>
                 <div className="form-group mb-3">
                     <label className="mb-1"><strong>Email OTP</strong></label>
                     <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} maxLength={6} className="form-control" placeholder="Email OTP" value={otpData.emailOtp} onChange={(e)=>setOtpData({...otpData,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                    <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Resend OTP'} {emailOtptime}</span></div>
+                    <div className={"mt-1 text-end text-info "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Resend OTP'} {emailOtptime}</span></div>
                 </div>
                 <SliderCaptcha
                     create={process.env.BASE_URL+"api/capcha/create"}

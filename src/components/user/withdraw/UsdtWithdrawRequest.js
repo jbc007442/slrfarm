@@ -313,11 +313,11 @@ const UsdtWithdrawRequest = (props) =>{
 			<Modal.Header>
 			    <div>
                     {usdtWithRule?.maxUsdtWithTime <= usdtWithRule?.totalWithTime ?
-                        <h6 className="mb-0 text-black">
+                        <h6 className="mb-0  ">
                             <span className="text-warning"><i className="fa fa-info-circle"></i> Your withdrawal limit has been reached. You can make another withdrawal after 24 hours </span>
                         </h6>
                     : 
-                    <><h6 className="mb-0 text-black">
+                    <><h6 className="mb-0">
                         {authData?.kycStatus!=1 ? 
                         <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> :
                         (!authData?.state ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please fillup your state in profile section.</span> :
@@ -358,7 +358,7 @@ const UsdtWithdrawRequest = (props) =>{
                             <div className="form-group">
                                 <div className="form-check custom-checkbox mb-3 checkbox-info">
                                 <input type="checkbox" checked={withdata.terms ? true : false} onChange={(e)=>setWithdata({...withdata,terms:e.target.checked})} className="br-primary cursor-pointer form-check-input mt-3"  id="customCheckBox3" required/>
-                                <label className="form-check-label cursor-pointer text-green" for="customCheckBox3">Withdrawals are approved within a 30-minute cycle, between 9am to 9pm.</label>
+                                <label className="form-check-label cursor-pointer text-green" htmlFor="customCheckBox3">Withdrawals are approved within a 30-minute cycle, between 9am to 9pm.</label>
                                 </div>
                             </div>
                         </div>
@@ -381,7 +381,7 @@ const UsdtWithdrawRequest = (props) =>{
                             <div className="form-group mb-0">
                                 <label className="mb-1"><strong>Email OTP</strong></label>
                                 <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()} maxLength={6} className="form-control" placeholder="Email OTP" value={withdata.emailOtp} onChange={(e)=>setWithdata({...withdata,emailOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
-                                <div className={"mt-1 text-end text-custom "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
+                                <div className={"mt-1 text-end text-info "+(!emailOtptime ? 'cursor-pointer' : '')} onClick={()=>{!emailOtptime ? sendEmailOtp() : ''}}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime  ? 'Resend after ' : 'Send OTP'} {emailOtptime}</span></div>
                             </div>
                         </div>
                         <div className="col-md-6">
@@ -389,7 +389,7 @@ const UsdtWithdrawRequest = (props) =>{
                                 <label className="mb-1"><strong>{isTwoFaon ? '2FA Code' : 'Mobile OTP'}</strong></label>
                                 <input type="text" onKeyDown={e => e.key === 'Enter' &&  sendWithReq()} maxLength={6} className="form-control" placeholder={isTwoFaon ? '2FA Code' : 'Mobile OTP'} value={withdata.mtOtp} onChange={(e)=>setWithdata({...withdata,mtOtp:e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1')})}/>
                                 {!isTwoFaon ?
-                                <div className={"mt-1 text-end text-custom "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
+                                <div className={"mt-1 text-end text-info "+(!mobileOtptime ? 'cursor-pointer' : '')} onClick={()=>{!mobileOtptime ? sendMobileOtp() : ''}}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime  ? 'Resend after ' : 'Send OTP'} {mobileOtptime}</span></div>
                                 :''}
                             </div>
                         </div>
@@ -399,12 +399,12 @@ const UsdtWithdrawRequest = (props) =>{
             
 			<Modal.Footer className="justify-content-center">
            
-				<button className="btn btn-dark light btn-sm" onClick={()=>!addWAddLoader ? handleWithMdl(0) : ''}>
+				<button className="btn-blue" onClick={()=>!addWAddLoader ? handleWithMdl(0) : ''}>
 					Cancel
 				</button>
                 
                 {withPinSt && authData?.kycStatus==1 && authData?.state && usdtWithRule?.maxUsdtWithTime > usdtWithRule?.totalWithTime ? 
-				<button className="btn btn-success btn-sm" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
+				<button className="btn-primary-grediant" onClick={()=>sendWithReq()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>
                 :''}

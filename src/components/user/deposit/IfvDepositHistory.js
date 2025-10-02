@@ -91,7 +91,7 @@ const IfvDepositHistory = (props) =>{
                                             <td>
                                                 <div className="w-maxcontent">
                                                     <span>Amount</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50 text-black">{d.amount} IFV</h5></div>
+                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.amount} IFV</h5></div>
                                                 </div>
                                             </td>
                                             <td>
@@ -124,7 +124,7 @@ const IfvDepositHistory = (props) =>{
                                     <tr>
                                         <td colSpan={4} className="col-md-12 pb-3 pt-3 text-center">
                                             <img src="/assets/images/nodata.png" className="nodataimg"/>
-                                            <p><b className="text-black">History Not Found</b></p>
+                                            <p><b className=" ">History Not Found</b></p>
                                         </td>
                                     </tr>
                                 </tbody></>

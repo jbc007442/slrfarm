@@ -364,7 +364,7 @@ export default function Farming() {
 	
     return (
 		<>
-		<Toaster position="top-right"/>
+		 
         <div className='mainPage'>
 			<div className="container">
 				<div className="card">
@@ -493,7 +493,7 @@ export default function Farming() {
 																	<div className="w-maxcontent">
 																		<div className="ms-2 text-center">
 																			<span>Total Earned <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Sum of all earning of the same farm plan"></i></span>
-																			<h5 className="mb-0 pt-1 font-w50 text-black">{activeFarmData[k]?.totalRemainHarvestEarn || 0} INR</h5>
+																			<h5 className="mb-0 pt-1 font-w50  ">{activeFarmData[k]?.totalRemainHarvestEarn || 0} INR</h5>
 																		</div>
 																	</div>
 																</td>
@@ -509,7 +509,7 @@ export default function Farming() {
 																					<td style={{"borderBottom": "#33a0964f 1px solid"}}>
 																						<div className="w-maxcontent">
 																							{f?.invoiceId ? <small className="text-success font-w600">{f.invoiceId}</small> : ''}
-																							<h5 className="title font-w600 mb-2"><span className="text-black">Farm Enabled</span></h5>
+																							<h5 className="title font-w600 mb-2"><span className=" ">Farm Enabled</span></h5>
 																							<div className="text-dark">{dateconvert(f.date)}</div>
 																						</div>
 																					</td>
@@ -583,13 +583,13 @@ export default function Farming() {
 		</div>
 		<Modal show={showMdl} centered backdrop="static">
 			<Modal.Body className="pb-0"><div className="text-center">
-				<h6 className="mb-0 text-black-50">Are you sure,You want to purchase <span className="text-black">{cfmData?.farmName}</span> Farm!<br/> <span className="text-black">You will pay ₹{cfmData?.totalFee}</span>(incl.GST)  which is not canceled or refundable further</h6>
+				<h6 className="mb-0  -50">Are you sure,You want to purchase <span className=" ">{cfmData?.farmName}</span> Farm!<br/> <span className=" ">You will pay ₹{cfmData?.totalFee}</span>(incl.GST)  which is not canceled or refundable further</h6>
 			</div>
 			<div className="col-md-12 text-center">
 				<div className="form-group">
 					<div className="custom-checkbox mt-3 checkbox-info">
 						<input type="checkbox" checked={farmTerms ? true : false} onChange={(e)=>setFarmTerms(e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
-						<label className="form-check-label text-black cursor-pointer" for="customCheckBox3"><b>I Agree to purchase</b></label>
+						<label className="form-check-label   cursor-pointer" htmlFor="customCheckBox3"><b>I Agree to purchase</b></label>
 					</div>
 				</div>
 			</div>
@@ -606,7 +606,7 @@ export default function Farming() {
 		<Modal show={fillStakeMdl} backdrop="static" centered>
 			<Modal.Header>
 			    <div className="text-center">
-				    <h6 className="mb-0 text-black-50"><span className="text-black">{cfmStakeData?.farmName}</span> Farm Filling</h6>
+				    <h6 className="mb-0  -50"><span className=" ">{cfmStakeData?.farmName}</span> Farm Filling</h6>
 			    </div>
 			</Modal.Header>
 			<Modal.Body>
@@ -615,7 +615,7 @@ export default function Farming() {
 						<div className="form-group">
 							<label>Available LP Balance :<strong> {authData?.balance?.LP} LP</strong></label>
 							<input onChange={(e)=>calStakeAmt(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} type="text" placeholder="0" value={stakeAmt} className="form-control"/>
-						    <div className="mt-1"><span className="text-black">Remaining Stake LP : <b>{cfmStakeData.remainStake} LP</b></span></div>
+						    <div className="mt-1"><span className=" ">Remaining Stake LP : <b>{cfmStakeData.remainStake} LP</b></span></div>
 						</div>
 					</div>
 				</div>

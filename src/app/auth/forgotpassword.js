@@ -232,7 +232,7 @@ export default function forgotpassword() {
                 <div className="form-group">
                     <label className="mb-1"><strong>Email OTP</strong></label>
                     <input type="text" value={resetdata.otp} onKeyDown={e => e.key === 'Enter' &&  resetpassword()} onChange={(e)=>setResetdata({...resetdata,otp:e.target.value})} maxLength={6} className="form-control" placeholder="Email OTP"/>
-                    <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
+                    <div className={"mt-1 text-end text-info "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
                 </div>
                 <div className="form-group">
                     <label className="mb-1"><strong>New Password</strong></label>

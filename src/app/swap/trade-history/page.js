@@ -181,7 +181,7 @@ export default function Trade() {
 								<tr>
 									<td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
 										<img src="/assets/images/nodata.png" className="nodataimg"/>
-										<p><b className="text-black">Trade History Not Found</b></p>
+										<p><b className=" ">Trade History Not Found</b></p>
 									</td>
 								</tr>
 							:''}

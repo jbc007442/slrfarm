@@ -270,12 +270,12 @@ export default function SignIn() {
                     {signInData.signInBy==1 ? <div className="form-group">
                         <label className="mb-1"><strong>Email OTP</strong></label>
                         <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Email OTP"/>
-                        <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
+                        <div className={"mt-1 text-end text-info "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
                     </div> : 
                     <div className="form-group">
                         <label className="mb-1"><strong>Mobile OTP</strong></label>
                         <input type="text" onKeyDown={e => e.key === 'Enter' &&  verify()} value={otp} onChange={(e)=>setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Mobile OTP"/>
-                        <div className={"mt-1 text-end text-custom "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
+                        <div className={"mt-1 text-end text-info "+(!otptime ? 'cursor-pointer' : '')} onClick={()=>{!otptime ? sendOtp() : ''}}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime  ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
                     </div>
                     }
                     <div className="text-center mt-3 mb-2">

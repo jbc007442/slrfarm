@@ -99,7 +99,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <span className="mb-0 pt-1 text-black px-1">{f.totalAmount} INR</span>
+                                                <span className="mb-0 pt-1   px-1">{f.totalAmount} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -112,7 +112,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <span className="mb-0 pt-1 text-black px-1">{f.fee} INR</span>
+                                                <span className="mb-0 pt-1   px-1">{f.fee} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -125,7 +125,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <span className="mb-0 pt-1 text-black px-1">{f.gst} INR</span>
+                                                <span className="mb-0 pt-1   px-1">{f.gst} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -138,7 +138,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <span className="mb-0 pt-1 text-black px-1">{f.tds} INR</span>
+                                                <span className="mb-0 pt-1   px-1">{f.tds} INR</span>
                                             </div>
                                         </div>
                                     </div>
@@ -151,7 +151,7 @@ const HarvestHis = (props) =>{
                                                 <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
                                             </div>
                                             <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black px-1">{f.amount} INR</h5>
+                                                <h5 className="mb-0 pt-1 font-w50   px-1">{f.amount} INR</h5>
                                             </div>
                                         </div>
                                     </div>
@@ -181,7 +181,7 @@ const HarvestHis = (props) =>{
                             <tr>
                                 <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
                                     <img src="/assets/images/nodata.png" className="nodataimg"/>
-                                    <p><b className="text-black">History Not Found</b></p>
+                                    <p><b className=" ">History Not Found</b></p>
                                 </td>
                             </tr>
                         </tbody></>

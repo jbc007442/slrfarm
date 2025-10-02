@@ -90,7 +90,7 @@ const Myfriendlist = () =>{
                     </div>
                     <table className="table table-bordered reftbl">
                         <thead>
-                            <tr className="trborder text-black">
+                            <tr className="trborder  ">
                                 <th>Username</th>
                                 <th>Email</th>
                                 <th>Mobile</th>

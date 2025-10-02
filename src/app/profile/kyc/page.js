@@ -147,7 +147,7 @@ export default function Kyc() {
     return ( <>
         <Script src="/assets/sdk.min.js" async></Script>
 
-		  <Toaster position="top-right"/>
+		   
             <div className="content-body">
                 <div className="container-fluid">
                     <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
@@ -158,8 +158,8 @@ export default function Kyc() {
                             <div className="row page-titles mx-0">
                                 <div className="col-sm-6 p-0 d-flex align-items-center">
                                     <div className="welcome-text">
-                                        <h5 className="text-black m-0">KYC Status : <span className={"text-"+(kycst == 0 ? 'info' : (kycst == 1 ? 'success' : (kycst == 2 ? 'warning' : (kycst == 3 ? 'danger' : 'primary'))))}>{kycst == 0 ? 'Pending' : (kycst == 1 ? 'Verified' : (kycst == 2 ? 'Under Review' : (kycst == 3 ? 'Rejected' : 'Not Applied')))}</span> </h5>
-                                        {userInfo?.kycRejectReason && kycst == 3 ? <div className="mt-2"><span className="mt-2"><span className="text-black">Remark:</span> {userInfo.kycRejectReason}</span></div> : ''}
+                                        <h5 className="  m-0">KYC Status : <span className={"text-"+(kycst == 0 ? 'info' : (kycst == 1 ? 'success' : (kycst == 2 ? 'warning' : (kycst == 3 ? 'danger' : 'primary'))))}>{kycst == 0 ? 'Pending' : (kycst == 1 ? 'Verified' : (kycst == 2 ? 'Under Review' : (kycst == 3 ? 'Rejected' : 'Not Applied')))}</span> </h5>
+                                        {userInfo?.kycRejectReason && kycst == 3 ? <div className="mt-2"><span className="mt-2"><span className=" ">Remark:</span> {userInfo.kycRejectReason}</span></div> : ''}
                                     </div>
                                 </div>
                                 <div className="col-sm-6 p-0 text-end">
@@ -219,7 +219,7 @@ export default function Kyc() {
                                     <div className="col-md-12"><hr /></div>
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
-                                            <label className="mb-1 text-black"><strong>Pancard</strong></label>
+                                            <label className="mb-1  "><strong>Pancard</strong></label>
                                         </div>
                                         <div className="form-group">
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
@@ -233,7 +233,7 @@ export default function Kyc() {
                                     </div>
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
-                                            <label className="mb-1 text-black"><strong>{userInfo.otherDocName} Frontside</strong></label>
+                                            <label className="mb-1  "><strong>{userInfo.otherDocName} Frontside</strong></label>
                                         </div>
                                         <div className="form-group">
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
@@ -247,7 +247,7 @@ export default function Kyc() {
                                     </div>
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
-                                            <label className="mb-1 text-black"><strong>{userInfo.otherDocName} Backside</strong></label>
+                                            <label className="mb-1  "><strong>{userInfo.otherDocName} Backside</strong></label>
                                         </div>
                                         <div className="form-group">
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
@@ -261,7 +261,7 @@ export default function Kyc() {
                                     </div>
                                     <div className="col-md-3 mt-2">
                                         <div className="form-group text-center">
-                                            <label className="mb-1 text-black"><strong>Selfie</strong></label>
+                                            <label className="mb-1  "><strong>Selfie</strong></label>
                                         </div>
                                         <div className="form-group">
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
@@ -285,7 +285,7 @@ export default function Kyc() {
 							<div className="basic-form">
                                 <div className="row">
                                     <div className="col-md-12 mb-3">
-                                        <h5 className="text-black">AML Datails</h5>
+                                        <h5 className=" ">AML Datails</h5>
                                         {authData?.amlData?.pep ? <p className="mb-0">PEP (Politically Exposed Person)</p> : ''}
                                     </div>
                                     <div className="col-md-3">

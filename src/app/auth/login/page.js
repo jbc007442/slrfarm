@@ -349,7 +349,7 @@ export default function SignIn() {
                             className="form-control"
                             placeholder="Email OTP"
                         />
-                        <div className={'mt-1 text-end text-custom ' + (!otptime ? 'cursor-pointer' : '')} onClick={() => (!otptime ? sendOtp() : '')}>
+                        <div className={'mt-1 text-end text-info ' + (!otptime ? 'cursor-pointer' : '')} onClick={() => (!otptime ? sendOtp() : '')}>
                             <span>
                             {otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime ? 'Resend after ' : 'Resend OTP'} {otptime}
                             </span>
@@ -369,7 +369,7 @@ export default function SignIn() {
                             className="form-control"
                             placeholder="Mobile OTP"
                         />
-                        <div className={'mt-1 text-end text-custom ' + (!otptime ? 'cursor-pointer' : '')} onClick={() => (!otptime ? sendOtp() : '')}>
+                        <div className={'mt-1 text-end text-info ' + (!otptime ? 'cursor-pointer' : '')} onClick={() => (!otptime ? sendOtp() : '')}>
                             <span>
                             {otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime ? 'Resend after ' : 'Resend OTP'} {otptime}
                             </span>

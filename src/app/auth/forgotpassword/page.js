@@ -282,7 +282,7 @@ export default function ForgotPassword() {
                                             placeholder="Email OTP"
                                         />
                                         <div
-                                            className={`mt-1 text-end text-custom ${!otptime ? 'cursor-pointer' : ''}`}
+                                            className={`mt-1 text-end text-info ${!otptime ? 'cursor-pointer' : ''}`}
                                             onClick={() => !otptime ? sendOtp() : ''}
                                         >
                                             <span>

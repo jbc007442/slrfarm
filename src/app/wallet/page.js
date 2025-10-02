@@ -199,7 +199,7 @@ export default function Wallet() {
     },[authData])
     return (
 		<>
-		<Toaster position="top-right"/>
+		 
         <div className='mainPage'>
 			<div className="container">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
@@ -329,13 +329,13 @@ export default function Wallet() {
                                         <div className="col-lg-12">
                                             <ul className="nav nav-tabs tsm" role="tablist">
                                                 <li className="nav-item">
-                                                    <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_dep_history()}} data-toggle="tab"><span className="text-black">INR Deposit History</span></a>
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_dep_history()}} data-toggle="tab"><span className=" ">INR Deposit History</span></a>
                                                 </li>
                                                 <li className="nav-item">
-                                                    <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_usdt_dep_history()}} data-toggle="tab"><span className="text-black">USDT Deposit History</span></a>
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_usdt_dep_history()}} data-toggle="tab"><span className=" ">USDT Deposit History</span></a>
                                                 </li>
                                                 <li className="nav-item">
-                                                    <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_ifv_dep_history()}} data-toggle="tab"><span className="text-black">IFV Deposit History</span></a>
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_ifv_dep_history()}} data-toggle="tab"><span className=" ">IFV Deposit History</span></a>
                                                 </li>
                                             </ul>
                                             <div className="tab-content">
@@ -360,7 +360,7 @@ export default function Wallet() {
         <Modal show={showMdl} className="cusmdl" centered  backdrop="static" onHide={()=>setShowMdl(false)}>
 			<Modal.Header>
 			    <div className="text-center">
-                    <h6 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "BEP20"}</h6>
+                    <h6 className="mb-0  -50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "BEP20"}</h6>
 
 			    </div>
 			</Modal.Header>
@@ -378,16 +378,16 @@ export default function Wallet() {
                             </p>
                         </div>
                         <div className="col-md-12 mt-2">
-                            <label className="text-black">DESTINATION ADDRESS</label>
+                            <label className=" ">DESTINATION ADDRESS</label>
                             <span className="form-control d-flex w-100 align-items-center"><span className="dep-padd text-success">{process.env.MOTHER_WALLET}</span><span className="dep-cpy"><i className="fa fa-copy cursor-pointer text-success" onClick={()=>copyAddress()}></i></span></span>
                         </div>
                         <div className="col-md-12 mt-2">
                             <label>CONFIRMATION</label>
-                            <p className="text-black mb-0">1 network confirmation(s)</p>
+                            <p className="  mb-0">1 network confirmation(s)</p>
                         </div>
                         <div className="col-md-12 mt-3">
                             <h6 className="text-danger"><i className="fa fa-info-circle"></i> Disclaimer </h6>
-                            <ul className="text-black">
+                            <ul className=" ">
                                 <li>• {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
                                 <li>• If you don&apos;t <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
                                 <li>• Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>

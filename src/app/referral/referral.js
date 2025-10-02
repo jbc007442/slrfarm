@@ -199,7 +199,7 @@ export default function Referral() {
     
     return (
 		<>
-		<Toaster position="top-right"/>
+		 
         <div className="content-body">
 			<div className="container-fluid">
                 <div className="row">
@@ -218,7 +218,7 @@ export default function Referral() {
                                                 {authData?.kycStatus==1 ? <span className="reflinkbox">
                                                     <span className="reflink">Referral Link : {process.env.BASE_URL+"auth/register?ref="+referralCode}</span>
                                                     <CopyToClipboard text={process.env.BASE_URL+"auth/register?ref="+referralCode} onCopy={() => toast.success("Referral Link Copied")}><span className="text-center cursor-pointer"><i className="fa fa-copy"></i></span></CopyToClipboard>
-                                                </span> : <Link href="/kyc" className="text-custom font-14 font-w600"><span className="btn btn-twitter btn-sm">Verify KYC to get your refer link</span></Link>}
+                                                </span> : <Link href="/kyc" className="text-info font-14 font-w600"><span className="btn btn-twitter btn-sm">Verify KYC to get your refer link</span></Link>}
                                             </p>
                                         </div>
                                     </div>
@@ -316,7 +316,7 @@ export default function Referral() {
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
                                     <div className="media">
-                                        <div className="media-body text-black">
+                                        <div className="media-body  ">
                                             <p className="mb-1 font-13 refthide">Total Earned</p>
                                             <h6 className="text-primary"><img className="w-30px mx-1" src="/assets/user/images/INR.png"/>{earningAmt} INR</h6>
                                             <div className="progress mb-2">
@@ -371,26 +371,26 @@ export default function Referral() {
                                     <div className="col-lg-12">
                                         <ul className="nav nav-tabs tsm" role="tablist">
                                             <li className="nav-item">
-                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_swap_history()}} data-toggle="tab"><span className="text-black">Swapping</span></a>
+                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_swap_history()}} data-toggle="tab"><span className=" ">Swapping</span></a>
                                             </li>
                                             <li className="nav-item">
-                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_vlpearn_history()}} data-toggle="tab"><span className="text-black">LP Liquidity</span></a>
+                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_vlpearn_history()}} data-toggle="tab"><span className=" ">LP Liquidity</span></a>
                                             </li>
                                            
                                             <li className="nav-item">
-                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 3 ? 'active' : '')} onClick={()=>{setTabType(3);get_hold_ifv_reward_history()}} data-toggle="tab"><span className="text-black">IFV Holding</span></a>
+                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 3 ? 'active' : '')} onClick={()=>{setTabType(3);get_hold_ifv_reward_history()}} data-toggle="tab"><span className=" ">IFV Holding</span></a>
                                             </li>
                                             <li className="nav-item">
-                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 4 ? 'active' : '')} onClick={()=>{setTabType(4);get_hold_vlp_reward_history()}} data-toggle="tab"><span className="text-black">VLP Holding</span></a>
+                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 4 ? 'active' : '')} onClick={()=>{setTabType(4);get_hold_vlp_reward_history()}} data-toggle="tab"><span className=" ">VLP Holding</span></a>
                                             </li>
                                             <li className="nav-item">
-                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_earninr_history()}} data-toggle="tab"><span className="text-black">Farm Activation</span></a>
+                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_earninr_history()}} data-toggle="tab"><span className=" ">Farm Activation</span></a>
                                             </li>
                                             <li className="nav-item">
-                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 6 ? 'active' : '')} onClick={()=>{setTabType(6);get_lpfarming_history()}} data-toggle="tab"><span className="text-black">LP Farming</span></a>
+                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 6 ? 'active' : '')} onClick={()=>{setTabType(6);get_lpfarming_history()}} data-toggle="tab"><span className=" ">LP Farming</span></a>
                                             </li>
                                             <li className="nav-item">
-                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 5 ? 'active' : '')} onClick={()=>{setTabType(5);get_harvest_history()}} data-toggle="tab"><span className="text-black">Harvest History</span></a>
+                                                <a className={"nav-link nvsm cursor-pointer "+(tabType == 5 ? 'active' : '')} onClick={()=>{setTabType(5);get_harvest_history()}} data-toggle="tab"><span className=" ">Harvest History</span></a>
                                             </li>
                                         </ul>
                                         <div className="tab-content">
@@ -463,7 +463,7 @@ export default function Referral() {
 					<div className="col-xl-12 col-sm-12">
 						<div className="card card-coin promobox-secondary">
 							<div className="card-body pl-1 pr-1 text-center">
-							<h6 class="font-14 font-w600 mb-2 text-black">Earn by Referral “50 IFV” <br /> <span class="font-12">KYC 25 IFV+ First trade (of $50) 25 IFV</span></h6>
+							<h6 class="font-14 font-w600 mb-2  ">Earn by Referral “50 IFV” <br /> <span class="font-12">KYC 25 IFV+ First trade (of $50) 25 IFV</span></h6>
 							<button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Share Refer Link</button>
 							</div>
 						</div>

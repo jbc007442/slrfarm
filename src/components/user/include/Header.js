@@ -41,7 +41,7 @@ const Header = () =>{
     
    return  (
    <>
-   <Toaster position="top-right"/>
+    
    <div className="nav-header">
    <a href="/" className="brand-logo">
        <img src="/assets/logo/small-logo.png" className="sidelogo"/>

@@ -239,7 +239,7 @@ const RetailerForm = (props) =>{
             <div className="form-group">
                     <div className="form-check custom-checkbox mb-3 checkbox-info">
                         <input type="checkbox" checked={retailData.agree ? true : false} onChange={(e) => handleChange("agree", e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
-                        <label className="form-check-label cursor-pointer" for="customCheckBox3">I hereby confirm the above information.</label>
+                        <label className="form-check-label cursor-pointer" htmlFor="customCheckBox3">I hereby confirm the above information.</label>
                     </div>
                 </div>
         </Modal.Body>

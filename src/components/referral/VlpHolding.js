@@ -70,7 +70,7 @@ const VlpHolding = (props) =>{
 													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{i.amount} INR</h5>
+													<h5 className="mb-0 pt-1 font-w50  ">{i.amount} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -91,7 +91,7 @@ const VlpHolding = (props) =>{
 						<tr>
 							<td colSpan={3} className="col-md-12 pb-3 pt-3 text-center">
 								<img src="/assets/images/nodata.png" className="nodataimg"/>
-								<p><b className="text-black">History Not Found</b></p>
+								<p><b className=" ">History Not Found</b></p>
 							</td>
 						</tr>
 					</tbody></>

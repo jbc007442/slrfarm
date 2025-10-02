@@ -102,7 +102,7 @@ const Levelfriendlist = () =>{
                     </div>
                     <table className="table table-bordered reftbl">
                         <thead>
-                            <tr className="trborder text-black">
+                            <tr className="trborder  ">
                                 <th>Level</th>
                                 <th>Username</th>
                                 <th>Email</th>
@@ -114,7 +114,7 @@ const Levelfriendlist = () =>{
                         <tbody>
                             {fdData.map((u,k)=>{
                                 return <tr key={k}>
-                                <td><b className="text-black">L{u.level}</b></td>
+                                <td><b className=" ">L{u.level}</b></td>
                                 <td>{u.nickname || '-'}</td>
                                 <td>{truncEmail(u.email)}</td>
                                 {/* <td>{u.mobile}</td> */}

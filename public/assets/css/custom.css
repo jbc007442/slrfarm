@@ -6658,3 +6658,29 @@ strong{
     --bs-alert-bg: #3d2378;
     --bs-alert-border-color: #203eb8;
  }
+.modal-content{
+    background-color: #321d71;
+    border-radius: 15px;
+}
+.modal-header{
+    border-bottom: var(--bs-modal-header-border-width) solid #5636b6;
+}
+.modal-footer{
+    border-top: var(--bs-modal-header-border-width) solid #5636b6;
+    margin-top: 15px;
+
+}
+.card-coin
+{
+    padding: 30px 20px;
+    height: calc(100% - 15px);
+}
+.modal-body {
+    padding: 25px;
+}
+.text-light-cyan{
+    color: #cbdceb;
+}
+.label{
+    color: #c7e3fb;
+}

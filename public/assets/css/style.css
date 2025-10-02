@@ -1029,7 +1029,7 @@ margin-bottom: 1px;
   bottom: 0;
   top: 0;
   z-index: 1;
-  background: #646464d1;
+  background: #321d7112;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1459,7 +1459,7 @@ background: #59d8d20f;
   appearance: auto;
 }
 .paybox{
-  border: #eeeeee 1px solid;
+  border:#35529d 1px solid;
   border-radius: 4px;
   padding: 7px 12px;
 }
@@ -1472,9 +1472,10 @@ background: #59d8d20f;
   font-size: 23px;
 }
 .bankda{
-  background: aliceblue;
+     background: #4e3d80;
     padding: 10px;
     border-radius: 7px;
+    border: #4e58af 1px solid;
 }
 .lp-3{
   letter-spacing: 3px;
@@ -1981,9 +1982,10 @@ text-align: left !important;
 
 }
 .userbox-success {
-  box-shadow: 0 5px 5px rgb(76 175 80 / 19%);
-  color: #e2ffe3;
-  background: #68cf29;
+ box-shadow: 0 5px 5px rgb(76 175 80 / 19%);
+    color: #e2ffe3;
+    background: #188334;
+    border-radius: 50%;
 }
 .promobox-success{
   border: #68cf29 1px dashed;
@@ -1993,9 +1995,10 @@ text-align: left !important;
     border-radius: 3px;
 }
 .userbox-secondary {
-  box-shadow: 0 5px 5px rgb(229 229 229 / 17%);
-  color: #efefef;
-  background: #d4d4d4;
+  box-shadow: 0 5px 5px rgb(76 175 80 / 19%);
+  color: #e2ffe3;
+  background: #aa81e9;
+  border-radius: 50%;
 }
 .promobox-secondary {
   border: #c6c5c5 1px dashed;

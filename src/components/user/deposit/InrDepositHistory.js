@@ -103,31 +103,31 @@ const InrDepositHistory = (props) =>{
                                             <td>
                                                 <div className="w-maxcontent">
                                                     <span>Transaction Id</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50 text-black">{d.utr_transactionId}</h5></div>
+                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.utr_transactionId}</h5></div>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div className="w-maxcontent">
                                                     <span>Amount</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50 text-black">₹{d.amount}</h5></div>
+                                                    <div><h5 className="mb-0 pt-1 font-w50  ">₹{d.amount}</h5></div>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div className="w-maxcontent">
                                                     <span>Payment Mode</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50 text-black">{d.modeOfPayment}</h5></div>
+                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.modeOfPayment}</h5></div>
                                                 </div>
                                             </td>
                                             {/* <td>
                                                 <div className="w-maxcontent">
                                                     <span>Remark</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50 text-black">{d.remark}</h5></div>
+                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.remark}</h5></div>
                                                 </div>
                                             </td> */}
                                             <td>
                                                 <div className="w-maxcontent">
                                                     <span>System Remark</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50 text-black">{d.systemRemark}</h5></div>
+                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.systemRemark}</h5></div>
                                                 </div>
                                             </td>
                                             <td>
@@ -164,7 +164,7 @@ const InrDepositHistory = (props) =>{
                                     <tr>
                                         <td colSpan={8} className="col-md-12 pb-3 pt-3 text-center">
                                             <img src="/assets/images/nodata.png" className="nodataimg"/>
-                                            <p><b className="text-black">History Not Found</b></p>
+                                            <p><b className=" ">History Not Found</b></p>
                                         </td>
                                     </tr>
                                 </tbody></>

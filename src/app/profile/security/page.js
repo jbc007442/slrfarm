@@ -221,7 +221,7 @@ export default function Security() {
    
     return (
 		<>
-		<Toaster position="top-right"/>
+		 
         <div className="content-body">
 			<div className="container-fluid">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
@@ -232,7 +232,7 @@ export default function Security() {
 						<div className="card">
 							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
 								<div>
-									<h4 className="fs-20 text-black">Change Password</h4>
+									<h4 className="fs-20  ">Change Password</h4>
 								</div>
 							</div>
 							<div className="card-body pt-2">
@@ -277,7 +277,7 @@ export default function Security() {
                                 <div className="col-md-12">
                                     <div className="row">
                                         <div className="col-md-10">
-                                            <h4 className="fs-20 text-black">Two Factor Authentication</h4>
+                                            <h4 className="fs-20  ">Two Factor Authentication</h4>
                                         </div>
                                         <div className="col-md-2 text-right">
                                             <div className="custom-control custom-switch">

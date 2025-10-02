@@ -50,9 +50,9 @@ export function Navbar() {
                   <li className="nav-item submenu">
                     <Link className="nav-link" href="#">Farm</Link>
                     <ul>
-                      <li className="nav-item">
+                      {/* <li className="nav-item">
                         <Link className="nav-link" href="/farming">Farming</Link>
-                      </li>
+                      </li> */}
                       <li className="nav-item">
                         <Link className="nav-link" href="/farming/farm-activation-history">Farm Activation</Link>
                       </li>
@@ -61,10 +61,10 @@ export function Navbar() {
                       </li>
                     </ul>
                   </li>
-                  <li className="nav-item">
+                  {/* <li className="nav-item">
                     <Link className="nav-link" href="/liquidity">Liquidity</Link>
-                  </li>
-                  <li className="nav-item submenu">
+                  </li> */}
+                  {/* <li className="nav-item submenu">
                     <Link className="nav-link" href="#">Referral</Link>
                     <ul>
                       <li className="nav-item">
@@ -74,8 +74,8 @@ export function Navbar() {
                         <Link className="nav-link" href="/services/service-details">Level View</Link>
                       </li>
                     </ul>
-                  </li>
-                  <li className="nav-item submenu">
+                  </li> */}
+                  {/* <li className="nav-item submenu">
                     <Link className="nav-link" href="#">Profile</Link>
                     <ul>
                       <li className="nav-item">
@@ -91,7 +91,7 @@ export function Navbar() {
                         <Link className="nav-link" href="mailto:care@infliv.in">Support</Link>
                       </li>
                     </ul>
-                  </li>
+                  </li> */}
                   <li className="nav-item submenu">
                     <Link className="nav-link" href="#">History</Link>
                     <ul>

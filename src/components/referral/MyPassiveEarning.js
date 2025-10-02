@@ -88,7 +88,7 @@ const MyPassiveEarning = (props) =>{
 	}
 	
     return <>
-		<Toaster position="top-right"/>
+		 
         <div className="card-body">
 			<div className="mb-5"><h3>My Passive Earnings</h3></div>
 			{passiveDataLoader ? 
