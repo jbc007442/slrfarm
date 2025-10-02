@@ -10,7 +10,7 @@ import "../../public/assets/css/style.css"
 import "../../public/assets/css/custom.css"
 import { Navbar } from '@/components/includes/Navbar';
 
-import Script from "next/Script"
+import Script from "next/script"
 import Footer from "@/components/includes/Footer"
 import Authcontext from "@/context/authcontext"
 export default function RootLayout({ children }) {
