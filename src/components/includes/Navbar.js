@@ -75,7 +75,7 @@ export function Navbar() {
                       </li>
                     </ul>
                   </li> */}
-                  {/* <li className="nav-item submenu">
+                  <li className="nav-item submenu">
                     <Link className="nav-link" href="#">Profile</Link>
                     <ul>
                       <li className="nav-item">
@@ -85,13 +85,13 @@ export function Navbar() {
                         <Link className="nav-link" href="/profile">Profile</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/security">Security</Link>
+                        <Link className="nav-link" href="/profile/security">Security</Link>
                       </li>
                       <li className="nav-item">
                         <Link className="nav-link" href="mailto:care@infliv.in">Support</Link>
                       </li>
                     </ul>
-                  </li> */}
+                  </li>
                   <li className="nav-item submenu">
                     <Link className="nav-link" href="#">History</Link>
                     <ul>

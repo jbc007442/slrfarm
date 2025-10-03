@@ -687,7 +687,7 @@ export default function Profile() {
                                             </select>
                                         </div>
                                         <div className="col-md-4 col-sm-4  col-4">
-                                            <button className="btn-sm btn-default" disabled={submitStateLoader} onClick={()=>updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                            <button className="btn-default" disabled={submitStateLoader} onClick={()=>updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
                                         </div>
                                     </div>
                                 </div> : <div className="form-group">

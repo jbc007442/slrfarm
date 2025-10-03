@@ -141,7 +141,7 @@ const WhitelistAddress = (props) =>{
                         {whiteAddress.length <= 0 ?
                             <div className="col-md-12 text-center">
                                 <img src="/assets/images/nodata.png" className="nodataimg"/>
-                                <p><b>Whitelist Addresses Not Found</b></p>
+                                <p><b className="text-light">Whitelist Addresses Not Found</b></p>
                             </div>
                         :''}
                     </div>
@@ -149,7 +149,7 @@ const WhitelistAddress = (props) =>{
             </div>
         </div>
         <div className="col-xl-12">
-            <div className="card">
+            <div className="card mb-3">
                 <div className="row">
                     <div className="col-lg-12">
                         <div className="section-title section-title-center">
@@ -162,32 +162,35 @@ const WhitelistAddress = (props) =>{
                 </div>
                 <div className="card-body pt-2 mt-3">
                     <div className="row">
-                        <div className="form-group mb-3">
-                            <label className="mb-1"><strong>Deposit Primary {primaryAddresses?.deposit ? '('+primaryAddresses?.deposit.substr(0,5)+'.....'+primaryAddresses?.deposit.substr(-5)+')' : ''}</strong></label>
-                            
-                            <select className="form-control" value={depositPrimaryAdd} onChange={(e)=>setDepositPrimaryAdd(e.target.value)}>
-                                <option value="">Select Address</option>
-                                {whiteAddress.map((a,k)=>{
-                                return <option key={k} value={a.address}>{a.address}</option>
-                                })}
-                            </select>
-                        </div>
-                        <div className="text-right">
-                            <button className=" btn  btn-common" onClick={()=>setDepositPrimary()} disabled={depPriLoader || primaryAddresses?.deposit == depositPrimaryAdd}><i className={(depPriLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Set</button>
-                        </div>
-                    </div>
-                    <div className="row mt-2">
-                           <div className="form-group mb-3">
-                                <label className="mb-1"><strong>Withdraw Primary {primaryAddresses?.withdraw ? '('+primaryAddresses?.withdraw.substr(0,5)+'.....'+primaryAddresses?.withdraw.substr(-5)+')' : ''}</strong></label>
-                                <select className="form-control" value={withPrimaryAdd} onChange={(e)=>setWithPrimaryAdd(e.target.value)}>
+                        <div className="col-md-9">
+                            <div className="form-group mb-3">
+                                <label className="mb-1"><strong>Deposit Primary {primaryAddresses?.deposit ? '('+primaryAddresses?.deposit.substr(0,5)+'.....'+primaryAddresses?.deposit.substr(-5)+')' : ''}</strong></label>
+                                <select className="form-control" value={depositPrimaryAdd} onChange={(e)=>setDepositPrimaryAdd(e.target.value)}>
                                     <option value="">Select Address</option>
-                                    {whiteAddress.map((a)=>{
-                                    return <option value={a.address}>{a.address}</option>
+                                    {whiteAddress.map((a,k)=>{
+                                    return <option key={k} value={a.address}>{a.address}</option>
                                     })}
                                 </select>
                             </div>
-                            <div className="text-right">
-                            <button className=" btn  btn-common" onClick={()=>setWithdPrimary()} disabled={withPriLoader ||  primaryAddresses?.withdraw == withPrimaryAdd}><i className={(withPriLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Set</button>
+                        </div>
+                        <div className="col-md-3 align-content-center">
+                            <button className=" btn-blue" onClick={()=>setDepositPrimary()} disabled={depPriLoader || primaryAddresses?.deposit == depositPrimaryAdd}><i className={(depPriLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Set</button>
+                        </div>
+                    </div>
+                    <div className="row mt-2">
+                            <div className="col-md-9">
+                                 <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Withdraw Primary {primaryAddresses?.withdraw ? '('+primaryAddresses?.withdraw.substr(0,5)+'.....'+primaryAddresses?.withdraw.substr(-5)+')' : ''}</strong></label>
+                                    <select className="form-control" value={withPrimaryAdd} onChange={(e)=>setWithPrimaryAdd(e.target.value)}>
+                                        <option value="">Select Address</option>
+                                        {whiteAddress.map((a)=>{
+                                        return <option value={a.address}>{a.address}</option>
+                                        })}
+                                    </select>
+                                </div>
+                            </div>
+                            <div className="col-md-3 align-content-center">
+                            <button className="btn-blue" onClick={()=>setWithdPrimary()} disabled={withPriLoader ||  primaryAddresses?.withdraw == withPrimaryAdd}><i className={(withPriLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Set</button>
                             </div>
                     </div>
                 </div>

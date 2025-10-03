@@ -1,6 +1,6 @@
 'use client'
 import {getAuth, setAuth, setCookieData} from "@/utils/comman";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useState,useContext,useEffect  } from "react"
 import toast, { Toaster } from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
@@ -222,8 +222,8 @@ export default function Security() {
     return (
 		<>
 		 
-        <div className="content-body">
-			<div className="container-fluid">
+        <div className='mainPage'>
+			<div className="container">
 			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
 					<h3 className="font-w600 title mb-2 me-auto ">Security</h3>
 				</div>

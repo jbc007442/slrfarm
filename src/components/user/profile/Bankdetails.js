@@ -15,7 +15,12 @@ const BankDetails = (props) =>{
    
     useEffect(()=>{
         setShowBankSubBtn(props?.bankData?.isEdit ? false : true)
-        setPreBankData()
+        setBankData({bankname:props?.bankData?.bankname,
+            account:props?.bankData?.account, 
+            accountType:props?.bankData?.type,
+            ifsc:props?.bankData?.ifsc,
+            emailOtp:'',
+            mtOtp:''})
     },[props?.bankData])
     const setPreBankData = ()=>{
         setBankData({bankname:props?.bankData?.bankname,
@@ -233,7 +238,7 @@ const BankDetails = (props) =>{
             </div>
             {authData?.kycStatus!=1 ?
                 <div className="col-md-12">
-                    <h4 className="mb-0  -50"><span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></h4>
+                    <h6 className="mb-0 text-light-cyan"><span><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></h6>
                 </div>
             :''}
             <div className={"pt-2 "+(authData?.kycStatus!=1 ? "position-relative" : "")}>
