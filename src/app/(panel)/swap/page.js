@@ -864,7 +864,7 @@ export default function Swap() {
 			<Modal.Body className="pb-2">
 				<div className="row pb-3 sthead">
 					<div className="col-11">
-						<div className="text-dark font-w600 font-17">Complete mandatory step to continue
+						<div className="font-w600 font-17">Complete mandatory step to continue
 						</div>
 					</div>
 					<div className="col-1">
