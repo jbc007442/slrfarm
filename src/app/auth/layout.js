@@ -33,9 +33,8 @@ export default function RootLayout({ children }) {
     </head>
     <body>
       <Authcontext>
-        <AuthHeader>
+        <AuthHeader/>
            {children}
-      </AuthHeader>
       </Authcontext>
       <div id="cursor"></div>
       <div id="cursor-border"></div>
