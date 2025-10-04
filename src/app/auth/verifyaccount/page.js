@@ -171,7 +171,7 @@ export default function VerifyAccount() {
         <div className='mainPage'>
             <div className='container'>
                 <div className='justify-content-center m-auto row authform'>
-                    <div><button className='btn-common wow fadeInUp'  data-wow-delay="0.2s"><i className='fa fa-arrow-circle-left'></i> Back</button></div>
+                    <div><Link href="/auth/login"><button className='btn-common wow fadeInUp'  data-wow-delay="0.2s"><i className='fa fa-arrow-circle-left'></i> Back</button></Link></div>
                     <div className='col-md-6 align-items-center d-flex'><img className='wow fadeInUp' data-wow-delay="0.2s" src="/assets/images/login.png"/></div>
                     <div className='col-md-6'>
                         <div className="row">

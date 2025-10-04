@@ -218,7 +218,7 @@ export default function SignIn() {
        <div className='mainPage'>
         <div className='container'>
             <div className='justify-content-center m-auto row authform'>
-                <div><button className='btn-common'><i className='fa fa-arrow-circle-left'></i> Back</button></div>
+                <div><Link href="/"><button className='btn-common'><i className='fa fa-arrow-circle-left'></i> Back</button></Link></div>
                 <div className='col-md-6 align-items-center d-flex'><img className='wow fadeInUp' data-wow-delay="0.2s" src="/assets/images/login.png"/></div>
                 <div className='col-md-5'>
                 {signInStep === 1 ? (
