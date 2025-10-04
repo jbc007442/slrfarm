@@ -1,13 +1,13 @@
 
 'use client'
-import "../../public/assets/css/bootstrap.min.css"
-import "../../public/assets/css/slicknav.min.css"
-import "../../public/assets/css/swiper-bundle.min.css"
-import "../../public/assets/css/all.min.css"
-import "../../public/assets/css/animate.css"
-import "../../public/assets/css/magnific-popup.css"
-import "../../public/assets/css/style.css"
-import "../../public/assets/css/custom.css"
+import "../../../public/assets/css/bootstrap.min.css"
+import "../../../public/assets/css/slicknav.min.css"
+import "../../../public/assets/css/swiper-bundle.min.css"
+import "../../../public/assets/css/all.min.css"
+import "../../../public/assets/css/animate.css"
+import "../../../public/assets/css/magnific-popup.css"
+import "../../../public/assets/css/style.css"
+import "../../../public/assets/css/custom.css"
 import { Navbar } from '@/components/includes/Navbar';
 
 import Script from "next/script"
