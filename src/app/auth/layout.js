@@ -11,6 +11,7 @@ import "../../../public/assets/css/custom.css"
 
 import Script from "next/script"
 import Authcontext from "@/context/authcontext"
+import { AuthHeader } from "@/components/includes/AuthHeader"
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -32,7 +33,9 @@ export default function RootLayout({ children }) {
     </head>
     <body>
       <Authcontext>
-      {children}
+        <AuthHeader>
+           {children}
+      </AuthHeader>
       </Authcontext>
       <div id="cursor"></div>
       <div id="cursor-border"></div>
