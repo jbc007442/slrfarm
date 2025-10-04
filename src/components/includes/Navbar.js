@@ -61,25 +61,25 @@ export function Navbar() {
                       </li>
                     </ul>
                   </li>
-                  {/* <li className="nav-item">
+                  <li className="nav-item">
                     <Link className="nav-link" href="/liquidity">Liquidity</Link>
-                  </li> */}
-                  {/* <li className="nav-item submenu">
+                  </li>
+                  <li className="nav-item submenu">
                     <Link className="nav-link" href="#">Referral</Link>
                     <ul>
                       <li className="nav-item">
                         <Link className="nav-link" href="/referral">Referral Details</Link>
                       </li>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/services/service-details">Level View</Link>
+                        <Link className="nav-link" href="/referral/downline">Level View</Link>
                       </li>
                     </ul>
-                  </li> */}
+                  </li>
                   <li className="nav-item submenu">
                     <Link className="nav-link" href="#">Profile</Link>
                     <ul>
                       <li className="nav-item">
-                        <Link className="nav-link" href="/kyc">KYC</Link>
+                        <Link className="nav-link" href="/profile/kyc">KYC</Link>
                       </li>
                       <li className="nav-item">
                         <Link className="nav-link" href="/profile">Profile</Link>

@@ -127,16 +127,17 @@ tbody td {
 }
 .btn-common {
   background: #5bcfc538;
-  color: #2ebbaf;
+  color: #ced3ed;
   transition: all 0.5s;
   border: none;
-  padding: 8px 26px;
+  padding: 8px 16px;
   border: #2ebbaf4f 1px solid;
+  border-radius: 30px;
 }
 .btn-common:hover {
-  box-shadow: inset 0 0 0 2em #5bcfc5;
-  border-color: #5bcfc5;
-  color: #fff;
+     box-shadow: inset 0 0 0 2em #321066;
+    border-color: #6423a9;
+    color: #9eacf2;
 }
 .swap-box{
   width: 100%;
@@ -349,8 +350,13 @@ tbody td {
     100% { -webkit-transform: scale(50) rotate(45deg); opacity: 0; }
 }
 .badge-cyan{
-  background: #5bcfc5;
+    background: #5d469e;
     border-radius: 4px;
+    font-size: 13px;
+    align-items: center;
+    justify-content: center;
+    border: #765dbf 1px solid;
+    font-weight: 600;
 }
 .swapicon{
   width: 20px;
@@ -470,7 +476,7 @@ tbody td {
     position: absolute; 
   top: 0; 
   right: 50%;
-    border-top: 2px solid #ccc;
+    border-top: 2px solid #b4a2e1;
     width: 50%; 
   height: 18px;
 }
@@ -501,7 +507,7 @@ tbody td {
 .genealogy-tree ul ul::before{
     content: '';
     position: absolute; top: 0; left: 50%;
-    border-left: 2px solid #ccc;
+    border-left: 2px solid #b4a2e1;
     width: 0; height: 20px;
 }
 .genealogy-tree li a{
@@ -554,7 +560,7 @@ font-size: 13px !important;
   height: 20px;
   font-size: 10px;
   background: white;
-  color: #5bcfc5;
+  color: #5b64cf;
   font-weight: 600;
   margin-right: 7px;
   padding: 10px;
@@ -1089,16 +1095,17 @@ margin-bottom: 1px;
   position: relative;
 } */
 .reflinkbox{
-	color: #59d8d2;
+	color: #b7c7ff;
     border-radius: 3px;
     font-weight: 600;
     font-size: 16px;
     width: 100%;
     display: flex;
-    background: aliceblue;
+    background: #391462e3;
     border-radius: 4px;
     padding: 0px 13px;
-    border: #59d8d2 1px dashed;
+    border: #5c338c 1px solid;
+
 }
 .reflink{
 	width: 100%;
@@ -1140,7 +1147,7 @@ margin-bottom: 1px;
     align-items: center;
     color: #464a53;
     min-width: 75px;
-    background: #59d8d261;
+    background: #230c65;
     margin-right: 1rem !important;
 }
 .income-text-title{
@@ -1954,6 +1961,7 @@ ul.kyc-guid-ul {
     font-size: 22px !important;
     min-width: 45px !important;
     border:none !important;
+    background: #401d97;
 }
 .promobalp{
   background: #5bcfc545;
@@ -2111,3 +2119,45 @@ border: #34bdb6 1px solid;
     border-radius: 15px;
     padding: 5px 10px;
   }
+  .widget-stat .media {
+  padding: 0px 0;
+  align-items: center; }
+  .widget-stat .media > span {
+    height: 75px;
+    width: 75px;
+    border-radius: 50px;
+    padding: 10px 12px;
+    font-size: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #464a53;
+    min-width: 75px; }
+  .widget-stat .media .media-body p {
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 14px; }
+    [data-theme-version="dark"] .widget-stat .media .media-body p {
+      color: #c4c9d5; }
+  .widget-stat .media .media-body h3, .widget-stat .media .media-body .h3 {
+    font-size: 40px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2; }
+  .widget-stat .media .media-body h4, .widget-stat .media .media-body .h4 {
+    font-size: 24px;
+    display: inline-block;
+    vertical-align: middle; }
+  .widget-stat .media .media-body span {
+    margin-left: 5px; }
+
+.widget-stat[class*="bg-"] .media > span {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #fff; }
+
+.widget-stat[class*="bg-"] .progress {
+  background-color: rgba(255, 255, 255, 0.25) !important; }
+
+[direction="rtl"] .widget-stat .media .media-body span {
+  margin-left: 0;
+  margin-right: 10px; }

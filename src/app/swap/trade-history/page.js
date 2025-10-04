@@ -216,6 +216,7 @@ export default function Trade() {
 			<Modal.Body>
 				<div className="col-md-12">
 					<table className="table orderdetail">
+						<tbody>
 					    <tr className={"badge-"+(orderDetails.sellTicker == 'INR' ? 'success' : 'danger')+" light"}>
 							<th>{orderDetails.pair}</th>
 							<td className="text-end">{orderDetails.sellTicker == 'INR' ? 'Buy' : 'Sell'}</td>
@@ -236,9 +237,11 @@ export default function Trade() {
 							<th>Trade Total</th>
 							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? toFloat(orderDetails.totalTrade + orderDetails.fee + orderDetails.gst + orderDetails.tds) : orderDetails.totalTrade}</td>
 						</tr>
+						</tbody>
 					</table>
 					<hr/>
 					<table className="table orderdetail mb-0">
+						<tbody>
 						<tr>
 							<th>Fee</th>
 							<td className="text-end">₹{orderDetails.fee}</td>
@@ -252,6 +255,7 @@ export default function Trade() {
 							<th>TDS</th>
 							<td  className="text-end">₹{orderDetails.tds}</td>
 						</tr>:''}
+						</tbody>
 					</table>
 			   </div>
 			   

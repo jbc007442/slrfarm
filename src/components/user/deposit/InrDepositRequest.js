@@ -160,7 +160,7 @@ const InrDepositRequest = (props) =>{
                                 </div>
                                 <div className="form-group mt-3">
                                     <label className="mb-1  ">TRANSACTION DATE</label>
-                                    <Flatpickr className="form-control" data-enable-time placeholder="Y-m-d" dateFormat="Y-m-d" onChange={(e)=>setInrDepData({...inrDepData,transactionOn:Math.floor(new Date(e[0]).getTime() / 1000)})}/>
+                                    <Flatpickr className="form-control" data-enable-time placeholder="Y-m-d" dateformat="Y-m-d" onChange={(e)=>setInrDepData({...inrDepData,transactionOn:Math.floor(new Date(e[0]).getTime() / 1000)})}/>
                                 </div>
                             </div>
                             <div className="col-xl-6 col-md-12">

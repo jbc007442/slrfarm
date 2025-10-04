@@ -230,48 +230,48 @@ export default function Security() {
 				<div className="row">
 					<div className="col-xl-6">
 						<div className="card">
-							<div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
-								<div>
-									<h4 className="fs-20  ">Change Password</h4>
-								</div>
-							</div>
-							<div className="card-body pt-2">
-							    <div className="basic-form">
-								    <div className="form-group">
-										<label className="mb-1"><strong>Current Password</strong></label>
-										<div className="input-group">
-											<input type={passTlg ? "password" : "text"} className="form-control" value={passData.oldPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,oldPass:e.target.value})} placeholder="Enter Current Password"/>
-											<div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
-									</div>
-									<div className="form-group">
-										<label className="mb-1"><strong>New Password</strong></label>
-										<div className="input-group">
-											<input type={newPassTlg ? "password" : "text"} onKeyUp={chk_psw} className="form-control" value={passData.newPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,newPass:e.target.value})} placeholder="Enter New Password"/>
-											<div className="input-group-text" onClick={()=>setNewPassTlg(!newPassTlg)}><i className={"fa fa-"+(!newPassTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
-										<div className="mt-2">
-											<p>
-											At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
-											</p>
-										</div>
-									</div>
-									<div className="form-group">
-										<label className="mb-1"><strong>Confirm Password</strong></label>
-										<div className="input-group">
-											<input type={cfmPassTlg ? "password" : "text"} className="form-control" value={passData.cfmPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,cfmPass:e.target.value})} placeholder="Enter Confirm Password"/>
-											<div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(!cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
-										</div>
-									</div>
-									<div className="form-group mb-0 text-center m-auto">
-									     <button className="btn  btn-common" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
-									</div>
+                            <div className="row">
+                                <div className="col-lg-12">
+                                    <div className="section-title section-title-center">
+                                        <h3 className="wow fadeInUp text-grediant mb-2"  data-wow-delay="0.2s">Change Password</h3>
+                                    </div>
+                                </div>
+                            </div>
+							<div className="pt-2">
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Current Password</strong></label>
+                                    <div className="input-group">
+                                        <input type={passTlg ? "password" : "text"} className="form-control" value={passData.oldPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,oldPass:e.target.value})} placeholder="Enter Current Password"/>
+                                        <div className="input-group-text" onClick={()=>setPassTlg(!passTlg)}><i className={"fa fa-"+(!passTlg ? 'eye': 'eye-slash')+""}></i></div>
+                                    </div>
+                                </div>
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>New Password</strong></label>
+                                    <div className="input-group">
+                                        <input type={newPassTlg ? "password" : "text"} onKeyUp={chk_psw} className="form-control" value={passData.newPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,newPass:e.target.value})} placeholder="Enter New Password"/>
+                                        <div className="input-group-text" onClick={()=>setNewPassTlg(!newPassTlg)}><i className={"fa fa-"+(!newPassTlg ? 'eye': 'eye-slash')+""}></i></div>
+                                    </div>
+                                    <div className="mt-2">
+                                        <p className="text-light-cyan">
+                                        At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="form-group mb-3">
+                                    <label className="mb-1"><strong>Confirm Password</strong></label>
+                                    <div className="input-group">
+                                        <input type={cfmPassTlg ? "password" : "text"} className="form-control" value={passData.cfmPass} onKeyDown={e => e.key === 'Enter' &&  changePass()} onChange={(e) => setPassData({...passData,cfmPass:e.target.value})} placeholder="Enter Confirm Password"/>
+                                        <div className="input-group-text" onClick={()=>setCfmPassTlg(!cfmPassTlg)}><i className={"fa fa-"+(!cfmPassTlg ? 'eye': 'eye-slash')+""}></i></div>
+                                    </div>
+                                </div>
+                                <div className="form-group mb-0 text-center m-auto">
+                                        <button className="btn-primary-grediant" onClick={()=>changePass()} disabled={changeLoader}>{changeLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Change</button>
                                 </div>
 							</div>
 							
 						</div>
 					</div>
-                    <div className="col-xl-6">
+                    {/* <div className="col-xl-6">
 						<div className="card">
                             <div className="card-header pb-2 d-block d-sm-flex flex-wrap border-0">
                                 <div className="col-md-12">
@@ -329,8 +329,8 @@ export default function Security() {
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div className="col-xl-4">
+                    </div> */}
+                    <div className="col-xl-6">
                          <WithdrawalPin isWithPinSet={withPinSt}/>
                     </div>
 				</div>

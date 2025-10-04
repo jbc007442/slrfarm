@@ -146,19 +146,21 @@ export default function Kyc() {
     },[])
     return ( <>
         <Script src="/assets/sdk.min.js" async></Script>
-
-		   
-            <div className="content-body">
-                <div className="container-fluid">
-                    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-                        <h3 className="font-w600 title mb-2 me-auto ">KYC Verification</h3>
+            <div className='mainPage'>
+			    <div className="container">
+                    <div className="row">
+                        <div className="col-lg-12">
+                            <div className="section-title section-title-center">
+                                <h3 className="wow fadeInUp text-grediant mb-2"  data-wow-delay="0.2s">KYC Verification</h3>
+                            </div>
+                        </div>
                     </div>
                     <div className="row">
                         <div className="col-xl-12">
                             <div className="row page-titles mx-0">
                                 <div className="col-sm-6 p-0 d-flex align-items-center">
                                     <div className="welcome-text">
-                                        <h5 className="  m-0">KYC Status : <span className={"text-"+(kycst == 0 ? 'info' : (kycst == 1 ? 'success' : (kycst == 2 ? 'warning' : (kycst == 3 ? 'danger' : 'primary'))))}>{kycst == 0 ? 'Pending' : (kycst == 1 ? 'Verified' : (kycst == 2 ? 'Under Review' : (kycst == 3 ? 'Rejected' : 'Not Applied')))}</span> </h5>
+                                        <h5 className="mb-2">KYC Status : <span className={"text-"+(kycst == 0 ? 'info' : (kycst == 1 ? 'success' : (kycst == 2 ? 'warning' : (kycst == 3 ? 'danger' : 'primary'))))}>{kycst == 0 ? 'Pending' : (kycst == 1 ? 'Verified' : (kycst == 2 ? 'Under Review' : (kycst == 3 ? 'Rejected' : 'Not Applied')))}</span> </h5>
                                         {userInfo?.kycRejectReason && kycst == 3 ? <div className="mt-2"><span className="mt-2"><span className=" ">Remark:</span> {userInfo.kycRejectReason}</span></div> : ''}
                                     </div>
                                 </div>
@@ -177,14 +179,14 @@ export default function Kyc() {
                     </div>
                     
                     {[1,2,3].includes(kycst) ?
-                    <div className="card">
+                    <div className="card mb-3">
 							<div className="card-body">
 							    <div className="basic-form">
                                 <div className="row">
                                     {userInfo.username ?
                                     <div className="col-md-6">
                                         <div className="form-group">
-                                            <label><strong>Your Name</strong></label>
+                                            <label className="mb-1"><strong>Your Name</strong></label>
                                             <input type="text"  readOnly value={userInfo.username} className="form-control"  disabled />
                                         </div>
                                     </div>
@@ -192,7 +194,7 @@ export default function Kyc() {
                                     {userInfo.state ?
                                     <div className="col-md-6">
                                         <div className="form-group">
-                                            <label><strong>State</strong></label>
+                                            <label className="mb-1"><strong>State</strong></label>
                                             <input type="text"  readOnly className="form-control" value={userInfo.state} onChange={(e) => setUserInfo({...userInfo,"state":e.target.value})} />
                                         </div>
                                     </div>
@@ -203,7 +205,7 @@ export default function Kyc() {
                                     {userInfo.pan_number ?
                                     <div className="col-md-6">
                                         <div className="form-group">
-                                            <label><strong>PAN Number</strong></label>
+                                            <label className="mb-1"><strong>PAN Number</strong></label>
                                             <input type="text"  readOnly className="form-control" value={userInfo.pan_number} />
                                         </div>
                                     </div>
@@ -211,7 +213,7 @@ export default function Kyc() {
                                     {userInfo.other_number ? 
                                     <div className="col-md-6">
                                         <div className="form-group">
-                                            <label><strong>{userInfo.otherDocName} Number</strong></label>
+                                            <label className="mb-1"><strong>{userInfo.otherDocName} Number</strong></label>
                                             <input type="text" readOnly  className="form-control" value={userInfo.other_number}  />
                                         </div>
                                     </div>
@@ -225,7 +227,7 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.panCardImg ? "/liveness/kyc/"+userInfo?.panCardImg : "/assets/user/images/dummykyc.jpg"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.panCardImg ? "/liveness/kyc/"+userInfo?.panCardImg : "/assets/images/dummykyc.png"} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -239,7 +241,7 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardFrontImg ? "/liveness/kyc/"+userInfo?.otherCardFrontImg : "/assets/user/images/dummykyc.jpg"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardFrontImg ? "/liveness/kyc/"+userInfo?.otherCardFrontImg : "/assets/images/dummykyc.png"} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -253,7 +255,7 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardBackImg ? "/liveness/kyc/"+userInfo?.otherCardBackImg : "/assets/user/images/dummykyc.jpg"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardBackImg ? "/liveness/kyc/"+userInfo?.otherCardBackImg : "/assets/images/dummykyc.png"} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -267,7 +269,7 @@ export default function Kyc() {
                                             <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
                                                 <div>
                                                     <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.selfieImg ? "/liveness/kyc/"+userInfo?.selfieImg  : "/assets/user/images/dummykyc.jpg"} />
+                                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.selfieImg ? "/liveness/kyc/"+userInfo?.selfieImg  : "/assets/images/dummykyc.png"} />
                                                     </div>
                                                 </div>
                                             </div>
@@ -290,26 +292,26 @@ export default function Kyc() {
                                     </div>
                                     <div className="col-md-3">
                                         <div className="form-group">
-                                            <label><strong>Occupation</strong></label>
-                                            <input type="text"  readOnly value={amlData.occupation} className="form-control" disabled />
+                                            <label className="mb-1"><strong>Occupation</strong></label>
+                                            <input type="text"  readOnly value={amlData?.occupation} className="form-control" disabled />
                                         </div>
                                     </div>
                                     <div className="col-md-3">
                                         <div className="form-group">
-                                            <label><strong>Title Industry / Nature Of Work</strong></label>
+                                            <label className="mb-1"><strong>Title Industry / Nature Of Work</strong></label>
                                             {amlData.otherIndustry ? <input type="text"  readOnly value={amlData.otherIndustry} className="form-control" disabled /> : <input type="text"  readOnly value={amlData.industry} className="form-control" disabled />}
 
                                         </div>
                                     </div>
                                     <div className="col-md-3">
                                         <div className="form-group">
-                                            <label><strong>Source of Fund</strong></label>
+                                            <label className="mb-1"><strong>Source of Fund</strong></label>
                                             <input type="text"  readOnly value={amlData.sourceOfFund} className="form-control" disabled />
                                         </div>
                                     </div>
                                     <div className="col-md-3">
                                         <div className="form-group">
-                                            <label><strong>Income Range</strong></label>
+                                            <label className="mb-1"><strong>Income Range</strong></label>
                                             <input type="text"  readOnly value={amlData.incomeRange} className="form-control" disabled />
                                         </div>
                                     </div>

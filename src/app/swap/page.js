@@ -368,7 +368,7 @@ export default function Swap() {
 														<td><div className="w-maxcontent"><b>Time</b></div></td>
 														<td><div className="w-maxcontent"><b>Price</b></div></td>
 														<td><div className="w-maxcontent"><b>Volume</b></div></td>
-														<td><div className="w-maxcontent"><b>Oder</b></div></td>
+														<td><div className="w-maxcontent"><b>Order</b></div></td>
 														<td><div className="w-maxcontent"><b>State</b></div></td>
 													</tr>
 												</thead>
@@ -410,7 +410,7 @@ export default function Swap() {
 													{marketTradeList.length <= 0 ?
 														<tr>
 															<td colSpan={5} className="text-center bg-white">
-																<img src="/assets/images/nodata.jpg" className="pt-5 pb-5 nodataimg"/>
+																<img src="/assets/images/nodata.png" className="pt-5 pb-5 nodataimg"/>
 																<p><b className=" ">History Not Found</b></p>
 															</td>
 														</tr>
@@ -603,7 +603,7 @@ export default function Swap() {
 						</div>
 					</div>
 					<div className="table-responsive">
-						<table className="table display mb-4 cus-tbl  card-table">
+						<table className="table cus-tbl">
 							<tbody>
 							{swapList.map((s,k)=>{
 								return <tr className="wow fadeInUp" data-wow-delay={`${(k + 1) * 0.3}s`} key={k}>
@@ -670,7 +670,7 @@ export default function Swap() {
 							{swapList.length <= 0 ?
 								<tr>
 									<td colSpan={6} className="col-md-12 pb-3 pt-3 text-center">
-										<img src="/assets/images/nodata.jpg" className="nodataimg"/>
+										<img src="/assets/images/nodata.png" className="nodataimg"/>
 										<p><b className=" ">Trade History Not Found</b></p>
 									</td>
 								</tr>
@@ -706,42 +706,46 @@ export default function Swap() {
 			<Modal.Body>
 				<div className="col-md-12">
 					<table className="table orderdetail">
-					    <tr className={"badge-"+(orderDetails.sellTicker == 'INR' ? 'success' : 'danger')+" light"}>
-							<th>{orderDetails.pair}</th>
-							<td className="text-end">{orderDetails.sellTicker == 'INR' ? 'Buy' : 'Sell'}</td>
-						</tr>
-						<tr>
-							<th>Placed On</th>
-							<td className="text-end">{dateconvert(orderDetails.date)}</td>
-						</tr>
-						<tr>
-							<th>Swap Amount</th>
-							<td className="text-end">{orderDetails.sellTicker == 'INR' ? orderDetails.buyAmount : orderDetails.sellAmount} {orderDetails.sellTicker == 'INR' ? orderDetails.buyTicker : orderDetails.sellTicker}</td>
-						</tr>
-						<tr>
-							<th>Price</th>
-							<td className="text-end">₹{orderDetails.inrPrice}</td>
-						</tr>
-						<tr>
-							<th>Trade Total</th>
-							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? toFloat(orderDetails.totalTrade + orderDetails.fee + orderDetails.gst + orderDetails.tds) : orderDetails.totalTrade}</td>
-						</tr>
+						<tbody>
+							<tr className={"badge-"+(orderDetails.sellTicker == 'INR' ? 'success' : 'danger')+" light"}>
+								<th>{orderDetails.pair}</th>
+								<td className="text-end">{orderDetails.sellTicker == 'INR' ? 'Buy' : 'Sell'}</td>
+							</tr>
+							<tr>
+								<th>Placed On</th>
+								<td className="text-end">{dateconvert(orderDetails.date)}</td>
+							</tr>
+							<tr>
+								<th>Swap Amount</th>
+								<td className="text-end">{orderDetails.sellTicker == 'INR' ? orderDetails.buyAmount : orderDetails.sellAmount} {orderDetails.sellTicker == 'INR' ? orderDetails.buyTicker : orderDetails.sellTicker}</td>
+							</tr>
+							<tr>
+								<th>Price</th>
+								<td className="text-end">₹{orderDetails.inrPrice}</td>
+							</tr>
+							<tr>
+								<th>Trade Total</th>
+								<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? toFloat(orderDetails.totalTrade + orderDetails.fee + orderDetails.gst + orderDetails.tds) : orderDetails.totalTrade}</td>
+							</tr>
+						</tbody>
 					</table>
 					<hr/>
 					<table className="table orderdetail mb-0">
-						<tr>
-							<th>Fee</th>
-							<td className="text-end">₹{orderDetails.fee}</td>
-						</tr>
-						<tr>
-							<th>GST</th>
-							<td className="text-end">₹{orderDetails.gst}</td>
-						</tr>
-						{orderDetails.tds ?
-						<tr>
-							<th>TDS</th>
-							<td  className="text-end">₹{orderDetails.tds}</td>
-						</tr>:''}
+						<tbody>
+							<tr>
+								<th>Fee</th>
+								<td className="text-end">₹{orderDetails.fee}</td>
+							</tr>
+							<tr>
+								<th>GST</th>
+								<td className="text-end">₹{orderDetails.gst}</td>
+							</tr>
+							{orderDetails.tds ?
+							<tr>
+								<th>TDS</th>
+								<td  className="text-end">₹{orderDetails.tds}</td>
+							</tr>:''}
+						</tbody>
 					</table>
 			   </div>
 			   

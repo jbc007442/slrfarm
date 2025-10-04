@@ -1,3 +1,4 @@
+"use client"
 import { useContext, useEffect, useState } from "react";
 import {ContextData} from "@/context/authcontext"
 import { getAuth } from "@/utils/comman";
@@ -30,11 +31,15 @@ export default function DLine() {
     
     return (
 		<>
-        <div className="content-body">
-			<div className="container-fluid">
-			    <div className="form-head mb-sm-5 mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-2 me-auto">Level View</h3>
-				</div>
+        <div className='mainPage'>
+			<div className="container">
+			    <div className="row">
+                    <div className="col-lg-12">
+                        <div className="section-title section-title-center">
+                        <h3 className="wow fadeInUp text-grediant"  data-wow-delay="0.2s">Level View</h3>
+                        </div>
+                    </div>
+                </div>
 				<div className="row">
                     <div className="col-md-12">
                         <div className="genealogy-body genealogy-scroll">

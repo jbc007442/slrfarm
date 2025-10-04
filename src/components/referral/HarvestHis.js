@@ -64,7 +64,7 @@ const HarvestHis = (props) =>{
                 <div className="form-group">
                     <label className="mb-1"><strong>Date</strong></label>
                     <div>
-                    <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+                    <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateformat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
                     </div>
                 </div>
             </div>

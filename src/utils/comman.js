@@ -34,16 +34,16 @@ export  function checkEmail(str){
   }
 
   export function setAccountVerifyToken(token){
-    return setCookie('infaccverify',token,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (process.env.MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : '156.67.218.150')) })
+    return setCookie('infaccverify',token,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (process.env.MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : process.env.MODE_TYPE)) })
   }
   export function getAccountVerifyToken(){
     return getCookie('infaccverify') ? getCookie('infaccverify') : ''
   }
   export function setAuth(token){
-    return setCookie('infivdfweauthck',token,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (process.env.MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : '156.67.218.150')) })
+    return setCookie('infivdfweauthck',token,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (process.env.MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : process.env.MODE_TYPE)) })
   }
   export function setCookieData(name,value){
-    return setCookie(name,value,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (process.env.MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : '156.67.218.150')) })
+    return setCookie(name,value,{ path: '/', domain: (process.env.MODE_TYPE == 'SERVER_DEV' ? 'slrfarm.infliv.in' : (process.env.MODE_TYPE == 'SERVER_PROD' ? 'www.infliv.in' : process.env.MODE_TYPE)) })
   }
   export function getCookieData(name){
     return getCookie(name) ? getCookie(name) : ''

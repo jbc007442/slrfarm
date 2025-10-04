@@ -1,3 +1,4 @@
+'use client'
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
 import {getAuth, toFloat} from "@/utils/comman"
@@ -200,32 +201,30 @@ export default function Referral() {
     return (
 		<>
 		 
-        <div className="content-body">
-			<div className="container-fluid">
+        <div className='mainPage'>
+			<div className="container">
                 <div className="row">
                     <div className="col-md-12">
-                        <div className="card">
-                            <div className="row card-body">
-                              <div className="col-md-6 text-center mimage">
-                                    <img className="ref-image" src="/assets/user/images/referral.png"/>
-                                </div>
-                                <div className="col-md-6 align-items-center">
-                                    <div className="home-content mt-5 z-index position-relative ml-11">
-                                        <div>
-                                            <h1><span className="text-primary">Invite your friends.</span> Earn passive and active income together</h1>
-                                            <p className="mt-4">Multi-type referral program Invite your friends & earn an active income of up to 70% as a reward every time with a flexible stake & premium farm</p>
-                                            <p className="mt-3">
-                                                {authData?.kycStatus==1 ? <span className="reflinkbox">
-                                                    <span className="reflink">Referral Link : {process.env.BASE_URL+"auth/register?ref="+referralCode}</span>
-                                                    <CopyToClipboard text={process.env.BASE_URL+"auth/register?ref="+referralCode} onCopy={() => toast.success("Referral Link Copied")}><span className="text-center cursor-pointer"><i className="fa fa-copy"></i></span></CopyToClipboard>
-                                                </span> : <Link href="/kyc" className="text-info font-14 font-w600"><span className="btn btn-twitter btn-sm">Verify KYC to get your refer link</span></Link>}
-                                            </p>
-                                        </div>
+                        <div className="row">
+                            <div className="col-md-6 text-center mimage">
+                                <img className="ref-image" src="/assets/user/images/referral.png"/>
+                            </div>
+                            <div className="col-md-6 align-items-center">
+                                <div className="home-content mt-5 z-index position-relative ml-11">
+                                    <div>
+                                        <h1><span className="gradient-text">Invite your friends.</span> Earn passive and active income together</h1>
+                                        <p className="mt-3 text-light-cyan">Multi-type referral program Invite your friends & earn an active income of up to 70% as a reward every time with a flexible stake & premium farm</p>
+                                        <p className="mt-3">
+                                            {authData?.kycStatus==1 ? <span className="reflinkbox">
+                                                <span className="reflink">Referral Link : {process.env.BASE_URL+"auth/register?ref="+referralCode}</span>
+                                                <CopyToClipboard text={process.env.BASE_URL+"auth/register?ref="+referralCode} onCopy={() => toast.success("Referral Link Copied")}><span className="text-center cursor-pointer"><i className="fa fa-copy"></i></span></CopyToClipboard>
+                                            </span> : <Link href="/kyc" className="text-info font-14 font-w600"><span className="btn btn-twitter btn-sm">Verify KYC to get your refer link</span></Link>}
+                                        </p>
                                     </div>
                                 </div>
-                                <div className="col-md-6 text-center dimage">
-                                    <img className="ref-image" src="/assets/user/images/referral.png"/>
-                                </div>
+                            </div>
+                            <div className="col-md-6 text-center dimage">
+                                <img className="ref-image" src="https://slrfarm.infliv.in/assets/user/images/referral.png"/>
                             </div>
                         </div>
                     </div>
@@ -235,10 +234,10 @@ export default function Referral() {
                             {refLoader ? 
                                     <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
                                 :<>
-								<h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
-								<h4 className="my-2 mt-3 wh4">To Team Farm Activation</h4>
+								<h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
+								<h6 className="my-2 mt-3 wh4">To Team Farm Activation</h6>
                                 <div className="col-md-12 mt-3">
-                                    <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>{!harvestTeamRewardLoader || teamFarmActiveAmt ? handleHarMdl(1) : ''}}>Harvest</button>
+                                    <button className="btn-primary-grediant" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>{!harvestTeamRewardLoader || teamFarmActiveAmt ? handleHarMdl(1) : ''}}>Harvest</button>
                                 </div></>}				
                 			</div>
 						</div>
@@ -246,7 +245,7 @@ export default function Referral() {
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
 						<div className="card">
                             <div className="card-body">
-                                 <div className="mb-4 "><h4 className="wh4">My Referral Friends</h4></div>
+                                 <div className="mb-4 "><h4 className="wh4 text-grediant">My Referral Friends</h4></div>
                                  {refLoader ? 
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
@@ -269,27 +268,27 @@ export default function Referral() {
 					</div>
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
                         <div className="widget-stat card">
-                            <div className="card-body p-4">
-                                <div className="mb-1"><h4 className="wh4">IFV Balance</h4></div>
+                            <div className="card-body">
+                                <div className="mb-4"><h4 className="wh4">IFV Balance</h4></div>
                                 {refLoader ? 
                                     <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                                 :
-                                <><div className="ai-icon media border-bottom pb-2 mt-3">
+                                <><div className="media border-bottom pb-2 d-flex">
                                     <span className="bgl-success infvbal-span me-3 text-success">
                                         <span><i className="fa fa-wallet"></i></span>
                                     </span>
                                     <div className="media-body">
                                         <p className="mb-1 text-success font-13">MAIN Balance</p>
-                                        <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
+                                        <h6 className="mb-0">{authData?.balance?.IFV} IFV</h6>
                                     </div>
                                 </div>
-                                <div className="ai-icon media mt-2">
+                                <div className="d-flex media mt-2">
                                     <span className="bgl-warning infvbal-span me-3 text-warning">
                                         <span><i className="fa fa-wallet"></i></span>
                                     </span>
                                     <div className="media-body">
                                         <p className="mb-1 text-warning font-13">PROMO Balance</p>
-                                        <h5 className="mb-0">{authData?.balance?.PROMOIFV} IFV</h5>
+                                        <h6 className="mb-0">{authData?.balance?.PROMOIFV} IFV</h6>
                                     </div>
                                 </div>
                                 </>}
@@ -298,11 +297,11 @@ export default function Referral() {
                     </div>
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
                         <div className="widget-stat card">
-                            <div className="card-body p-4">
+                            <div className="card-body">
                             <div className="mb-1">
                                 <div className="row">
                                      <div className="col-md-5 col-sm-6 col-6">
-                                         <h4 className="wh4 mb-0">Earned</h4>
+                                         <h5 className="wh4 mb-0">Earned</h5>
                                      </div>
                                      <div className="col-md-7 col-sm-6 col-6 text-right">
                                         <h5 className={(earnStatus == 1 ? "text-success" : "text-danger")+" mb-0 d-flex align-items-center justify-content-end"}><i className="fa spinner-grow mx-1"></i> {earnStatus == 1 ? "Active" : "Inactive"}</h5>
@@ -317,11 +316,9 @@ export default function Referral() {
                                 :
                                     <div className="media">
                                         <div className="media-body  ">
-                                            <p className="mb-1 font-13 refthide">Total Earned</p>
-                                            <h6 className="text-primary"><img className="w-30px mx-1" src="/assets/user/images/INR.png"/>{earningAmt} INR</h6>
-                                            <div className="progress mb-2">
-                                            <div className="progress-bar progress-animated bg-success" style={{"width":"50%"}}></div>
-                                            </div>
+                                            <p className="refthide text-info">Total Earned</p>
+                                            <h6 className="text-primary"><img className="w-30px mx-1" src="/assets/images/INR.png"/>{earningAmt} INR</h6>
+                                            
                                         </div>
                                     </div>
                                 }
@@ -463,8 +460,8 @@ export default function Referral() {
 					<div className="col-xl-12 col-sm-12">
 						<div className="card card-coin promobox-secondary">
 							<div className="card-body pl-1 pr-1 text-center">
-							<h6 class="font-14 font-w600 mb-2  ">Earn by Referral “50 IFV” <br /> <span class="font-12">KYC 25 IFV+ First trade (of $50) 25 IFV</span></h6>
-							<button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Share Refer Link</button>
+							<h6 className="font-14 font-w600 mb-2  ">Earn by Referral “50 IFV” <br /> <span className="font-12">KYC 25 IFV+ First trade (of $50) 25 IFV</span></h6>
+							<button className="btn-default btn-sm mt-2" onClick={()=>setShowPromoMdl(false)}>Share Refer Link</button>
 							</div>
 						</div>
 					</div>

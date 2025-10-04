@@ -216,22 +216,24 @@ export default function SignIn() {
       <Toaster />
        <div className='mainPage'>
         <div className='container'>
-            <div className='justify-content-center m-auto row'>
-                <div className='col-md-5 authform'>
+            <div className='justify-content-center m-auto row authform'>
+                <div><button className='btn-common'><i className='fa fa-arrow-circle-left'></i> Back</button></div>
+                <div className='col-md-6 align-items-center d-flex'><img className='wow fadeInUp' data-wow-delay="0.2s" src="/assets/images/login.png"/></div>
+                <div className='col-md-5'>
                 {signInStep === 1 ? (
                     <>
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="section-title section-title-center">
                             <h3 className="wow fadeInUp">Login</h3>
-                            <h6 className="wow fadeInUp mb-5 subheading" data-wow-delay="0.2s" data-cursor="-opaque">
+                            <h6 className="wow fadeInUp mb-5 subheading" data-wow-delay="0.2s">
                            Login to your account using your email or mobile number along with your secure password.
                             </h6>
                             </div>
                         </div>
                     </div>
                     <div>
-                        <ul className="nav nav-tabs">
+                        <ul className="nav nav-tabs wow fadeInUp" data-wow-delay="0.3s">
                             <li className="nav-item w-50 text-center" onClick={() => setSignInData({ ...signInData, signInBy: 1 })}>
                                 <a className="nav-link active" data-bs-toggle="tab" href="#home1">
                                     <i className="la la-mail-bulk me-2"></i> Email
@@ -243,7 +245,7 @@ export default function SignIn() {
                                 </a>
                             </li>
                         </ul>
-                        <div className="tab-content pt-3">
+                        <div className="tab-content pt-3 wow fadeInUp" data-wow-delay="0.4s">
                             <div className="tab-pane fade show active" id="home1" role="tabpanel">
                             <div className="form-group mb-3">
                                 <label className="mb-1">
@@ -277,7 +279,7 @@ export default function SignIn() {
                             </div>
                         </div>
                     </div>
-                    <div className="form-group">
+                    <div className="form-group wow fadeInUp" data-wow-delay="0.5s">
                         <label className="mb-1">
                         <strong>Password</strong>
                         </label>
@@ -300,15 +302,15 @@ export default function SignIn() {
                         verify={process.env.BASE_URL + 'api/captcha/verify'}
                         callback={verifiedCallback}
                     /> */}
-                    <div className="col-md-3 col-md-4 m-auto mt-3 wow fadeInUp" data-wow-delay="0.3s" data-cursor="-opaque">
+                    <div className="col-md-3 col-md-4 m-auto mt-3 wow fadeInUp" data-wow-delay="0.3s">
                         <button className="btn-primary-grediant w-100" onClick={() => signFirstStep()} disabled={signInLoader}>
                         <span>{signInLoader ? <i className="fa fa-spinner fa-spin"></i> : 'Next'}</span>
                         </button>
                     </div>
 
-                    <div className="new-account mt-2">
+                    <div className="new-account mt-2 wow fadeInUp" data-wow-delay="0.4s" >
                         <p className="mb-0">
-                        Don't have an account?{' '}
+                        Don&apos;t have an account?{' '}
                         <Link href="/auth/register" className="text-primary">
                             Register
                         </Link>{' '}
@@ -325,7 +327,7 @@ export default function SignIn() {
                     </>
                 ) : signInStep === 2 ? (
                     <>
-                    <div className="row">
+                    <div className="row wow fadeInUp" data-wow-delay="0.3s">
                         <div className="col-lg-12">
                             <div className="section-title section-title-center">
                             <h3 className="wow fadeInUp">OTP Verification</h3>
@@ -336,7 +338,7 @@ export default function SignIn() {
                         </div>
                     </div>
                     {signInData.signInBy === 1 ? (
-                        <div className="form-group">
+                        <div className="form-group wow fadeInUp" data-wow-delay="0.4s">
                         <label className="mb-1">
                             <strong>Email OTP</strong>
                         </label>
@@ -356,7 +358,7 @@ export default function SignIn() {
                         </div>
                         </div>
                     ) : (
-                        <div className="form-group">
+                        <div className="form-group wow fadeInUp" data-wow-delay="0.4s">
                         <label className="mb-1">
                             <strong>Mobile OTP</strong>
                         </label>
@@ -376,7 +378,7 @@ export default function SignIn() {
                         </div>
                         </div>
                     )}
-                    <div className="col-md-3 col-md-4 m-auto mt-3 wow fadeInUp" data-wow-delay="0.3s" data-cursor="-opaque">
+                    <div className="col-md-3 col-md-4 m-auto mt-3 wow fadeInUp" data-wow-delay="0.5s">
                         <button className="btn-primary-grediant w-100" onClick={() => verify()} disabled={signInLoader}>
                         {signInLoader ? <i className="fa fa-spinner fa-spin"></i> : 'Submit'}
                         </button>

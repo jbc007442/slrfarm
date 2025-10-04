@@ -100,7 +100,7 @@ const MyPassiveEarning = (props) =>{
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
-								<img src={"/assets/user/images/INR.png"}/>
+								<img src={"/assets/images/INR.png"}/>
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To Team Swap</p>
@@ -115,7 +115,7 @@ const MyPassiveEarning = (props) =>{
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
-								<img src={"/assets/user/images/INR.png"}/>
+								<img src={"/assets/images/INR.png"}/>
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To IFV Holding</p>
@@ -130,7 +130,7 @@ const MyPassiveEarning = (props) =>{
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
-								<img src={"/assets/user/images/INR.png"}/>
+								<img src={"/assets/images/INR.png"}/>
 							</span>
 							<div className="media-body">
 								<p className="mb-1 income-text-title">To VLP Holding</p>
@@ -145,7 +145,7 @@ const MyPassiveEarning = (props) =>{
 						<div className="income-text card-body p-2 bg-info-light">
 							<div className="ai-icon media p-0 align-items-center">
 								<span className="income-text-heading">
-									<img src={"/assets/user/images/INR.png"}/>
+									<img src={"/assets/images/INR.png"}/>
 								</span>
 								<div className="media-body">
 									<p className="mb-1 income-text-title">Total INR Earn</p>
