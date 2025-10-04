@@ -213,8 +213,10 @@ export default function ForgotPassword() {
             <Toaster />
             <div className='mainPage'>
                 <div className='container'>
-                    <div className='justify-content-center m-auto row'>
-                        <div className='col-md-5 authform'>
+                    <div className='justify-content-center m-auto row authform'>
+                    <div><button className='btn-common wow fadeInUp'  data-wow-delay="0.2s"><i className='fa fa-arrow-circle-left'></i> Back</button></div>
+                    <div className='col-md-6 align-items-center d-flex'><img className='wow fadeInUp' data-wow-delay="0.2s" src="/assets/images/login.png"/></div>
+                    <div className='col-md-6'>
                             {signInStep === 1 ? (
                                 <>
                                     <div className="row">

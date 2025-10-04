@@ -82,14 +82,15 @@ export default function SignIn() {
 
     if (response.status !== 200) {
       response = await response.json();
-      setSignInLoader(false);
-      toast.error(response.message);
-      setAccountVerifyToken(response.data?.token);
-      setTimeout(() => {
-        if (response.data?.verify === false) {
-          router.push('/auth/verifyaccount');
-        }
-      }, 3000);
+      if (response.data?.verify === false) {
+         setTimeout(() => {
+           router.push('/auth/verifyaccount');
+           }, 3000);
+      }else{
+        setSignInLoader(false);
+        toast.error(response.message);
+        setAccountVerifyToken(response.data?.token);
+      }
     } else {
       response = await response.json();
       setAccountVerifyToken(response.data?.token);

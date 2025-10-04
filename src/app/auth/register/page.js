@@ -329,7 +329,7 @@ export default function SignUp() {
                         disabled={signUpLoader}
                         onClick={() => signFirstStep()}
                         >
-                        {signUpLoader ? <i className="fa fa-spinner fa-spin"></i> : 'Next'}
+                        {signUpLoader ? <i className="fa fa-spinner fa-spin"></i> : 'Register'}
                         </button>
                     </div>
 
