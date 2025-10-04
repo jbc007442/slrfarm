@@ -6687,7 +6687,7 @@ strong{
 .btn-close {
     --bs-btn-close-bg: url("/assets/images/close-icon.svg") !important;
 }
-tbody td,tbody th {
+.orderdetail tbody td,.orderdetail tbody th {
     border-color: #47328638 !important;
 }
 .badge-success {
