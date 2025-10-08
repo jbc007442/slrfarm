@@ -53,31 +53,31 @@ const LpLiquidityList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Date</span>
-											<div className="text-dark">{dateconvert(l.date)}</div>
+											<div className="tblrowdate"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>{dateconvert(l.date)}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Type</span>
-											<div className="text-dark">{l.type == 1 ? 'Self' : (l.type == 6 ? 'Farm Level' : 'Liquid Level')}</div>
+											<div className="mt-1">{l.type == 1 ? 'Self' : (l.type == 6 ? 'Farm Level' : 'Liquid Level')}</div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Reward (VLP)</span>
-											<div className="text-primary"><b>{l.amount} VLP</b></div>
+											<div className="text-primary mt-1"><b>{l.amount} VLP</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Level</span>
-											<div className="text-cyan"><b>L{l.level}</b></div>
+											<div className="text-cyan mt-1"><b>L{l.level}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Email</span>
-											<div className="text-dark"><b>{truncEmail(l.email)}</b></div>
+											<div className="mt-1"><b>{truncEmail(l.email)}</b></div>
 										</div>
 									</td>
 							</tr>
@@ -107,6 +107,7 @@ const LpLiquidityList = (props) =>{
 			</div>
 		</div>
 		{vlpList.length > 0 ? 
+		<div className="col-xl-12 page-pagination">
 				<ReactPaginate
 					breakLabel="..."
 			nextLabel=">"
@@ -115,15 +116,9 @@ const LpLiquidityList = (props) =>{
 			pageCount={vlpTotalPage}
 			previousLabel="<"
 			renderOnZeroPageCount={null}
-			containerClassName="float-end mt-4 pagination pagination-sm pagination-gutter pagination-primary"
-			pageClassName="page-item"
-			pageLinkClassName="page-link"
-			previousLinkClassName="page-link"
-			nextLinkClassName="page-link"
+			containerClassName="pagination"
 			activeClassName="active"
-			previousClassName="page-item page-indicator"
-			nextClassName="page-item page-indicator"
-				/>
+				/></div>
 			:''}</>}
     </>
  }

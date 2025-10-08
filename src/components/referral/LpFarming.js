@@ -43,7 +43,6 @@ const LpFarming = (props) =>{
 	{lpFarmLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
-        <div className="earbox">
 			<div className="table-responsive">
 				<table className="table display mb-0 cus-tbl  card-table">
 					{lpFarmList.length > 0 ?
@@ -53,24 +52,24 @@ const LpFarming = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Date</span>
-											<div className="text-dark">{dateconvert(i.date)}</div>
+											<div className="tblrowdate"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>{dateconvert(i.date)}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Staked LP</span>
-											<div className="text-dark w-maxcontent">{i.lpAmount} LP</div>
+											<div className="pt-1 w-maxcontent">{i.lpAmount} LP</div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Earn (INR)</span>
-											<div className="d-flex align-items-center">
+											<div className="d-flex align-items-center pt-1">
 												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+													<img src={"/assets/images/INR.png"} alt="" className="w-25px h-25px"/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50  ">{i.amount} INR</h5>
+													<h5 className="mb-0 font-w50">{i.amount} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -78,7 +77,7 @@ const LpFarming = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Farm</span>
-											<div className="text-dark w-maxcontent">{i.farmname}</div>
+											<div className="pt-1 w-maxcontent">{i.farmname}</div>
 										</div>
 									</td>
 							</tr>
@@ -105,8 +104,8 @@ const LpFarming = (props) =>{
 					:''}
 				</table>
 			</div>
-		</div>
 		{lpFarmList.length > 0 ? 
+		<div className="col-xl-12 page-pagination">
 					<ReactPaginate
 						breakLabel="..."
 						nextLabel=">"
@@ -115,15 +114,9 @@ const LpFarming = (props) =>{
 						pageCount={lpFarmListTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}
-						containerClassName="float-end mt-4 pagination pagination-sm pagination-gutter pagination-primary"
-						pageClassName="page-item"
-						pageLinkClassName="page-link"
-						previousLinkClassName="page-link"
-						nextLinkClassName="page-link"
+						containerClassName="pagination"
 						activeClassName="active"
-						previousClassName="page-item page-indicator"
-						nextClassName="page-item page-indicator"
-						/>
+						/></div>
 				:''}</>}
     </>
  }

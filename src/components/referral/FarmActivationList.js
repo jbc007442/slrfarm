@@ -53,24 +53,24 @@ const FarmActivationList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Date</span>
-											<div className="text-dark">{dateconvert(i.date)}</div>
+											<div className="tblrowdate"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>{dateconvert(i.date)}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Farm Name</span>
-											<div className="text-dark">{i.farmName}</div>
+											<div className="pt-1">{i.farmName}</div>
 										</div>
 									</td>
 									<td>
 									<div className="w-maxcontent">
 											<span className="earboxhead">Earn (INR)</span>
-											<div className="d-flex align-items-center">
+											<div className="d-flex align-items-center pt-1">
 												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+													<img src={"/assets/images/INR.png"} alt="" className="w-25px h-25px"/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50  ">{i.amount} INR</h5>
+													<h5 className="mb-0 pt-1 font-w50">{i.amount} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -78,13 +78,13 @@ const FarmActivationList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Level</span>
-											<div className="text-cyan"><b>L{i.level}</b></div>
+											<div className="text-cyan pt-1"><b>L{i.level}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Email</span>
-											<div className="text-dark"><b>{truncEmail(i.email)}</b></div>
+											<div className="pt-1"><b>{truncEmail(i.email)}</b></div>
 										</div>
 									</td>
 								</tr>
@@ -115,6 +115,7 @@ const FarmActivationList = (props) =>{
 			</div>
 		</div>
 		{earnInrList.length > 0 ? 
+		<div className="col-xl-12 page-pagination">
 					<ReactPaginate
 						breakLabel="..."
 						nextLabel=">"
@@ -123,15 +124,9 @@ const FarmActivationList = (props) =>{
 						pageCount={earnInrTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}
-						containerClassName="float-end pagination mt-4 pagination-sm pagination-gutter pagination-primary"
-						pageClassName="page-item"
-						pageLinkClassName="page-link"
-						previousLinkClassName="page-link"
-						nextLinkClassName="page-link"
+						containerClassName="pagination"
 						activeClassName="active"
-						previousClassName="page-item page-indicator"
-						nextClassName="page-item page-indicator"
-						/>
+						/></div>
 				:''}</>}
     </>
  }

@@ -43,7 +43,6 @@ const VlpHolding = (props) =>{
 	{holdVlpLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
-        <div className="earbox">
 			<div className="table-responsive">
 				<table className="table display mb-0 cus-tbl  card-table">
 					{holdVlpList.length > 0 ?
@@ -53,24 +52,24 @@ const VlpHolding = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Date</span>
-											<div className="text-dark">{dateconvert(i.date)}</div>
+											<div className="tblrowdate"><b><i className="far fa-calendar me-2" aria-hidden="true"></i>{dateconvert(i.date)}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Balance (VLP)</span>
-											<div className="text-dark w-maxcontent">{i.balance} VLP</div>
+											<div className="pt-1 w-maxcontent">{i.balance} VLP</div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span className="earboxhead">Earn (INR)</span>
-											<div className="d-flex align-items-center">
+											<div className="d-flex align-items-center pt-1">
 												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+													<img src={"/assets/images/INR.png"} alt="" className="w-25px h-25px"/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50  ">{i.amount} INR</h5>
+													<h5 className="mb-0 font-w50  ">{i.amount} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -98,7 +97,6 @@ const VlpHolding = (props) =>{
 					:''}
 				</table>
 			</div>
-		</div>
 		{holdVlpList.length > 0 ? 
 					<ReactPaginate
 						breakLabel="..."

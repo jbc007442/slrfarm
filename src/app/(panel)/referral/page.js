@@ -207,7 +207,7 @@ export default function Referral() {
                     <div className="col-md-12">
                         <div className="row">
                             <div className="col-md-6 text-center mimage">
-                                <img className="ref-image" src="/assets/user/images/referral.png"/>
+                                <img className="ref-image" src="/assets/images/referral.png"/>
                             </div>
                             <div className="col-md-6 align-items-center">
                                 <div className="home-content mt-5 z-index position-relative ml-11">
@@ -223,13 +223,13 @@ export default function Referral() {
                                     </div>
                                 </div>
                             </div>
-                            <div className="col-md-6 text-center dimage">
-                                <img className="ref-image" src="https://slrfarm.infliv.in/assets/user/images/referral.png"/>
+                            <div className="col-md-6 text-center dimage mb-5">
+                                <img className="ref-image" src="/assets/images/referral.png"/>
                             </div>
                         </div>
                     </div>
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
-                        <div className="card">
+                        <div className="card refcard">
                             <div className="card-body text-center ai-icon  text-primary">
                             {refLoader ? 
                                     <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
@@ -243,7 +243,7 @@ export default function Referral() {
 						</div>
                     </div>
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
-						<div className="card">
+						<div className="card refcard">
                             <div className="card-body">
                                  <div className="mb-4 "><h4 className="wh4 text-grediant">My Referral Friends</h4></div>
                                  {refLoader ? 
@@ -267,7 +267,7 @@ export default function Referral() {
                         </div>
 					</div>
                     <div className="col-xl-3 col-md-6 col-sm-6 col-12">
-                        <div className="widget-stat card">
+                        <div className="widget-stat card refcard">
                             <div className="card-body">
                                 <div className="mb-4"><h4 className="wh4">IFV Balance</h4></div>
                                 {refLoader ? 
@@ -295,8 +295,8 @@ export default function Referral() {
                             </div>
                         </div>
                     </div>
-                    <div className="col-xl-3 col-md-6 col-sm-6 col-12">
-                        <div className="widget-stat card">
+                    <div className="col-xl-3 col-md-6 col-sm-6 col-12 ">
+                        <div className="widget-stat card refcard">
                             <div className="card-body">
                             <div className="mb-1">
                                 <div className="row">
@@ -328,11 +328,11 @@ export default function Referral() {
                     <div className="col-md-12 mb-3 mt-3">
                         <MyPassiveEarning getEarned = {()=>get_referraldata()}/>
                     </div>
-                    <div className="col-md-12 mb-3">
+                    <div className="col-md-12 mb-3 mt-3">
                         <MyActiveEarning/>
                     </div>
                    
-                    <div className="col-md-12">
+                    <div className="col-md-12 mb-3 mt-3">
                         <div className="card">
                             <div className="card-body">
                                 <div className="mb-4"><h3>Refer Friends List</h3></div>
@@ -342,10 +342,10 @@ export default function Referral() {
                                             <div className="col-md-12">
                                                 <div className="row pb-4">
                                                     <div className={"col-5 col-md-3 col-sm-5 col-xl-2 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>setFdType(0)}>
-                                                        <div><span>My Friends</span></div>
+                                                        <div><span className="text-grediant">My Friends</span></div>
                                                     </div>
                                                     <div className={"col-5 col-md-3 col-sm-5 col-xl-2 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>setFdType(1)}>
-                                                        <div><span>Level Friends</span></div>
+                                                        <div><span className="text-grediant">Level Friends</span></div>
                                                     </div>
                                                 </div>
                                             </div>

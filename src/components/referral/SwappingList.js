@@ -62,24 +62,24 @@ const SwappingList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span>Date</span>
-											<div className="text-dark"><b>{dateconvert(s.date)}</b></div>
+											<div className="tblrowdate"><b><i className="far fa-calendar me-2" aria-hidden="true"></i> {dateconvert(s.date)}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span>Type</span>
-											<div className="text-dark w-maxcontent">{s.type}</div>
+											<div className="pt-1 w-maxcontent">{s.type}</div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span>Earn (INR)</span>
-											<div className="d-flex align-items-center">
+											<div className="d-flex align-items-center pt-1">
 												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
+													<img src={"/assets/images/INR.png"} alt="" className="w-25px h-25px"/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50  ">{s.amount} INR</h5>
+													<h5 className="mb-0 font-w50  ">{s.amount} INR</h5>
 												</div>
 											</div>
 										</div>
@@ -87,13 +87,13 @@ const SwappingList = (props) =>{
 									<td>
 										<div className="w-maxcontent">
 											<span>Level</span>
-											<div className="w-maxcontent text-cyan"><b>L{s.level}</b></div>
+											<div className="w-maxcontent text-cyan pt-1"><b>L{s.level}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
 											<span>Email</span>
-											<div className="text-dark w-maxcontent"><b>{truncEmail(s.email)}</b></div>
+											<div className="w-maxcontent pt-1"><b>{truncEmail(s.email)}</b></div>
 										</div>
 									</td>
 								</tr>
@@ -114,7 +114,7 @@ const SwappingList = (props) =>{
 							<tr>
 								<td colSpan={5} className="col-md-12 pb-3 pt-3 text-center">
 									<img src="/assets/images/nodata.png" className="nodataimg"/>
-									<p><b className=" ">History Not Found</b></p>
+									<p><b>History Not Found</b></p>
 								</td>
 							</tr>
 						</tbody></>
@@ -123,6 +123,7 @@ const SwappingList = (props) =>{
 			</div>
 		</div>
 		{swapList.length > 0 ? 
+		<div className="col-xl-12 page-pagination">
 					<ReactPaginate
 						breakLabel="..."
 						nextLabel=">"
@@ -131,15 +132,9 @@ const SwappingList = (props) =>{
 						pageCount={swapTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}
-						containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
-						pageClassName="page-item"
-						pageLinkClassName="page-link"
-						previousLinkClassName="page-link"
-						nextLinkClassName="page-link"
+						containerClassName="pagination"
 						activeClassName="active"
-						previousClassName="page-item page-indicator"
-						nextClassName="page-item page-indicator"
-						/>
+						/></div>
 				:''}</>}
     </>
  }
