@@ -252,14 +252,14 @@ export default function Referral() {
 								<div className="row text-center">
 									<div className="col-6">
 										<div className="bgl-dark rounded p-3">
-											<h4 className="mb-0"><i className="fa fa-user-friends px-2"></i>{fdData?.total}</h4>
-											<small>Total</small>
+											<h4 className="mb-1"><i className="fa fa-user-friends px-2"></i>{fdData?.total}</h4>
+											<small className="text-light-cyan">Total</small>
 										</div>
 									</div>
 									<div className="col-6">
-										<div className="bgl-success rounded p-3">
-											<h4 className="mb-0 text-success"><i className="fa fa-user-friends px-2"></i>{fdData?.active}</h4>
-											<small>Active</small>
+										<div className="bgl-dark rounded p-3">
+											<h4 className="mb-1 text-success"><i className="fa fa-user-friends px-2"></i>{fdData?.active}</h4>
+											<small className="text-light-cyan">Active</small>
 										</div>
 									</div>
 								</div>}
@@ -325,15 +325,11 @@ export default function Referral() {
                             </div>
                         </div>
                     </div>
-                    <div className="col-md-12">
-                        <div className="card">
-                           <MyPassiveEarning getEarned = {()=>get_referraldata()}/>
-                        </div>
+                    <div className="col-md-12 mb-3 mt-3">
+                        <MyPassiveEarning getEarned = {()=>get_referraldata()}/>
                     </div>
-                    <div className="col-md-12">
-                        <div className="card">
-                            <MyActiveEarning/>
-                        </div>
+                    <div className="col-md-12 mb-3">
+                        <MyActiveEarning/>
                     </div>
                    
                     <div className="col-md-12">

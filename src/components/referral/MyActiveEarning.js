@@ -31,9 +31,9 @@ const MyActiveEarning = () =>{
 		get_referraldata()
 	},[])
     return <>
-        <div className="card-body">
+        <div className="card">
 			<div className="mb-4"><h3>My Active VLPs</h3></div>
-			<div className="activeinc-box pt-3">
+			<div className="pt-3">
 			{activeDataLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
@@ -44,13 +44,13 @@ const MyActiveEarning = () =>{
 								<div className="row">
                                      <div className="col-md-6 col-xl-7 mb-1">
 										<div className="active-er">
-											<div><span className="activeincome-heading">Liquid Level VLP</span></div>
+											<div className=" mb-2"><span className="activeincome-heading">Liquid Level VLP</span></div>
 											<div><span className="activeincome-data">{activeEarning?.vlpFromRefLiq} VLP</span></div>
 										</div>
 									 </div>
 									 <div className="col-md-6  col-xl-5 mb-1">
 									    <div className="active-er">
-											<div><span className="activeincome-heading">Self VLPs</span></div>
+											<div className="mb-2"><span className="activeincome-heading">Self VLPs</span></div>
 											<div><span className="activeincome-data">{activeEarning?.vlpFromSelf} VLP</span></div>
 										</div>
 									 </div>

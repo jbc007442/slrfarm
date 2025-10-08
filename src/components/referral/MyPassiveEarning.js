@@ -88,21 +88,20 @@ const MyPassiveEarning = (props) =>{
 	}
 	
     return <>
-		 
-        <div className="card-body">
-			<div className="mb-5"><h3>My Passive Earnings</h3></div>
+		<div className="card">
+			<div className="mb-3"><h3>My Passive Earnings</h3></div>
 			{passiveDataLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				: <>
 			<div className="row">
 				<div className="col-xl-3 col-md-6 col-sm-6 ">
-					<div className="income-card card incbox">
+					<div className="card">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
 								<img src={"/assets/images/INR.png"}/>
 							</span>
-							<div className="media-body">
+							<div className="media-body mt-1 text-center">
 								<p className="mb-1 income-text-title">To Team Swap</p>
 								<h5 className="mb-0 income-text-data">₹{referralData?.totalSwapAmount || 0}</h5>
 							</div>
@@ -111,13 +110,13 @@ const MyPassiveEarning = (props) =>{
 					</div>
 				</div>
 				<div className="col-xl-3 col-md-6 col-sm-6 ">
-					<div className="income-card card incbox">
+					<div className="card">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
 								<img src={"/assets/images/INR.png"}/>
 							</span>
-							<div className="media-body">
+							<div className="media-body mt-1 text-center">
 								<p className="mb-1 income-text-title">To IFV Holding</p>
 								<h5 className="mb-0 income-text-data">₹{referralData?.totalHoldIfvAmount || 0}</h5>
 							</div>
@@ -126,13 +125,13 @@ const MyPassiveEarning = (props) =>{
 					</div>
 				</div>
 				<div className="col-xl-3 col-md-6 col-sm-6 ">
-					<div className="income-card card incbox">
+					<div className="card">
 						<div className="income-text card-body p-2">
 							<div className="ai-icon media p-0 align-items-center">
 							<span className="income-text-heading">
 								<img src={"/assets/images/INR.png"}/>
 							</span>
-							<div className="media-body">
+							<div className="media-body mt-1 text-center">
 								<p className="mb-1 income-text-title">To VLP Holding</p>
 								<h5 className="mb-0 income-text-data">₹{referralData?.totalHoldVlpAmount || 0}</h5>
 							</div>
@@ -141,13 +140,13 @@ const MyPassiveEarning = (props) =>{
 					</div>
 				</div>
 				<div className="col-xl-3 col-md-6 col-sm-6 ">
-					<div className="income-card card incbox">
+					<div className="card">
 						<div className="income-text card-body p-2 bg-info-light">
 							<div className="ai-icon media p-0 align-items-center">
 								<span className="income-text-heading">
 									<img src={"/assets/images/INR.png"}/>
 								</span>
-								<div className="media-body">
+								<div className="media-body mt-1 text-center">
 									<p className="mb-1 income-text-title">Total INR Earn</p>
 									<h5 className="mb-0 income-text-data">₹{referralData?.totalAmount}</h5>
 								</div>
@@ -157,37 +156,37 @@ const MyPassiveEarning = (props) =>{
 				</div>
 			</div>
 			<div className="row">
-				<div className="col-md-12 text-right"><button className="income-harvest-btn py-2 px-5" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>{!harvestLoader && referralData?.totalAmount ? handleHarMdl(1) : ''}}>Harvest</button></div>
+				<div className="col-md-12 mt-4 text-center"><button className="btn-primary-grediant" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>{!harvestLoader && referralData?.totalAmount ? handleHarMdl(1) : ''}}>Harvest</button></div>
 			</div></>}
-		</div>
-		<Modal show={harMdl} centered backdrop="static">
-			<Modal.Header>
-                 <h5>Passive Earnings Harvest</h5>
-			</Modal.Header>
-			<Modal.Body className="pt-4">
-			    <div className="col-md-12 mb-1">
-					<div className="col-md-12">	
-						 <div>
-							<p><label className="w-100"><strong>Harvest Total </strong><span className="float-end">₹{harvestDetail?.totalAmt || 0}</span></label></p>
-						</div>
-						<div>
-						   <p><label className="w-100"><strong>Service Fee </strong><span className="float-end">₹{harvestDetail?.serviceFee || 0}</span></label></p>
-						</div>
-						<div>
-						    <p><label className="w-100"><strong>TDS </strong><span className="float-end">₹{harvestDetail?.tds || 0}</span></label></p>
-						</div>
-						<hr/>
-						<div>
-						   <p><label className="w-100"><strong>PAID TOTAL </strong><span className="float-end">₹{harvestDetail?.remainAmt || 0}</span></label></p>
+			<Modal show={harMdl} centered backdrop="static">
+				<Modal.Header>
+					<h5>Passive Earnings Harvest</h5>
+				</Modal.Header>
+				<Modal.Body className="pt-4">
+					<div className="col-md-12 mb-1">
+						<div className="col-md-12">	
+							<div>
+								<p><label className="w-100"><strong>Harvest Total </strong><span className="float-end">₹{harvestDetail?.totalAmt || 0}</span></label></p>
+							</div>
+							<div>
+							<p><label className="w-100"><strong>Service Fee </strong><span className="float-end">₹{harvestDetail?.serviceFee || 0}</span></label></p>
+							</div>
+							<div>
+								<p><label className="w-100"><strong>TDS </strong><span className="float-end">₹{harvestDetail?.tds || 0}</span></label></p>
+							</div>
+							<hr/>
+							<div>
+							<p><label className="w-100"><strong>PAID TOTAL </strong><span className="float-end">₹{harvestDetail?.remainAmt || 0}</span></label></p>
+							</div>
 						</div>
 					</div>
-				</div>
-			   <div className="col-md-12 text-center mt-4">
-				    <button className='btn btn-dark light btn-sm me-1' disabled={harvestLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
-				    <button className='btn  btn-sm btn-success' disabled={harvestLoader} onClick={()=>harvestAmt()}><i className={(harvestLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
-				</div>
-			</Modal.Body>
-        </Modal>
+				<div className="col-md-12 text-center mt-4">
+						<button className='btn btn-dark light btn-sm me-1' disabled={harvestLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
+						<button className='btn  btn-sm btn-success' disabled={harvestLoader} onClick={()=>harvestAmt()}><i className={(harvestLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
+					</div>
+				</Modal.Body>
+			</Modal>
+		</div>
     </>
  }
  export default MyPassiveEarning

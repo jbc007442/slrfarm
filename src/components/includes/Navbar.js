@@ -1,13 +1,31 @@
 'use client'
 import Link from 'next/link';
 import Image from 'next/image';
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import {ContextData} from "@/context/authcontext"
+import { getCookieData, setCookieData } from '@/utils/comman';
+import { usePathname } from 'next/navigation'
 
 export function Navbar() {
+  const pathname = usePathname()
   const {authData} = useContext(ContextData)
+  const [showPhisingText,setShowPhisingText] = useState(false)
+  useEffect(()=>{
+    if(getCookieData("showPhishing") == 1){
+      setShowPhisingText(false)
+    }else{
+      setShowPhisingText(true)
+    }
+  },[])
   return (
     <header className="main-header">
+      {showPhisingText && pathname == "/" ?
+      <div className='phishingBanner'>
+        <div className='phishingBannerText'> 
+          <p className="mb-0">Please check if you are visiting <Link href={process.env.BASE_URL} target='_blank' className='text-warning'>{process.env.BASE_URL}</Link></p>
+        </div>
+        <div className='cursor-pointer' onClick={()=>{setShowPhisingText(false),setCookieData("showPhishing",1)}}><p className="mb-0 phishingBanner_close_btn"><i className="fa fa-close"></i></p></div>
+      </div>:''}
       <div className="header-sticky">
         <nav className="navbar navbar-expand-lg">
           <div className="container">

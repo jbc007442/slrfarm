@@ -797,7 +797,7 @@ export default function Profile() {
                                     <div className={"uploadPopup col-md-8 mx-auto"}>
                                         <div>
                                             <label htmlFor="file-upload" className={"uploadLabel"}>
-                                            <img src={"/assets/user/images/"+(file ? "ITRfile.jpg" : "file-upload-icon.svg")} alt="Upload File" className={"uploadImage"} />
+                                            <img src={"/assets/images/"+(file ? "ITRfile.jpg" : "file-upload-icon.svg")} alt="Upload File" className={"uploadImage"} />
                                             </label>
                                             <input
                                             id="file-upload"
