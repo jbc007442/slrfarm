@@ -1,10 +1,10 @@
-
 import { HeroSection } from '@/components/landing/HeroSection';
 import { AboutSection } from '@/components/landing/AboutSection';
 import { ServicesSection } from '@/components/landing/ServicesSection';
 import { FeaturesSection } from '@/components/landing/FeaturesSection';
 import { CommunityReward } from '@/components/landing/CommunityReward';
 import { FaqsSection } from '@/components/landing/FaqsSection';
+import { AnnouncementSection } from '@/components/landing/AnnouncementSection';
 
 export default function Home() {
   return (
@@ -12,7 +12,8 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
-      <div className="our-facts">
+      <AnnouncementSection />
+      {/* <div className="our-facts">
         <div className="container">
           <div className="main-fetured-item">
             <div className="row">
@@ -52,9 +53,11 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
+     
       <FeaturesSection />
       <CommunityReward />
+      
       <FaqsSection />
         
     </>

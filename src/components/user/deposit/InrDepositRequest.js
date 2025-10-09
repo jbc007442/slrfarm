@@ -233,7 +233,7 @@ const InrDepositRequest = (props) =>{
                                 <p className="font-17 mt-3">Note: UPI deposits will be rejected and refunded within 15 days.  Infliv will not be responsible for any loss of funds sent via UPI.</p>
                                 <button className="btn-blue btn-sm">IMPS, NEFT & RTGS Deposit reflect in INR wallet within 48 hours</button>
                             </div>
-                            <div className="col-md-8 m-auto mb-3">
+                            <div className="col-md-12 text-center mb-3 mt-3">
                                 <button className="btn-primary-grediant btn-sm " onClick={()=>{setAknDepMdl(false);setAkApp(true)}}>I ACKNOWLEDGE THIS</button>
                             </div>
                         </div>

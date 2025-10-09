@@ -378,27 +378,27 @@ export default function Wallet() {
                             </p>
                         </div>
                         <div className="col-md-12 mt-2">
-                            <label className=" ">DESTINATION ADDRESS</label>
+                            <label className="mb-1">DESTINATION ADDRESS</label>
                             <span className="form-control d-flex w-100 align-items-center"><span className="dep-padd text-success">{process.env.MOTHER_WALLET}</span><span className="dep-cpy"><i className="fa fa-copy cursor-pointer text-success" onClick={()=>copyAddress()}></i></span></span>
                         </div>
                         <div className="col-md-12 mt-2">
-                            <label>CONFIRMATION</label>
-                            <p className="  mb-0">1 network confirmation(s)</p>
+                            <label className="mb-1">CONFIRMATION</label>
+                            <p className="mb-0">1 network confirmation(s)</p>
                         </div>
                         <div className="col-md-12 mt-3">
                             <h6 className="text-danger"><i className="fa fa-info-circle"></i> Disclaimer </h6>
-                            <ul className=" ">
-                                <li>• {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
-                                <li>• If you don&apos;t <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
-                                <li>• Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
-                                <li>• Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
+                            <ul>
+                                <li className="mb-1">{walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
+                                <li className="mb-1">If you don&apos;t <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
+                                <li className="mb-1">Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
+                                <li className="mb-1">Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
                             </ul>
                         </div>
 				    </div>
                 </div>
 			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
-				<button className="btn btn-dark light btn-sm" onClick={()=>setShowMdl(false)}>
+				<button className="btn-blue" onClick={()=>setShowMdl(false)}>
                     Close
 				</button>
 			</Modal.Footer>

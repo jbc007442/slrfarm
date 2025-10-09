@@ -500,8 +500,8 @@ export default function Swap() {
 												</div>
 												<div className="swap-icon">
 													<div className="px-2 py-3 rounded-5">
-													<span className=" p-2 rounded-5 swapinner" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}>
-														{pairLoader ? <i className="fa fa-spin spinner-border"></i> : <img className="swapicon" src="/assets/images/swap.png"/>}
+													<span className="rounded-5" onClick={()=>setSwapData({...swapData,pair:(swapData.pair == 'INR-USDT' ? 'USDT-INR' : 'INR-USDT')})}>
+														{pairLoader ? <i className="fa fa-spin spinner-border"></i> : <img className="swapicon" src="/assets/images/swap.gif"/>}
 														</span>
 													</div>
 												</div>

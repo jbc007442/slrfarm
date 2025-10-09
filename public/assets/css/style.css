@@ -359,9 +359,11 @@ tbody td {
     font-weight: 600;
 }
 .swapicon{
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: #5827b3 4px solid;
 }
 .w-maxcontent{
   width: max-content
@@ -1471,9 +1473,10 @@ background: #59d8d20f;
   padding: 7px 12px;
 }
 .wardi{
-  background: #55c8c273;
-    padding: 30px 27px;
-    border-radius: 50%;
+  background: #523c93;
+  padding: 30px 30px;
+  border-radius: 50%;
+  border: #614ba3 1px solid;
 }
 .font-23{
   font-size: 23px;

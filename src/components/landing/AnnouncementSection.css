@@ -1,0 +1,66 @@
+.announcement-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 4rem 0;
+}
+
+.announcement-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #00dbde 0%, #fc00ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #00dbde 0%, #fc00ff 100%);
+  margin: 0 auto;
+}
+
+.announcement-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.announcement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border-color: rgba(0, 219, 222, 0.3);
+}
+
+.announcement-icon {
+  font-size: 1.8rem;
+  margin-top: 0.2rem;
+}
+
+.card-title {
+  color: #00dbde !important;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.card-text {
+  color: #b3b3b3 !important;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 767.98px) {
+  .announcement-section {
+    padding: 3rem 0;
+  }
+  
+  .announcement-title {
+    font-size: 1.8rem;
+  }
+  
+  .announcement-card {
+    margin-bottom: 1rem;
+  }
+}
