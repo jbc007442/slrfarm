@@ -7,6 +7,7 @@ import "flatpickr/dist/flatpickr.css";
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import Link from "next/link";
+import { Pagination } from "@/components/includes/Pagination";
 
 const InrDepositHistory = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
@@ -84,113 +85,88 @@ const InrDepositHistory = (props) =>{
                         </div>
                     </div>
                     <div className="col-md-2 mb-3">
-                        <button className='btn click-btn btn-common ser-btn' disabled={depositLoader} onClick={()=>searchdata()}><i className={'p-1 '+(depositLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
+                        <button className='btn-default btn-highlighted ser-btn' disabled={depositLoader} onClick={()=>searchdata()}><i className={'p-1 '+(depositLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
                     </div>
                 </div>
-                <div className="earbox">
-                    <div className="table-responsive">
-                        <table className="table display mb-0 cus-tbl  card-table">
-                            {depositList.length > 0 ? 
-                                <tbody>
-                                    {depositList.map((d,k)=>{
-                                        return <tr key={k}>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Date</span>
-                                                    <div className="text-dark"><b>{dateconvert(d.date)}</b></div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Transaction Id</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.utr_transactionId}</h5></div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Amount</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50  ">₹{d.amount}</h5></div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Payment Mode</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.modeOfPayment}</h5></div>
-                                                </div>
-                                            </td>
-                                            {/* <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Remark</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.remark}</h5></div>
-                                                </div>
-                                            </td> */}
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>System Remark</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.systemRemark}</h5></div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Status</span>
-                                                    <div><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Transaction On</span>
-                                                    <div className="text-dark"><b>{d.transactionOn ? dateconvert(d.transactionOn) : '-'}</b></div>
-                                                </div>
-                                            </td>
-                                            
-                                    </tr>
-							       })}
-                                </tbody>
-                            :''}
-                            {depositList.length <= 0 ?
-                                <><thead>
-                                    <tr className="text-center">
-                                        <th>Date</th>
-                                        <th>Transaction Id</th>
-                                        <th>Amount</th>
-                                        <th>Payment Mode</th>
-                                        {/* <th>Remark</th> */}
-                                        <th>System Remark</th>
-                                        <th>Status</th>
-                                        <th>Transaction On</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td colSpan={8} className="col-md-12 pb-3 pt-3 text-center">
-                                            <img src="/assets/images/nodata.png" className="nodataimg"/>
-                                            <p><b className=" ">History Not Found</b></p>
+                <div className="table-responsive">
+                    <table className="table display mb-0 cus-tbl  card-table">
+                        {depositList.length > 0 ? 
+                            <tbody>
+                                {depositList.map((d,k)=>{
+                                    return <tr key={k}>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Date</div>
+                                                <div className="details"><b>{dateconvert(d.date)}</b></div>
+                                            </div>
                                         </td>
-                                    </tr>
-                                </tbody></>
-                            :''}
-                            
-                            
-                        </table>
-                    </div>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Transaction Id</div>
+                                                <div className="details"><span>{d.utr_transactionId}</span></div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Amount</div>
+                                                <div className="details"><span>₹{d.amount}</span></div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Payment Mode</div>
+                                                <div className="details"><span>{d.modeOfPayment}</span></div>
+                                            </div>
+                                        </td>
+                                        {/* <td>
+                                            <div className="w-maxcontent">
+                                                <span>Remark</span>
+                                                <div><h5 className="mb-0 pt-1 font-w50  ">{d.remark}</h5></div>
+                                            </div>
+                                        </td> */}
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">System Remark</div>
+                                                <div className="details"><span>{d.systemRemark}</span></div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Status</div>
+                                                <div className="details"><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Transaction On</div>
+                                                <div className="details"><b>{d.transactionOn ? dateconvert(d.transactionOn) : '-'}</b></div>
+                                            </div>
+                                        </td>
+                                        
+                                </tr>
+                                })}
+                            </tbody>
+                        :''}
+                        {depositList.length <= 0 ?
+                            <>
+                            <tbody>
+                                <tr>
+                                    <td colSpan={8} className="col-md-12 pb-3 pt-3 text-center">
+                                        <img src="/assets/images/nodata.png" className="nodataimg"/>
+                                        <p><b className=" ">History Not Found</b></p>
+                                    </td>
+                                </tr>
+                            </tbody></>
+                        :''}
+                        
+                        
+                    </table>
                 </div>
         {depositList.length > 0 ? 
-                    <ReactPaginate
-                        breakLabel="..."
-                        nextLabel=">"
-                        onPageChange={handlePageClick}
+                   <Pagination
+                        handlePageClick={handlePageClick}
+                        totalPage={totalPage}
                         pageRangeDisplayed={process.env.PAGELIMIT}
-                        pageCount={totalPage}
-                        previousLabel="<"
-                        renderOnZeroPageCount={null}
-                        containerClassName="float-end mt-4 pagination pagination-sm pagination-gutter pagination-primary"
-                        pageClassName="page-item"
-                        pageLinkClassName="page-link"
-                        previousLinkClassName="page-link"
-                        nextLinkClassName="page-link"
-                        activeClassName="active"
-                        previousClassName="page-item page-indicator"
-                        nextClassName="page-item page-indicator"
                         />
                 :''}</>}
     </>

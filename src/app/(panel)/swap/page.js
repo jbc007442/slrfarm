@@ -3,12 +3,12 @@ import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
 import { getAuth, toFloat,dateconvert,dateconverttime, filterdate, formatCurrency, getCookieData, setCookieData } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
-import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import Modal from 'react-bootstrap/Modal';
 import Link from "next/link";
+import { Pagination } from "@/components/includes/Pagination"
 export default function Swap() {
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const swapTypes = ['INR-USDT','USDT-INR']
@@ -609,25 +609,25 @@ export default function Swap() {
 								return <tr className="wow fadeInUp" data-wow-delay={`${(k + 1) * 0.3}s`} key={k}>
 									<td>
 										<div className="w-maxcontent">
-											<span>Date</span>
-											<div className="tblrowdate"><b>{dateconvert(s.date)}</b></div>
+											<div className="heading">Date</div>
+											<div className="details"><b>{dateconvert(s.date)}</b></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
-											<span>Swap For</span>
-											<div className={"mt-6px"}><b className={(s.sellTicker == 'INR' ? 'badge-sm badge-success' : 'badge-sm badge-danger')}>{s.sellTicker == 'INR' ? 'Buy' : 'Sell'}</b></div>
+											<div className="heading">Swap For</div>
+											<div className="details"><span className={(s.sellTicker == 'INR' ? 'badge-sm badge-success' : 'badge-sm badge-danger')}>{s.sellTicker == 'INR' ? 'Buy' : 'Sell'}</span></div>
 										</div>
 									</td>
 									<td>
 										<div className="w-maxcontent">
-											<span>Amount (USDT)</span>
-											<div className="d-flex align-items-center">
-												<div className="project-media pt-1">
+											<div className="heading">Amount (USDT)</div>
+											<div className="d-flex align-items-center details">
+												<div className="project-media">
 													<img src={"/assets/images/USDT.png"} className="w-25px h-25px" alt=""/>
 												</div>
 												<div className="ms-1">
-													<h5 className="mb-0 pt-1 tblamount">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
+													<h5 className="mb-0 tblamount">{s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount} USDT</h5>
 												</div>
 											</div>
 										</div>
@@ -683,19 +683,11 @@ export default function Swap() {
 				</div>
 				
 				{swapList.length > 0 ? 
-						<div className="col-xl-12 page-pagination">
-							<ReactPaginate
-								breakLabel="..."
-								nextLabel=">"
-								onPageChange={handlePageClick}
-								pageRangeDisplayed={process.env.PAGELIMIT}
-								pageCount={totalPage}
-								previousLabel="<"
-								renderOnZeroPageCount={null}
-								containerClassName="pagination "
-								activeClassName="active"
-								/>
-						</div>:''}
+						<Pagination
+							totalPage={totalPage}
+							handlePageClick={handlePageClick}
+						/>
+						:''}
 				
 			</div>
 		</div>

@@ -6,6 +6,7 @@ import "flatpickr/dist/flatpickr.css";
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import Link from "next/link";
+import { Pagination } from "@/components/includes/Pagination";
 
 const UsdtDepositHistory = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
@@ -70,85 +71,64 @@ const UsdtDepositHistory = (props) =>{
                         </div>
                     </div>
                     <div className="col-md-2 mb-3">
-                        <button className='btn click-btn btn-common ser-btn' disabled={depositLoader} onClick={()=>searchdata()}><i className={'p-1 '+(depositLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
+                        <button className='btn-default btn-highlighted ser-btn' disabled={depositLoader} onClick={()=>searchdata()}><i className={'p-1 '+(depositLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
                     </div>
                 </div>
-                <div className="earbox">
-                    <div className="table-responsive">
-                        <table className="table display mb-0 cus-tbl  card-table">
-                            {depositList.length > 0 ? 
-                                <tbody>
-                                    {depositList.map((d,k)=>{
-                                        return <tr key={k}>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Date</span>
-                                                    <div className="text-dark"><b>{dateconvert(d.date)}</b></div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Amount</span>
-                                                    <div><h5 className="mb-0 pt-1 font-w50  ">{d.amount} USDT</h5></div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Address</span>
-                                                    <div><Link href={process.env.EXPURL+"address/"+d.address} className="mb-0 pt-1 font-w50 text-primary" target="_blank"><b>{d.address.substr(0,5)+'.....'+d.address.substr(-5)}</b></Link></div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div className="w-maxcontent">
-                                                    <span>Hash</span>
-                                                    <div><Link href={process.env.EXPURL+"tx/"+d.hash} className="mb-0 pt-1 font-w50 text-primary" target="_blank"><b>{d.hash.substr(0,5)+'.....'+d.hash.substr(-5)}</b></Link></div>
-                                                </div>
-                                            </td>
-                                            
-                                    </tr>
-							       })}
-                                </tbody>
-                            :''}
-                            {depositList.length <= 0 ?
-                                <><thead>
-                                    <tr className="text-center">
-                                        <th>Date</th>
-                                        <th>Amount</th>
-                                        <th>Address</th>
-                                        <th>Hash</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td colSpan={4} className="col-md-12 pb-3 pt-3 text-center">
-                                            <img src="/assets/images/nodata.png" className="nodataimg"/>
-                                            <p><b className=" ">History Not Found</b></p>
+                <div className="table-responsive">
+                    <table className="table display mb-0 cus-tbl  card-table">
+                        {depositList.length > 0 ? 
+                            <tbody>
+                                {depositList.map((d,k)=>{
+                                    return <tr key={k}>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Date</div>
+                                                <div className="details"><b>{dateconvert(d.date)}</b></div>
+                                            </div>
                                         </td>
-                                    </tr>
-                                </tbody></>
-                            :''}
-                            
-                            
-                        </table>
-                    </div>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Amount</div>
+                                                <div className="details"><span>{d.amount} USDT</span></div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Address</div>
+                                                <div className="details"><Link href={process.env.EXPURL+"address/"+d.address} className="mb-0 pt-1 font-w50 text-primary" target="_blank"><b>{d.address.substr(0,5)+'.....'+d.address.substr(-5)}</b></Link></div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div className="w-maxcontent">
+                                                <div className="heading">Hash</div>
+                                                <div className="details"><Link href={process.env.EXPURL+"tx/"+d.hash} className="mb-0 pt-1 font-w50 text-primary" target="_blank"><b>{d.hash.substr(0,5)+'.....'+d.hash.substr(-5)}</b></Link></div>
+                                            </div>
+                                        </td>
+                                        
+                                </tr>
+                                })}
+                            </tbody>
+                        :''}
+                        {depositList.length <= 0 ?
+                            <>
+                            <tbody>
+                                <tr>
+                                    <td colSpan={4} className="col-md-12 pb-3 pt-3 text-center">
+                                        <img src="/assets/images/nodata.png" className="nodataimg"/>
+                                        <p><b className=" ">History Not Found</b></p>
+                                    </td>
+                                </tr>
+                            </tbody></>
+                        :''}
+                        
+                        
+                    </table>
                 </div>
         {depositList.length > 0 ? 
-                    <ReactPaginate
-                        breakLabel="..."
-                        nextLabel=">"
-                        onPageChange={handlePageClick}
+                    <Pagination
+                        handlePageClick={handlePageClick}
+                        totalPage={totalPage}
                         pageRangeDisplayed={process.env.PAGELIMIT}
-                        pageCount={totalPage}
-                        previousLabel="<"
-                        renderOnZeroPageCount={null}
-                        containerClassName="float-end mt-4 pagination pagination-sm pagination-gutter pagination-primary"
-                        pageClassName="page-item"
-                        pageLinkClassName="page-link"
-                        previousLinkClassName="page-link"
-                        nextLinkClassName="page-link"
-                        activeClassName="active"
-                        previousClassName="page-item page-indicator"
-                        nextClassName="page-item page-indicator"
                         />
                 :''}</>}
     </>

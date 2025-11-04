@@ -5,8 +5,7 @@ import moment from 'moment';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import {ContextData} from "@/context/authcontext"
-import ReactPaginate from 'react-paginate';
-
+import Pagination from "@/components/includes/Pagination";
 const InrWithdrawHistory = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [dLoader,setdLoader] = useState(true)
@@ -94,44 +93,44 @@ const InrWithdrawHistory = (props) =>{
                             return <tr key={k}>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Date</span>
-                                        <div className="tblrowdate"><b>{dateconvert(d.date)}</b></div>
+                                        <div className="heading">Date</div>
+                                        <div className="details"><b>{dateconvert(d.date)}</b></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Amount</span>
-                                        <div><h5 className="tblamount pt-1">₹{d.amount}</h5></div>
+                                        <div className="heading">Amount</div>
+                                        <div className="details"><span>₹{d.amount}</span></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Fees</span>
-                                        <div><h5 className="tblamount pt-1">₹{d.fees}</h5></div>
+                                        <div className="heading">Fees</div>
+                                        <div className="details"><span>₹{d.fees}</span></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Total Amount</span>
-                                        <div><h5 className="tblamount pt-1">₹{d.amountWithFee}</h5></div>
+                                        <div className="heading">Total Amount</div>
+                                        <div className="details"><span>₹{d.amountWithFee}</span></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Remark</span>
-                                        <div><h5 className="pt-1">{d.remark}</h5></div>
+                                        <div className="heading">Remark</div>
+                                        <div className="details"><span>{d.remark}</span></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>System Remark</span>
-                                        <div><h5 className="pt-1">{d.systemRemark}</h5></div>
+                                        <div className="heading">System Remark</div>
+                                        <div className="details"><span>{d.systemRemark}</span></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Status</span>
-                                        <div  className="pt-1"><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
+                                        <div className="heading">Status</div>
+                                        <div className="details"><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
                                     </div>
                                 </td>
                                 <td className="text-right">
@@ -160,18 +159,7 @@ const InrWithdrawHistory = (props) =>{
                     </table>
                 </div>
                 {withList.length > 0 ? 
-                <div className="col-xl-12 page-pagination">
-                <ReactPaginate
-                    breakLabel="..."
-                    nextLabel=">"
-                    onPageChange={handlePageClick}
-                    pageRangeDisplayed={process.env.PAGELIMIT}
-                    pageCount={totalPage}
-                    previousLabel="<"
-                    renderOnZeroPageCount={null}
-                    containerClassName="pagination "
-                    activeClassName="active"
-                    /></div>
+                 <Pagination totalPage={totalPage} handlePageClick={handlePageClick} />
                 :''}</>}
     </>
  }

@@ -530,13 +530,33 @@ header.main-header .header-sticky.active{
 	right: 0;
 	border-radius: 0;
     transform: translateY(0);
-	background: var(--bg-color);
+	background: #2b1d76eb;
 	border-bottom: 1px solid var(--divider-color);
+    animation: 500ms 
+    ease-in-out 0s normal fadeInDown;
+}
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(-20px);
+        -ms-transform: translateY(-20px);
+        transform: translateY(-20px)
+    }
+
+    100% {
+        opacity: 1;
+        -webkit-transform: translateY(0);
+        -ms-transform: translateY(0);
+        transform: translateY(0)
+    }
 }
 
+
 .navbar{
-	padding: 30px 0;
+	padding: 15px 0;
 	align-items: center;
+    transition: all .5s 
+ease-in-out;
 }
 
 .navbar-brand{
@@ -5823,41 +5843,6 @@ header.main-header .header-sticky.active{
     margin-bottom: 32px;
     gap: 16px
 }
-
-.roadmap-content .title .dot {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: block;
-    position: relative;
-    background: rgba(255 255 255/11%);
-    flex: 0 0 auto;
-    transform: translateY(3px)
-}
-
-.roadmap-content .title .dot:before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%,-50%);
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: linear-gradient(0deg, #E8B123 0, #791697 47.6%, #4835b9 98.23%)
-}
-
-.roadmap-content .title .dot:after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 24px;
-    width: 1px;
-    height: 120px;
-    background: #292A37
-}
-
 .roadmap-content p {
     margin-bottom: 0
 }
@@ -6740,4 +6725,279 @@ tr > td{
 .refcard
 {
     height: 218px;
+}
+
+
+
+/* slider css */
+
+
+.slider-container {
+            width: 100%;
+            max-width: 1400px;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            height: 450px;
+            overflow: visible;
+        }
+
+        .invest-card {
+            position: absolute;
+            width: 100%;
+            max-width: 1300px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #cac5e4;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .invest-card.active {
+            opacity: 1;
+            pointer-events: all;
+            z-index: 30;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .invest-card.prev1 {
+            opacity: 1;
+            transform: translateX(-50%) translateY(40px) scale(0.92);
+            z-index: 20;
+        }
+
+        .invest-card.prev2 {
+            opacity: 0.6;
+            transform: translateX(-50%) translateY(69px) scale(0.86);
+            z-index: 10;
+        }
+
+        .invest-card.hidden {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-100px) scale(0.9);
+            z-index: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4f9cf9 0%, #3b82f6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+
+        .card-header h2 {
+            font-size: 42px;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .crypto-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: nowrap;
+        }
+
+        .crypto-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 20px;
+            border-radius: 20px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .crypto-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .badge {
+            /* background: linear-gradient(135deg, #ef4444 0%, #f87171 100%); */
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .crypto-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .crypto-item:hover .crypto-icon {
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+            transform: scale(1.05);
+        }
+
+        .bitcoin .crypto-icon {
+            background: linear-gradient(135deg, #f7931a 0%, #ff9500 100%);
+        }
+
+        .ethereum .crypto-icon {
+            background: linear-gradient(135deg, #627eea 0%, #4f6bda 100%);
+        }
+
+        .solana .crypto-icon {
+            background: linear-gradient(135deg, #14f195 0%, #9945ff 100%);
+        }
+
+        .crypto-name {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            width: 35px;
+            border-radius: 6px;
+        }
+
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 100;
+            font-size: 24px;
+            color: #3b82f6;
+        }
+
+        .nav-button:hover {
+            background: white;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-button.prev {
+            left: -80px;
+        }
+
+        .nav-button.next {
+            right: -80px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-button.prev {
+                left: 10px;
+            }
+            .nav-button.next {
+                right: 10px;
+            }
+
+            .crypto-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .invest-card {
+                padding: 30px 20px;
+            }
+
+            .card-header h2 {
+                font-size: 32px;
+            }
+
+            .crypto-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .crypto-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+
+            .crypto-name {
+                font-size: 22px;
+            }
+
+            .crypto-price {
+                font-size: 18px;
+            }
+
+            .slider-wrapper {
+                height: 600px;
+            }
+        }
+
+
+.cus-tbl .heading{
+    font-size: 15px;
+    font-weight: 400;
+    padding-top: 4px;
+    color: #dfc7ff;
+}
+.cus-tbl .details{
+    font-size: 14px;
+    font-weight: 700;
+    padding-top: 4px;
+    color: #ffffff;
 }

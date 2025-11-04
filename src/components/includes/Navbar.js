@@ -19,6 +19,8 @@ export function Navbar() {
   },[])
   return (
     <header className="main-header">
+      
+      <div className="header-sticky active-sticky-header">
       {showPhisingText && pathname == "/" ?
       <div className='phishingBanner'>
         <div className='phishingBannerText'> 
@@ -26,7 +28,6 @@ export function Navbar() {
         </div>
         <div className='cursor-pointer' onClick={()=>{setShowPhisingText(false),setCookieData("showPhishing",1)}}><p className="mb-0 phishingBanner_close_btn"><i className="fa fa-close"></i></p></div>
       </div>:''}
-      <div className="header-sticky">
         <nav className="navbar navbar-expand-lg">
           <div className="container">
             <Link className="navbar-brand" href="/">

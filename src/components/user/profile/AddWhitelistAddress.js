@@ -291,10 +291,10 @@ const AddWhitelistAddress = (props) =>{
 				</div>
 			</Modal.Body>
 			<Modal.Footer className="justify-content-center">
-				<button className="btn btn-dark light btn-sm" onClick={()=>!addWAddLoader ? handleWhiteListMdl(0) : ''}>
+				<button className="btn-blue" onClick={()=>!addWAddLoader ? handleWhiteListMdl(0) : ''}>
 					Cancel
 				</button>
-				<button className="btn btn-success btn-sm" onClick={()=>SubmitAddress()} disabled={addWAddLoader}>
+				<button className="btn-primary-grediant" onClick={()=>SubmitAddress()} disabled={addWAddLoader}>
 				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
 				</button>
 			</Modal.Footer>

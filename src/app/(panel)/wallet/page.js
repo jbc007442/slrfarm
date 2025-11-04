@@ -200,44 +200,59 @@ export default function Wallet() {
     return (
 		<>
 		 
-        <div className='mainPage'>
+        <div className='mainPage wow fadeIn' data-wow-duration="1s">
 			<div className="container">
-			    <div className="form-head  mb-3 d-flex flex-wrap align-items-center">
-					<h3 className="font-w600 title mb-2 me-auto ">Wallet Balances</h3>
+			    <div className="form-head mb-3 d-flex flex-wrap align-items-center wow fadeInDown" data-wow-delay="0.2s">
+					<h3 className="font-w600 title mb-2 me-auto">Wallet Balances</h3>
 				</div>
 				<div className="row">
-                    <div className="col-md-6 mb-3 col-xl-4">
-						<div className="card">
+                    <div className="col-md-6 mb-3 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+						<div className="card h-100">
                             <div className="card-body">
                                 <div className="row">
                                     <h5 className="mb-4 wh4"><span className="text-grediant">Total Portfolio Value</span> <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="This is the current value of your total portfolio, e.i. The value of your crypto holding plus the INR balance in your wallet."></i></h5>
-                                    <h5>₹{formatCurrency(authData?.balance.portfolio)}</h5>
+                                    <h5 className="wow pulse" data-wow-iteration="infinite" data-wow-duration="3s" data-wow-delay="0.5s">₹{formatCurrency(authData?.balance.portfolio)}</h5>
                                 </div>
                             </div>
 						</div>
 					</div>
-                    <div className="col-md-6 mb-3 col-xl-4">
-						<div className="card">
-                            <div className="card-body">
+                    <div className="col-md-6 mb-3 col-xl-4 wow fadeInUp" data-wow-delay="0.4s">
+						<div className="card h-100">
+                            <div className="card-body d-flex flex-column">
                                 <div className="row">
-                                    <h5 className="mb-2 wh4"><span className="text-grediant">Whitelist Crypto Address</span> <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."></i></h5>                                    
+                                    <h5 className="mb-3 wh4"><span className="text-grediant">Whitelist Crypto Address</span> <i className="ml-11 fa fa-info-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."></i></h5>                                    
                                 </div>
-                                <div><button className="btn-primary-grediant btn-sm" onClick={()=>{setAddWltMdl(true)}}>Add Wallet Address</button></div>
+                                <div className="mt-auto wow fadeInUp" data-wow-delay="0.6s">
+                                    <button 
+                                        className="btn-primary-grediant btn-sm wow bounceIn" 
+                                        data-wow-delay="1s"
+                                        data-wow-iteration="1"
+                                        onClick={()=>{setAddWltMdl(true)}}
+                                    >
+                                        <i className="fa fa-plus-circle me-2"></i>Add Wallet Address
+                                    </button>
+                                </div>
                             </div>
 						</div>
 					</div>
-                    <div className="col-md-6 mb-3 col-xl-4">
+                    <div className="col-md-6 mb-3 col-xl-4 wow fadeInUp" data-wow-delay="0.5s">
 						<div className="card">
                             <div className="card-body">
                                 <div className="row">
                                     <h5 className="mb-4 wh4"><span className="text-grediant">Market Price</span></h5>                                    
                                 </div>
                                 <div className="row">
-                                    <div className="col-6 border-right-warning">
-                                        <p className="mb-0  text-right"><span className="font-17 font-w600 text-white">USDT: </span><span className="font-17 font-w600 text-info">₹{marketPrice?.usdt || 0}</span></p>
+                                    <div className="col-6 border-right-warning wow fadeInLeft" data-wow-delay="0.6s">
+                                        <p className="mb-0 text-right">
+                                            <span className="font-17 font-w600 text-white">USDT: </span>
+                                            <span className="font-17 font-w600 text-info">₹{marketPrice?.usdt || 0}</span>
+                                        </p>
                                     </div>
-                                    <div className="col-6">
-                                    <p className="mb-0 text-left"><span className="font-17 font-w600 text-white">IFV: </span><span className="font-17 font-w600 text-info">₹{marketPrice?.ifv || 0}</span></p>
+                                    <div className="col-6 wow fadeInRight" data-wow-delay="0.6s">
+                                        <p className="mb-0 text-left">
+                                            <span className="font-17 font-w600 text-white">IFV: </span>
+                                            <span className="font-17 font-w600 text-info">₹{marketPrice?.ifv || 0}</span>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -245,7 +260,7 @@ export default function Wallet() {
 					</div>
 				</div>
                 <div className="row">
-                    <div className="col-xl-4 mb-3 col-md-6">
+                    <div className="col-xl-4 mb-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
 						<div className="card">
                             <div className="card-body">
                                 <div className="row">
@@ -258,7 +273,7 @@ export default function Wallet() {
                             </div>
 						</div>
 					</div>
-                    <div className="col-xl-4 mb-3 col-md-6">
+                    <div className="col-xl-4 mb-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
 						<div className="card">
                             <div className="card-body">
                                 <div className="row">
@@ -271,7 +286,7 @@ export default function Wallet() {
                             </div>
 						</div>
 					</div>
-                    <div className="col-xl-4 mb-3 col-md-6">
+                    <div className="col-xl-4 mb-3 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
 						<div className="card">
                             <div className="card-body">
                                 <div className="row">
@@ -285,7 +300,7 @@ export default function Wallet() {
 						</div>
 					</div>
                 </div>
-                <div className="col-md-12">
+                <div className="col-md-12 wow fadeInUp" data-wow-delay="0.7s">
                     <div className="card">
                         <div className="card-body">
                             <div className="row">
@@ -326,26 +341,32 @@ export default function Wallet() {
                                             </div>
                                         </div>
                                     : 
-                                        <div className="col-lg-12">
-                                            <ul className="nav nav-tabs tsm" role="tablist">
-                                                <li className="nav-item">
-                                                    <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_inr_dep_history()}} data-toggle="tab"><span className=" ">INR Deposit History</span></a>
+                                        <div className="col-lg-12 wow fadeInUp" data-wow-delay="0.3s">
+                                            <ul className="nav nav-tabs tsm mb-4 m-auto align-content-center justify-content-center wow fadeIn" data-wow-delay="0.4s" role="tablist">
+                                                <li className="nav-item wow fadeInUp" data-wow-delay="0.3s">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active animated pulse' : '')} onClick={()=>{setTabType(0);get_inr_dep_history()}} data-toggle="tab">
+                                                        <span className="d-inline-block">INR Deposit History</span>
+                                                    </a>
                                                 </li>
-                                                <li className="nav-item">
-                                                    <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_usdt_dep_history()}} data-toggle="tab"><span className=" ">USDT Deposit History</span></a>
+                                                <li className="nav-item wow fadeInUp" data-wow-delay="0.4s">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active animated pulse' : '')} onClick={()=>{setTabType(1);get_usdt_dep_history()}} data-toggle="tab">
+                                                        <span className="d-inline-block">USDT Deposit History</span>
+                                                    </a>
                                                 </li>
-                                                <li className="nav-item">
-                                                    <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_ifv_dep_history()}} data-toggle="tab"><span className=" ">IFV Deposit History</span></a>
+                                                <li className="nav-item wow fadeInUp" data-wow-delay="0.5s">
+                                                    <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active animated pulse' : '')} onClick={()=>{setTabType(2);get_ifv_dep_history()}} data-toggle="tab">
+                                                        <span className="d-inline-block">IFV Deposit History</span>
+                                                    </a>
                                                 </li>
                                             </ul>
                                             <div className="tab-content">
-                                                <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
+                                                <div className={"container-fluid mb-4 tab-pane wow fadeIn"+(tabType == 0 ? ' active animated fadeIn' : '')} data-wow-delay="0.6s">
                                                     <InrDepositHistory getInrDeplist={getInrDeplist}/>
                                                 </div>
-                                                <div className={"container-fluid  mb-4 tab-pane"+(tabType == 1 ? 'active' : '')}>
+                                                <div className={"container-fluid mb-4 tab-pane wow fadeIn"+(tabType == 1 ? ' active animated fadeIn' : '')} data-wow-delay="0.7s">
                                                     <UsdtDepositHistory getUsdtDeplist={getUsdtDeplist}/>
                                                 </div>
-                                                <div className={"container-fluid  mb-4 tab-pane"+(tabType == 2 ? 'active' : '')}>
+                                                <div className={"container-fluid mb-4 tab-pane wow fadeIn"+(tabType == 2 ? ' active animated fadeIn' : '')} data-wow-delay="0.8s">
                                                     <IfvDepositHistory getIfvDeplist={getIfvDeplist}/>
                                                 </div>
                                             </div>
@@ -357,7 +378,7 @@ export default function Wallet() {
                 </div>
 			</div>
 		</div>
-        <Modal show={showMdl} className="cusmdl" centered  backdrop="static" onHide={()=>setShowMdl(false)}>
+        <Modal show={showMdl} className="cusmdl wow zoomIn" centered backdrop="static" onHide={()=>setShowMdl(false)}>
 			<Modal.Header>
 			    <div className="text-center">
                     <h6 className="mb-0  -50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "BEP20"}</h6>

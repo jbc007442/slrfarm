@@ -5,8 +5,8 @@ import moment from 'moment';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import {ContextData} from "@/context/authcontext"
-import ReactPaginate from 'react-paginate';
 import Link from "next/link";
+import { Pagination } from "@/components/includes/Pagination";
 
 const UsdtWithdrawHistory = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
@@ -97,44 +97,44 @@ const UsdtWithdrawHistory = (props) =>{
                             return <tr key={k}>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Date</span>
-                                        <div className="tblrowdate"><b>{dateconvert(d.date)}</b></div>
+                                        <div className="heading">Date</div>
+                                        <div className="details"><b>{dateconvert(d.date)}</b></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Amount</span>
-                                        <div><h5 className="tblamount pt-1">{d.amount} USDT</h5></div>
+                                        <div className="heading">Amount</div>
+                                        <div className="details"><span>{d.amount} USDT</span></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Fee</span>
-                                        <div><h5 className="tblamount pt-1">{d.fee} USDT</h5></div>
+                                        <div className="heading">Fee</div>
+                                        <div className="details"><span>{d.fee} USDT</span></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Total Amount</span>
-                                        <div><h5 className="tblamount pt-1">{d.totalAmount} USDT</h5></div>
+                                        <div className="heading">Total Amount</div>
+                                        <div className="details"><span>{d.totalAmount} USDT</span></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Address</span>
-                                        <div className="pt-1"><Link href={process.env.EXPURL+"address/"+d.address} className="text-primary" target="_blank"><b>{d.address.substr(0,5)+'.....'+d.address.substr(-5)}</b></Link></div>
+                                        <div className="heading">Address</div>
+                                        <div className="details"><Link href={process.env.EXPURL+"address/"+d.address} className="text-primary" target="_blank"><b>{d.address.substr(0,5)+'.....'+d.address.substr(-5)}</b></Link></div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Hash</span>
-                                        <div  className="pt-1">{d.hash ? <Link href={process.env.EXPURL+"tx/"+d.hash} className="text-primary" target="_blank"><b>{d.hash.substr(0,5)+'.....'+d.hash.substr(-5)}</b></Link> : '-' }</div>
+                                        <div className="heading">Hash</div>
+                                        <div  className="details">{d.hash ? <Link href={process.env.EXPURL+"tx/"+d.hash} className="text-primary" target="_blank"><b>{d.hash.substr(0,5)+'.....'+d.hash.substr(-5)}</b></Link> : '-' }</div>
                                     </div>
                                 </td>
                                 <td>
                                     <div className="w-maxcontent">
-                                        <span>Status</span>
-                                        <div  className="pt-1"><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
+                                        <div className="heading">Status</div>
+                                        <div  className="details"><span className={'text-'+(d.status == 0 ? 'warning' : (d.status == 1 ? 'success' : 'danger'))}>{d.status == 0 ? 'Pending' : (d.status == 1 ? 'Approved' : 'Rejected')}</span></div>
                                     </div>
                                 </td>
                                 <td className="text-right">
@@ -163,18 +163,7 @@ const UsdtWithdrawHistory = (props) =>{
                     </table>
                 </div>
                  {withList.length > 0 ? 
-                <div className="col-xl-12 page-pagination">
-                    <ReactPaginate
-                        breakLabel="..."
-                        nextLabel=">"
-                        onPageChange={handlePageClick}
-                        pageRangeDisplayed={process.env.PAGELIMIT}
-                        pageCount={totalPage}
-                        previousLabel="<"
-                        renderOnZeroPageCount={null}
-                        containerClassName="pagination "
-                        activeClassName="active"
-                        /></div>
+                <Pagination totalPage={totalPage} handlePageClick={handlePageClick}/>
                 :''}</>}
     </>
  }
