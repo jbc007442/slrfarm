@@ -6,7 +6,7 @@ import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
-import WithdrawRequest from "@/components/user/withdraw/IfvWithdrawRequest";
+import IfvWithdrawRequest from "@/components/user/withdraw/IfvWithdrawRequest";
 import Link from "next/link";
 export default function WithdrawHistory() {
 	const {setPageLoader,setIsLogout,authData} = useContext(ContextData)
@@ -20,7 +20,13 @@ export default function WithdrawHistory() {
 	let sdate = new Date(moment().subtract(1, 'year'));
 	let edate = new Date()
 	const [dateRange, setDateRange] = useState([sdate,edate]);  
-	
+    useEffect(()=>{
+        if(authData?.isSetWithPin){
+            setWithPinSt(authData?.isSetWithPin)
+        }else{
+            setWithPinSt(false)
+        }
+    },[authData])
 	const getWithdrawHistory = async() =>{
 		let authTkn = getAuth()
 		let response = await fetch(process.env.API_URL+"withdraw-history", {
@@ -41,7 +47,6 @@ export default function WithdrawHistory() {
 		  setWithdrawHisLoader(false)
 		  setPageLoader(false)
 		  setWithList(response.data.withdrawData)
-		  setWithPinSt(response.isWithPinSet)
 		  setTotalPage(response.data.totalPage)
 		}else{
 		  response = await response.json()
@@ -65,6 +70,42 @@ export default function WithdrawHistory() {
 			   getWithdrawHistory()
 			}
 	  }
+	  const [walletData,setWalletData] = useState()
+	  const getWalletData = async() =>{
+        let authTkn = getAuth()
+        let response = await fetch(`${process.env.API_URL}get-wallet-data`,{
+            method:"POST",
+            headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+            body: JSON.stringify({
+                a:1
+            })
+          })
+        if(response.status != 200){
+            response = await response.json()
+            if(response.message == 'Unauthorized'){
+                setIsLogout(true)
+            }else{
+                toast.error(response.message)
+            }
+        }else{
+            
+            setPageLoader(false)
+            response = await response.json()
+            console.log({authData})
+            setUserData({username:authData?.username, mobile:response?.data?.userMobile})
+            setWalletData({depositPrimaryAdd:response?.data?.depositPrimaryAdd,
+                usdtWithFee:response?.data?.usdtWithFee,
+                usdtWithRule:response?.data?.usdtWithRule,
+                minIfvWithAmt:response?.data?.minIfvWithAmt,
+                ifvWithFee:response?.data?.ifvWithFee,
+                ifvUsdtPrice:response?.data?.ifvUsdtPrice,
+                ifvWithRule:response?.data?.ifvWithRule
+            })
+            setBankData(response?.data?.bankData)
+            setMarketPrice({usdt:response?.data?.askpriceInr,ifv:response?.data?.ifvInrPrice})
+            
+        }
+    }
     return (
 		<>
 		<Toaster position="top-right"/>
@@ -109,7 +150,7 @@ export default function WithdrawHistory() {
 								<button className='btn click-btn btn-common ser-btn' disabled={withdrawHisLoader} onClick={()=>searchdata()}><i className={'p-1 '+(withdrawHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
 							</div>
 							<div className="col-md-3 text-right mb-3">
-								<WithdrawRequest isWithPinSet={withPinSt} refreshWithHis = {()=>searchdata()}/>
+								<IfvWithdrawRequest withFee = {walletData?.ifvWithFee} ifvUsdtPrice={walletData?.ifvUsdtPrice} ifvWithRule={walletData?.ifvWithRule} refreshWithHis = {()=>searchdata()}/>
  							</div>
 						</div>
 					</div>

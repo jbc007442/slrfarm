@@ -22,20 +22,42 @@ const IfvWithdrawRequest = (props) =>{
     const [withFee,setWithFee] = useState(0)
     const [ifvUsdtPrice,setIfvUsdtPrice] = useState(0)
     const [ifvWithRule,setIfvWithRule] = useState({})
+    const getWhiteListAddress = async() =>{
+		let authTkn = getAuth()
+		let response = await fetch(process.env.API_URL+"get-whitelist-address", {
+		  method: 'POST',
+		  headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
+		  body:JSON.stringify({
+			a:1
+		  })
+		});
+	   
+		if(response.status == 200){
+		    response = await response.json()
+		    setWhiteAddressList(response.data)
+		}else{
+		  response = await response.json()
+		  if(response.message == 'Unauthorized'){
+			setIsLogout(true)
+		  }
+		}
+	}
     useEffect(()=>{
-        setWhiteAddressList(props.whiteAddressList ? props.whiteAddressList : [])
-    },[props.whiteAddressList])
+        getWhiteListAddress()
+    },[])
     
     useEffect(()=>{
-        if(props.isWithPinSet){
-            setWithPinSt(props.isWithPinSet)
-        }
         setWithFee(props?.withFee || 0)
         props?.ifvUsdtPrice ? setIfvUsdtPrice(props?.ifvUsdtPrice) : ''
         props?.ifvWithRule ? setIfvWithRule({...props?.ifvWithRule,isIfvReqPending:ifvWithRule?.isIfvReqPending == 1 ? 1 : props?.ifvWithRule.isIfvReqPending}) :''
         
     },[props])
     useEffect(()=>{
+        if(authData?.isSetWithPin){
+            setWithPinSt(authData?.isSetWithPin)
+        }else{
+            setWithPinSt(false)
+        }
         setIsTwoFaon(authData?.istwofa ? true : false)
     },[authData])
     const mobileDuration = 120;
