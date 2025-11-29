@@ -1,13 +1,7 @@
 
-import { HeroSection } from '@/components/landing/HeroSection';
-import { StartSection } from '@/components/landing/StartSection';
-import { FeaturesSection } from '@/components/landing/FeaturesSection';
-import { CommunityReward } from '@/components/landing/CommunityReward';
-import { FaqsSection } from '@/components/landing/FaqsSection';
-import { Journey } from '@/components/landing/Journey';
 import Image from 'next/image';
 
-export default function Home() {
+export default function Swap() {
  
   return (
     <>
@@ -148,7 +142,7 @@ export default function Home() {
                         </ul>
                         <div className="tab-content">
                           <div className={"tab-pane active"}>
-                              <div className='table-box'>
+                              <div className='table-box-swap'>
                                   <table className='table'>
                                     <thead>
                                         <tr>
@@ -179,7 +173,7 @@ export default function Home() {
             </div>
             <div className='col-md-4'>
                 <div className='card'>
-                  
+
                 </div>
             </div>
           </div>

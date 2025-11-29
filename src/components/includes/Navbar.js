@@ -38,11 +38,11 @@ export function Navbar() {
                   <li className="nav-item">
                     <Link className="nav-link" href="#"><Image src="/assets/images/security.png" width={24} height={24}/> Security</Link>
                   </li>
-                  <li class="nav-item submenu"><Link class="nav-link" href="#"><Image src="/assets/images/history.png" width={24} height={24}/> Withdraw History</Link>
+                  <li className="nav-item submenu"><Link className="nav-link" href="#"><Image src="/assets/images/history.png" width={24} height={24}/> Withdraw History</Link>
                         <ul>
-                            <li class="nav-item"><a class="nav-link" href="index.html">Home - Main</a></li>
-                            <li class="nav-item"><a class="nav-link" href="index-image.html">Home - Image</a></li>
-                            <li class="nav-item"><a class="nav-link" href="index-video.html">Home - Video</a></li>
+                            <li className="nav-item"><a className="nav-link" href="index.html">Home - Main</a></li>
+                            <li className="nav-item"><a className="nav-link" href="index-image.html">Home - Image</a></li>
+                            <li className="nav-item"><a className="nav-link" href="index-video.html">Home - Video</a></li>
                         </ul>
                     </li>
                 </ul>

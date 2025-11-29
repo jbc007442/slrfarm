@@ -1773,7 +1773,7 @@ background: #f0f8ff0d;
     padding: 80px 0;
 }
 
-.testimonials-box{
+.testimonials-box{  
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -3246,27 +3246,7 @@ background: #f0f8ff0d;
     margin-bottom: 0;
 }
 
-.post-entry blockquote{
-	background: url('../images/icon-blockquote.svg'), var(--secondary-color);
-	background-repeat: no-repeat;
-	background-position: 30px 30px;
-    background-size: 45px;
-    border: 1px solid var(--divider-color);
-	border-radius: 20px;
-    padding: 30px 30px 30px 90px;
-    margin-bottom: 30px;
-}
 
-.post-entry blockquote p{
-	font-size: 20px;
-	font-weight: 700;
-	line-height: 1.5em;
-    color: var(--primary-color);
-}
-
-.post-entry blockquote p:last-child{
-	margin-bottom: 0;
-}
 
 .tag-links{
     font-size: 20px;
@@ -3751,48 +3731,6 @@ background: #f0f8ff0d;
 /***   26. Testimonials Page css  ***/
 /************************************/
 
-.page-testimonials{
-    padding: 80px 0 50px;
-}
-
-.page-testimonials .testimonial-item{
-    position: relative;
-    border: 1px solid var(--divider-color);
-    background: var(--secondary-color) url('../images/testimonial-item-bg.svg') no-repeat;
-    background-position: center center;
-    background-size: cover;
-    border-radius: 20px;
-    height: calc(100% - 30px);
-    margin-bottom: 30px;
-    padding: 30px 25px;
-    overflow: hidden;
-}
-
-.page-testimonials .testimonial-item::before{
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(136.83deg, var(--accent-color) 2.01%, var(--accent-secondary-color) 97.82%);
-    border-radius: 999px 999px 0 0;
-    height: 0;
-    width: 100%;
-    transition: all 0.4s ease-in-out;
-    z-index: 0;
-}
-
-.page-testimonials .testimonial-item.active:before,
-.page-testimonials .testimonial-item:hover:before{
-	border-radius: 0;
-	height: 100%;
-}
-
-.page-testimonials .testimonial-item .testimonial-content,
-.page-testimonials .testimonial-item .testimonial-header{
-    position: relative;
-    z-index: 1;
-}
 
 /************************************/
 /***     27. Image Gallery css    ***/
@@ -3979,25 +3917,6 @@ background: #f0f8ff0d;
 	height: 100%;
 }
 
-.contact-info-list{
-	display: flex;
-	flex-wrap: wrap;
-	gap: 30px;
-    margin-top: 160px;
-}
-
-.contact-info-item{
-	position: relative;
-	width: calc(25% - 22.5px);
-    border: 1px solid var(--divider-color);
-	background: var(--secondary-color) url('../images/contact-info-item-bg.png') no-repeat;
-    background-position: center center;
-    background-size: cover;
-	border-radius: 20px;
-    text-align: center;
-	padding: 30px;
-	overflow: hidden;
-}
 
 .contact-info-item .icon-box,
 .contact-info-content{
@@ -6537,6 +6456,7 @@ a {
     border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 12px;
     padding: 24px 20px;
+    width: 100%;
 }
 .w-40px{
     width: 40px;
@@ -7495,9 +7415,12 @@ tr > td{
 .box-pink{
     background: linear-gradient(90deg, rgba(173, 70, 255, 1) 0%, rgba(246, 51, 154, 1) 100%);
 }
+.box-purple{
+    background: linear-gradient(90deg, rgba(99, 102, 241, 1) 0%, rgba(79, 70, 229, 1) 100%);
+}
 .card-balance{
     font-size: 24px;
-    line-height: 24px;
+    line-height: 36px;
     font-weight: 400;
     color: rgba(255, 255, 255, 1);
 }
@@ -7572,10 +7495,11 @@ tr > td{
 .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link{
   color: rgba(255, 255, 255, 1) !important;
 }
-.table-box{
+.table-box-swap{
     border: rgba(255, 255, 255, 0.1) 1px solid;
     border-radius: 20px;
     padding: 12px;
+    padding-top: 0px;
 }
 .table td{
     padding: 12px;
@@ -7616,4 +7540,34 @@ tr > td{
 }
 .table-usdt-icon{
         margin-right: 4px;
+}
+.btn-dark-orange{
+    background: rgba(224, 104, 14, 1);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+}
+.btn-dark-secondary{
+    background: rgba(255, 255, 255, 0.24);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+}
+.btn-outline-secondary{
+    background: rgba(41, 40, 40, 1);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+    border: rgba(255, 255, 255, 0.12) 1px solid;
 }
