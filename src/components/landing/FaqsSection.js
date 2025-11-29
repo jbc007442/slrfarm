@@ -59,27 +59,18 @@ export function FaqsSection() {
   ];
 
   return (
-    <div className="our-faqs">
-      <div className="container">
-        <div className="row">
-          <div className="col-lg-6">
-            <div className="faqs-content">
-              <div className="section-title">
-                <h3 className="wow fadeInUp">FAQs</h3>
-                <h2 className="wow fadeInUp" data-wow-delay="0.2s" data-cursor="-opaque">
-                  Find answers to the most common <br />
-                  <span>questions</span> about our platform
-                </h2>
-              </div>
-              <div>
-                <Image src="/assets/images/faq.png" className="faqimg" alt="FAQ" width={500} height={500} />
-              </div>
-            </div>
+    <div className="container custom-section">
+        <div className="row align-items-center justify-content-center">
+          <div className="row text-center wow fadeInUp" data-wow-delay="0.3s">
+             <p className='maintitle'>Frequently Asked <span> Questions</span></p>
+             <p className='subtitle'>Get instant answers to most common questions about Crypton.</p>
           </div>
-          <div className="col-lg-6">
+        </div>
+        <div className='row'>
+          <div className="col-lg-12">
             <div className="faq-accordion" id="accordion">
                 {faqs.map((item,index) => (
-                    <div className="accordion-area wow fadeInUp mb-2" data-wow-delay={`${(index + 1) * 0.2}s`} key={item.id}>
+                    <div className="accordion-area wow fadeInUp mb-3" data-wow-delay={`${(index + 1) * 0.2}s`} key={item.id}>
                     <div className="accordion-card active">
                         <h2 className="accordion-header" id={`heading${item.number}`}>
                         <button
@@ -90,7 +81,6 @@ export function FaqsSection() {
                             aria-expanded="true"
                             aria-controls={`collapse${item.number}`}
                         >
-                            <span className="number">{item.number}</span>
                             {item.title}
                         </button>
                         </h2>
@@ -110,7 +100,7 @@ export function FaqsSection() {
             </div>
           </div>
         </div>
-      </div>
     </div>
+    
   );
 }

@@ -3,32 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 2005",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "cookies-next": "^6.1.0",
-    "copy-text-to-clipboard": "^3.2.2",
-    "ethereum-address": "^0.0.4",
-    "jquery": "^3.7.1",
-    "lodash": "^4.17.21",
-    "moment": "^2.30.1",
-    "next": "15.5.3",
-    "react": "19.1.0",
-    "react-bootstrap": "^2.10.10",
-    "react-copy-to-clipboard": "^5.1.0",
-    "react-dom": "19.1.0",
-    "react-flatpickr": "^4.0.11",
-    "react-hot-toast": "^2.6.0",
-    "react-paginate": "^8.3.0",
-    "react-phone-input-2": "^2.15.1",
-    "sweetalert2": "^11.23.0"
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "next": "16.0.1"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
+    "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "15.5.3"
+    "eslint-config-next": "16.0.1"
   }
 }

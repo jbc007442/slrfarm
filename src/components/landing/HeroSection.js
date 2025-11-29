@@ -1,5 +1,6 @@
 
 'use client'
+import Image from 'next/image';
 import React, { useEffect, useState, useRef } from 'react';
 export function HeroSection() {
    const totalSlides = 3;
@@ -40,7 +41,7 @@ export function HeroSection() {
     return 'invest-card hidden';
   };
   return (
-    <div className="hero">
+    <><div className="hero">
       <div className="container">
         <div className="row align-items-center">
           <div className="col-lg-6">
@@ -53,10 +54,11 @@ export function HeroSection() {
                   India&apos;s leading crypto exchange that makes crypto buying-selling easiest and secure with transparent liquidity.
                 </p>
               </div>
-              <div className="hero-btn wow fadeInUp" data-wow-delay="0.4s">
-                <button className="btn-primary-grediant">
-                   Get Started Today
-                </button>
+              <div className="contact-box">
+                <div className="contact-email-box">
+                  <input type="email" className="contact-email-input" placeholder="Enter your email"/>
+                  <button className="register-btn">Register <Image width={20} height={20} src="/assets/images/arrow.png"/></button>
+                </div>
               </div>
               <div className="hero-company-slider"></div>
             </div>
@@ -69,77 +71,100 @@ export function HeroSection() {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        {/* Card 1 */}
-        <div className={getCardClass(0)}>
-          <div className="card-header">
-            <div className="header-icon">📈</div>
-            <h2>Invest</h2>
-          </div>
-          <div className="crypto-row">
-            <div className="crypto-item bitcoin">
-              <div className="crypto-icon">₿</div>
-              <div className="crypto-name">Bitcoin</div>
+          <div className={getCardClass(0)}>
+            <div className="card-header">
+              <div className="header-icon"><Image src="/assets/images/landing/invest.png" width={72} height={72}/></div>
+              <h2>Invest</h2>
             </div>
-            <div className="crypto-item ethereum">
-              <div className="crypto-icon">◆</div>
-              <div className="crypto-name">Ethereum</div>
-            </div>
-            <div className="crypto-item solana">
-              <div className="crypto-icon">◎</div>
-              <div className="crypto-name">Solana</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Card 2 — (customize content later) */}
-        <div className={getCardClass(1)}>
-          <div className="card-header">
-            <div className="header-icon">💰</div>
-            <h2>Trade</h2>
-          </div>
-          <div className="crypto-row">
-            <div className="crypto-item bitcoin">
-              <div className="crypto-icon">₿</div>
-              <div className="crypto-name">Buy BTC</div>
-            </div>
-            <div className="crypto-item ethereum">
-              <div className="crypto-icon">◆</div>
-              <div className="crypto-name">Buy ETH</div>
-            </div>
-            <div className="crypto-item solana">
-              <div className="crypto-icon">◎</div>
-              <div className="crypto-name">Buy SOL</div>
+            <div className="crypto-row">
+              <div className="crypto-item bitcoin">
+                <div className="crypto-icon"><Image src="/assets/images/landing/BTC.png" width={90} height={90}/></div>
+                <div className="crypto-name">Bitcoin</div>
+              </div>
+              <div className="crypto-item ethereum">
+                <div className="crypto-icon"><Image src="/assets/images/landing/USDT.png" width={90} height={90}/></div>
+                <div className="crypto-name">Tether</div>
+              </div>
+              <div className="crypto-item solana">
+                <div className="crypto-icon"><Image src="/assets/images/landing/INR.png" width={90} height={90}/></div>
+                <div className="crypto-name">INR</div>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Card 3 — (customize freely) */}
-        <div className={getCardClass(2)}>
-          <div className="card-header">
-            <div className="header-icon">🚀</div>
-            <h2>Grow</h2>
+          <div className={getCardClass(1)}>
+            <div className="card-header">
+              <div className="header-icon"><Image src="/assets/images/landing/invest.png" width={72} height={72}/></div>
+              <h2>Invest</h2>
+            </div>
+            <div className="crypto-row">
+              <div className="crypto-item bitcoin">
+                <div className="crypto-icon"><Image src="/assets/images/landing/BTC.png" width={90} height={90}/></div>
+                <div className="crypto-name">Bitcoin</div>
+              </div>
+              <div className="crypto-item ethereum">
+                <div className="crypto-icon"><Image src="/assets/images/landing/USDT.png" width={90} height={90}/></div>
+                <div className="crypto-name">Tether</div>
+              </div>
+              <div className="crypto-item solana">
+                <div className="crypto-icon"><Image src="/assets/images/landing/INR.png" width={90} height={90}/></div>
+                <div className="crypto-name">INR</div>
+              </div>
+            </div>
           </div>
-          <div className="crypto-row">
-            <div className="crypto-item bitcoin">
-              <div className="crypto-icon">₿</div>
-              <div className="crypto-name">Earn Rewards</div>
+          <div className={getCardClass(2)}>
+            <div className="card-header">
+              <div className="header-icon"><Image src="/assets/images/landing/invest.png" width={72} height={72}/></div>
+              <h2>Invest</h2>
             </div>
-            <div className="crypto-item ethereum">
-              <div className="crypto-icon">◆</div>
-              <div className="crypto-name">Stake ETH</div>
-            </div>
-            <div className="crypto-item solana">
-              <div className="crypto-icon">◎</div>
-              <div className="crypto-name">Hold SOL</div>
+            <div className="crypto-row">
+              <div className="crypto-item bitcoin">
+                <div className="crypto-icon"><Image src="/assets/images/landing/BTC.png" width={90} height={90}/></div>
+                <div className="crypto-name">Bitcoin</div>
+              </div>
+              <div className="crypto-item ethereum">
+                <div className="crypto-icon"><Image src="/assets/images/landing/USDT.png" width={90} height={90}/></div>
+                <div className="crypto-name">Tether</div>
+              </div>
+              <div className="crypto-item solana">
+                <div className="crypto-icon"><Image src="/assets/images/landing/INR.png" width={90} height={90}/></div>
+                <div className="crypto-name">INR</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-
-    </div>
           </div>
         </div>
       </div>
     </div>
+    <div className="container">
+         <div className='row justify-content-center align-items-center text-center gap-70 pt-55'>
+             <div className='col-md-auto text-center'>
+               <p className='text-grediant mb-0'>230+</p>
+               <p className='infosubtext'>Countries</p>
+            </div>
+            <div className="col-md-auto d-flex">
+              <div className="line-gradient mx-4"></div>
+            </div>
+            <div className='col-md-auto text-center'>
+               <p className='text-grediant mb-0'>32k+</p>
+               <p className='infosubtext'>Qualified Analysis</p>
+            </div>
+            <div className="col-md-auto d-flex">
+              <div className="line-gradient mx-4"></div>
+            </div>
+            <div className='col-md-auto text-center'>
+               <p className='text-grediant mb-0'>320+</p>
+               <p className='infosubtext'>Traders</p>
+            </div>
+            <div className="col-md-auto d-flex">
+              <div className="line-gradient mx-4"></div>
+            </div>
+            <div className='col-md-auto text-center'>
+               <p className='text-grediant mb-0'>27k+</p>
+               <p className='infosubtext'>Virtual Strategies</p>
+            </div>
+         </div>
+      </div></>
   );
 }
