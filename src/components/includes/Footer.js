@@ -17,16 +17,16 @@ export default function Footer(){
 					<div className='row mt-20'>
 						<div className='col-md-12 footer-mainbox'>
 							<div className='footer-socialbox'>
-								<Image src="/assets/images/twitter.png" width={20} height={20}/>
+								<Image src="/assets/images/twitter.png" alt="twitter" width={20} height={20}/>
 							</div>
 							<div className='footer-socialbox'>
-								<Image src="/assets/images/github.png" width={20} height={20}/>
+								<Image src="/assets/images/github.png" alt='github' width={20} height={20}/>
 							</div>
 							<div className='footer-socialbox'>
-								<Image src="/assets/images/linkedin.png" width={20} height={20}/>
+								<Image src="/assets/images/linkedin.png" alt='linkedin' width={20} height={20}/>
 							</div>
 							<div className='footer-socialbox'>
-								<Image src="/assets/images/youtube.png" width={20} height={20}/>
+								<Image src="/assets/images/youtube.png" alt="youtube" width={20} height={20}/>
 							</div>
 						</div>
 					</div>
@@ -63,7 +63,7 @@ export default function Footer(){
 						<div className="contact-box">
 							<div className="contact-email-box">
 							<input type="email" className="contact-email-input footer-contact-input" placeholder="Enter your email"/>
-							<button className="register-btn">Subscribe <Image width={20} height={20} src="/assets/images/arrow.png"/></button>
+							<button className="register-btn">Subscribe <Image width={20} height={20} src="/assets/images/arrow.png" alt='arrow'/></button>
 							</div>
 						</div>
 					</div>

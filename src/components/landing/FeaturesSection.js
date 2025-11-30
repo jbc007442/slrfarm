@@ -17,13 +17,13 @@ export function FeaturesSection() {
                 <p className='features-des'>Two-Factor Authentication (2FA): For an added layer of security, we require two-factor authentication for all accounts. This means that in addition to your password, a second form of verification is needed to access your account, providing double the protection.</p>
             </div>
             <div className='col-md-6 features-img-box'>
-                <Image className='features-img-right' width={520} height={520} src="/assets/images/landing/assets_security_works.png?0.2"/>
+                <Image className='features-img-right' width={520} height={520} alt="assets_security_works" src="/assets/images/landing/assets_security_works.png?0.2"/>
                 <div className='features-filter'></div>
             </div>
         </div>
         <div className='row'>
              <div className='col-md-6 features-img-box'>
-                <Image className='features-img-left' width={520} height={520} src="/assets/images/landing/high-performance.png"/>
+                <Image className='features-img-left' width={520} height={520} alt='high-performance' src="/assets/images/landing/high-performance.png"/>
                 <div className='features-filter'></div>
             </div>
             <div className='col-md-6 align-content-center'>
@@ -39,14 +39,14 @@ export function FeaturesSection() {
                   <p className='features-des'>Continuous Monitoring: Our security team continuously monitors the platform for suspicious activity. We employ sophisticated detection techniques to identify and mitigate risks promptly, ensuring a secure trading environment for all users.</p>
               </div>
             <div className='col-md-6 features-img-box'>
-                <Image width={520} height={520} className='features-img-right' src="/assets/images/landing/trade_with_secure.png"/>
+                <Image width={520} height={520} className='features-img-right' alt="trade_with_secure" src="/assets/images/landing/trade_with_secure.png"/>
                 <div className='features-filter'></div>
 
             </div>
         </div>
         <div className='row'>
              <div className='col-md-6 features-img-box'>
-                <Image width={520} height={520} className='features-img-left' src="/assets/images/landing/professional_team.png"/>
+                <Image width={520} height={520} alt='professional_team' className='features-img-left' src="/assets/images/landing/professional_team.png"/>
                 <div className='features-filter'></div>
 
             </div>

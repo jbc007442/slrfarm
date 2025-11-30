@@ -7,12 +7,7 @@ export function Navbar() {
     <header className="main-header">
       
       <div className="header-sticky active-sticky-header">
-      <div className='phishingBanner'>
-        <div className='phishingBannerText'> 
-          <p className="mb-0"><Image src="/assets/images/landing/shield.png" width={16} height={16}/> Please check if you are visiting <Link href={process.env.BASE_URL} target='_blank'>{process.env.BASE_URL}</Link></p>
-        </div>
-        <div className='cursor-pointer'><p className="mb-0 phishingBanner_close_btn"><i className="fa fa-close"></i></p></div>
-      </div>
+      
         <nav className="navbar navbar-expand-lg navbar1">
           <div className="container">
             <Link className="navbar-brand" href="/">
@@ -27,18 +22,18 @@ export function Navbar() {
               <div className="nav-menu-wrapper">
                 <ul className="navbar-nav mr-auto navbar-nav1" id="menu">
                   <li className="nav-item">
-                    <Link className="nav-link" href="#"><Image src="/assets/images/swap-horizontal.png" width={24} height={21.48}/>Swap</Link>
+                    <Link className="nav-link" href="#"><Image src="/assets/images/swap-horizontal.png" alt='swap-horizontal' width={24} height={21.48}/>Swap</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" href="#"><Image src="/assets/images/wallet.png" width={24} height={21.48}/> Wallet</Link>
+                    <Link className="nav-link" href="#"><Image src="/assets/images/wallet.png" alt='wallet' width={24} height={21.48}/> Wallet</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" href="#"><Image src="/assets/images/reff-icon.png" width={24} height={24}/> Referral</Link>
+                    <Link className="nav-link" href="#"><Image src="/assets/images/reff-icon.png" alt='reff-icon' width={24} height={24}/> Referral</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" href="#"><Image src="/assets/images/security.png" width={24} height={24}/> Security</Link>
+                    <Link className="nav-link" href="#"><Image src="/assets/images/security.png" alt="security" width={24} height={24}/> Security</Link>
                   </li>
-                  <li className="nav-item submenu"><Link className="nav-link" href="#"><Image src="/assets/images/history.png" width={24} height={24}/> Withdraw History</Link>
+                  <li className="nav-item submenu"><Link className="nav-link" href="#"><Image alt='history' src="/assets/images/history.png" width={24} height={24}/> Withdraw History</Link>
                         <ul>
                             <li className="nav-item"><a className="nav-link" href="index.html">Home - Main</a></li>
                             <li className="nav-item"><a className="nav-link" href="index-image.html">Home - Image</a></li>
@@ -48,14 +43,14 @@ export function Navbar() {
                 </ul>
               </div>
               <div className="setting-btn">
-                <Link href="/auth/login"><Image src="/assets/images/setting.png" width={24} height={24}/></Link>
+                <Link href="/auth/login"><Image src="/assets/images/setting.png" alt='setting' width={24} height={24}/></Link>
               </div>
               
               <div className="custom-dropdown">
                   {/* <button class="dropdown-btn">Select Option </button> */}
                   <div className="dropdown-btn">
                     <div className='userprofile-icon'>
-                      <Image src="/assets/images/setting.png" width={24} height={24}/> 
+                      <Image src="/assets/images/setting.png" alt='profile' width={24} height={24}/> 
                     </div>
                     <div className='profilename'>
                       <div>
@@ -63,7 +58,7 @@ export function Navbar() {
                           <p className='mb-0'>Premium</p>
                       </div>
                       <div>
-                          <Image width={10} height={5} src="/assets/images/down-arrow.png"/>
+                          <Image width={10} height={5} alt='down-arrow' src="/assets/images/down-arrow.png"/>
                       </div>
                     </div>
                   </div>

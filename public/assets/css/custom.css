@@ -3880,26 +3880,29 @@ background: #f0f8ff0d;
 }
 
 .form-control{
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
-    line-height: 1.5em;
+    line-height: 20px;
     color: #fff !important;
-    background-color: #0302493b;
-    border: 1px solid #742bd7c7;
-    border-radius: 10px;
-    padding: 9px 20px;
+    background-color: rgba(30, 29, 29, 1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
     outline: none;
     box-shadow: none;
+    height: 44px;
 }
 .form-control:focus{
-    background-color: #0302493b;
-    border: 1px solid #742bd7c7;
+    background-color: #1e1d1d;
+    border: 1px solid #575757;
     color: #59636c;
     box-shadow: none !important;
 }
 
 .form-control::placeholder{
-    color: var(--text-color);
+    color:rgba(191, 191, 191, 1);
+    font-size: 14px;
+    font-weight: 400;
 }
 
 .contact-form form .btn-default{
@@ -6379,9 +6382,9 @@ background: #f0f8ff0d;
     margin-bottom: 0 !important;
     padding-left: 48px;
     margin-left: 0;
-    background: #0302493b !important;
-    border: 1px solid #6222be !important;
-    border-radius: 10px !important;
+    background-color: rgba(30, 29, 29, 1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
     line-height: 25px !important;
     height: 44px !important;
     width: 100% !important;
@@ -6394,21 +6397,21 @@ background: #f0f8ff0d;
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
-    color: #deeefe;
+    color: rgba(191, 191, 191, 1);
     text-align: center;
     white-space: nowrap;
-    background-color: #371685;
-    border: var(--bs-border-width) solid #4c16a0;
-    border-radius: var(--bs-border-radius);
+        background-color: #1e1d1d;
+    border: var(--bs-border-width) solid #353434;
+    border-radius: 8px;
 }
 .react-tel-input .flag-dropdown {
     position: absolute;
     top: 0;
     bottom: 0;
     padding: 0;
-    background-color: #371685 !important;
-    border: 1px solid #6122bd !important;
-    border-radius: 10px 0 0 10px !important;
+        background-color: rgba(30, 29, 29, 1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px 0 0 8px !important;
 }
 .authform{
     border: 1px solid #f5ce3d4f;
@@ -6443,7 +6446,7 @@ a {
 .nav-tabs .nav-link:focus, .nav-tabs .nav-link:hover {
     isolation: isolate;
     border-color: transparent;
-    color: #be5f9b !important;
+    color: #e0680e !important;
     border-radius: 10px;
     width: 100%;
 }
@@ -6540,8 +6543,10 @@ strong{
     --bs-alert-border-color: #203eb8;
  }
 .modal-content{
-    background-color: #321d71;
-    border-radius: 15px;
+    background-color: rgba(30, 29, 29, 1);
+    border-radius: 20px;
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+    padding: 20px;
 }
 .modal-header{
     border-bottom: var(--bs-modal-header-border-width) solid #5636b6;
@@ -6557,7 +6562,7 @@ strong{
     height: calc(100% - 15px);
 }
 .modal-body {
-    padding: 25px;
+    padding: 0px;
 }
 .text-light-cyan{
     color: #cbdceb;
@@ -6941,6 +6946,46 @@ tr > td{
   border-radius: 100px;
   padding: 1.5px;           /* border thickness (tweakable) */
   background:linear-gradient(150deg, #BB6715 0%, #ffe493 45%, #FFE493 55%, #BB6715 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.login-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 26px;      /* match your Figma padding */
+  height: 40px;
+  border-radius: 100px;    /* pill shape */
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1);     /* inner fill */
+  border: none;
+  cursor: pointer;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+  /* small inner shadow to give depth like the screenshot */
+  box-shadow: inset 0 -2px 6px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: transform .18s ease, filter .18s ease;
+  isolation: isolate; /* keep pseudo-elements visually separate */
+}
+
+/* Gradient ring (thin border) — uses mask to create a ring */
+.login-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;                 /* cover whole button */
+  border-radius: 100px;
+  padding: 1.5px;           /* border thickness (tweakable) */
+  background:linear-gradient(150deg, #d9d9d9 0%, #4c483d 45%, #595548 55%, #9d9d9d 100%);
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -7382,7 +7427,7 @@ tr > td{
     padding-bottom: 11px;
 }
 .inner-section{
-    padding: 160px 0 80px;
+    padding: 130px 0 80px;
 }
 .page-title{
     margin-bottom: 25px;
@@ -7501,12 +7546,29 @@ tr > td{
     padding: 12px;
     padding-top: 0px;
 }
+.table-box{
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+    border-radius: 20px;
+    padding-top: 0px;
+}
+.table-box tr:last-child td  {
+    border-bottom: none;
+}
+.table-box thead tr th:first-child {
+    border-top-left-radius: 12px;   /* adjust size */
+}
+
+.table-box thead tr th:last-child {
+    border-top-right-radius: 12px;  /* adjust size */
+}
 .table td{
     padding: 12px;
     font-size: 14px;
     color: rgba(255, 255, 255, 1);
     line-height: 20px;
     font-weight: 400;
+    vertical-align: middle;
+    align-items: center;
 }
 .table th{
     padding: 12px;
@@ -7514,13 +7576,16 @@ tr > td{
     color: rgba(224, 104, 14, 1);
     line-height: 20px;
     font-weight: 400;
+    background: rgba(255, 255, 255, 0.02);
 }
+
 .badge{
     padding: 4px 12px;
     border-radius: 8px;
     font-size: 12px;
     line-height: 16px;
     font-weight: 500;
+    margin-bottom: 0px;
 }
 .badge-success{
     border: rgba(0, 201, 80, 0.2) 1px solid;
@@ -7570,4 +7635,141 @@ tr > td{
     font-weight: 400;
     color: rgba(255, 255, 255, 1);
     border: rgba(255, 255, 255, 0.12) 1px solid;
+}
+.wallet-tab{
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+    border: rgba(224, 104, 14, 0.24) 1px solid;
+    border-radius: 1000px;
+    padding: 4px;
+}
+.wallet-tab .nav-item.show .nav-link, .wallet-tab .nav-link.active{
+    border-bottom: none;
+    background: rgba(224, 104, 14, 1);
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+    border-radius: 1000px;
+    color: rgba(255, 255, 255, 1) !important;
+    padding: 7px 16px;
+}
+.auth-title{
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 1);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+.auth-subtitle{
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: rgba(179, 179, 179, 1);
+    margin-bottom: 0px;
+}
+.form-group > label{
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
+    color: rgba(179, 179, 179, 1);
+}
+.input-icon{
+    position: relative;
+}
+.input-icon > i{
+    position: absolute;
+    top: 13px;
+    bottom: 0;
+    left: 16px;
+    color: rgba(191, 191, 191, 1);
+}
+.input-icon > .form-control{
+    padding-left: 40px;
+}
+.form-check-label{
+    font-size: 12px;
+    color: rgba(179, 179, 179, 1);
+}
+a{
+    color: rgba(187, 103, 21, 1) !important;
+}
+.form-group .form-check-input:checked + label:after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 2px;
+  left: 8px;
+  width: 6px;
+  height: 11px;
+  border: solid rgba(187, 103, 21, 1);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.form-group .form-check-input {
+  padding: 0;
+  height: initial;
+  width: initial;
+  margin-bottom: 0;
+  display: none;
+  cursor: pointer;
+}
+.form-group .form-check-label:before {
+  content:'';
+  -webkit-appearance: none;
+  background-color: transparent;
+  border: 2px solid rgba(187, 103, 21, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
+  padding: 8px;
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+  cursor: pointer;
+  margin-right: 5px;
+  border-radius: 6px;
+}
+.form-group .form-check-label {
+  position: relative;
+  cursor: pointer;
+}
+.form-group .form-check-input:checked + .form-check-label:after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 2px;
+  left: 8px;
+  width: 6px;
+  height: 11px;
+  border: solid rgba(187, 103, 21, 1);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.auth-btn {
+  width: 100%;
+  height: 48px;
+  color: rgba(255, 255, 255, 1);
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 20px;
+  padding: 12px 25px;
+  font-weight: 400;
+  background: rgba(187, 103, 21, 1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+  outline: none;
+  border: none;
+}
+.auth-info{
+    color: rgba(179, 179, 179, 1);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+}
+.pass-valid-info{
+    background: rgba(255, 152, 0, 0.06);
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: rgba(255, 152, 0, 0.12) 1px solid;
+    font-size: 12px;
+    line-height: 16px;
 }

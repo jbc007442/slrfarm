@@ -9,7 +9,7 @@ export function Journey() {
                <div>
                   <p className='journey-title'>Start Your Crypto Journey Today</p>
                   <p className='journey-des'>Join India’s most transparent and secure crypto exchange. Buy, sell, and earn rewards all in one trusted platform.</p>
-                  <button className="startedbtn">Get started <Image width={20} height={20} src="/assets/images/arrow.png"/></button>
+                  <button className="startedbtn">Get started <Image alt="arrow" width={20} height={20} src="/assets/images/arrow.png"/></button>
                </div>
                <div className="journey-filter"></div>
              </div>

@@ -14,7 +14,7 @@ export function StartSection() {
                 <div className='howtostartbox'>
                   <div className='row'>
                       <div className='col-md-6'>
-                          <div className='start-countbox'><Image src="/assets/images/landing/list.png" width={36} height={40}/></div>
+                          <div className='start-countbox'><Image alt="list" src="/assets/images/landing/list.png" width={36} height={40}/></div>
                       </div>
                       <div className='col-md-6'>
                           <div className='start-number'><span>01</span></div>
@@ -33,7 +33,7 @@ export function StartSection() {
               <div className='howtostartbox'>
                 <div className='row'>
                     <div className='col-md-6'>
-                        <div className='start-countbox'><Image src="/assets/images/landing/id-verification.png" width={40} height={40}/></div>
+                        <div className='start-countbox'><Image alt="id-verification" src="/assets/images/landing/id-verification.png" width={40} height={40}/></div>
                     </div>
                     <div className='col-md-6'>
                         <div className='start-number'><span>02</span></div>
@@ -52,7 +52,7 @@ export function StartSection() {
               <div className='howtostartbox'>
                 <div className='row'>
                     <div className='col-md-6'>
-                        <div className='start-countbox'><Image src="/assets/images/landing/deposit.png" width={40.02} height={32.01}/></div>
+                        <div className='start-countbox'><Image alt="deposit" src="/assets/images/landing/deposit.png" width={40.02} height={32.01}/></div>
                     </div>
                     <div className='col-md-6'>
                         <div className='start-number'><span>03</span></div>

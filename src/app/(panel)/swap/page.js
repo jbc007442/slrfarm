@@ -18,7 +18,7 @@ export default function Swap() {
                   <div className='row'>
                     <div className='col-md-7 d-flex align-items-center'>
                         <div className='card-icon-box box-primary'>
-                          <Image src="/assets/images/rupees-icon.png" width={24} height={24}/>
+                          <Image src="/assets/images/rupees-icon.png" alt="rupees-icon" width={24} height={24}/>
                         </div>
                         <div>
                            <p className='card-balance mb-0'>1712.32 <span>INR</span></p>
@@ -37,7 +37,7 @@ export default function Swap() {
                   <div className='row'>
                     <div className='col-md-7 d-flex align-items-center'>
                         <div className='card-icon-box box-success'>
-                          <Image src="/assets/images/doller-icon.png" width={24} height={24}/>
+                          <Image src="/assets/images/doller-icon.png" alt="doller-icon" width={24} height={24}/>
                         </div>
                         <div>
                            <p className='card-balance mb-0'>290.53 <span>USDT</span></p>
@@ -56,7 +56,7 @@ export default function Swap() {
                   <div className='row'>
                     <div className='col-md-7 d-flex align-items-center'>
                         <div className='card-icon-box box-info'>
-                          <Image src="/assets/images/ifv-icon.png" width={24} height={24}/>
+                          <Image src="/assets/images/ifv-icon.png"  alt="ifv-icon"width={24} height={24}/>
                         </div>
                         <div>
                            <p className='card-balance mb-0'>1712.32 <span>IFV</span></p>
@@ -75,7 +75,7 @@ export default function Swap() {
                   <div className='row'>
                     <div className='col-md-7 d-flex align-items-center'>
                         <div className='card-icon-box box-pink'>
-                          <Image src="/assets/images/gift-icon.png" width={24} height={24}/>
+                          <Image src="/assets/images/gift-icon.png" alt="gift-icon" width={24} height={24}/>
                         </div>
                         <div>
                            <p className='card-balance mb-0'>1712.32 <span>IFV</span></p>
@@ -94,7 +94,7 @@ export default function Swap() {
                   <div className='row'>
                     <div className='col-md-7 d-flex align-items-center'>
                         <div className='card-icon-box box-orange'>
-                          <Image src="/assets/images/trade-icon.png" width={24} height={24}/>
+                          <Image src="/assets/images/trade-icon.png" alt="trade-icon" width={24} height={24}/>
                         </div>
                         <div>
                            <p className='card-balance mb-0'>1712.32 <span>LP</span></p>
@@ -113,7 +113,7 @@ export default function Swap() {
                   <div className='row'>
                     <div className='col-md-7 d-flex align-items-center'>
                         <div className='card-icon-box box-orange'>
-                          <Image src="/assets/images/trade-icon.png" width={24} height={24}/>
+                          <Image src="/assets/images/trade-icon.png" alt="trade-icon" width={24} height={24}/>
                         </div>
                         <div>
                            <p className='card-balance mb-0'>1712.32 <span>VLP</span></p>
@@ -157,7 +157,7 @@ export default function Swap() {
                                        <tr> 
                                           <td>4:39 pm</td>
                                           <td><div className='d-flex'><p className='table-rupees-icon mb-0'>₹</p> 90.68</div></td>
-                                          <td><div className='d-flex'><Image className='table-usdt-icon' src="/assets/images/USDT-sm.png" width={20} height={20}/> 150</div></td>
+                                          <td><div className='d-flex'><Image className='table-usdt-icon' src="/assets/images/USDT-sm.png" alt="usdt-icon" width={20} height={20}/> 150</div></td>
                                           <td>
                                             <div><span className='badge badge-success'>Buy</span></div>
                                           </td>

@@ -9,7 +9,7 @@ import "../../../public/assets/css/magnific-popup.css"
 import "../../../public/assets/css/style.css"
 import "../../../public/assets/css/custom.css"
 import { Navbar } from '@/components/landing/Navbar';
-
+import Authcontext  from "@/context/authcontext";
 import Script from "next/script"
 import Footer from "@/components/landing/Footer"
 import Head from "next/head"
@@ -30,9 +30,11 @@ export default function RootLayout({ children }) {
 	
     </Head>
     <body>
+      <Authcontext>
       <Navbar/>
       {children}
       <Footer/>
+      </Authcontext>
       <div id="cursor"></div>
       <div id="cursor-border"></div>
       <Script src="/assets/js/jquery-3.7.1.min.js"></Script>
