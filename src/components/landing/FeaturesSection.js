@@ -17,7 +17,7 @@ export function FeaturesSection() {
                 <p className='features-des'>Two-Factor Authentication (2FA): For an added layer of security, we require two-factor authentication for all accounts. This means that in addition to your password, a second form of verification is needed to access your account, providing double the protection.</p>
             </div>
             <div className='col-md-6 features-img-box'>
-                <Image className='features-img-right' width={520} height={520} alt="assets_security_works" src="/assets/images/landing/assets_security_works.png?0.2"/>
+                <Image className='features-img-right' width={520} height={520} alt="assets_security_works" src="/assets/images/landing/assets_security_works.png"/>
                 <div className='features-filter'></div>
             </div>
         </div>

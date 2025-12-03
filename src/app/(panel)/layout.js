@@ -1,7 +1,6 @@
 
 'use client'
 import "../../../public/assets/css/bootstrap.min.css"
-import "../../../public/assets/css/slicknav.min.css"
 import "../../../public/assets/css/swiper-bundle.min.css"
 import "../../../public/assets/css/all.min.css"
 import "../../../public/assets/css/animate.css"
@@ -9,10 +8,9 @@ import "../../../public/assets/css/magnific-popup.css"
 import "../../../public/assets/css/style.css"
 import "../../../public/assets/css/custom.css"
 import { Navbar } from '@/components/includes/Navbar';
-
 import Script from "next/script"
-import Footer from "@/components/includes/Footer"
 import Head from "next/head"
+import Authcontext from "@/context/authcontext"
 export default function Layout({ children }) {
   return (
     <html lang="en">
@@ -30,8 +28,10 @@ export default function Layout({ children }) {
 	
     </Head>
     <body>
-      <Navbar/>
-      {children}
+      <Authcontext>
+        <Navbar/>
+        {children}
+      </Authcontext>
       <div id="cursor"></div>
       <div id="cursor-border"></div>
       <Script src="/assets/js/jquery-3.7.1.min.js"></Script>

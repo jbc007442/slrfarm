@@ -23,6 +23,7 @@ const nextConfig = {
     YOUTUBE:"https://www.youtube.com/@InflivExchange",
     FACEBOOK:"https://www.facebook.com/profile.php?id=61560458518242",
     MINIMUM_HARVEST_AMOUNT:"100",
+    SITE_KEY:process.env.SITE_KEY,
     RETAILER_OCCUPATION:'["Employed","Self-Employed","Student","Retired","Un_Employed","Entrepreneur","Freelancer","Government Employee","Professional","Homemaker"]',
     RETAILER_INDUSTRI:'["Agriculture","Arnment industry","Art & Media","Car Dealership","Casino and Gaming","Contractor and Infrastructure","Education","Energy (oil & Gas)","Environment","Fashion, Textiles","Financial Services (nonCrypto)","Food & Hospital","Handicraft, Trade & Cultural Goods","Healthcare","Logistics","Non Profit & Charity","Precious Metals and Stones","Prostitution and Adult Entertainment","Public Services and Local Entertainment","Public Service and Local Government Bodies","Retail, Distribution","Sport, Association","Technology and IT","Telecom & Media","Trade-distribution","Other Industry or Services"]',
     RETAILER_SOURCEOFINCOME:'["Salary","Wages","Business Income","Investment","Rental Income","Pension","Inheritance","Saving","Grants","Sale Of Assets"]',

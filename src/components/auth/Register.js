@@ -1,14 +1,15 @@
 'use client'
 import Modal from 'react-bootstrap/Modal';
 import { useState,useEffect } from "react"
-import Link from "next/link"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import toast from 'react-hot-toast';
 import { checkEmail,setAccountVerifyToken } from "@/utils/comman";
 import { useRouter } from "next/navigation";
 import AuthHeader from './AuthHeader';
-export default function Register(){
+import Login from './Login';
+import VerifyEmail from './VerifyEmail';
+export default function Register({openMdl}){
 	const router = useRouter()
     const reffer=(router?.query?.ref ? router.query.ref : '');
   
@@ -18,7 +19,12 @@ export default function Register(){
     const [cfmpassTlg,setCfmpassTlg] =useState(true)
     const [capchaTkn,setCapchaTkn] =useState('')
     const [signUpData,setSignUpData] =useState({username:'',email:'',mobile:'',code:'in',password:'',cfmPassword:'',terms:false})
-    const [showMdl,setShowMdl] = useState(false)
+    const [showMdl,setShowMdl] = useState(openMdl)
+    const [openLogin,setOpenLogin] = useState(false)
+    const [openVerifyMdl,setOpenVerifyMdl] = useState(false)
+    useEffect(()=>{
+        setShowMdl(openMdl)
+    },[openMdl])
 	const getphoneData = (e) =>{
         
         setSignUpData({...signUpData,mobile:e})
@@ -111,15 +117,17 @@ export default function Register(){
             toast.success("Registration successfully")
             setAccountVerifyToken(response.data)
             setTimeout(()=>{  
-                router.push('/auth/verifyaccount')
+                handleModel(false)
+                setOpenVerifyMdl(true)
             },1000)
         }
     }
-	const handleOrderModel = () =>{
-
+	const handleModel = (type) =>{
+        setShowMdl(type)
+        setSignUpData({username:'',email:'',mobile:'',code:'in',password:'',cfmPassword:'',terms:false})
 	}
     return <>
-		<Modal show={showMdl} centered onHide={()=>handleOrderModel(false)}>
+		<Modal show={showMdl} centered onHide={()=>handleModel(false)}>
 			<Modal.Body>
 				<AuthHeader text="Create Your Account" subtext="Join Infliv and start trading today"/>
                 <div className="row mt-3">
@@ -184,20 +192,22 @@ export default function Register(){
 						</div>
                     </div>
 					<div className="col-md-12">
-						<div class="form-group">
+						<div className="form-group">
 							<input type="checkbox" checked={signUpData.terms ? true : false} onChange={(e)=>setSignUpData({...signUpData,terms:e.target.checked})} className="form-check-input"  id="customCheckBox3" required/>
-							<label className="form-check-label" for="customCheckBox3">I agree to the <a target="_blank" href={"/assets/terms-condition.pdf"}>Terms of use, Privacy Policy</a> and <a target="_blank" href={"/assets/kyc-condition.pdf"}>KYC policy</a></label>
+							<label className="form-check-label" htmlFor="customCheckBox3">I agree to the <a target="_blank" href={"/assets/terms-condition.pdf"}>Terms of use, Privacy Policy</a> and <a target="_blank" href={"/assets/kyc-condition.pdf"}>KYC policy</a></label>
 						</div>
 					</div>
 					<div className="col-md-12 mt-3">
 						<button className="auth-btn" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Create Account"}</button>
 					</div>
 					<div className="col-md-12 mt-3 text-right">
-						<p className="mb-0 auth-info">Already have an account? <Link href="/auth/login">Login</Link></p>
+						<p className="mb-0 auth-info">Already have an account? <span onClick={()=>{handleModel(false);setOpenLogin(true)}}  className='text-primary cursor-pointer'>Login</span></p>
 
 					</div>
                 </div>
 			</Modal.Body>
         </Modal>
+        {openLogin ? <Login openMdl={openLogin}/> : ''}
+        {openVerifyMdl ? <VerifyEmail openMdl={openVerifyMdl} /> : ''}
     </>
  }

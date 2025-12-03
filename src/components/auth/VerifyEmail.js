@@ -1,3 +1,4 @@
+'use client'
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import 'react-phone-input-2/lib/style.css'
@@ -6,7 +7,7 @@ import { getAccountVerifyToken, setAccountVerifyToken } from "@/utils/comman";
 import { useRouter } from "next/navigation";
 import Modal from 'react-bootstrap/Modal';
 import AuthHeader from "./AuthHeader";
-export default function VerifyEmail() {
+export default function VerifyEmail({openMdl}) {
     const router = useRouter()
     const [mobileLoader,setMobileLoader] = useState(false)
     const [emailLoader,setEmailLoader] = useState(false)
@@ -16,7 +17,10 @@ export default function VerifyEmail() {
     const [emailOtptime,setEmailOtptime] = useState('')
     const mobileDuration = 120;
     const [capchaTkn,setCapchaTkn] =useState('')
-    const [showMdl,setShowMdl] = useState(true)
+    const [showMdl,setShowMdl] = useState(openMdl)
+    useEffect(()=>{
+        setShowMdl(openMdl)
+    },[openMdl])
     let stinterval = ''
     const nextMobileResendOtp=()=>{
         let countdown = mobileDuration

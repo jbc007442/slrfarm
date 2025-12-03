@@ -1,13 +1,18 @@
 'use client'
 import Link from 'next/link';
 import Image from 'next/image';
-
+import Register from '../auth/Register';
+import Login from '../auth/Login';
+import { useContext, useState } from 'react';
+import {ContextData} from "@/context/authcontext"
 export function Navbar() {
+  const {authData} = useContext(ContextData)
+  const [openLogin,setOpenLogin] = useState(false)
+  const [openReg,setOpenReg] = useState(false)
   return (
+    <>
     <header className="main-header">
-      
       <div className="header-sticky active-sticky-header">
-      
         <nav className="navbar navbar-expand-lg navbar1">
           <div className="container">
             <Link className="navbar-brand" href="/">
@@ -42,10 +47,11 @@ export function Navbar() {
                     </li>
                 </ul>
               </div>
+              {authData?.email ? 
+              <>
               <div className="setting-btn">
                 <Link href="/auth/login"><Image src="/assets/images/setting.png" alt='setting' width={24} height={24}/></Link>
               </div>
-              
               <div className="custom-dropdown">
                   {/* <button class="dropdown-btn">Select Option </button> */}
                   <div className="dropdown-btn">
@@ -54,8 +60,8 @@ export function Navbar() {
                     </div>
                     <div className='profilename'>
                       <div>
-                          <p className='mb-0 text-white'>John Doe</p>
-                          <p className='mb-0'>Premium</p>
+                          <p className='mb-0 text-white'>{authData?.username}</p>
+                          <p className='mb-0'>{authData?.userRole == 2 ? "Super Trader" : (authData?.userRole == 1 ? "Retailer" : "Trader")}</p>
                       </div>
                       <div>
                           <Image width={10} height={5} alt='down-arrow' src="/assets/images/down-arrow.png"/>
@@ -68,6 +74,13 @@ export function Navbar() {
                       <li>Option 3</li>
                   </ul>
               </div>
+              </>
+              :
+              <div className="header-btn">
+                <button className="login-btn mr-2" onClick={()=>setOpenLogin(true)}>Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
+                <button className="register-btn" onClick={()=>setOpenReg(true)}>Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
+              </div>
+              }
             </div>
             <div className="navbar-toggle"></div>
           </div>
@@ -75,5 +88,8 @@ export function Navbar() {
         <div className="responsive-menu"></div>
       </div>
     </header>
+    {openReg ? <Register openMdl={openReg}/> : ''}
+    {openLogin ? <Login openMdl={openLogin}/> : ''}
+    </>
   );
 }

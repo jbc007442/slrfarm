@@ -4,15 +4,15 @@ import Image from 'next/image';
 import Register from '../auth/Register';
 import { Toaster } from 'react-hot-toast';
 import Login from '../auth/Login';
-import ForgotPassword from '../auth/ForgotPassword';
-import VerifyEmail from '../auth/VerifyEmail';
+import { useState } from 'react';
 
 export function Navbar() {
+  const [openLogin,setOpenLogin] = useState(false)
+  const [openReg,setOpenReg] = useState(false)
   return (
     <>
     <Toaster/>
     <header className="main-header">
-      
       <div className="header-sticky active-sticky-header">
       <div className='phishingBanner'>
         <div className='phishingBannerText'> 
@@ -51,8 +51,8 @@ export function Navbar() {
                 </ul>
               </div>
               <div className="header-btn">
-                <Link href="/auth/login" className="login-btn mr-2">Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></Link>
-                <Link href="/auth/login" className="register-btn">Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></Link>
+                <button className="login-btn mr-2" onClick={()=>setOpenLogin(true)}>Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
+                <button className="register-btn" onClick={()=>setOpenReg(true)}>Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
               </div>
             </div>
             <div className="navbar-toggle"></div>
@@ -62,10 +62,8 @@ export function Navbar() {
       </div>
       
     </header>
-    <Register/>
-    <Login/>
-    <ForgotPassword/>
-    <VerifyEmail/>
+    {openReg ? <Register openMdl={openReg}/> : ''}
+    {openLogin ? <Login openMdl={openLogin}/> : ''}
     </>
   );
 }

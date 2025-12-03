@@ -147,9 +147,10 @@ tbody td {
 	display: flex;
 }
 .swap-subbox > div{
-  background-color: #4a2a87 !important;
-    border: #5827b3 2px solid;
-    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background-color: rgba(20, 20, 20, 0.6);
+    padding: 14px 12px !important;
 }
 .walleticon{
   font-size: 20px;
@@ -157,21 +158,22 @@ tbody td {
 }
 .swap-icon{
   text-align: center;
-  margin-top: -15px;
-  margin-bottom: -15px;
   z-index: 1;
-  display: flex;
-  height: 55px;
+  cursor: pointer;
   justify-content: center;
   align-items: center;
-  cursor: pointer;
+  height: 55px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  display: flex
 }
 .swapinner{
-  background: #240c6a;
-  color: white;
-  border: #5827b3 4px solid;
+  color: #fff;
+  background: rgba(187, 103, 21, 0.12);
   padding: 10px !important;
-            
+  border-radius: 8px;
+  height: 44px;
+  width: 44px;
 }
 .w-30{
   width: 30px;
@@ -1682,11 +1684,6 @@ background: #59d8d20f;
 }​
 
 
-@media (min-width:1200px) and (max-width:1250px) {
-  .activeincome-heading {
-    font-size: 16px;
-  }
-}​
 .scroll {
   display: flex;
   position: relative;
@@ -2151,3 +2148,34 @@ border: #34bdb6 1px solid;
   margin-left: 0;
   margin-right: 10px; }
 
+.text-swapinfo{
+  font-size: 15px;
+  font-weight: 300;
+  color: #7e7e7e;
+}
+.swap-buy{
+  border: rgba(5, 223, 114, 0.04);
+  background: rgba(5, 223, 114, 0.12);
+  color: rgba(5, 223, 114, 1);
+  padding: 11px 12px;
+  font-size: 16px;
+  line-height: 20px;
+  border-radius: 8px;
+  font-weight: 400;
+}
+.swap-sell{
+  border: rgba(255, 100, 103, 0.04);
+  background: rgba(255, 100, 103, 0.12);
+  color: rgba(255, 100, 103, 1);
+  padding: 11px 12px;
+  font-size: 16px;
+  line-height: 20px;
+  border-radius: 8px;
+  font-weight: 400;
+}
+.mb-35{
+    margin-bottom: 35px;
+}
+.text-success2{
+  color: rgba(99, 188, 68, 1) !important;
+}

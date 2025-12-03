@@ -628,7 +628,7 @@ background: #f0f8ff0d;
 	position: absolute;
 	left: 0;
 	top: 100%;
-    background: linear-gradient(90deg, #251391, #2b1386);
+    background: #29292a;
 	transition: all 0.3s ease-in-out;
 	text-align: left;
 }
@@ -7570,7 +7570,14 @@ tr > td{
     vertical-align: middle;
     align-items: center;
 }
-.table th{
+.table-box-swap > .table th{
+    padding: 12px;
+    font-size: 14px;
+    color: rgba(224, 104, 14, 1);
+    line-height: 20px;
+    font-weight: 400;
+}
+.table-box > .table th{
     padding: 12px;
     font-size: 14px;
     color: rgba(224, 104, 14, 1);
@@ -7682,6 +7689,13 @@ tr > td{
     left: 16px;
     color: rgba(191, 191, 191, 1);
 }
+.input-icon > div{
+    position: absolute;
+    top: 9px;
+    bottom: 0;
+    left: 16px;
+    color: rgba(191, 191, 191, 1);
+}
 .input-icon > .form-control{
     padding-left: 40px;
 }
@@ -7772,4 +7786,37 @@ a{
     border: rgba(255, 152, 0, 0.12) 1px solid;
     font-size: 12px;
     line-height: 16px;
+}
+.swap-text{
+    color: rgba(255, 255, 255, 1);
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 500;
+}
+.swap-fee{
+    color: rgba(187, 103, 21, 1);
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+}
+.swap-sm-text{
+    font-size: 14px;
+    color: rgba(251, 172, 61, 1);
+    line-height: 18px;
+    font-weight: 400;
+}
+.w-24px{
+    width: 24px !important;
+    height: 24px !important;
+}
+.swap-input{
+    padding-left: 70px;
+}
+.input-icon > .swap-input{
+    padding-left: 80px;
+}
+.swap-max{
+    font-size: 10px;
+    line-height: 14px;
+    color: rgba(251, 172, 61, 1);
 }

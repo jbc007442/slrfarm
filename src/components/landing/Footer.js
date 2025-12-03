@@ -63,7 +63,7 @@ export default function Footer(){
 						<div className="contact-box">
 							<div className="contact-email-box">
 							<input type="email" className="contact-email-input footer-contact-input" placeholder="Enter your email"/>
-							<button className="register-btn">Subscribe <Image width={20} height={20} src="/assets/images/arrow.png"/></button>
+							<button className="register-btn">Subscribe <Image width={20} height={20} alt='arrow' src="/assets/images/arrow.png"/></button>
 							</div>
 						</div>
 					</div>

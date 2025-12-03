@@ -1,12 +1,13 @@
-import { useState } from "react"
-import Link from "next/link"
+'use client'
+import { useEffect, useState } from "react"
 import 'react-phone-input-2/lib/style.css'
 import toast from 'react-hot-toast';
 import { checkEmail,setAccountVerifyToken,getAccountVerifyToken} from "@/utils/comman";
 import { useRouter } from "next/navigation";
 import Modal from 'react-bootstrap/Modal';
 import AuthHeader from "./AuthHeader";
-export default function ForgotPassword() {
+import Register from "./Register";
+export default function ForgotPassword({openMdl}) {
     const router = useRouter()
     const [signInStep,setSignInStep] =useState(1)
     const [signInLoader,setSignInLoader] =useState(false)
@@ -15,19 +16,17 @@ export default function ForgotPassword() {
     const [capchaTkn,setCapchaTkn] =useState('')
     const [capchaResetTkn,setCapchaResetTkn] =useState('')
     const [isTwoFa,setIsTwoFa] =useState(false)
-	const [showMdl,setShowMdl] = useState(false)
-    function verifiedCallback(token) {
-        setCapchaTkn(token);
-      }
-    function verifiedResetCallback(token) {
-        setCapchaResetTkn(token);
-      }
+	const [showMdl,setShowMdl] = useState(openMdl)
     const [forgotpass,setforgotpass] =useState({email:''})
     const [otpLoader,setOtpLoader] = useState(false)
     const [otptime,setOtptime] = useState('')
     const [resetdata,setResetdata] = useState({otp:'',newpass:'',cfmpass:'',twoFaOtp:''})
+    const [openMdlReg,setOpenMdlReg] = useState(false)
     const otpDuration = 120;
     let otpstinterval = ''
+    useEffect(()=>{
+        setShowMdl(openMdl)
+    },[openMdl])
     const nextResendOtp=()=>{
         let countdown = otpDuration
         const minutes = Math.floor(otpDuration / 60);
@@ -201,10 +200,14 @@ export default function ForgotPassword() {
             },3000)
         }
     }
-    
+    const handleModel = (t) =>{
+        setShowMdl(t)
+        setforgotpass({email:""})
+
+    }
     return (
 		<>
-        <Modal show={showMdl} centered onHide={()=>handleOrderModel(false)}>
+        <Modal show={showMdl} centered onHide={()=>handleModel(false)}>
 			<Modal.Body>
 				{signInStep == 1 ? <>
 					<AuthHeader text="Forgot Password" subtext="Enter your email and forgot password"/>
@@ -222,7 +225,7 @@ export default function ForgotPassword() {
 							<button className="auth-btn" onClick={()=>signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
 						</div>
 						<div className="col-md-12 text-right mt-3">
-							<p className="mb-0 auth-info">Don't have an account? <Link href="/auth/register"  className="text-primary">Register</Link></p>
+							<p className="mb-0 auth-info">Don't have an account? <span onClick={()=>{handleModel(false);setOpenMdlReg(true)}} className="text-primary cursor-pointer">Register</span></p>
 						</div>
 					</div>
 					</>:
@@ -278,6 +281,7 @@ export default function ForgotPassword() {
 					}
 			</Modal.Body>
 		</Modal>
+        {openMdlReg ? <Register openMdl={openMdlReg}/> : ''}
             </>	 
     )
 }
