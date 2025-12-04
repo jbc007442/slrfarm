@@ -198,7 +198,7 @@ export default function Register({openMdl}){
 						</div>
 					</div>
 					<div className="col-md-12 mt-3">
-						<button className="auth-btn" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Create Account"}</button>
+						<button className="btn-theme" disabled={signUpLoader} onClick={()=>signFirstStep()}>{signUpLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Create Account"}</button>
 					</div>
 					<div className="col-md-12 mt-3 text-right">
 						<p className="mb-0 auth-info">Already have an account? <span onClick={()=>{handleModel(false);setOpenLogin(true)}}  className='text-primary cursor-pointer'>Login</span></p>

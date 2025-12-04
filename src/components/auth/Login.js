@@ -270,7 +270,7 @@ export default function Login({openMdl}) {
                             </div>
                         </div>
                         <div className="col-md-12 mt-3">
-                            <button className="auth-btn" onClick={()=>signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
+                            <button className="btn-theme" onClick={()=>signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
                         </div>
                         <div className="col-md-12 mt-2">
                             <p className="mb-0 auth-info">Don't have an account? <span onClick={()=>{handleModel(false);setOpenMdlReg(true)}}  className="text-primary cursor-pointer"> Register</span> <span className="text-primary float-end cursor-pointer" onClick={()=>{handleModel(false);setOpenMdlForgot(true)}} >Forgot password?</span></p>
@@ -305,7 +305,7 @@ export default function Login({openMdl}) {
                             </div>
                             }
                             <div className="col-md-12 mt-3">
-                                <button className="auth-btn" onClick={()=>verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                                <button className="btn-theme" onClick={()=>verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
                             </div>
                         </div>
                     </>   
@@ -320,7 +320,7 @@ export default function Login({openMdl}) {
                                 </div>
                             </div>
                             <div className="text-center mt-3 mb-2">
-                                <button className="auth-btn" onClick={()=>verify_twofa()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                                <button className="btn-theme" onClick={()=>verify_twofa()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
                             </div>
                         </div>
                     </>

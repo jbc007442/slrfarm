@@ -197,7 +197,7 @@ export default function VerifyEmail({openMdl}) {
 						</div>
 					</div>
 					<div className="col-md-12 mt-2">
-						<button className="auth-btn" disabled={verifyLoader} onClick={()=>verify()}>{verifyLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+						<button className="btn-theme" disabled={verifyLoader} onClick={()=>verify()}>{verifyLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
 					</div>
 					<div className="col-md-12 mt-3 text-right">
 						<p className="mb-0 auth-info">Already have an account? <Link href="/auth/login" className="text-primary">Login</Link></p>

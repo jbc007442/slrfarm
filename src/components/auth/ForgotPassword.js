@@ -222,7 +222,7 @@ export default function ForgotPassword({openMdl}) {
 							</div>
 						</div>
 						<div className="col-md-12">
-							<button className="auth-btn" onClick={()=>signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
+							<button className="btn-theme" onClick={()=>signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
 						</div>
 						<div className="col-md-12 text-right mt-3">
 							<p className="mb-0 auth-info">Don't have an account? <span onClick={()=>{handleModel(false);setOpenMdlReg(true)}} className="text-primary cursor-pointer">Register</span></p>
@@ -271,7 +271,7 @@ export default function ForgotPassword({openMdl}) {
 						</div>
 						:''}
 						<div className="col-md-12 mb-3">
-							<button className="auth-btn" onClick={()=>resetpassword()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+							<button className="btn-theme" onClick={()=>resetpassword()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
 						</div>
 						<div className="col-md-12 text-center">
 							<p className="mb-0 text-primary">Back To Login</p>
