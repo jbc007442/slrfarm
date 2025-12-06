@@ -5,12 +5,14 @@ import Register from '../auth/Register';
 import Login from '../auth/Login';
 import { useContext, useState } from 'react';
 import {ContextData} from "@/context/authcontext"
+import { Toaster } from 'react-hot-toast';
 export function Navbar() {
   const {authData} = useContext(ContextData)
   const [openLogin,setOpenLogin] = useState(false)
   const [openReg,setOpenReg] = useState(false)
   return (
     <>
+    <Toaster/>
     <header className="main-header">
       <div className="header-sticky active-sticky-header">
         <nav className="navbar navbar-expand-lg navbar1">
@@ -27,13 +29,13 @@ export function Navbar() {
               <div className="nav-menu-wrapper">
                 <ul className="navbar-nav mr-auto navbar-nav1" id="menu">
                   <li className="nav-item">
-                    <Link className="nav-link" href="#"><Image src="/assets/images/swap-horizontal.png" alt='swap-horizontal' width={24} height={21.48}/>Swap</Link>
+                    <Link className="nav-link" href="/swap"><Image src="/assets/images/swap-horizontal.png" alt='swap-horizontal' width={24} height={21.48}/>Swap</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" href="#"><Image src="/assets/images/wallet.png" alt='wallet' width={24} height={21.48}/> Wallet</Link>
+                    <Link className="nav-link" href="/wallet"><Image src="/assets/images/wallet.png" alt='wallet' width={24} height={21.48}/> Wallet</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" href="#"><Image src="/assets/images/reff-icon.png" alt='reff-icon' width={24} height={24}/> Referral</Link>
+                    <Link className="nav-link" href="/referral"><Image src="/assets/images/reff-icon.png" alt='reff-icon' width={24} height={24}/> Referral</Link>
                   </li>
                   <li className="nav-item">
                     <Link className="nav-link" href="#"><Image src="/assets/images/security.png" alt="security" width={24} height={24}/> Security</Link>

@@ -11,7 +11,6 @@ import Modal from 'react-bootstrap/Modal'
 import { ContextData } from '@/context/authcontext'
 import { getAuth, toFloat, dateconvert, dateconverttime, filterdate, formatCurrency, getCookieData, setCookieData } from '@/utils/comman'
 import NoDataFound from '@/components/includes/NoDataFound'
-
 export default function Swap() {
   const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
   const swapTypes = ['INR-USDT', 'USDT-INR']
@@ -26,6 +25,7 @@ export default function Swap() {
   const [orderDetails, setOrderDetails] = useState({})
   const [stmodel, setStmodel] = useState(false)
   const [showPromoMdl, setShowPromoMdl] = useState(false)
+  const [historyTab, setHistoryTab] = useState(1)
   const [followStatus, setFollowStatus] = useState({ _t: 0, _tg: 0, _i: 0, _y: 0 })
   const [rloader, setRloader] = useState(false)
   const feeAmt = 0.005
@@ -100,7 +100,7 @@ export default function Swap() {
           type,
           sdate: filterdate(dateRange[0], 0),
           edate: filterdate(dateRange[1], 1),
-          limit: process.env.NEXT_PUBLIC_PAGELIMIT
+          limit: process.env.PAGELIMIT
         })
       })
       if (response.status == 200) {
@@ -129,7 +129,7 @@ export default function Swap() {
 
   // market trade history
   const [marketTradeList, setMarketTradeList] = useState([])
-  const getMarketTradeHis = async (t = 0) => {
+  const getMarketTradeHis = async () => {
     let authTkn = getAuth()
     try {
       let response = await fetch(process.env.API_URL + 'get-markettrade-history', {
@@ -141,7 +141,6 @@ export default function Swap() {
         const data = await response.json()
         setMarketTradeList(data.data.tradeData)
         setSwapMarketLoader(false)
-        if (t == 0) getSwapHistory(0)
       } else {
         const data = await response.json()
         if (data.message == 'Unauthorized') setIsLogout(true)
@@ -154,7 +153,7 @@ export default function Swap() {
   useEffect(() => {
     getMarketTradeHis()
     const inter = setInterval(() => {
-      getMarketTradeHis(1)
+      getMarketTradeHis()
     }, 5000)
     return () => clearInterval(inter)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -327,7 +326,6 @@ export default function Swap() {
 
   return (
     <>
-      <Toaster />
       <div className='inner-section'>
         <div className='container'>
           <div className='row'>
@@ -465,19 +463,22 @@ export default function Swap() {
                 <div className='col-lg-12'>
                   <ul className='nav nav-tabs tsm mb-4' role='tablist'>
                     <li className='nav-item'>
-                      <a className={'nav-link cursor-pointer active'}>
+                      <a className={'nav-link cursor-pointer '+(historyTab == 1 ? 'active' : '')} onClick={()=>{setHistoryTab(1);getMarketTradeHis()}}>
                         <span>Market Trades History</span>
                       </a>
                     </li>
                     <li className='nav-item'>
-                      <a className={'nav-link cursor-pointer'}>
+                      <a className={'nav-link cursor-pointer '+(historyTab == 2 ? 'active' : '')} onClick={()=>{setHistoryTab(2);getSwapHistory(0)}}>
                         <span>My Trades History</span>
                       </a>
                     </li>
                   </ul>
                   <div className='tab-content'>
-                    <div className={'tab-pane active'}>
+                    <div className={'tab-pane '+(historyTab == 1 ? 'active' : '')}>
                       <div className='table-box-swap'>
+                        {swapMarketLoader ? 
+									         <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
+								         	: 
                         <table className='table'>
                           <thead>
                             <tr>
@@ -522,7 +523,68 @@ export default function Swap() {
                               </tr>
                             ) : ''}
                           </tbody>
-                        </table>
+                        </table>}
+                      </div>
+                    </div>
+                     <div className={'tab-pane '+(historyTab == 2 ? 'active' : '')}>
+                      <div className='table-box-swap'>
+                        {swapListLoader ? 
+                        <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
+                          : 
+                        <table className='table'>
+                          <thead>
+                            <tr>
+                              <th>Date</th>
+                              <th><div className='w-maxcontent m-auto'>Order</div></th>
+                              <th><div className='w-maxcontent m-auto'>Amount (USDT)</div></th>
+                              <th><div className='w-maxcontent m-auto'>Price (INR)</div></th>
+                              <th><div className='w-maxcontent m-auto'>Trade Total</div></th>
+                              <th><div className='w-maxcontent ml-auto'>Action</div></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {swapList.map((s, k) => {
+                              return (
+                                <tr key={k}>
+                                  <td>
+                                    <div className='w-maxcontent'>{dateconverttime(s.date)}</div>
+                                  </td>
+                                  <td>
+                                    <div className='w-maxcontent m-auto'><span className={'badge badge-' + (s.buyTicker == 'INR' ? 'danger' : 'success')}>{s.buyTicker == 'INR' ? 'Sell' : 'Buy'}</span></div>
+                                  </td>
+                                  <td>
+                                    <div className='d-flex w-maxcontent m-auto'>
+                                      <Image className='table-usdt-icon' src={'/assets/images/USDT-sm.png'} alt={'usdt-icon'} width={20} height={20} /> {s.sellTicker == 'INR' ? s.buyAmount : s.sellAmount}
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className='d-flex w-maxcontent m-auto'>
+                                      <p className='table-rupees-icon mb-0'>₹</p> {s.inrPrice}
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className='d-flex w-maxcontent m-auto'>
+                                      <p className='table-rupees-icon mb-0'>₹</p> {s.totalTrade}
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="w-maxcontent ml-auto">
+                                      <button className="btn-outline-secondary" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
+                                      <a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn-dark-orange btn-sm"><i className="fa fa-download"></i></span></a>	
+                                    </div>
+                                  </td>
+                                </tr>
+                              )
+                            })}
+                            {marketTradeList.length <= 0 ? (
+                              <tr>
+                                <td colSpan={5} className='text-center bg-white'>
+                                  <NoDataFound text={'History Not Found'} />
+                                </td>
+                              </tr>
+                            ) : ''}
+                          </tbody>
+                        </table>}
                       </div>
                     </div>
                   </div>
@@ -540,8 +602,8 @@ export default function Swap() {
 									  : 
                      <> {!swapInfo?.userState ? (
                         <p className='deposit-warning'>
-                          <span className='text-warning'>
-                            <i className='fa fa-info-circle'></i> Please fillup your state in profile section. <Link href={'/profile'}><b className='text-warning'>Click Here</b></Link>
+                          <span className="deposit-warning-info">
+                             Please fillup your state in profile section. <Link href={'/profile'}><b className='text-warning'>Click Here</b></Link>
                           </span>
                         </p>
                       ) : ''}
@@ -656,6 +718,239 @@ export default function Swap() {
           </div>
         </div>
       </div>
+      <Modal show={showMdl} centered onHide={()=>handleOrderModel(false)}>
+			<Modal.Header closeButton>
+                 <h5>Order Details</h5>
+			</Modal.Header>
+			<Modal.Body>
+				<div className="col-md-12">
+					<table className="table orderdetail">
+					    <tr className={"badge-"+(orderDetails.sellTicker == 'INR' ? 'success' : 'danger')+" light"}>
+							<th>{orderDetails.pair}</th>
+							<td className="text-end">{orderDetails.sellTicker == 'INR' ? 'Buy' : 'Sell'}</td>
+						</tr>
+						<tr>
+							<th>Placed On</th>
+							<td className="text-end">{dateconvert(orderDetails.date)}</td>
+						</tr>
+						<tr>
+							<th>Swap Amount</th>
+							<td className="text-end">{orderDetails.sellTicker == 'INR' ? orderDetails.buyAmount : orderDetails.sellAmount} {orderDetails.sellTicker == 'INR' ? orderDetails.buyTicker : orderDetails.sellTicker}</td>
+						</tr>
+						<tr>
+							<th>Price</th>
+							<td className="text-end">₹{orderDetails.inrPrice}</td>
+						</tr>
+						<tr>
+							<th>Trade Total</th>
+							<td className="text-end font-w900">₹{orderDetails.sellTicker == 'INR' ? toFloat(orderDetails.totalTrade + orderDetails.fee + orderDetails.gst + orderDetails.tds) : orderDetails.totalTrade}</td>
+						</tr>
+					</table>
+					<hr/>
+					<table className="table orderdetail mb-0">
+						<tr>
+							<th>Fee</th>
+							<td className="text-end">₹{orderDetails.fee}</td>
+						</tr>
+						<tr>
+							<th>GST</th>
+							<td className="text-end">₹{orderDetails.gst}</td>
+						</tr>
+						{orderDetails.tds ?
+						<tr>
+							<th>TDS</th>
+							<td  className="text-end">₹{orderDetails.tds}</td>
+						</tr>:''}
+					</table>
+			   </div>
+			   
+			</Modal.Body>
+        </Modal>
+		<Modal show={showPromoMdl} size="xl" centered  backdrop="static" onHide={()=>closeAirdropModel()}>
+			<Modal.Header closeButton>
+                 <div className='modal-gifticon'><Image src="/assets/images/gift-icon.png" width={28} height={28} alt="gift icon"/></div>
+                 <h5>Get ₹100 worth of IFV token PROMO Airdrop</h5>
+			</Modal.Header>
+			<Modal.Body>
+				<div className="row">
+					<div className="col-xl-3 col-sm-6 mb-4 d-flex">
+						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.kycVerify ? "success" : "secondary")}>
+							<div className="card-body pl-1 pr-1 text-center">
+							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.kycVerify ? "success" : "secondary")}><i className="fa fa-check"></i></p>
+							<h6 className="promomodal-title">Get ₹{swapInfo?.promoIfvAmtData?.KYC_PROMO_AMOUNT} worth PROMO IFV</h6>
+							{!swapInfo?.promoReward?.kycVerify ? <Link href="/kyc"><button className="promobtn-bg-success promobtn">Verify KYC</button></Link> : ''}
+							</div>
+						</div>
+					</div>
+					<div className="col-xl-3 col-sm-6 mb-4 d-flex">
+						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.swapSell ? "success" : "secondary")}>
+							<div className="card-body pl-1 pr-1 text-center">
+							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.swapSell ? "success" : "secondary")}><i className="fa fa-check"></i></p>
+							<h6 className="promomodal-title">First Sell {swapInfo?.promoIfvAmtData?.SWAP_LIMIT_PROMOBAL} USDT+ & Get ₹{swapInfo?.promoIfvAmtData?.SWAP_PROMO_AMOUNT} worth PROMO IFV</h6>
+							{!swapInfo?.promoReward?.swapSell ?
+							<button className="promobtn-bg-lightred promobtn" onClick={()=>setShowPromoMdl(false)}>Sell Now</button>
+							:''}
+							</div>
+						</div>
+					</div>
+					<div className="col-xl-3 col-sm-6 mb-4 d-flex">
+						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.swapBuy ? "success" : "secondary")}>
+							<div className="card-body pl-1 pr-1 text-center">
+							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.swapBuy ? "success" : "secondary")}><i className="fa fa-check"></i></p>
+							<h6 className="promomodal-title">First Buy {swapInfo?.promoIfvAmtData?.SWAP_LIMIT_PROMOBAL} USDT+ & Get ₹{swapInfo?.promoIfvAmtData?.SWAP_PROMO_AMOUNT} worth PROMO IFV</h6>
+							{!swapInfo?.promoReward?.swapBuy ? <button className="promobtn-bg-success promobtn" onClick={()=>setShowPromoMdl(false)}>Buy Now</button> : ''}
+							</div>
+						</div>
+					</div>
+					<div className="col-xl-3 col-sm-6 mb-4 d-flex">
+						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.refKycVerify ? "success" : "secondary")}>
+							<div className="card-body pl-1 pr-1 text-center">
+							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.refKycVerify ? "success" : "secondary")}><i className="fa fa-check"></i></p>
+							<h6 className="promomodal-title">“{swapInfo?.promoIfvAmtData?.KYC_SP_PROMO_AMOUNT} IFV” token to KYC verified by Referral</h6>
+							<Link href="/referral"><button className="promobtn-bg-blue promobtn">Referr</button></Link>
+							</div>
+						</div>
+					</div>
+					<div className="col-xl-3 col-sm-6  d-flex">
+						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followTwitter ? "success" : "secondary")}>
+							<div className="card-body pl-1 pr-1 text-center">
+							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followTwitter ? "success" : "secondary")}><i className="fa fa-check"></i></p>
+							<h6 className="promomodal-title">Follow Twitter & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
+							{swapInfo?.promoReward?.followTwitter ? 
+								<button className="promobtn-bg-lightblue promobtn cursor-not-allowed"><i className="mdi mdi-twitter"></i> Following</button>
+							: 
+								<a  href={followStatus._t  >= "2" ? "#" : process.env.TWITTER}><button className="promobtn-bg-lightblue promobtn" onClick={()=>fllowSocial(1,"followTwitter")}><i className="mdi mdi-twitter"></i> {followStatus._t  >= "2" ? "Get Reward" : "Follow"}</button></a>
+
+							}
+							
+							</div>
+						</div>
+					</div>
+					<div className="col-xl-3 col-sm-6 d-flex">
+						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followTelegram ? "success" : "secondary")}>
+							<div className="card-body pl-1 pr-1 text-center">
+							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followTelegram ? "success" : "secondary")}><i className="fa fa-check"></i></p>
+							<h6 className="promomodal-title">Join Telegram & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
+							{swapInfo?.promoReward?.followTelegram ?
+								<button className="promobtn-bg-braown promobtn cursor-not-allowed"><i className="mdi mdi-telegram"></i> Joined</button>
+							: 
+								<a  href={followStatus._tg  >= "2" ? "#" : process.env.TELEGRAM}><button className="promobtn-bg-braown promobtn" onClick={()=>fllowSocial(2,"followTelegram")}><i className="mdi mdi-telegram"></i> {followStatus._tg  >= "2" ? "Get Reward" : "Join"}</button></a>
+
+							}
+							
+							</div>
+						</div>
+					</div>
+					<div className="col-xl-3 col-sm-6  d-flex">
+						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followInstagram ? "success" : "secondary")}>
+							<div className="card-body pl-1 pr-1 text-center">
+							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followInstagram ? "success" : "secondary")}><i className="fa fa-check"></i></p>
+							<h6 className="promomodal-title">Follow Instagram & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
+							{swapInfo?.promoReward?.followInstagram ?
+								<button className="promobtn-bg-pink promobtn cursor-not-allowed" ><i className="mdi mdi-instagram"></i> Following</button>
+							: 
+								<a  href={followStatus._i  >= "2" ? "#" : process.env.INSTAGRAM}><button className="promobtn-bg-pink promobtn" onClick={()=>fllowSocial(3,"followInstagram")}><i className="mdi mdi-instagram"></i> {followStatus._i  >= "2" ? "Get Reward" : "Follow"}</button></a>
+
+							}
+							
+							</div>
+						</div>
+					</div>
+					<div className="col-xl-3 col-sm-6  d-flex">
+						<div className={"card card-coin promobox-"+(swapInfo?.promoReward?.followYoutube ? "success" : "secondary")}>
+							<div className="card-body pl-1 pr-1 text-center">
+							<p className={'currency-icon mb-3 user-box userbox-'+(swapInfo?.promoReward?.followYoutube ? "success" : "secondary")}><i className="fa fa-check"></i></p>
+							<h6 className="promomodal-title">Subscribe Youtube & Get ₹{swapInfo?.promoIfvAmtData?.SOCIAL_PROMO_AMOUNT} worth PROMO IFV</h6>
+							{swapInfo?.promoReward?.followYoutube ? 
+							<button className="promobtn-bg-red promobtn cursor-not-allowed"><i className="mdi mdi-youtube"></i> Subscribed</button>
+							: 
+							<a  href={followStatus._y  >= "2" ? "#" : process.env.YOUTUBE}><button className="promobtn-bg-red promobtn" onClick={()=>fllowSocial(4,"followYoutube")}><i className="mdi mdi-youtube"></i> {followStatus._y  >= "2" ? "Get Reward" :"Subscribe"}</button></a>
+
+							}
+							
+							</div>
+						</div>
+					</div>
+			   </div>
+			   
+			</Modal.Body>
+        </Modal>
+
+		<Modal show={stmodel}  centered  backdrop="static" >
+			<Modal.Body className="pb-2">
+				<div className="row pb-3 sthead">
+					<div className="col-11">
+						<div className="text-dark font-w600 font-17">Complete mandatory step to continue
+						</div>
+					</div>
+					<div className="col-1">
+						<div className="text-center cursor-pointer" onClick={()=>setShowPromoMdl2(false)}><i className="fa fa-times"></i>
+						</div>
+					</div>
+			   </div>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/kyc">KYC Verification
+						</Link></div>
+					</div>
+					<div className="col-2">
+						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.kycStatus == 1 ? " status-cmp" : "")}></i>
+						</div>
+					</div>
+			   </div>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">My State</Link>
+						</div>
+					</div>
+					<div className="col-2">
+						<div className="text-center"><i className={"status-task fa fa-check-circle"+(authData?.state ? " status-cmp" : "")}></i>
+						</div>
+					</div>
+			   </div>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">Bank A/C Verification</Link>
+						</div>
+					</div>
+					<div className="col-2">
+						<div className="text-center"><i className={"status-task fa fa-check-circle"+(authData?.bankVerify ? " status-cmp" : "")}></i>
+						</div>
+					</div>
+			   </div>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">Whitelist Crypto Address</Link>
+						</div>
+					</div>
+					<div className="col-2">
+						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.whitelistCrypto ? " status-cmp" : "")}></i>
+						</div>
+					</div>
+			   </div>
+			   <div className="row m-t25 stborder">
+					<div className="col-10">
+						<div className="text-info"><Link href="/profile">Set Primary Wallet Address</Link>
+						</div>
+					</div>
+					<div className="col-2">
+						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.whitePrimaryAdd ? " status-cmp" : "")}></i>
+						</div>
+					</div>
+			   </div>
+			   <div className="row m-t25 align-items-center">
+					<div className="col-10">
+						<div className="text-info"><Link href="/security">Set a Withdrawal Password</Link>
+						</div>
+					</div>
+					<div className="col-2">
+						<div className="text-center"><i className={"status-task fa fa-check-circle "+(authData?.isSetWithPin ? " status-cmp" : "")}></i>
+						</div>
+					</div>
+			   </div>
+			   
+			</Modal.Body>
+        </Modal>
     </>
   )
 }

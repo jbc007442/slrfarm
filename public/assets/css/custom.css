@@ -3091,7 +3091,7 @@ background: #f0f8ff0d;
 
 .page-pagination ul li.active a, 
 .page-pagination ul li a:hover{
-    background: var(--accent-color);
+    background: rgba(187, 103, 21, 1);
 }
 
 /************************************/
@@ -6524,14 +6524,15 @@ strong{
     color: white !important;
 }
 .page-pagination ul li a, .page-pagination ul li span {
-    background: #4f2d82;
+       background: rgba(255, 255, 255, 0.05);
+    border: rgba(255, 255, 255, 0.1) 1px solid;
 }
 .text-purple-light{
     color: #cd96fa;
 }
 .form-control:disabled {
-    background-color: #42267ae6;
-    opacity: 0.8;
+    opacity: 0.6;
+    background-color: #292929e6;
 }
 .br-radius-10px{
     border-radius: 10px;
@@ -6549,17 +6550,19 @@ strong{
     padding: 20px;
 }
 .modal-header{
-    border-bottom: var(--bs-modal-header-border-width) solid #5636b6;
+    border-bottom: none;
+    padding: 0px;
+    margin-bottom: 25px;
 }
 .modal-footer{
-    border-top: var(--bs-modal-header-border-width) solid #5636b6;
+    border-top: none;
     margin-top: 15px;
 
 }
 .card-coin
 {
-    padding: 30px 20px;
-    height: calc(100% - 15px);
+    padding: 24px 20px;
+    background: rgba(255, 255, 255, 0.04);
 }
 .modal-body {
     padding: 0px;
@@ -7517,7 +7520,7 @@ tr > td{
 .text-12{
     font-size: 12px; 
     line-height: 16px;
-    font-weight: 700;
+    font-weight: 400;
 }
 .text-20{
      font-size: 20px; 
@@ -7855,4 +7858,140 @@ a{
     font-size: 12px;
     line-height: 18px;
     font-weight: 300;
+}
+:focus-visible{
+    outline: none;
+}
+.modal-gifticon{
+        width: 38px;
+    height: 38px;
+    background: linear-gradient(90deg, rgba(255, 138, 61, 1) 0%, rgba(255, 107, 31, 1) 100%);
+    border-radius: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin-right: 10px;
+}
+.promomodal-title{
+    font-size: 15px;
+    line-height: 24px;
+    text-align: center;
+    margin-top: 25px;
+}
+.alert-info{
+    background: #e0680e14;
+    border: #cc9b0d54 1px solid;
+    color: #e7af0a;
+    font-size: 15px;
+    padding: 10px;
+}
+.no-data-title{
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 1);
+}
+.no-data-text{
+    font-size: 14px;
+    line-height: 28px;
+    font-weight: 400;
+    color: rgba(179, 179, 179, 1);
+}
+.badge-custom{
+    border-radius: 8px;
+    padding: 6px 13px;
+    height: 32px;
+    width: 86px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    display: block;
+    text-align: center;
+}
+.badge-custom-success{
+    background:rgba(5, 223, 114, 0.12);
+    border: rgba(5, 223, 114, 0.2) 1px solid;
+    color: rgba(5, 223, 114, 1);
+}
+.badge-custom-warning{
+   color: #f4cf3e;
+    background: #d7a02c30;
+    border: 1px solid #f4cf324f;
+}
+.badge-custom-danger{
+    background:rgba(251, 44, 54, 0.12);
+    border: rgba(251, 44, 54, 0.2) 1px solid;
+    color: rgba(251, 44, 54, 1);
+}
+.profile-sub{
+    padding-left: 20px;
+}
+.profilesub-title{
+    font-size: 20px;
+    color: rgba(255, 255, 255, 1);
+    line-height: 32px;
+    font-weight: 700;
+}
+.profilesub-subtitle{
+    color: rgba(191, 191, 191, 1);
+    font-size: 14px;
+    line-height: 21px;
+    margin-bottom: 7px;
+}
+.btn-light-orange{
+    background: rgba(187, 103, 21, 0.12);
+    border: rgba(187, 103, 21, 0.3) 1px solid;
+    color: rgba(187, 103, 21, 1);
+    border-radius: 8px;
+    padding: 10px 13px;
+}
+.profile-img{
+    color: transparent;
+    border-radius: 100%;
+    border: rgba(187, 103, 21, 1) 2px solid;
+}
+.security-icon-profile{
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 16px;
+}
+.security-box{
+    padding: 10px;
+    background: rgba(187, 103, 21, 0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    text-align: center;
+}
+.text-gray{
+    color: rgba(179, 179, 179, 1);
+}
+.alert-success{
+    color: rgba(5, 223, 114, 1);
+    background: rgba(5, 223, 114, 0.12);
+    border: rgba(5, 223, 114, 0.2);
+    border-radius: 10px;
+    padding: 12px;
+}
+.input-success-box{
+    background: rgba(5, 223, 114, 0.2);
+    height: 32px;
+    width: 32px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+.output-danger-box{
+    background: rgba(239, 68, 68, 0.2);
+    height: 32px;
+    width: 32px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+.ref-copy-btn{
+    height: 44px;
+    margin-left: 10px;
 }
