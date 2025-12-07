@@ -40,11 +40,13 @@ export function Navbar() {
                   <li className="nav-item">
                     <Link className="nav-link" href="#"><Image src="/assets/images/security.png" alt="security" width={24} height={24}/> Security</Link>
                   </li>
-                  <li className="nav-item submenu"><Link className="nav-link" href="#"><Image alt='history' src="/assets/images/history.png" width={24} height={24}/> Withdraw History</Link>
+                  <li className="nav-item submenu"><Link className="nav-link" href="#"><Image alt='history' src="/assets/images/history.png" width={24} height={24}/>History</Link>
                         <ul>
-                            <li className="nav-item"><a className="nav-link" href="index.html">Home - Main</a></li>
-                            <li className="nav-item"><a className="nav-link" href="index-image.html">Home - Image</a></li>
-                            <li className="nav-item"><a className="nav-link" href="index-video.html">Home - Video</a></li>
+                            <li className="nav-item"><Link className="nav-link" href="/harvest-history">Harvest History</Link></li>
+                            <li className="nav-item"><Link className="nav-link" href="/deposit-history">Deposit History</Link></li>
+                            <li className="nav-item"><Link className="nav-link" href="/farm-activation-history">Farm Activation History</Link></li>
+                            <li className="nav-item"><Link className="nav-link" href="/promo-bonus-history">Promo Bonus History</Link></li>
+
                         </ul>
                     </li>
                 </ul>

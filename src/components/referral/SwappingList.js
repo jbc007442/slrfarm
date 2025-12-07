@@ -3,6 +3,7 @@ import { useEffect,useContext, useState } from "react"
 import { dateconvert,getAuth, truncEmail} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
+import NoDataFound from "../includes/NoDataFound";
 
 const SwappingList = (props) =>{
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
@@ -52,77 +53,54 @@ const SwappingList = (props) =>{
 	{swapLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
-        <div className="earbox">
-			<div className="table-responsive">
-				<table className="table display mb-0 cus-tbl  card-table">
-					{swapList?.length > 0 ?
+			<div className='table-box table-responsive mt-4'>
+                <table className='table'>
+					<thead>
+						<tr>
+							<th><div className="text-uppercase mr-auto w-maxcontent">Date</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Type</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Earn (INR)</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Level</div></th>
+							<th><div className="text-uppercase ml-auto w-maxcontent">Email</div></th>
+						</tr>
+					</thead>
 					<tbody>
+						<>
 						{swapList.map((s,k)=>{
 						return  <tr key={k}>
 									<td>
-										<div className="w-maxcontent">
-											<span>Date</span>
-											<div className="text-dark"><b>{dateconvert(s.date)}</b></div>
+										<div className="w-maxcontent">{dateconvert(s.date)}</div>
+									</td>
+									<td>
+										<div className="w-maxcontent m-auto">{s.type}</div>
+									</td>
+									<td>
+										<div className='d-flex w-maxcontent m-auto'>
+										<p className='table-rupees-icon mb-0'>₹</p> {s.amount} INR
 										</div>
 									</td>
 									<td>
-										<div className="w-maxcontent">
-											<span>Type</span>
-											<div className="text-dark w-maxcontent">{s.type}</div>
-										</div>
+										<div className="w-maxcontent m-auto">L{s.level}</div>
 									</td>
 									<td>
-										<div className="w-maxcontent">
-											<span>Earn (INR)</span>
-											<div className="d-flex align-items-center">
-												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
-												</div>
-												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{s.amount} INR</h5>
-												</div>
-											</div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span>Level</span>
-											<div className="w-maxcontent text-cyan"><b>L{s.level}</b></div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span>Email</span>
-											<div className="text-dark w-maxcontent"><b>{truncEmail(s.email)}</b></div>
-										</div>
+										<div className="w-maxcontent ml-auto">{truncEmail(s.email)}</div>
 									</td>
 								</tr>
 						})}
-					</tbody>
-					:''}
-					{swapList.length <= 0 ?
-						<><thead>
-							<tr className="text-center">
-								<th>Date</th>
-								<th>Type</th>
-								<th>Earn (INR)</th>
-								<th>Level</th>
-								<th>Email</th>
-							</tr>
-						</thead>
-						<tbody>
+						{swapList.length <= 0 ?
 							<tr>
-								<td colSpan={5} className="col-md-12 pb-3 pt-3 text-center">
-									<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-									<p><b className="text-black">History Not Found</b></p>
+								<td colSpan="5" className='text-center'>
+									<NoDataFound text="Swap History Not Found" subText="You don't have any swap history yet."/>
 								</td>
 							</tr>
-						</tbody></>
 						:''}
+						</>
+					</tbody>
+					
 				</table>
 			</div>
-		</div>
 		{swapList.length > 0 ? 
+		<div className="col-xl-12 page-pagination">
 					<ReactPaginate
 						breakLabel="..."
 						nextLabel=">"
@@ -131,15 +109,9 @@ const SwappingList = (props) =>{
 						pageCount={swapTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}
-						containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
-						pageClassName="page-item"
-						pageLinkClassName="page-link"
-						previousLinkClassName="page-link"
-						nextLinkClassName="page-link"
-						activeClassName="active"
-						previousClassName="page-item page-indicator"
-						nextClassName="page-item page-indicator"
-						/>
+						containerClassName="pagination"
+                        activeClassName="active"
+						/></div>
 				:''}</>}
     </>
  }

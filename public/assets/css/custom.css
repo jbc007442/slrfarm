@@ -6510,16 +6510,6 @@ strong{
 .tblamount{
     font-size: 17px;
 }
-.btn-download-sm{
-    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-    border-radius: 50%;
-    padding: 5px 9px;
-    color: white;
-}
-.btn-download-sm:hover{
-    background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
-    color: white;
-}
 .pagination a{
     color: white !important;
 }
@@ -6600,7 +6590,7 @@ tr > td{
     border-bottom: var(--bs-border-width) var(--bs-border-style) #514fbe91 !important;
 }
 .text-success {
-    color: rgb(26 186 111) !important;
+    color: rgba(5, 223, 114, 1) !important
 }
 .bgl-dark{
     background: #2f257970;
@@ -7431,6 +7421,10 @@ tr > td{
 }
 .inner-section{
     padding: 130px 0 80px;
+    background-image: url(/assets/images/background.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 .page-title{
     margin-bottom: 25px;
@@ -7530,9 +7524,7 @@ tr > td{
 .text-primary{
     color: rgba(224, 104, 14, 1) !important;
 }
-.text-success{
-    color: rgba(5, 223, 114, 1);
-}
+
 .nav-tabs{
     width: max-content;
     font-size: 20px;
@@ -7994,4 +7986,146 @@ a{
 .ref-copy-btn{
     height: 44px;
     margin-left: 10px;
+}
+.refreicons{
+    background: rgba(187, 103, 21, 0.12);
+    height: 40px;
+    width: 40px;
+    border-radius: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin-right: 5px;
+}
+.referal-amount{
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+}
+.myfriend-box{
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+}
+.myfriend-box > p{
+    font-weight: 400 !important;
+}
+.myfriend-active-box{
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(5, 223, 114, 0.2);
+    border: rgba(5, 223, 114, 0.3) 1px solid;
+}
+.myfriend-active-box > p{
+    font-weight: 400 !important;
+}
+.myfriend-primary-box{
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(187, 103, 21, 0.12);
+    border: rgba(187, 103, 21, 0.3) 1px solid;
+    
+}
+.myfriend-primary-box > p{
+    font-weight: 400 !important;
+    color: rgba(187, 103, 21, 1);
+}
+.inactive-box{
+    color: rgba(255, 100, 103, 1);
+    background: rgba(251, 44, 54, 0.12);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: rgba(251, 44, 54, 0.04) 1px solid;
+}
+.active-box{
+    color: rgba(0, 201, 141, 1);
+    background: rgba(0, 201, 141, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: rgba(0, 201, 141, 0.04) 1px solid;
+}
+.bg-primary{
+    background-color: rgba(224, 104, 14, 1) !important;
+}
+.progress{
+    height: 8px;
+}
+.progress, .progress-stacked{
+        --bs-progress-bg: rgba(224, 104, 14, 0.12) !important;
+}
+.ref-title{
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 32px;
+    color: rgba(255, 255, 255, 1);
+    margin-bottom: 0px;
+}
+.bg-success {
+    background: rgba(25, 68, 46, 1) !important;
+    border: rgba(19, 115, 66, 1) 1px solid !important;
+}
+.vlpcard{
+    background:rgba(255, 255, 255, 0.05);
+    border:rgba(255, 255, 255, 0.1) 1px solid;
+    border-radius: 14px;
+    padding: 17px;
+    width: 100%;
+    text-align: center;
+}
+.vlpcard > p{
+    font-weight: 400 !important;
+}
+.fromlevelcard{
+    background:rgba(255, 255, 255, 0.02);
+    border: rgba(255, 255, 255, 0.12) 1px solid;
+    border-radius: 12px;
+    padding: 24px;
+}
+.fromlevelcard > div > p{
+    font-weight: 400 !important ;
+}
+.friendtab{
+    font-size: 16px !important;
+    line-height: 20px !important;
+}
+.promoairdrop-box > p{
+    font-weight: 400;
+}
+.airdrop-modal .modal-content{
+    padding: 32px;
+    box-shadow: 0 2px 18px rgba(187, 103, 21, 0.6);
+}
+.btn-share-link{
+    padding: 12px 65px;
+    height: 48px;
+    font-size: 16px;
+    line-height: 24px;
+    color: rgba(255, 255, 255, 1);
+    background-color: rgba(187, 103, 21, 1);
+    border-radius: 8px;
+    border: none;
+}
+.airdropgift-img{
+    position: absolute;
+    bottom: 0;
+    opacity: 0.2;
+    right: 0;
+}
+.airdropmain-tit{
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 1);
+}
+.btn-download{
+    background-color: rgba(187, 103, 21, 1);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
 }

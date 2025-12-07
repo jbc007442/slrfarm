@@ -5,6 +5,7 @@ import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import { dateconvert, filterdate, getAuth, truncEmail } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
+import NoDataFound from "../includes/NoDataFound";
 const Myfriendlist = () =>{
     const {setPageLoader,setIsLogout} = useContext(ContextData)
     
@@ -65,80 +66,73 @@ const Myfriendlist = () =>{
       }
     }
     return <div className="col-md-12">
-      {fdlistLoader ? 
-					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
-				:<>
-                <div className="table-responsive p-3 pb-2">
-                    <div className="row">
-                        <div className="col-md-5 col-sm-6 col-xl-3">
-                            <div className="form-group">
-                                <label className="mb-1"><strong className="text-primary">Date</strong></label>
-                                <div>
-                                <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="col-md-4 col-sm-4 col-sm-6 col-xl-2">
-                            <div className="form-group">
-                                <label className="mb-1"><strong className="text-primary">Username</strong></label>
-                                <input  value={username} onChange={(e)=>setUsername(e.target.value)} className="form-control" placeholder="Enter Username"/>
-                            </div>
-                        </div>
-                        <div className="col-xl-2 col-md-3 col-sm-3 mb-3">
-                            <button className='btn click-btn btn-common ser-btn fdser-btn' disabled={fdLoader} onClick={()=>searchdata()}><i className={'m-1 '+(fdLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
-                        </div>
-                    </div>
-                    <table className="table table-bordered reftbl">
-                        <thead>
-                            <tr className="trborder text-black">
-                                <th>Username</th>
-                                <th>Email</th>
-                                <th>Mobile</th>
-                                <th>Register Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {fdData.map((u,k)=>{
-                                return <tr key={k}>
-                                <td>{u.nickname || '-'}</td>
-                                <td>{u.email}</td>
-                                <td>{u.mobile}</td>
-                                <td><div className="w-maxcontent">{dateconvert(u.createdOn)}</div></td>
-                                <td><span className={"badge badge-"+(u.status == 1 ? 'success' : 'danger')}><i className={"fa "+(u.status == 1 ? 'fa-check-circle' : 'fa-times-circle')}></i> {u.status == 1 ? 'Active' : 'Inactive'}</span></td>
-                            </tr>
-                            })}
-                            {fdData.length <= 0 ? 
-												<tr>
-												<td colSpan="5" className='bg-white text-center'>
-													<img className='nodataimg' src="/assets/user/images/nodata.jpg"/>
-													<p><b>Friends Not Found</b></p>
-												</td>
-												</tr>
-												: ''}
-                        </tbody>
-                    </table>
-                </div>
-                {fdData.length > 0 ? 
-                <div className="col-xl-12">
-                  <ReactPaginate
-                    breakLabel="..."
-                    nextLabel=">"
-                    onPageChange={handlePageClick}
-                    pageRangeDisplayed={process.env.PAGELIMIT}
-                    pageCount={totalPage}
-                    previousLabel="<"
-                    renderOnZeroPageCount={null}
-                    containerClassName="float-end mb-1 pagination pagination-sm pagination-gutter pagination-primary"
-                    pageClassName="page-item"
-                    pageLinkClassName="page-link"
-                    previousLinkClassName="page-link"
-                    nextLinkClassName="page-link"
-                    activeClassName="active"
-                    previousClassName="page-item page-indicator"
-                    nextClassName="page-item page-indicator"
-                    />
-                </div>:''}</>}
+            {fdlistLoader ? 
+              <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
+            :<>
+              <div className="row">
+                  <div className="col-md-5 col-sm-6 col-xl-3">
+                      <div className="form-group">
+                          <label className="mb-1">Date</label>
+                          <div>
+                          <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
+                          </div>
+                      </div>
+                  </div>
+                  <div className="col-md-4 col-sm-4 col-sm-6 col-xl-2">
+                      <div className="form-group">
+                          <label className="mb-1">Username</label>
+                          <input  value={username} onChange={(e)=>setUsername(e.target.value)} className="form-control" placeholder="Enter Username"/>
+                      </div>
+                  </div>
+                  <div className="col-xl-2 col-md-3 col-sm-3 mb-3">
+                      <button className='btn-dark-orange ser-btn fdser-btn' disabled={fdLoader} onClick={()=>searchdata()}><i className={'m-1 '+(fdLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+                  </div>
+              </div>
+              <div className='table-box table-responsive'>
+                <table className='table'>
+                  <thead>
+                      <tr>
+                          <th><div className="text-uppercase m-auto w-maxcontent">Username</div></th>
+                          <th><div className="text-uppercase m-auto w-maxcontent">Email</div></th>
+                          <th><div className="text-uppercase m-auto w-maxcontent">Mobile</div></th>
+                          <th><div className="text-uppercase m-auto w-maxcontent">Register Date</div></th>
+                          <th><div className="text-uppercase m-auto w-maxcontent">Status</div></th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      {fdData.map((u,k)=>{
+                          return <tr key={k}>
+                          <td><div className="m-auto w-maxcontent">{u.nickname || '-'}</div></td>
+                          <td><div className="m-auto w-maxcontent">{u.email}</div></td>
+                          <td><div className="m-auto w-maxcontent">{u.mobile}</div></td>
+                          <td><div className="m-auto w-maxcontent">{dateconvert(u.createdOn)}</div></td>
+                          <td><div className="m-auto w-maxcontent"><span className={"badge-custom badge-custom-"+(u.status == 1 ? 'success' : 'danger')}>{u.status == 1 ? 'Active' : 'Inactive'}</span></div></td>
+                      </tr>
+                      })}
+                      {fdData.length <= 0 ? 
+                      <tr>
+                        <td colSpan="5" className='text-center'>
+                          <NoDataFound text="Friends History Not Found" subText="You don't have any friend history yet."/>
+                        </td>
+                      </tr>
+                  : ''}
+                  </tbody>
+              </table>
+              </div>
+              {fdData.length > 0 ? 
+              <div className="col-xl-12 page-pagination">
+                <ReactPaginate
+                  breakLabel="..."
+                  nextLabel=">"
+                  onPageChange={handlePageClick}
+                  pageRangeDisplayed={process.env.PAGELIMIT}
+                  pageCount={totalPage}
+                  previousLabel="<"
+                  renderOnZeroPageCount={null}
+                  containerClassName="pagination"
+                  activeClassName="active"
+                  />
+              </div>:''}</>}
             </div>
         
 }

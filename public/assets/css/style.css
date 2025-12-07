@@ -1126,15 +1126,11 @@ display: block;
 	background: #f7f7f7 !important;
 }
 .income-card{
-	margin-bottom: 1.875rem;
-    background-color: #fff;
-    transition: all .5s ease-in-out;
-    position: relative;
-    border: #59d8d2 1.5px dashed;
-    box-shadow: 0rem 0.3125rem 0.3125rem 0rem rgba(82, 63, 105, 0.05);
-    height: 132px;
-    text-align: center;
-    justify-content: center;
+	  background: rgba(30, 29, 29, 1);
+    border-radius: 14px;
+    padding: 24px;
+    border: rgba(255, 255, 255, 0.24) 1px solid;
+    width: 100%;
 }
 .income-text{
 	display: flex;
@@ -1142,29 +1138,28 @@ display: block;
     justify-content: center;
 }
 .income-text-heading{
-	height: 75px;
-    width: 75px;
-    border-radius: 50px;
-    padding: 10px 12px;
-    font-size: 32px;
-    display: flex;
-    justify-content: center;
+	  background: #c56713;
+    border-radius: 10px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0;
     align-items: center;
-    color: #464a53;
-    min-width: 75px;
-    background: #43298c;
-    margin-right: 1rem !important;
+    justify-content: center;
+    display: flex;
+    margin-right: 13px;
 }
 .income-text-title{
-	text-transform: uppercase;
-  font-weight: 500;
-  font-size: 12px;
-  margin-bottom: 0.25rem !important;
-  color: white;
+	color: rgba(179, 179, 179, 1);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
 }
 .income-text-data{
-	color: #dbd4ff;
-    font-weight: 600;
+	color: rgba(255, 255, 255, 1);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 36px;
+  margin-top: 14px;
 }
 .income-icon{
 	align-items: center;
@@ -1208,12 +1203,17 @@ display: block;
 	border-right: #ffab2d82 1px solid;
 }
 .activeincome-heading{
-	font-size: 18px;
-    color: #35c1bb;
+	    color: rgba(187, 103, 21, 1);
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
 }
 .activeincome-data{
-    font-weight: 600;
-    color: #fff;
+    font-weight: 400;
+    font-size: 12px;
+    color: rgba(179, 179, 179, 1);
+    line-height: 16px;
+    margin-top: 10px;
 }
 .activeinc-box{
 	background: rgb(255, 255, 255);
@@ -1352,13 +1352,6 @@ background: #59d8d20f;
     padding-top: 10px;
     padding-bottom: 10px;
   }
-.activeincome-heading{
-  font-size: 18px;
-    color: #35c1bb;
-}
-.activeincome-data{
-    font-weight: 600;
-}
 .income-harvest-btn{
 	position: relative;
     display: inline-block;

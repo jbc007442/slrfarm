@@ -6,6 +6,7 @@ import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
+import NoDataFound from "../includes/NoDataFound";
 
 const HarvestHis = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
@@ -59,139 +60,86 @@ const HarvestHis = (props) =>{
     {harLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
-        <div className="row">
+        <div className="row mt-4">
             <div className="col-md-6 col-sm-7 col-xl-4">
                 <div className="form-group">
-                    <label className="mb-1"><strong>Date</strong></label>
+                    <label className="mb-1">Date</label>
                     <div>
                     <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e)=>setDateRange(e)}/>
                     </div>
                 </div>
             </div>
             <div className="col-md-4 col-sm-5 col-xl-3 mb-3">
-                <button className='btn click-btn btn-common ser-btn' disabled={harvestListLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestListLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
+                <button className='btn-dark-orange ser-btn' disabled={harvestListLoader} onClick={()=>searchdata()}><i className={'p-1 '+(harvestListLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
             </div>
         </div>
-        <div className="earbox">
-            <div className="table-responsive">
-                <table className="table display mb-0 cus-tbl  card-table">
-                    {harvestData.length > 0 ? 
-                        <tbody>
-                            {harvestData.map((f,k)=>{
-                            return <tr key={k}>
-                                <td>
-                                    <div className="w-maxcontent">
-                                        <span className="earboxhead">Date</span>
-                                        <div className="text-dark">{dateconvert(f.date)}</div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div className="w-maxcontent">
-                                        <span className="earboxhead">Type</span>
-                                        <div className="text-dark">{f.type == 2 ? "Farm Level Earning Harvest" : (f.type == 1 ? "Passive Earning Harvest" : (f.type == 0 ? "Farm Earning Harvest" : "-"))}</div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div className="w-maxcontent">
-                                        <span className="earboxhead">Harvest Amount</span>
-                                        <div className="d-flex align-items-center">
-                                            <div className="project-media">
-                                                <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-                                            </div>
-                                            <div className="ml-1">
-                                                <span className="mb-0 pt-1 text-black px-1">{f.totalAmount} INR</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div className="w-maxcontent">
-                                        <span className="earboxhead">Fee</span>
-                                        <div className="d-flex align-items-center">
-                                            <div className="project-media">
-                                                <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-                                            </div>
-                                            <div className="ml-1">
-                                                <span className="mb-0 pt-1 text-black px-1">{f.fee} INR</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div className="w-maxcontent">
-                                        <span className="earboxhead">GST</span>
-                                        <div className="d-flex align-items-center">
-                                            <div className="project-media">
-                                                <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-                                            </div>
-                                            <div className="ml-1">
-                                                <span className="mb-0 pt-1 text-black px-1">{f.gst} INR</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div className="w-maxcontent">
-                                        <span className="earboxhead">TDS</span>
-                                        <div className="d-flex align-items-center">
-                                            <div className="project-media">
-                                                <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-                                            </div>
-                                            <div className="ml-1">
-                                                <span className="mb-0 pt-1 text-black px-1">{f.tds} INR</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div className="w-maxcontent">
-                                        <span className="earboxhead">Harvested</span>
-                                        <div className="d-flex align-items-center">
-                                            <div className="project-media">
-                                                <img src={"/assets/user/images/INR.png"} className="w-25px h-25px" alt=""/>
-                                            </div>
-                                            <div className="ml-1">
-                                                <h5 className="mb-0 pt-1 font-w50 text-black px-1">{f.amount} INR</h5>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td className="text-right">
-                                    {f.invoiceUrl ?
-                                    <a download={true} href={"/invoices/harvest/"+f.invoiceUrl}><span className="badge light badge-info"><i className="fa fa-download"></i></span></a>	
-                                    :''}
-                                </td>
+        <div className='table-box table-responsive mt-4'>
+            <table className='table'>
+                <thead>
+                    <tr>
+                        <th><div className="text-uppercase mr-auto w-maxcontent">Date</div></th>
+                        <th><div className="text-uppercase m-auto w-maxcontent">Type</div></th>
+                        <th><div className="text-uppercase m-auto w-maxcontent">Harvest Amount</div></th>
+                        <th><div className="text-uppercase m-auto w-maxcontent">Fee</div></th>
+                        <th><div className="text-uppercase m-auto w-maxcontent">GST</div></th>
+                        <th><div className="text-uppercase m-auto w-maxcontent">TDS</div></th>
+                        <th><div className="text-uppercase m-auto w-maxcontent">Harvested</div></th>
+                        <th><div className="text-uppercase ml-auto w-maxcontent">Action</div></th>
+                    </tr>
+                </thead>
+                    <tbody>
+                        {harvestData.map((f,k)=>{
+                        return <tr key={k}>
+                            <td>
+                                <div className="w-maxcontent mr-auto">{dateconvert(f.date)}
+                                </div>
+                            </td>
+                            <td>
+                                <div className="w-maxcontent m-auto">{f.type == 2 ? "Farm Level Earning Harvest" : (f.type == 1 ? "Passive Earning Harvest" : (f.type == 0 ? "Farm Earning Harvest" : "-"))}</div>
+                               
+                            </td>
+                            <td>
+                                <div className="w-maxcontent  m-auto d-flex">
+                                    <p className='table-rupees-icon mb-0'>₹</p> {f.totalAmount} INR
+                                </div>
+                            </td>
+                            <td>
+                                <div className="w-maxcontent m-auto d-flex">
+                                    <p className='table-rupees-icon mb-0'>₹</p> {f.fee} INR
+                                </div>
+                            </td>
+                            <td>
+                                <div className="w-maxcontent m-auto d-flex">
+                                    <p className='table-rupees-icon mb-0'>₹</p> {f.gst} INR
+                                </div>
+                            </td>
+                            <td>
+                                <div className="w-maxcontent m-auto d-flex">
+                                    <p className='table-rupees-icon mb-0'>₹</p> {f.tds} INR
+                                </div>
+                            </td>
+                            <td>
+                                <div className="w-maxcontent m-auto d-flex">
+                                    <p className='table-rupees-icon mb-0'>₹</p> {f.amount} INR
+                                </div>
+                            </td>
+                            <td className="w-maxcontent ml-auto">
+                                {f.invoiceUrl ?
+                                <a download={true} href={"/invoices/harvest/"+f.invoiceUrl} className="btn-download"><i className="fa fa-download"></i></a>	
+                                :''}
+                            </td>
+                    </tr>
+                    })}
+                    <tr>
+                            <td colSpan={8} className="col-md-12 text-center">
+                                 <NoDataFound text="Harvest History Not Found" subText="You don't have any harvest history yet."/>
+                            </td>
                         </tr>
-                        })}
-                        </tbody>
-                    :''}
-                    {harvestData.length <= 0 ?
-                        <><thead>
-                            <tr className="text-center">
-                                <th>Date</th>
-                                <th>Type</th>
-                                <th>Harvest Amount</th>
-                                <th>Fee</th>
-                                <th>GST</th>
-                                <th>TDS</th>
-                                <th>Harvested</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
-                                    <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-                                    <p><b className="text-black">History Not Found</b></p>
-                                </td>
-                            </tr>
-                        </tbody></>
-                    :''}
-                    
-                    
-                </table>
-            </div>
+                    </tbody>
+            </table>
         </div>
         {harvestData.length > 0 ? 
+        <div className="col-xl-12 page-pagination">
                     <ReactPaginate
                         breakLabel="..."
                         nextLabel=">"
@@ -200,15 +148,9 @@ const HarvestHis = (props) =>{
                         pageCount={hrtotalPage}
                         previousLabel="<"
                         renderOnZeroPageCount={null}
-                        containerClassName="float-end mt-4 pagination pagination-sm pagination-gutter pagination-primary"
-                        pageClassName="page-item"
-                        pageLinkClassName="page-link"
-                        previousLinkClassName="page-link"
-                        nextLinkClassName="page-link"
+                        containerClassName="pagination"
                         activeClassName="active"
-                        previousClassName="page-item page-indicator"
-                        nextClassName="page-item page-indicator"
-                        />
+                        /></div>
                 :''}</>}
     </>
  }

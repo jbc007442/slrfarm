@@ -208,8 +208,8 @@ export default function Referral() {
               <p className='page-title'>Refferral</p>
             </div>
           </div>
-            <div className="row">
-              <div className="col-md-12 mb-4">
+            <div className="row  mb-4">
+              <div className="col-md-12">
                   <div className="card">
                       <div className="row">
                         <div className="col-md-3 text-center mimage">
@@ -228,7 +228,7 @@ export default function Referral() {
                                                                           copy(process.env.BASE_URL+"auth/register?ref="+referralCode);
                                                                           toast.success("Referral Link Copied");
                                                                         }}><i className="fa fa-copy"></i> Copy</button>
-                                        </> : <Link href="/kyc" className="text-custom font-14 font-w600"><span className="btn btn-twitter btn-sm">Verify KYC to get your refer link</span></Link>}
+                                        </> : <Link href="/kyc" className="text-custom font-14 font-w600"><span className="btn-dark-orange">Verify KYC to get your refer link</span></Link>}
                                     </p>
                                 </div>
                           </div>
@@ -239,163 +239,169 @@ export default function Referral() {
                   </div>
               </div>
             </div>
-            <div className="row">
-                <div className="col-xl-3 col-md-6 col-sm-6 col-12">
+            <div className="row mb-4">
+                <div className="col-xl-3 col-md-6 col-sm-6 col-12 d-flex">
                     <div className="card">
-                        <div className="card-body text-center ai-icon  text-primary">
+                        {refLoader ? 
+                            <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
+                        :<>
+                        <div className="d-flex align-items-center"><p className="refreicons mb-0"><Image src="/assets/images/wallet-refer.png" width={20} height={20} alt="wallet"/></p> <p className="text-14 text-gray mb-0">To Team Farm Activation</p></div>
+                        <div className="col-md-12 mt-4"><p className="mb-0 referal-amount">₹{teamFarmActiveAmt} INR</p></div>
+                        <div className="col-md-12 mt-3">
+                            <button className="btn-dark-orange w-100" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>{!harvestTeamRewardLoader || teamFarmActiveAmt ? handleHarMdl(1) : ''}}>Harvest</button>
+                        </div></>}	
+                    </div>
+                </div>
+                <div className="col-xl-3 col-md-6 col-sm-6 col-12 d-flex">
+                    <div className="card">
+                        {refLoader ? 
+                        <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
+                            :
+                        <>
+                            <div className="d-flex align-items-center"><p className="refreicons mb-0"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.3346 17.5V15.8333C13.3346 14.9493 12.9834 14.1014 12.3583 13.4763C11.7331 12.8512 10.8853 12.5 10.0013 12.5H5.83464C4.95058 12.5 4.10274 12.8512 3.47762 13.4763C2.8525 14.1014 2.5013 14.9493 2.5013 15.8333V17.5" stroke="rgba(224, 104, 14, 1)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M13.332 2.60666C14.0468 2.79197 14.6799 3.20938 15.1318 3.80016C15.5837 4.39094 15.8274 5.12245 15.8274 5.875C15.8274 6.62755 15.5837 7.35906 15.1318 7.94984C14.6799 8.54062 14.0468 8.95803 13.332 9.14334" stroke="rgba(224, 104, 14, 1)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M18.332 17.5V15.8333C18.3315 15.0948 18.0857 14.3773 17.6324 13.7998C17.1792 13.2224 16.5439 12.8157 15.8313 12.6433" stroke="rgba(224, 104, 14, 1)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M7.5013 9.16667C9.34225 9.16667 10.8346 7.67428 10.8346 5.83333C10.8346 3.99238 9.34225 2.5 7.5013 2.5C5.66035 2.5 4.16797 3.99238 4.16797 5.83333C4.16797 7.67428 5.66035 9.16667 7.5013 9.16667Z" stroke="rgba(224, 104, 14, 1)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                </p> <p className="text-14 text-gray mb-0">My Referral Friends</p></div>
+                            <div className="row text-center mt-4">
+                                <div className="col-6">
+                                    <div className="myfriend-box">
+                                        <p className="mb-0 text-14 text-gray">Total</p>
+                                        <p className="mb-0 text-20 text-white">{fdData?.total}</p>
+                                    </div>
+                                </div>
+                                <div className="col-6">
+                                    <div className="myfriend-active-box">
+                                        <p className="mb-0 text-14 text-success">Active</p>
+                                        <p className="mb-0 text-20 text-success">{fdData?.active}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </>
+                            }
+                    </div>
+                </div>
+                <div className="col-xl-3 col-md-6 col-sm-6 col-12 d-flex">
+                    <div className="card">
+                        {refLoader ? 
+                            <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
+                        :
+                        <>
+                        <div className="d-flex align-items-center"><p className="refreicons mb-0"><Image src="/assets/images/wallet-refer.png" width={20} height={20} alt="wallet"/></p> <p className="text-14 text-gray mb-0">IFV Balance</p></div>
+                        <div className="row text-center mt-4">
+                            <div className="col-6">
+                                <div className="myfriend-active-box">
+                                    <p className="mb-0 text-12 text-success">Main Balance</p>
+                                    <p className="mb-0 text-18 text-success">{authData?.balance?.IFV}</p>
+                                </div>
+                            </div>
+                            <div className="col-6">
+                                <div className="myfriend-primary-box">
+                                    <p className="mb-0 text-12">Promo Balance</p>
+                                    <p className="mb-0 text-18">{authData?.balance?.PROMOIFV}</p>
+                                </div>
+                            </div>
+                        </div>
+                        </>}
+                    </div>
+                </div>
+                <div className="col-xl-3 col-md-6 col-sm-6 col-12 d-flex">
+                    <div className="card">
                         {refLoader ? 
                                 <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
-                            :<>
-                            <h3 className="d-flex align-items-center justify-content-center"><img className="w-30px mx-1" src={"/assets/user/images/INR.png"}/> {teamFarmActiveAmt} INR</h3>
-                            <h4 className="my-2 mt-3 wh4">To Team Farm Activation</h4>
-                            <div className="col-md-12 mt-3">
-                                <button className="income-harvest-btn py-2 px-5" disabled={harvestTeamRewardLoader || teamFarmActiveAmt == 0} onClick={()=>{!harvestTeamRewardLoader || teamFarmActiveAmt ? handleHarMdl(1) : ''}}>Harvest</button>
-                            </div></>}				
-                        </div>
-                    </div>
-                </div>
-                <div className="col-xl-3 col-md-6 col-sm-6 col-12">
-                                <div className="card">
-                        <div className="card-body">
-                                <div className="mb-4 "><h4 className="wh4">My Referral Friends</h4></div>
-                                {refLoader ? 
-                                <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
                             :
-                            <div className="row text-center">
-                                <div className="col-6">
-                                    <div className="bgl-dark rounded p-3">
-                                        <h4 className="mb-0"><i className="fa fa-user-friends px-2"></i>{fdData?.total}</h4>
-                                        <small>Total</small>
-                                    </div>
-                                </div>
-                                <div className="col-6">
-                                    <div className="bgl-success rounded p-3">
-                                        <h4 className="mb-0 text-success"><i className="fa fa-user-friends px-2"></i>{fdData?.active}</h4>
-                                        <small>Active</small>
-                                    </div>
-                                </div>
-                            </div>}
-                        </div>
-                    </div>
-                </div>
-                <div className="col-xl-3 col-md-6 col-sm-6 col-12">
-                    <div className="widget-stat card">
-                        <div className="card-body p-4">
-                            <div className="mb-1"><h4 className="wh4">IFV Balance</h4></div>
-                            {refLoader ? 
-                                <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
-                            :
-                            <><div className="ai-icon media border-bottom pb-2 mt-3">
-                                <span className="bgl-success infvbal-span me-3 text-success">
-                                    <span><i className="fa fa-wallet"></i></span>
-                                </span>
-                                <div className="media-body">
-                                    <p className="mb-1 text-success font-13">MAIN Balance</p>
-                                    <h5 className="mb-0">{authData?.balance?.IFV} IFV</h5>
-                                </div>
+                            <>
+                            <div className="d-flex align-items-center">
+                                <p className="refreicons mb-0">
+                                    <Image src="/assets/images/wallet-refer.png" width={20} height={20} alt="wallet"/>
+                                </p> 
+                                <p className="text-14 text-gray mb-0">Earned</p>
+                                <p className={(earnStatus == 1 ? "active-box" : "inactive-box")+" text-12 mb-0 ml-auto d-flex align-items-center "}> {earnStatus == 1 ? "Active" : "Inactive"}</p>
                             </div>
-                            <div className="ai-icon media mt-2">
-                                <span className="bgl-warning infvbal-span me-3 text-warning">
-                                    <span><i className="fa fa-wallet"></i></span>
-                                </span>
-                                <div className="media-body">
-                                    <p className="mb-1 text-warning font-13">PROMO Balance</p>
-                                    <h5 className="mb-0">{authData?.balance?.PROMOIFV} IFV</h5>
-                                </div>
-                            </div>
-                            </>}
-                        </div>
-                    </div>
-                </div>
-                <div className="col-xl-3 col-md-6 col-sm-6 col-12">
-                    <div className="widget-stat card">
-                        <div className="card-body p-4">
-                        <div className="mb-1">
-                            <div className="row">
-                                    <div className="col-md-5 col-sm-6 col-6">
-                                        <h4 className="wh4 mb-0">Earned</h4>
-                                    </div>
-                                    <div className="col-md-7 col-sm-6 col-6 text-right">
-                                    <h5 className={(earnStatus == 1 ? "text-success" : "text-danger")+" mb-0 d-flex align-items-center justify-content-end"}><i className="fa spinner-grow mx-1"></i> {earnStatus == 1 ? "Active" : "Inactive"}</h5>
-                                    </div>
-                                    {activeTimer ? <div className="col-md-12 text-right"><small className="text-info"><b>{activeTimer}</b></small></div> : ''}
+                            {activeTimer ? <div className="col-md-12 text-right mt-2"><small className="text-info"><b>{activeTimer}</b></small></div> : ''}
 
-                            </div>
-                            
-                        </div>
-                        {refLoader ? 
-                                <div className="preDataLoader"><i className="fa fa-spin spinner-border"></i></div>
-                            :
-                                <div className="media">
-                                    <div className="media-body text-black">
-                                        <p className="mb-1 font-13 refthide">Total Earned</p>
-                                        <h6 className="text-primary"><img className="w-30px mx-1" src="/assets/user/images/INR.png"/>{earningAmt} INR</h6>
-                                        <div className="progress mb-2">
-                                        <div className="progress-bar progress-animated bg-success" style={{"width":"50%"}}></div>
-                                        </div>
-                                    </div>
+                            <div className="mt-4">
+                                <div className="col-md-12"><p className="text-14 text-gray mb-0">Total Earned</p></div>
+                                <div className="col-md-12 mt-3 mb-2"><p className="text-14 text-white d-flex mb-0"><span className='table-rupees-icon mb-0'>₹</span>{earningAmt} INR</p></div>
+                                <div className="progress">
+                                    <div className="progress-bar progress-animated bg-primary" style={{"width":"50%"}}></div>
                                 </div>
+                            </div>
+                            </>
+                               
                             }
-                        </div>
                     </div>
                 </div>
+            </div>
+            <div className="row mb-4">
                 <div className="col-md-12">
                     <div className="card">
                         <MyPassiveEarning getEarned = {()=>get_referraldata()}/>
                     </div>
                 </div>
+            </div>
+            <div className="row mb-4">
                 <div className="col-md-12">
                     <div className="card">
                         <MyActiveEarning/>
                     </div>
                 </div>
+            </div>
+            <div className="row mb-4">
                 <div className="col-md-12">
                     <div className="card">
-                        <div className="card-body">
-                            <div className="mb-4"><h3>Refer Friends List</h3></div>
-                            <div className="row">
-                                <div className="col-lg-12">
-                                    <div className="fribox">
-                                        <div className="col-md-12">
-                                            <div className="row pb-4">
-                                                <div className={"col-5 col-md-3 col-sm-5 col-xl-2 fdboxtab ml-auto "+(fdType== 0 ? 'fdboxtab-active' : '')+" mr-2"} onClick={()=>setFdType(0)}>
-                                                    <div><span>My Friends</span></div>
-                                                </div>
-                                                <div className={"col-5 col-md-3 col-sm-5 col-xl-2 fdboxtab  "+(fdType == 1 ? 'fdboxtab-active' : '')+" mr-auto ml-2"} onClick={()=>setFdType(1)}>
-                                                    <div><span>Level Friends</span></div>
-                                                </div>
-                                            </div>
+                        <div className="mb-4"><p className="ref-title">Refer Friends List</p></div>
+                        <div className="row">
+                            <div className="col-lg-12">
+                                <ul className="nav nav-tabs friendtab tsm mb-4" role="tablist">
+                                    <li className="nav-item">
+                                    <a className={"nav-link cursor-pointer "+(fdType == 0 ? "active" : "")} data-bs-toggle="tab" onClick={()=>{setFdType(0)}}><span>My Friends</span></a>
+                                    </li>
+                                    <li className="nav-item">
+                                    <a className={"nav-link cursor-pointer "+(fdType == 1 ? "active" : "")} data-bs-toggle="tab" onClick={()=>{setFdType(1)}}><span>Level Friends</span></a>
+                                    </li>
+                                </ul>
+                                <div className="fribox">
+                                    <div className="tab-content">
+                                        <div className={"tab-pane "+(fdType == 0 ? "active" : "")}>
+                                            <Myfriendlist />
                                         </div>
-                                        {fdType == 0 ? <Myfriendlist /> : <Levelfriendlist/> }
+                                        <div className={"tab-pane "+(fdType == 1 ? "active" : "")}>
+                                            <Levelfriendlist />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+             <div className="row mb-4">
                 <div className="col-md-12">
                     <div className="card">
                         <div className="card-body">
-                            <div className="mb-4"><h3>Earning History</h3></div>
+                            <div className="mb-4"><p className="ref-title">Earning History</p></div>
                             <div className="row">
                                 <div className="col-lg-12">
-                                    <ul className="nav nav-tabs tsm" role="tablist">
+                                    <ul className="nav nav-tabs friendtab tsm" role="tablist">
                                         <li className="nav-item">
                                             <a className={"nav-link nvsm cursor-pointer "+(tabType == 0 ? 'active' : '')} onClick={()=>{setTabType(0);get_swap_history()}} data-toggle="tab"><span className="text-black">Swapping</span></a>
                                         </li>
                                         <li className="nav-item">
                                             <a className={"nav-link nvsm cursor-pointer "+(tabType == 1 ? 'active' : '')} onClick={()=>{setTabType(1);get_vlpearn_history()}} data-toggle="tab"><span className="text-black">LP Liquidity</span></a>
                                         </li>
-                                        
+                                        <li className="nav-item">
+                                            <a className={"nav-link nvsm cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_earninr_history()}} data-toggle="tab"><span className="text-black">Farm Activation</span></a>
+                                        </li>
                                         <li className="nav-item">
                                             <a className={"nav-link nvsm cursor-pointer "+(tabType == 3 ? 'active' : '')} onClick={()=>{setTabType(3);get_hold_ifv_reward_history()}} data-toggle="tab"><span className="text-black">IFV Holding</span></a>
                                         </li>
                                         <li className="nav-item">
                                             <a className={"nav-link nvsm cursor-pointer "+(tabType == 4 ? 'active' : '')} onClick={()=>{setTabType(4);get_hold_vlp_reward_history()}} data-toggle="tab"><span className="text-black">VLP Holding</span></a>
                                         </li>
-                                        <li className="nav-item">
-                                            <a className={"nav-link nvsm cursor-pointer "+(tabType == 2 ? 'active' : '')} onClick={()=>{setTabType(2);get_earninr_history()}} data-toggle="tab"><span className="text-black">Farm Activation</span></a>
-                                        </li>
+                                        
                                         <li className="nav-item">
                                             <a className={"nav-link nvsm cursor-pointer "+(tabType == 6 ? 'active' : '')} onClick={()=>{setTabType(6);get_lpfarming_history()}} data-toggle="tab"><span className="text-black">LP Farming</span></a>
                                         </li>
@@ -404,25 +410,25 @@ export default function Referral() {
                                         </li>
                                     </ul>
                                     <div className="tab-content">
-                                        <div className={"container-fluid  mb-4 tab-pane"+(tabType == 0 ? 'active' : '')}>
+                                        <div className={"tab-pane "+(tabType == 0 ? 'active' : '')}>
                                             <SwappingList getSwaplist={getSwaplist}/>
                                         </div>
-                                        <div className={"container-fluid mb-4 tab-pane "+(tabType == 1 ? 'active' : '')}>
+                                        <div className={"tab-pane "+(tabType == 1 ? 'active' : '')}>
                                             <LpLiquidityList getVlpEarn={getVlpEarn}/>
                                         </div>
-                                        <div className={"container-fluid tab-pane mb-4 "+(tabType == 2 ? 'active' : '')}>
+                                        <div className={"tab-pane "+(tabType == 2 ? 'active' : '')}>
                                             <FarmActivationList getEarnInr={getEarnInr}/>
                                         </div>
-                                        <div className={"container-fluid tab-pane mb-4 "+(tabType == 3 ? 'active' : '')}>
+                                        <div className={"tab-pane "+(tabType == 3 ? 'active' : '')}>
                                             <IfvHolding getHoldIfv={getHoldIfv}/>
                                         </div>
-                                        <div className={"container-fluid tab-pane mb-4 "+(tabType == 4 ? 'active' : '')}>
+                                        <div className={"tab-pane "+(tabType == 4 ? 'active' : '')}>
                                             <VlpHolding getHoldVlp={getHoldVlp}/>
                                         </div>
-                                        <div className={"container-fluid tab-pane mb-4 "+(tabType == 6 ? 'active' : '')}>
+                                        <div className={"tab-pane "+(tabType == 6 ? 'active' : '')}>
                                             <LpFarming lpFarming={lpFarming}/>
                                         </div>
-                                        <div className={"container-fluid mb-4 tab-pane "+(tabType == 5 ? 'active' : '')}>
+                                        <div className={"tab-pane "+(tabType == 5 ? 'active' : '')}>
                                             <HarvestHis getHarList={getHarList}/>
                                         </div>
                                     </div>
@@ -463,23 +469,22 @@ export default function Referral() {
 				</div>
 			</Modal.Body>
         </Modal>
-        <Modal show={showPromoMdl} size="sm" centered  backdrop="static" onHide={()=>setShowPromoMdl(false)}>
-			<Modal.Header closeButton>
-                 <h5>Get PROMO Airdrop</h5>
+        <Modal show={showPromoMdl} centered className="airdrop-modal" backdrop="static" onHide={()=>setShowPromoMdl(false)}>
+			<Modal.Header closeButton className="mb-0">
+                 
 			</Modal.Header>
 			<Modal.Body>
+                <h5 className="mb-3 airdropmain-tit">Get PROMO Airdrop</h5>
 				<div className="row">
 					<div className="col-xl-12 col-sm-12">
-						<div className="card card-coin promobox-secondary">
-							<div className="card-body pl-1 pr-1 text-center">
-							<h6 class="font-14 font-w600 mb-2 text-black">Earn by Referral “50 IFV” <br /> <span class="font-12">KYC 25 IFV+ First trade (of $50) 25 IFV</span></h6>
-							<button className="btn btn-sm btn-success mt-2 promobtn" onClick={()=>setShowPromoMdl(false)}>Share Refer Link</button>
+							<div className="promoairdrop-box">
+                                <p className="text-20 text-gray">Earn by Referral “50 IFV” <br /> <span>KYC 25 IFV+ First trade (of $50) 25 IFV</span></p>
+                                <button className="btn-share-link mt-5" onClick={()=>setShowPromoMdl(false)}>Share Refer Link</button>
 							</div>
-						</div>
 					</div>
 			   </div>
-			   
 			</Modal.Body>
+            <div className="airdropgift-img "><Image alt="gift" width={130} height={130} src="/assets/images/airdrop-gift.png"/></div>
         </Modal>
         </>	 
     )

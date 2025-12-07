@@ -3,6 +3,7 @@ import { useEffect,useContext, useState } from "react"
 import { dateconvert,getAuth,truncEmail } from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
+import NoDataFound from "../includes/NoDataFound";
 
 const FarmActivationList = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
@@ -43,78 +44,54 @@ const FarmActivationList = (props) =>{
 	{earnInrLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
-        <div className="earbox">
-			<div className="table-responsive">
-				<table className="table display mb-0 cus-tbl  card-table">
-					{earnInrList?.length > 0 ?
+			<div className='table-box table-responsive mt-4'>
+                <table className='table'>
+					<thead>
+						<tr>
+							<th><div className="text-uppercase mr-auto w-maxcontent">Date</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Farm Name</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Earn (INR)</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Level</div></th>
+							<th><div className="text-uppercase ml-auto w-maxcontent">Email</div></th>
+						</tr>
+					</thead>
 						<tbody>
 							{earnInrList.map((i,k)=>{
 								return <tr key={k}>
 									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Date</span>
-											<div className="text-dark">{dateconvert(i.date)}</div>
+										<div className="w-maxcontent mr-auto">{dateconvert(i.date)}</div>
+									</td>
+									<td>
+										<div className="w-maxcontent m-auto">{i.farmName}</div>
+									</td>
+									<td>
+										<div className='d-flex w-maxcontent m-auto'>
+										   <p className='table-rupees-icon mb-0'>₹</p> {i.amount} INR
 										</div>
 									</td>
 									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Farm Name</span>
-											<div className="text-dark">{i.farmName}</div>
+										<div className="w-maxcontent m-auto">L{i.level}
 										</div>
 									</td>
 									<td>
-									<div className="w-maxcontent">
-											<span className="earboxhead">Earn (INR)</span>
-											<div className="d-flex align-items-center">
-												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
-												</div>
-												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{i.amount} INR</h5>
-												</div>
-											</div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Level</span>
-											<div className="text-cyan"><b>L{i.level}</b></div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Email</span>
-											<div className="text-dark"><b>{truncEmail(i.email)}</b></div>
+										<div className="w-maxcontent ml-auto">{truncEmail(i.email)}
 										</div>
 									</td>
 								</tr>
 							})}
+							{earnInrList.length <= 0 ?
+								<tr>
+									<td colSpan={5} className="text-center">
+										<NoDataFound text="Farm Activation History Not Found" subText="You don't have any farm activation history yet."/>
+									</td>
+								</tr>
+							:''}
 						</tbody>
-					: ''}
 					
-					{earnInrList.length <= 0 ?
-						<><thead>
-						<tr className="text-center">
-							<th>Date</th>
-							<th>Farm Name</th>
-							<th>Earn (INR)</th>
-							<th>Level</th>
-							<th>Email</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td colSpan={5} className="col-md-12 pb-3 pt-3 text-center">
-								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-								<p><b className="text-black">History Not Found</b></p>
-							</td>
-						</tr>
-					</tbody></>
-					:''}
 				</table>
 			</div>
-		</div>
-		{earnInrList.length > 0 ? 
+		{earnInrList.length > 0 ?
+		<div className="col-xl-12 page-pagination">
 					<ReactPaginate
 						breakLabel="..."
 						nextLabel=">"
@@ -123,15 +100,9 @@ const FarmActivationList = (props) =>{
 						pageCount={earnInrTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}
-						containerClassName="float-end pagination mt-4 pagination-sm pagination-gutter pagination-primary"
-						pageClassName="page-item"
-						pageLinkClassName="page-link"
-						previousLinkClassName="page-link"
-						nextLinkClassName="page-link"
+						containerClassName="pagination"
 						activeClassName="active"
-						previousClassName="page-item page-indicator"
-						nextClassName="page-item page-indicator"
-						/>
+						/></div> 
 				:''}</>}
     </>
  }

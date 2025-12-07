@@ -212,11 +212,9 @@ const IfvWithdrawHistory = (props) => {
                           {d.invoiceUrl ? (
                             <a
                               download={true}
-                              href={`/invoices/withdraw/${d.invoiceUrl}`}
+                              href={`/invoices/withdraw/${d.invoiceUrl}`} className="btn-download"
                             >
-                              <span className="badge light badge-info">
                                 <i className="fa fa-download"></i>
-                              </span>
                             </a>
                           ) : (
                             ""

@@ -3,6 +3,7 @@ import { useEffect,useContext, useState } from "react"
 import { dateconvert,getAuth,truncEmail } from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
+import NoDataFound from "../includes/NoDataFound";
 
 const LpLiquidityList = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
@@ -43,70 +44,51 @@ const LpLiquidityList = (props) =>{
 	{vlpLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
-        <div className="earbox">
-			<div className="table-responsive">
-				<table className="table display mb-0 cus-tbl  card-table">
-					{vlpList?.length > 0 ?
+			<div className='table-box table-responsive mt-4'>
+                <table className='table'>
+					<thead>
+						<tr>
+							<th><div className="text-uppercase mr-auto w-maxcontent">Date</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Type</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Reward (VLP)</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Level</div></th>
+							<th><div className="text-uppercase ml-auto w-maxcontent">Email</div></th>
+						</tr>
+					</thead>
 						<tbody>
 							{vlpList.map((l,k)=>{
 								return <tr key={k}>
 									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Date</span>
-											<div className="text-dark">{dateconvert(l.date)}</div>
+										<div className="w-maxcontent mr-auto">{dateconvert(l.date)}</div>
+									</td>
+									<td>
+										<div className="w-maxcontent m-auto">{l.type == 1 ? 'Self' : (l.type == 6 ? 'Farm Level' : 'Liquid Level')}</div>
+									</td>
+									<td>
+										<div className="w-maxcontent m-auto">{l.amount} VLP</div>
+									</td>
+									<td>
+										<div className="w-maxcontent m-auto">L{l.level}
 										</div>
 									</td>
 									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Type</span>
-											<div className="text-dark">{l.type == 1 ? 'Self' : (l.type == 6 ? 'Farm Level' : 'Liquid Level')}</div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Reward (VLP)</span>
-											<div className="text-primary"><b>{l.amount} VLP</b></div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Level</span>
-											<div className="text-cyan"><b>L{l.level}</b></div>
-										</div>
-									</td>
-									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Email</span>
-											<div className="text-dark"><b>{truncEmail(l.email)}</b></div>
+										<div className="w-maxcontent ml-auto">{truncEmail(l.email)}
 										</div>
 									</td>
 							</tr>
 							})}
+							{vlpList.length <= 0 ?
+							<tr>
+								<td colSpan={5} className="text-center">
+									<NoDataFound text="Liquidity History Not Found" subText="You don't have any liquidity history yet."/>
+								</td>
+							</tr>
+							:''}
 						</tbody>
-					: ''}
-					{vlpList.length <= 0 ?
-						<><thead>
-						<tr className="text-center">
-							<th>Date</th>
-							<th>Type</th>
-							<th>Reward (VLP)</th>
-							<th>Level</th>
-							<th>Email</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td colSpan={5} className="col-md-12 pb-3 pt-3 text-center">
-								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-								<p><b className="text-black">History Not Found</b></p>
-							</td>
-						</tr>
-					</tbody></>
-					:''}
 				</table>
 			</div>
-		</div>
 		{vlpList.length > 0 ? 
+		<div className="col-xl-12 page-pagination">
 				<ReactPaginate
 					breakLabel="..."
 			nextLabel=">"
@@ -115,15 +97,9 @@ const LpLiquidityList = (props) =>{
 			pageCount={vlpTotalPage}
 			previousLabel="<"
 			renderOnZeroPageCount={null}
-			containerClassName="float-end mt-4 pagination pagination-sm pagination-gutter pagination-primary"
-			pageClassName="page-item"
-			pageLinkClassName="page-link"
-			previousLinkClassName="page-link"
-			nextLinkClassName="page-link"
-			activeClassName="active"
-			previousClassName="page-item page-indicator"
-			nextClassName="page-item page-indicator"
-				/>
+			containerClassName="pagination"
+            activeClassName="active"
+				/></div>
 			:''}</>}
     </>
  }

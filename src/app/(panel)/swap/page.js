@@ -569,7 +569,7 @@ export default function Swap() {
                                   </td>
                                   <td>
                                     <div className="w-maxcontent ml-auto">
-                                      <button className="btn-outline-secondary" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
+                                      <button className="btn-download" onClick={()=>handleOrderModel(true,k)}><i className="fa fa-list me-1"></i> Order Details</button>
                                       <a download={true} href={"/invoices/swap/"+s.invoiceUrl} className="ml-11"><span className="btn-dark-orange btn-sm"><i className="fa fa-download"></i></span></a>	
                                     </div>
                                   </td>

@@ -4,6 +4,7 @@ import {getAuth, toFloat} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import toast, { Toaster } from "react-hot-toast"
+import Image from "next/image";
 const MyPassiveEarning = (props) =>{
 	const [referralData,setReferralData] = useState()
 	const [passiveDataLoader,setPassiveDataLoader] = useState(true)
@@ -88,78 +89,69 @@ const MyPassiveEarning = (props) =>{
 	}
 	
     return <>
-		<Toaster position="top-right"/>
-        <div className="card-body">
-			<div className="mb-5"><h3>My Passive Earnings</h3></div>
-			{passiveDataLoader ? 
-					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
-				: <>
-			<div className="row">
-				<div className="col-xl-3 col-md-6 col-sm-6 ">
-					<div className="income-card card incbox">
-						<div className="income-text card-body p-2">
-							<div className="ai-icon media p-0 align-items-center">
-							<span className="income-text-heading">
-								<img src={"/assets/user/images/INR.png"}/>
-							</span>
-							<div className="media-body">
-								<p className="mb-1 income-text-title">To Team Swap</p>
-								<h5 className="mb-0 income-text-data">₹{referralData?.totalSwapAmount || 0}</h5>
-							</div>
-							</div>
-						</div>
+		
+		{passiveDataLoader ? 
+				<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
+			: <>
+		<div className="row mb-4">
+			<div className="col-md-10"><p className="ref-title">My Passive Earnings</p></div>
+			<div className="col-md-2"><button className="w-100 btn-dark-orange" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>{!harvestLoader && referralData?.totalAmount ? handleHarMdl(1) : ''}}>Harvest</button></div>
+		</div>
+		<div className="row">
+			<div className="col-xl-3 col-md-6 col-sm-6 d-flex">
+				<div className="income-card">
+					<div className="d-flex align-items-center">
+						<p className="income-text-heading">
+							<Image alt="rupees-icon" loading="lazy" width="24" height="24"  src="/assets/images/rupees-icon.png"/>
+						</p>
+						<p className="mb-1 income-text-title">To Team Swap</p>
 					</div>
-				</div>
-				<div className="col-xl-3 col-md-6 col-sm-6 ">
-					<div className="income-card card incbox">
-						<div className="income-text card-body p-2">
-							<div className="ai-icon media p-0 align-items-center">
-							<span className="income-text-heading">
-								<img src={"/assets/user/images/INR.png"}/>
-							</span>
-							<div className="media-body">
-								<p className="mb-1 income-text-title">To IFV Holding</p>
-								<h5 className="mb-0 income-text-data">₹{referralData?.totalHoldIfvAmount || 0}</h5>
-							</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div className="col-xl-3 col-md-6 col-sm-6 ">
-					<div className="income-card card incbox">
-						<div className="income-text card-body p-2">
-							<div className="ai-icon media p-0 align-items-center">
-							<span className="income-text-heading">
-								<img src={"/assets/user/images/INR.png"}/>
-							</span>
-							<div className="media-body">
-								<p className="mb-1 income-text-title">To VLP Holding</p>
-								<h5 className="mb-0 income-text-data">₹{referralData?.totalHoldVlpAmount || 0}</h5>
-							</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div className="col-xl-3 col-md-6 col-sm-6 ">
-					<div className="income-card card incbox">
-						<div className="income-text card-body p-2 bg-info-light">
-							<div className="ai-icon media p-0 align-items-center">
-								<span className="income-text-heading">
-									<img src={"/assets/user/images/INR.png"}/>
-								</span>
-								<div className="media-body">
-									<p className="mb-1 income-text-title">Total INR Earn</p>
-									<h5 className="mb-0 income-text-data">₹{referralData?.totalAmount}</h5>
-								</div>
-							</div>
-						</div>
+					<div className="col-md-12">
+						<p className="mb-0 income-text-data">₹{referralData?.totalSwapAmount || 0}</p>
 					</div>
 				</div>
 			</div>
-			<div className="row">
-				<div className="col-md-12 text-right"><button className="income-harvest-btn py-2 px-5" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>{!harvestLoader && referralData?.totalAmount ? handleHarMdl(1) : ''}}>Harvest</button></div>
-			</div></>}
+			<div className="col-xl-3 col-md-6 col-sm-6 d-flex">
+				<div className="income-card">
+					<div className="d-flex align-items-center">
+						<p className="income-text-heading">
+							<Image alt="rupees-icon" loading="lazy" width="24" height="24"  src="/assets/images/rupees-icon.png"/>
+						</p>
+						<p className="mb-1 income-text-title">To IFV Holding</p>
+					</div>
+					<div className="col-md-12">
+						<p className="mb-0 income-text-data">₹{referralData?.totalHoldIfvAmount || 0}</p>
+					</div>
+				</div>
+			</div>
+			<div className="col-xl-3 col-md-6 col-sm-6 d-flex">
+				<div className="income-card">
+					<div className="d-flex align-items-center">
+						<p className="income-text-heading">
+							<Image alt="rupees-icon" loading="lazy" width="24" height="24"  src="/assets/images/rupees-icon.png"/>
+						</p>
+						<p className="mb-1 income-text-title">To VLP Holding</p>
+					</div>
+					<div className="col-md-12">
+						<p className="mb-0 income-text-data">₹{referralData?.totalHoldVlpAmount || 0}</p>
+					</div>
+				</div>
+			</div>
+			<div className="col-xl-3 col-md-6 col-sm-6 d-flex">
+				<div className="income-card bg-success">
+					<div className="d-flex align-items-center">
+						<p className="income-text-heading">
+							<Image alt="rupees-icon" loading="lazy" width="24" height="24"  src="/assets/images/rupees-icon.png"/>
+						</p>
+						<p className="mb-1 income-text-title">Total INR Earn</p>
+					</div>
+					<div className="col-md-12">
+						<p className="mb-0 income-text-data">₹{referralData?.totalAmount || 0}</p>
+					</div>
+				</div>
+			</div>
 		</div>
+		</>}
 		<Modal show={harMdl} centered backdrop="static">
 			<Modal.Header>
                  <h5>Passive Earnings Harvest</h5>

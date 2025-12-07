@@ -3,6 +3,7 @@ import { useEffect,useContext, useState } from "react"
 import { dateconvert,getAuth} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
+import NoDataFound from "../includes/NoDataFound";
 
 const VlpHolding = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
@@ -43,63 +44,45 @@ const VlpHolding = (props) =>{
 	{holdVlpLoader ? 
 					<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 				:<>
-        <div className="earbox">
-			<div className="table-responsive">
-				<table className="table display mb-0 cus-tbl  card-table">
-					{holdVlpList.length > 0 ?
+			<div className='table-box table-responsive mt-4'>
+                <table className='table'>
+					<thead>
+						<tr>
+							<th><div className="text-uppercase mr-auto w-maxcontent">Date</div></th>
+							<th><div className="text-uppercase m-auto w-maxcontent">Balance (VLP)</div></th>
+							<th><div className="text-uppercase ml-auto w-maxcontent">Earn (INR)</div></th>
+						</tr>
+					</thead>
 						<tbody>
 							{holdVlpList.map((i,k)=>{
 								return <tr key={k}>
 									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Date</span>
-											<div className="text-dark">{dateconvert(i.date)}</div>
+										<div className="w-maxcontent mr-auto">{dateconvert(i.date)}
 										</div>
 									</td>
 									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Balance (VLP)</span>
-											<div className="text-dark w-maxcontent">{i.balance} VLP</div>
+										<div className="w-maxcontent m-auto">{i.balance} VLP
 										</div>
 									</td>
 									<td>
-										<div className="w-maxcontent">
-											<span className="earboxhead">Earn (INR)</span>
-											<div className="d-flex align-items-center">
-												<div className="project-media">
-													<img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
-												</div>
-												<div className="ms-1">
-													<h5 className="mb-0 pt-1 font-w50 text-black">{i.amount} INR</h5>
-												</div>
-											</div>
+										<div className='d-flex w-maxcontent ml-auto'>
+										   <p className='table-rupees-icon mb-0'>₹</p> {i.amount} INR
 										</div>
 									</td>
 							</tr>
 							})}
+							{holdVlpList.length <= 0 ?
+								<tr>
+									<td colSpan={3} className="col-md-12 text-center">
+										<NoDataFound text="VLP Holding History Not Found" subText="You don't have any VLP holding history yet."/>
+									</td>
+								</tr>
+							:''}
 						</tbody>
-					: ''}
-					{holdVlpList.length <= 0 ?
-						<><thead>
-						<tr className="text-center">
-							<th>Date</th>
-							<th>Balance (VLP)</th>
-							<th>Earn (INR)</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td colSpan={3} className="col-md-12 pb-3 pt-3 text-center">
-								<img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-								<p><b className="text-black">History Not Found</b></p>
-							</td>
-						</tr>
-					</tbody></>
-					:''}
 				</table>
 			</div>
-		</div>
 		{holdVlpList.length > 0 ? 
+		<div className="col-xl-12 page-pagination">
 					<ReactPaginate
 						breakLabel="..."
 						nextLabel=">"
@@ -108,15 +91,9 @@ const VlpHolding = (props) =>{
 						pageCount={holdVlpTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}
-						containerClassName="float-end mt-4 pagination pagination-sm pagination-gutter pagination-primary"
-						pageClassName="page-item"
-						pageLinkClassName="page-link"
-						previousLinkClassName="page-link"
-						nextLinkClassName="page-link"
+						containerClassName="pagination"
 						activeClassName="active"
-						previousClassName="page-item page-indicator"
-						nextClassName="page-item page-indicator"
-						/>
+						/></div>
 				:''}</>}
     </>
  }
