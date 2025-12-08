@@ -9,6 +9,7 @@ import Link from "next/link";
 import Script from "next/script";
 import RetailerForm from "@/components/user/amlFormData/RetailerForm";
 import NoDataFound from "@/components/includes/NoDataFound";
+import Image from "next/image";
 export default function Kyc() {
   const {setPageLoader,authData,setIsLogout} = useContext(ContextData)
     const [hyperKycConfig, setHyperKycConfig] =useState()
@@ -150,164 +151,164 @@ export default function Kyc() {
      <Script src="/assets/sdk.min.js" async></Script>
       <div className='inner-section'>
         <div className='container'>
-          <div className='row'>
-            <div className='col-md-12'>
-              <p className='page-title'>KYC Verification</p>
+            <div className='row'>
+                <div className='col-md-12'>
+                    <p className='page-title'>KYC Verification</p>
+                </div>
             </div>
-          </div>
-          <div className="row">
-              <div className="col-xl-12">
-                  <div className="row page-titles mx-0">
-                      <div className="col-sm-6 p-0 d-flex align-items-center">
-                          <div className="welcome-text">
-                              <h5 className="text-black m-0">KYC Status : <span className={"text-"+(kycst == 0 ? 'info' : (kycst == 1 ? 'success' : (kycst == 2 ? 'warning' : (kycst == 3 ? 'danger' : 'primary'))))}>{kycst == 0 ? 'Pending' : (kycst == 1 ? 'Verified' : (kycst == 2 ? 'Under Review' : (kycst == 3 ? 'Rejected' : 'Not Applied')))}</span> </h5>
-                              {userInfo?.kycRejectReason && kycst == 3 ? <div className="mt-2"><span className="mt-2"><span className="text-black">Remark:</span> {userInfo.kycRejectReason}</span></div> : ''}
-                          </div>
-                      </div>
-                      <div className="col-sm-6 p-0 text-end">
-                          {/* {authData?.amlData?.status != 1 && kycst == 1 ?
-                          <RetailerForm showBtn={true}/> : ''} */}
-                          {kycst != 1 ?
-                              <button type="button" className="ml-11 btn btn-common" disabled={kycst == 2} onClick={()=> setShowMdl(true)}>
-                                  {kycst==-1 ? "Apply For KYC" : "Retry KYC"}
-                              </button>
-                          :''}
-                      </div>
-                  </div>
-                  
-              </div>
-          </div>
+            <div className='row'>
+                <div className='col-md-12'>
+                    <div className={kycst == 1 ? "kyc-verify-box" : "kyc-pending-box"}>
+                        <div className="row">
+                            <div className="d-flex col-md-10">
+                                <p className={kycst == 1 ? "kyc-verify-icon" : "kyc-pending-icon"}>
+                                    {kycst == 1 ? <Image src="/assets/images/kyc-verify.png" width={28} height={28} alt="verify"/> : 
+                                    <Image src="/assets/images/info-icon.png" width={28} height={31} alt="info"/>
+                                    }
+                                </p>
+                                <p className="kycstatus">
+                                    <p className="mb-0"><span className="text-white">KYC Status: </span><span className={"text-"+(kycst == 0 ? 'primary' : (kycst == 1 ? 'success' : (kycst == 2 ? 'primary' : (kycst == 3 ? 'danger' : 'primary'))))}>{kycst == 0 ? 'Pending' : (kycst == 1 ? 'Verified' : (kycst == 2 ? 'Under Review' : (kycst == 3 ? 'Rejected' : 'Not Applied')))}</span></p>
+                                    <p className="mb-0"><span className="text-14 text-gray">{kycst == 1 ? 'Your account is now verified.' : (userInfo?.kycRejectReason && kycst == 3 ? userInfo.kycRejectReason : 'Complete your KYC verification')}</span></p>
+                                </p>
+                            </div>
+                            <div className="col-md-2 align-content-center">
+                                {kycst != 1 ?
+                                    <button className="btn-dark-orange w-100" disabled={kycst == 2} onClick={()=> setShowMdl(true)}>
+                                        {kycst==-1 ? "Start KYC Verification" : "Retry KYC Verification"}
+                                    </button>
+                                :''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
           {[1,2,3].includes(kycst) ?
-          <div className="card">
-            <div className="card-body">
-                <div className="basic-form">
-                              <div className="row">
-                                  {userInfo.username ?
-                                  <div className="col-md-6">
-                                      <div className="form-group">
-                                          <label><strong>Your Name</strong></label>
-                                          <input type="text"  readOnly value={userInfo.username} className="form-control" readOnly disabled />
-                                      </div>
-                                  </div>
-                                  :''}
-                                  {userInfo.state ?
-                                  <div className="col-md-6">
-                                      <div className="form-group">
-                                          <label><strong>State</strong></label>
-                                          <input type="text"  readOnly className="form-control" value={userInfo.state} onChange={(e) => setUserInfo({...userInfo,"state":e.target.value})} />
-                                      </div>
-                                  </div>
-                                  :''}
-                                  <div className="col-md-12">
-                                      <hr />
-                                  </div>
-                                  {userInfo.pan_number ?
-                                  <div className="col-md-6">
-                                      <div className="form-group">
-                                          <label><strong>PAN Number</strong></label>
-                                          <input type="text"  readOnly className="form-control" value={userInfo.pan_number} />
-                                      </div>
-                                  </div>
-                                  :''}
-                                  {userInfo.other_number ? 
-                                  <div className="col-md-6">
-                                      <div className="form-group">
-                                          <label><strong>{userInfo.otherDocName} Number</strong></label>
-                                          <input type="text" readOnly  className="form-control" value={userInfo.other_number}  />
-                                      </div>
-                                  </div>
-                                  :''}
-                                  <div className="col-md-12"><hr /></div>
-                                  <div className="col-md-3 mt-2">
-                                      <div className="form-group text-center">
-                                          <label className="mb-1 text-black"><strong>Pancard</strong></label>
-                                      </div>
-                                      <div className="form-group">
-                                          <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
-                                              <div>
-                                                  <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                      <img className={"bkg-image-set wh-uploader"} src={userInfo?.panCardImg ? "/liveness/kyc/"+userInfo?.panCardImg : "/assets/user/images/dummykyc.jpg"} />
-                                                  </div>
-                                              </div>
-                                          </div>
-                                      </div>
-                                  </div>
-                                  <div className="col-md-3 mt-2">
-                                      <div className="form-group text-center">
-                                          <label className="mb-1 text-black"><strong>{userInfo.otherDocName} Frontside</strong></label>
-                                      </div>
-                                      <div className="form-group">
-                                          <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
-                                              <div>
-                                                  <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                      <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardFrontImg ? "/liveness/kyc/"+userInfo?.otherCardFrontImg : "/assets/user/images/dummykyc.jpg"} />
-                                                  </div>
-                                              </div>
-                                          </div>
-                                      </div>
-                                  </div>
-                                  <div className="col-md-3 mt-2">
-                                      <div className="form-group text-center">
-                                          <label className="mb-1 text-black"><strong>{userInfo.otherDocName} Backside</strong></label>
-                                      </div>
-                                      <div className="form-group">
-                                          <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
-                                              <div>
-                                                  <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                      <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardBackImg ? "/liveness/kyc/"+userInfo?.otherCardBackImg : "/assets/user/images/dummykyc.jpg"} />
-                                                  </div>
-                                              </div>
-                                          </div>
-                                      </div>
-                                  </div>
-                                  <div className="col-md-3 mt-2">
-                                      <div className="form-group text-center">
-                                          <label className="mb-1 text-black"><strong>Selfie</strong></label>
-                                      </div>
-                                      <div className="form-group">
-                                          <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
-                                              <div>
-                                                  <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
-                                                      <img className={"bkg-image-set wh-uploader"} src={userInfo?.selfieImg ? "/liveness/kyc/"+userInfo?.selfieImg  : "/assets/user/images/dummykyc.jpg"} />
-                                                  </div>
-                                              </div>
-                                          </div>
-                                      </div>
-                                  </div>
-                              </div>
-                              </div>
-            </div>
-					</div>
+            <div className="card mt-4">
+                <div className="row">
+                    {userInfo.username ?
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1">Your Name</label>
+                            <input type="text"  value={userInfo.username} className="form-control" readOnly disabled />
+                        </div>
+                    </div>
+                    :''}
+                    {userInfo.state ?
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1">State</label>
+                            <input type="text"  readOnly className="form-control" value={userInfo.state} onChange={(e) => setUserInfo({...userInfo,"state":e.target.value})} />
+                        </div>
+                    </div>
+                    :''}
+                    <div className="col-md-12">
+                        <hr />
+                    </div>
+                    {userInfo.pan_number ?
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1">PAN Number</label>
+                            <input type="text"  readOnly className="form-control" value={userInfo.pan_number} />
+                        </div>
+                    </div>
+                    :''}
+                    {userInfo.other_number ? 
+                    <div className="col-md-6">
+                        <div className="form-group">
+                            <label className="mb-1">{userInfo.otherDocName} Number</label>
+                            <input type="text" readOnly  className="form-control" value={userInfo.other_number}  />
+                        </div>
+                    </div>
+                    :''}
+                    <div className="col-md-12"><hr /></div>
+                    <div className="col-md-3 mt-2">
+                        <div className="form-group text-center">
+                            <label className="mb-1">Pancard</label>
+                        </div>
+                        <div className="form-group">
+                            <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
+                                <div>
+                                    <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
+                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.panCardImg ? "/liveness/kyc/"+userInfo?.panCardImg : "/assets/user/images/dummykyc.jpg"} />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-md-3 mt-2">
+                        <div className="form-group text-center">
+                            <label className="mb-1">{userInfo.otherDocName} Frontside</label>
+                        </div>
+                        <div className="form-group">
+                            <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
+                                <div>
+                                    <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
+                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardFrontImg ? "/liveness/kyc/"+userInfo?.otherCardFrontImg : "/assets/user/images/dummykyc.jpg"} />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-md-3 mt-2">
+                        <div className="form-group text-center">
+                            <label className="mb-1">{userInfo.otherDocName} Backside</label>
+                        </div>
+                        <div className="form-group">
+                            <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
+                                <div>
+                                    <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
+                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.otherCardBackImg ? "/liveness/kyc/"+userInfo?.otherCardBackImg : "/assets/user/images/dummykyc.jpg"} />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-md-3 mt-2">
+                        <div className="form-group text-center">
+                            <label className="mb-1">Selfie</label>
+                        </div>
+                        <div className="form-group">
+                            <div className="fie-upload-cover wh-uploader text-center mt-2 mb-1">
+                                <div>
+                                    <div className={"file-upload-ico p-1 wh-uploader mb-0"}>
+                                        <img className={"bkg-image-set wh-uploader"} src={userInfo?.selfieImg ? "/liveness/kyc/"+userInfo?.selfieImg  : "/assets/user/images/dummykyc.jpg"} />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+			</div>
           :''}
           {authData?.amlData?.status == 1 ?
-            <div className="card">
+            <div className="card mt-4">
               <div className="row">
                   <div className="col-md-12 mb-3">
-                      <h5 className="text-black">AML Datails</h5>
+                      <h5 className="text-18 text-white">AML Datails</h5>
                       {authData?.amlData?.pep ? <p className="mb-0">PEP (Politically Exposed Person)</p> : ''}
                   </div>
-                  <div className="col-md-3">
+                  <div className="col-md-6 mb-3">
                       <div className="form-group">
-                          <label><strong>Occupation</strong></label>
+                          <label className="mb-1">Occupation</label>
                           <input type="text"  readOnly value={amlData.occupation} className="form-control" disabled />
                       </div>
                   </div>
-                  <div className="col-md-3">
+                  <div className="col-md-6 mb-3">
                       <div className="form-group">
-                          <label><strong>Title Industry / Nature Of Work</strong></label>
+                          <label className="mb-1">Title Industry / Nature Of Work</label>
                           {amlData.otherIndustry ? <input type="text"  readOnly value={amlData.otherIndustry} className="form-control" disabled /> : <input type="text"  readOnly value={amlData.industry} className="form-control" disabled />}
 
                       </div>
                   </div>
-                  <div className="col-md-3">
+                  <div className="col-md-6">
                       <div className="form-group">
-                          <label><strong>Source of Fund</strong></label>
+                          <label className="mb-1">Source of Fund</label>
                           <input type="text"  readOnly value={amlData.sourceOfFund} className="form-control" disabled />
                       </div>
                   </div>
-                  <div className="col-md-3">
+                  <div className="col-md-6">
                       <div className="form-group">
-                          <label><strong>Income Range</strong></label>
+                          <label className="mb-1">Income Range</label>
                           <input type="text"  readOnly value={amlData.incomeRange} className="form-control" disabled />
                       </div>
                   </div>
@@ -328,25 +329,25 @@ export default function Kyc() {
                             <div className="col-md-12">
                                 <p>To ensure a seamless KYC verification process, please follow these steps to submit your documents:</p>
 
-                                <p className="kyc-guid-head-1">Required Documents:</p>
+                                <p className="kyc-guid-head-1 text-primary">Required Documents:</p>
                                 <ul className="kyc-guid-ul">
                                     <li>A. Selfie</li>
                                     <li>B. PAN Card</li>
                                     <li>C. Aadhar Card</li>
                                 </ul>
-                                <p className="kyc-guid-head-1">Document Upload:</p>
+                                <p className="kyc-guid-head-1 text-primary">Document Upload:</p>
                                 <ul className="kyc-guid-ul">
                                     <li>1. <b>Step first :</b> Take a Selfie</li>
                                     <li>2. <b>Step second :</b> Upload scanned PAN card (Ensure clear and legible scans or photos)</li>
                                     <li>3. <b>Step third :</b> Upload scanned Aadhar card (Ensure clear and legible scans or photos <span className="text-cyan">Front Side then Back Side</span>)</li>
                                 </ul>
-                                <p className="kyc-guid-head-1">Submission Tips:</p>
+                                <p className="kyc-guid-head-1 text-primary">Submission Tips:</p>
                                 <ul className="kyc-guid-ul">
                                     <li>1. Ensure clear and legible scans or photos</li>
                                     <li>2. Upload individual documents (do not combine files)</li>
                                     <li>3. Ensure all information is visible</li>
                                 </ul>
-                                <p className="kyc-guid-head-1">Verification Timeline:</p>
+                                <p className="kyc-guid-head-1 text-primary">Verification Timeline:</p>
                                 <ul className="kyc-guid-ul">
                                     <li>-: Our AI tool will check and verify clear and legible scans docs immediately.</li>
                                     <li>-: If uploaded a blur PAN or Aadhar photo it will be part of review by the team and updateto you within 48 hours.</li>
@@ -356,8 +357,8 @@ export default function Kyc() {
                                 <p className="kyc-guid-head-1" >By following these guidelines, you will help us expedite the verification process.</p>
                             </div>
                         </div>
-                        <div className="text-center">
-                            <button className="btn btn-common" onClick={()=> {setShowMdl(false); starOnboarding()}}>
+                        <div className="text-center mt-3 col-md-2 m-auto">
+                            <button className="btn-dark-orange w-100" onClick={()=> {setShowMdl(false); starOnboarding()}}>
                                 Start KYC
                             </button>
                         </div>

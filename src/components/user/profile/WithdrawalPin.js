@@ -4,6 +4,7 @@ import { useState,useContext,useEffect  } from "react"
 import toast from 'react-hot-toast';
 import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
+import AuthHeader from "@/components/auth/AuthHeader";
 const WithdrawalPin = (props) =>{
     const {authData,setIsLogout} = useContext(ContextData)
     const [showMdl,setShowMdl] = useState(false)
@@ -212,14 +213,10 @@ const WithdrawalPin = (props) =>{
         }
     }
     return <>
-        <button className="btn-outline-secondary w-100" onClick={()=>handleWithpinMdl(1)}>{withPinData.isChangePin ? 'Change' : 'Set'} PIN</button>
-        <Modal show={showMdl} centered onHide={()=>!addWAddLoader ? handleWithpinMdl(0) : ''}>
-			<Modal.Header closeButton>
-			    <div className="text-center">
-				    <h5 className="mb-0 text-black-50">{withPinData.isChangePin ? 'Change' : 'Set'} a withdrawal password</h5>
-			    </div>
-			</Modal.Header>
+        <button className={props.btnclass ? "btn-dark-orange w-100" : "btn-outline-secondary w-100"} onClick={()=>handleWithpinMdl(1)}>{withPinData.isChangePin ? 'Change' : 'Set'} PIN</button>
+        <Modal show={showMdl} centered >
 			<Modal.Body>
+                <AuthHeader text="Withdraw Password" subtext="Change a withdrawal password"/>
 				<div className="row text-start">
 					<div className="col-md-12">
                         {/*{withPinData.isChangePin ? 
@@ -246,12 +243,19 @@ const WithdrawalPin = (props) =>{
                         </div>
 					</div>
 				</div>
+                <div className="row mt-3">
+                    <div className="col-md-6">
+                        <button className="btn-dark-orange w-100" onClick={()=>setWithPin()} disabled={addWAddLoader}>
+                        <i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
+                        </button>
+                    </div>
+                    <div className="col-md-6">
+                        <button className="btn-outline-secondary w-100" onClick={()=>!addWAddLoader ? handleWithpinMdl(0) : ''} disabled={addWAddLoader}>
+                          Cancel
+                        </button>
+                    </div>
+                </div>
 			</Modal.Body>
-			<Modal.Footer className="justify-content-center">
-				<button className="btn-dark-orange w-100" onClick={()=>setWithPin()} disabled={addWAddLoader}>
-				<i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
-				</button>
-			</Modal.Footer>
         </Modal>
     </>
  }

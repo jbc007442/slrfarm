@@ -259,10 +259,10 @@ export default function Referral() {
                             :
                         <>
                             <div className="d-flex align-items-center"><p className="refreicons mb-0"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M13.3346 17.5V15.8333C13.3346 14.9493 12.9834 14.1014 12.3583 13.4763C11.7331 12.8512 10.8853 12.5 10.0013 12.5H5.83464C4.95058 12.5 4.10274 12.8512 3.47762 13.4763C2.8525 14.1014 2.5013 14.9493 2.5013 15.8333V17.5" stroke="rgba(224, 104, 14, 1)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M13.332 2.60666C14.0468 2.79197 14.6799 3.20938 15.1318 3.80016C15.5837 4.39094 15.8274 5.12245 15.8274 5.875C15.8274 6.62755 15.5837 7.35906 15.1318 7.94984C14.6799 8.54062 14.0468 8.95803 13.332 9.14334" stroke="rgba(224, 104, 14, 1)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M13.3346 17.5V15.8333C13.3346 14.9493 12.9834 14.1014 12.3583 13.4763C11.7331 12.8512 10.8853 12.5 10.0013 12.5H5.83464C4.95058 12.5 4.10274 12.8512 3.47762 13.4763C2.8525 14.1014 2.5013 14.9493 2.5013 15.8333V17.5" stroke="rgba(224, 104, 14, 1)" strokeWidth="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M13.332 2.60666C14.0468 2.79197 14.6799 3.20938 15.1318 3.80016C15.5837 4.39094 15.8274 5.12245 15.8274 5.875C15.8274 6.62755 15.5837 7.35906 15.1318 7.94984C14.6799 8.54062 14.0468 8.95803 13.332 9.14334" stroke="rgba(224, 104, 14, 1)" strokeWidth="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path d="M18.332 17.5V15.8333C18.3315 15.0948 18.0857 14.3773 17.6324 13.7998C17.1792 13.2224 16.5439 12.8157 15.8313 12.6433" stroke="rgba(224, 104, 14, 1)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M7.5013 9.16667C9.34225 9.16667 10.8346 7.67428 10.8346 5.83333C10.8346 3.99238 9.34225 2.5 7.5013 2.5C5.66035 2.5 4.16797 3.99238 4.16797 5.83333C4.16797 7.67428 5.66035 9.16667 7.5013 9.16667Z" stroke="rgba(224, 104, 14, 1)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M7.5013 9.16667C9.34225 9.16667 10.8346 7.67428 10.8346 5.83333C10.8346 3.99238 9.34225 2.5 7.5013 2.5C5.66035 2.5 4.16797 3.99238 4.16797 5.83333C4.16797 7.67428 5.66035 9.16667 7.5013 9.16667Z" stroke="rgba(224, 104, 14, 1)" strokeWidth="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>
                                 </p> <p className="text-14 text-gray mb-0">My Referral Friends</p></div>
                             <div className="row text-center mt-4">
@@ -444,28 +444,27 @@ export default function Referral() {
 			<Modal.Header>
                  <h5>Passive Earnings Harvest</h5>
 			</Modal.Header>
-			<Modal.Body className="pt-4">
+			<Modal.Body>
 			    <div className="col-md-12 mb-1">
 					<div className="col-md-12">	
 						 <div>
-							<p><label className="w-100"><strong>Harvest Total </strong><span className="float-end">₹{harvestDetail?.totalAmt || 0}</span></label></p>
+							<p className="mb-3"><label className="w-100"><b className="text-14 text-white">Harvest Total </b><span className="float-end text-14 text-gray">₹{harvestDetail?.totalAmt || 0}</span></label></p>
 						</div>
 						<div>
-						   <p><label className="w-100"><strong>Service Fee </strong><span className="float-end">₹{harvestDetail?.serviceFee || 0}</span></label></p>
+						   <p className="mb-3"><label className="w-100"><b className="text-14 text-white">Service Fee </b><span className="float-end text-14 text-gray">₹{harvestDetail?.serviceFee || 0}</span></label></p>
 						</div>
 						<div>
-						    <p><label className="w-100"><strong>TDS </strong><span className="float-end">₹{harvestDetail?.tds || 0}</span></label></p>
+						    <p className="mb-3"><label className="w-100"><b className="text-14 text-white">TDS </b><span className="float-end text-14 text-gray">₹{harvestDetail?.tds || 0}</span></label></p>
 						</div>
 						<hr/>
 						<div>
-						   <p><label className="w-100"><strong>PAID TOTAL </strong><span className="float-end">₹{harvestDetail?.remainAmt || 0}</span></label></p>
+						   <p className="mb-3"><label className="w-100"><b className="text-14 text-white">PAID TOTAL </b><span className="float-end text-14 text-gray">₹{harvestDetail?.remainAmt || 0}</span></label></p>
 						</div>
 					</div>
 				</div>
-			   <div className="col-md-12 text-center mt-4">
-               <button className='btn btn-dark light btn-sm me-1' disabled={harvestTeamRewardLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
-               <button className='btn  btn-sm btn-success' disabled={harvestTeamRewardLoader} onClick={()=>harvestTeamrewardAmt()}><i className={(harvestTeamRewardLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
-
+			   <div className="row text-center mt-4">
+                    <button className='btn-dark-orange  col-md-6' disabled={harvestTeamRewardLoader} onClick={()=>harvestTeamrewardAmt()}><i className={(harvestTeamRewardLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
+                    <button className='btn-outline-secondary col-md-6' disabled={harvestTeamRewardLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
 				</div>
 			</Modal.Body>
         </Modal>

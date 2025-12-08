@@ -156,27 +156,33 @@ const MyPassiveEarning = (props) =>{
 			<Modal.Header>
                  <h5>Passive Earnings Harvest</h5>
 			</Modal.Header>
-			<Modal.Body className="pt-4">
+			<Modal.Body>
 			    <div className="col-md-12 mb-1">
 					<div className="col-md-12">	
 						 <div>
-							<p><label className="w-100"><strong>Harvest Total </strong><span className="float-end">₹{harvestDetail?.totalAmt || 0}</span></label></p>
+							<p className="mb-3"><label className="w-100"><b className="text-14 text-white">Harvest Total </b><span className="float-end text-14 text-gray">₹{harvestDetail?.totalAmt || 0}</span></label></p>
 						</div>
 						<div>
-						   <p><label className="w-100"><strong>Service Fee </strong><span className="float-end">₹{harvestDetail?.serviceFee || 0}</span></label></p>
+						   <p className="mb-3"><label className="w-100"><b className="text-14 text-white">Service Fee </b><span className="float-end text-14 text-gray">₹{harvestDetail?.serviceFee || 0}</span></label></p>
 						</div>
 						<div>
-						    <p><label className="w-100"><strong>TDS </strong><span className="float-end">₹{harvestDetail?.tds || 0}</span></label></p>
+						    <p className="mb-3"><label className="w-100"><b className="text-14 text-white">TDS </b><span className="float-end text-14 text-gray">₹{harvestDetail?.tds || 0}</span></label></p>
 						</div>
 						<hr/>
 						<div>
-						   <p><label className="w-100"><strong>PAID TOTAL </strong><span className="float-end">₹{harvestDetail?.remainAmt || 0}</span></label></p>
+						   <p><label className="w-100"><b className="text-14 text-white">PAID TOTAL </b><span className="float-end text-14 text-gray">₹{harvestDetail?.remainAmt || 0}</span></label></p>
 						</div>
 					</div>
 				</div>
 			   <div className="col-md-12 text-center mt-4">
-				    <button className='btn btn-dark light btn-sm me-1' disabled={harvestLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
-				    <button className='btn  btn-sm btn-success' disabled={harvestLoader} onClick={()=>harvestAmt()}><i className={(harvestLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
+					<div className="row">
+						<div className="col-md-6">
+						   <button className='btn-dark-orange w-100' disabled={harvestLoader} onClick={()=>harvestAmt()}><i className={(harvestLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
+						</div>
+						<div className="col-md-6">
+							<button className='btn-outline-secondary w-100' disabled={harvestLoader} onClick={()=>handleHarMdl(0)}>Cancel</button>
+						</div>
+					</div>
 				</div>
 			</Modal.Body>
         </Modal>

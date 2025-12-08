@@ -177,7 +177,7 @@ export default function Register({openMdl}){
                         </div>
                     </div>
                     <div className="col-md-12 mt-2 mb-3">
-                        <p className="pass-valid-info mb-0">
+                        <p className="pass-valid-info mb-0 ">
                         At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
                         </p>
                     </div>
