@@ -445,7 +445,7 @@ export default function Referral() {
                  <h5>Passive Earnings Harvest</h5>
 			</Modal.Header>
 			<Modal.Body>
-			    <div className="col-md-12 mb-1">
+			    <div className="row mb-1">
 					<div className="col-md-12">	
 						 <div>
 							<p className="mb-3"><label className="w-100"><b className="text-14 text-white">Harvest Total </b><span className="float-end text-14 text-gray">₹{harvestDetail?.totalAmt || 0}</span></label></p>

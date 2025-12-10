@@ -34,7 +34,7 @@ const CountRewardTime = ({rewardEndOn}) =>{
     useEffect(()=>{
 		$('[data-toggle="tooltip"]').tooltip()
 	},[])
-    return <><div><span>Reward till <i className="fa fa-question-circle" data-toggle="tooltip" data-placement="top" title="Farm valid days for reward"></i></span></div>
-        <div className="text-dark"><b>{rewardTime ? rewardTime : '0 day'}</b></div></>
+    return <><div><span className="text-12 text-gray">Reward till <i className="fa fa-question-circle" data-toggle="tooltip" data-placement="top" title="Farm valid days for reward"></i></span></div>
+        <div className="text-white text-16"><b>{rewardTime ? rewardTime : '0 day'}</b></div></>
  }
  export default CountRewardTime

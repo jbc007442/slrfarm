@@ -35,8 +35,8 @@ const CountFillingDays = ({fillingEndTime,k}) =>{
 		$('[data-toggle="tooltip"]').tooltip()
 	},[])
     return <>
-         <div><span>Filing Remaining <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Available days of total days of  farm filling period"></i></span></div>
-        <div className="text-danger"><b>{fillingTime ? fillingTime : ''}</b></div>
+         <div><span className="text-12 text-gray">Filing Remaining <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Available days of total days of  farm filling period"></i></span></div>
+        <div className="text-danger text-16">{fillingTime ? fillingTime : ''}</div>
     </>
  }
  export default CountFillingDays

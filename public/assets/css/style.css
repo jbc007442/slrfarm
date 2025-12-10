@@ -384,15 +384,17 @@ tbody td {
 }
 .farm-pkg{
   text-align: center;
-  justify-content: center;
-  align-items: center;
-  display: flex;
-  background: #5bcfc5;
-  color: white;
-  font-size: 19px;
-  border-radius: 100%;
-  width: 40px;
-  height: 40px;
+    background: rgba(95, 204, 198, 0.29);
+    border-radius: 100%;
+    width: 36px;
+    height: 36px;
+    font-size: 10px;
+    line-height: 14px;
+    color: rgba(95, 204, 198, 1);
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin: 0 auto;
 }
 .stakebox{
   background: #5bcfc512;
@@ -964,9 +966,6 @@ margin-bottom: 1px;
 }
 .cus-tbl tbody tr td {
   border-color: transparent;
-}
-.sec-tbl td{
-  padding: 0px !important;
 }
 .stakebox tr{
   background: #5bcfc512 !important;
@@ -1945,7 +1944,8 @@ ul.kyc-guid-ul {
   }
 }
 .sec-tbl{
-    border: 1px solid #5bcfc5 !important;
+    border: 1px solid rgba(5, 223, 114, 0.6) !important;
+    background: #1949305c !important;
 }
 .infvbal-span {
     height: 45px !important;

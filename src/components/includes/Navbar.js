@@ -56,28 +56,28 @@ export function Navbar() {
               <div className="setting-btn">
                 <Link href="/auth/login"><Image src="/assets/images/setting.png" alt='setting' width={24} height={24}/></Link>
               </div>
-              <div className="custom-dropdown">
-                  {/* <button class="dropdown-btn">Select Option </button> */}
-                  <div className="dropdown-btn">
-                    <div className='userprofile-icon'>
-                      <Image src="/assets/images/setting.png" alt='profile' width={24} height={24}/> 
-                    </div>
-                    <div className='profilename'>
-                      <div>
-                          <p className='mb-0 text-white'>{authData?.username}</p>
-                          <p className='mb-0'>{authData?.userRole == 2 ? "Super Trader" : (authData?.userRole == 1 ? "Retailer" : "Trader")}</p>
+              <div>
+                <ul className='mb-0 pl-3'>
+                  <li className="nav-item submenu">
+                      <div className='userprofile-icon'>
+                        <Image src="/assets/images/setting.png" alt='profile' width={24} height={24}/> 
                       </div>
-                      <div>
-                          <Image width={10} height={5} alt='down-arrow' src="/assets/images/down-arrow.png"/>
+                      <div className='profilename'>
+                        <div>
+                            <p className='mb-0 text-white'>{authData?.username}</p>
+                            <p className='mb-0'>{authData?.userRole == 2 ? "Super Trader" : (authData?.userRole == 1 ? "Retailer" : "Trader")}</p>
+                        </div>
+                        <div>
+                            <Image width={10} height={5} alt='down-arrow' src="/assets/images/down-arrow.png"/>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                  <ul className="dropdown-menu">
-                      <li>Option 1</li>
-                      <li>Option 2</li>
-                      <li>Option 3</li>
-                  </ul>
+                        <ul>
+                            <li className="nav-item"><Link className="nav-link" href="/security">Security</Link></li>
+                        </ul>
+                    </li>
+                </ul>
               </div>
+              
               </>
               :
               <div className="header-btn">

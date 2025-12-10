@@ -84,10 +84,10 @@ const CountLockingDays = ({lockingEndTime,status,_userfarm,getActiveFarmData,fil
     } 
     return <>
     {lockTime == '' ?
-       <div>{status == 4 ? <span className="badge badge-cyan">Unstaked</span> : (filledStake > 0 ? <button className="btn btn-sm light btn-warning" onClick={()=>handleUnstake()} disabled={unstakeLoader}><i className={(unstakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Unstake</button> : '')}</div>
+       <div>{status == 4 ? <span className="badge badge-cyan">Unstaked</span> : (filledStake > 0 ? <button className="btn-stakelp" onClick={()=>handleUnstake()} disabled={unstakeLoader}><i className={(unstakeLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Unstake</button> : '')}</div>
     :
-        <><div><span>Locking Period</span></div>
-        <div className="text-blue"><b>{lockTime}</b></div></>
+        <><div><span className="text-12 text-gray">Locking Period</span></div>
+        <div className="text-blue text-16">{lockTime}</div></>
    }
     </>
  }

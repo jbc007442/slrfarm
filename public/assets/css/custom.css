@@ -7506,6 +7506,11 @@ tr > td{
     line-height: 32px;
     font-weight: 400;
 }
+.text-16{
+    font-size: 16px; 
+    line-height: 20px;
+    font-weight: 600;
+}
 .text-14{
     font-size: 14px; 
     line-height: 20px;
@@ -7611,6 +7616,16 @@ tr > td{
 .btn-dark-orange{
     background: rgba(224, 104, 14, 1);
     padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+}
+.btn-dark-orange-md{
+    background: rgba(224, 104, 14, 1);
+    padding: 10px 16px;
     border-radius: 8px;
     font-size: 14px;
     line-height: 18px;
@@ -8128,6 +8143,8 @@ a{
     align-items: center;
     display: flex;
     justify-content: center;
+        border: none;
+    color: rgba(255, 255, 255, 1);
 }
 .kyc-pending-box{
     background: rgba(187, 103, 21, 0.1);
@@ -8248,4 +8265,76 @@ a{
     border-radius: 12px;
     padding: 16px;
     border: none;
+}
+.btn-farm-green{
+    background-color: rgba(5, 223, 114, 0.12);
+    border:rgba(5, 223, 114, 0.6) 1px solid;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: rgba(5, 223, 114, 1);
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    width: 102px;
+    max-width: 100%;
+    height: 41px;
+}
+.btn-farm-green > i{
+     margin-left: 3px;
+}
+.sub-menu-package > td{
+    border-bottom: none !important;
+}
+.open-farm-box > td{
+    border-bottom: rgba(5, 223, 114, 0.6) 1px solid;
+}
+.btn-getlp{
+    width: 85px;
+    height: 44px;
+}
+.btn-farm-details{
+    background: transparent;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+    width: 132px;
+    height: 39px;
+}
+.btn-harvest{
+    width: 93px;
+    height: 40px;
+}
+.text-blue{
+    color: rgba(89, 114, 215, 1) !important;
+}
+.btn-stakelp{
+    width: 99px;
+    height: 40px;
+    background: rgba(237, 180, 91, 0.12);
+    border: rgba(237, 180, 91, 0.6) 1px solid;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: rgba(237, 180, 91, 1);
+}
+.farm-row > td:first-child{
+    padding-left: 20px;
+}
+.farm-row > td:last-child{
+    padding-right: 20px;
+}
+.farm-sub-row{
+    border-bottom: none !important;
+}
+.farm-purchase-tit{
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.8);
 }
