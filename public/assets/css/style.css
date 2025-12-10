@@ -1478,10 +1478,10 @@ background: #59d8d20f;
   font-size: 23px;
 }
 .bankda{
-    background: #313030;
-    border: 1px solid #4d4c4c;
-    border-radius: 7px;
-    padding: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
 }
 .lp-3{
   letter-spacing: 3px;

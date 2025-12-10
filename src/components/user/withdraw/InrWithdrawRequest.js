@@ -260,8 +260,8 @@ const InrWithdrawRequest = (props) => {
         Withdraw INR
       </button>
 
-      <Modal show={showMdl} centered className="cusmdl" onHide={()=>(!addWAddLoader ? handleWithMdl(0) : "")}>
-        <Modal.Header closeButton>
+      <Modal show={showMdl} centered className="cusmdl">
+        <Modal.Header>
           <div className="text-center">
             <h5 className="mb-0 text-black-50">
               {authData?.kycStatus != 1 ? (
@@ -326,21 +326,20 @@ const InrWithdrawRequest = (props) => {
               <div className="col-md-12">
                 <div className="bankda mb-3">
                   <p className="mb-1">
-                    <b>Account Number :</b> <span className="lp-3">{bankData.account}</span>
+                    <span className="text-12 text-white">Account Number :</span> <span className="text-gray text-12">{bankData.account}</span>
                   </p>
                   <p className="mb-1">
-                    <b>IFSC Code :</b> <span className="lp-3">{bankData.ifsc}</span>
+                    <span className="text-12 text-white">IFSC Code :</span> <span className="text-gray text-12">{bankData.ifsc}</span>
                   </p>
                   <p className="mb-1">
-                    <b>Account Type :</b> <span className="lp-3">{bankData.type}</span>
+                    <span className="text-12 text-white">Account Type :</span> <span className="text-gray text-12">{bankData.type}</span>
                   </p>
                 </div>
               </div>
 
-              <div className="col-md-12 text-center">
-                <p>
-                  Min ₹500 | Max ₹5L per transaction | ₹20L per day | Processing 24 hrs |
-                  Not processed on weekends | Fee: ₹30
+              <div className="col-md-12">
+                <p className="text-12 text-gray">
+                  Min ₹500 per transaction | Max ₹5L per transaction | Total ₹20 Lakhs per day | Processing time – upto 24 hours (during banking hours and weekdays) | Won’t be processed on weekends and banking holidays | Fee (inclusive of all taxes): ₹30 per transaction
                 </p>
               </div>
 
@@ -351,7 +350,7 @@ const InrWithdrawRequest = (props) => {
                     INR Amount
                   </label>
                   <span className="float-end">
-                    <b className="text-success">
+                    <b className="text-success text-12">
                       AVAILABLE BALANCE : ₹{authData?.balance?.INR}
                     </b>
                   </span>
@@ -511,24 +510,25 @@ const InrWithdrawRequest = (props) => {
               </div>
             </div>
           </div>
-        </Modal.Body>
-
-        <Modal.Footer className="justify-content-center">
-        
-
+          <div className="row mt-4 mb-2">
           {withPinSt && bankData.account != "" && authData?.kycStatus == 1 ? (
+            <div className="col-md-6">
             <button
-              className="btn-dark-orange col-md-6 m-auto"
+              className="btn-dark-orange w-100"
               onClick={() => sendWithReq()}
               disabled={addWAddLoader}
             >
               <i className={addWAddLoader ? "p-1 fa fa-spin spinner-border" : ""}></i>
               Submit
-            </button>
+            </button></div>
           ) : (
             ""
           )}
-        </Modal.Footer>
+          <div className="col-md-6 m-auto">
+            <button className="btn-outline-secondary w-100" onClick={()=>(!addWAddLoader ? handleWithMdl(0) : "")}>Cancel</button>
+          </div>
+        </div>
+        </Modal.Body>
       </Modal>
     </>
   );

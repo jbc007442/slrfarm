@@ -437,9 +437,9 @@ export default function Wallet() {
                     <div className={"row "+(authData?.kycStatus!=1 ? "withopecity" : "")}>
                         <div className="col-md-12">
                             <p className="mb-1 deposit-warning">
-                                <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23}/></span>
+                                {/* <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23}/></span> */}
                                 <span>
-                                    {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted <span className="text-green">{walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)}</span> deposit wallet address.</> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
+                                    {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted <span className="text-success">{walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)}</span> deposit wallet address.</> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
                                 </span>
                             </p>
                         </div>
@@ -449,15 +449,15 @@ export default function Wallet() {
                         </div>
                         <div className="col-md-12 mt-3">
                             <label className='font-13 mb-1'>CONFIRMATION</label>
-                            <p className="text-black mb-0">1 network confirmation(s)</p>
+                            <p className="text-12 text-white mb-0">1 network confirmation(s)</p>
                         </div>
                         <div className="col-md-12 mt-3">
-                            <h6 className="text-danger mb-2"><i className="fa fa-info-circle"></i> Disclaimer </h6>
+                            <div className='d-flex'><h6 className="text-white mb-2"><Image alt='info' width={16} height={16} src="/assets/images/info-white.png"/></h6><p className='mb-2 disclaimer'>Disclaimer</p>  </div>
                             <ul className="text-black">
-                                <li className='mb-2'>{walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
-                                <li className='mb-2'>If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
-                                <li className='mb-2'>Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
-                                <li className='mb-2'>Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
+                                <li className='mb-2 text-12 text-gray'>{walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
+                                <li className='mb-2 text-12 text-gray'>If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
+                                <li className='mb-2 text-12 text-gray'>Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
+                                <li className='mb-2 text-12 text-gray'>Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
                             </ul>
                         </div>
 				    </div>

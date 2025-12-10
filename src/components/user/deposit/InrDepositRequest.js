@@ -212,7 +212,7 @@ const InrDepositRequest = (props) => {
                 {/* LEFT SIDE */}
                 <div className="col-xl-6 col-md-12">
                   <p className="mb-1 deposit-warning">
-                    <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23}/></span>
+                    <span className="deposit-warning-info"><Image src="/assets/images/annauncement.png" alt="info" width={16} height={16}/></span>
                     <span>
                       Please deposit funds
                       only from your own account. Third party deposits will be
@@ -311,16 +311,15 @@ const InrDepositRequest = (props) => {
 
                 {/* RIGHT SIDE */}
                 <div className="col-xl-6 col-md-12">
-                  <p className="mb-2 text-info">PAY TO</p>
-
-                  <div className="paybox">
+                  <div className="bankdetailspay">
+                    <p className="mb-2 text-info">PAY TO</p>
                     <div>
-                      <label>Beneficiary Name</label>
-                      <p className="text-black font-w600 mb-2">
+                      <label className="text-12 text-gray mb-1">Beneficiary Name</label>
+                      <p className="text-12 text-white mb-2">
                         {bankData?.payAccountData?.beneficiaryName}
-                        <span className="float-end text-black-50 mx-2">
+                        <span className="float-end mx-2">
                           <i
-                            className="cursor-pointer fa fa-copy"
+                            className="cursor-pointer text-primary fa fa-copy"
                             onClick={() => {
                               copy(bankData?.payAccountData?.beneficiaryName || "");
                               toast.success("Beneficiary Name copied");
@@ -331,12 +330,12 @@ const InrDepositRequest = (props) => {
                     </div>
 
                     <div>
-                      <label>Bank Name</label>
-                      <p className="text-black font-w600 mb-2">
+                      <label className="text-12 text-gray mb-1">Bank Name</label>
+                      <p className="text-12 text-white mb-2">
                         {bankData?.payAccountData?.bankName}
-                        <span className="mx-2 text-black-50 float-end">
+                        <span className="mx-2 float-end">
                           <i
-                            className="cursor-pointer fa fa-copy"
+                            className="cursor-pointer  text-primary fa fa-copy"
                             onClick={() => {
                               copy(bankData?.payAccountData?.bankName || "");
                               toast.success("Bank Name copied");
@@ -347,12 +346,12 @@ const InrDepositRequest = (props) => {
                     </div>
 
                     <div>
-                      <label>Account Number</label>
-                      <p className="text-black font-w600 mb-2">
+                      <label className="text-12 text-gray mb-1">Account Number</label>
+                      <p className="text-12 text-white mb-2">
                         {bankData?.payAccountData?.accountNumber}
-                        <span className="mx-2 text-black-50 float-end">
+                        <span className="mx-2 float-end">
                           <i
-                            className="cursor-pointer fa fa-copy"
+                            className="cursor-pointer  text-primary fa fa-copy"
                             onClick={() => {
                               copy(bankData?.payAccountData?.accountNumber || "");
                               toast.success("Account Number copied");
@@ -363,12 +362,12 @@ const InrDepositRequest = (props) => {
                     </div>
 
                     <div>
-                      <label>IFSC Code</label>
-                      <p className="text-black font-w600 mb-2">
+                      <label className="text-12 text-gray mb-1">IFSC Code</label>
+                      <p className="text-12 text-white mb-2">
                         {bankData?.payAccountData?.IfscCode}
-                        <span className="mx-2 text-black-50 float-end">
+                        <span className="mx-2 float-end">
                           <i
-                            className="cursor-pointer fa fa-copy"
+                            className="cursor-pointer  text-primary fa fa-copy"
                             onClick={() => {
                               copy(bankData?.payAccountData?.IfscCode || "");
                               toast.success("IFSC Code copied");
@@ -379,12 +378,12 @@ const InrDepositRequest = (props) => {
                     </div>
 
                     <div>
-                      <label>Account Type</label>
-                      <p className="text-black font-w600 mb-2">
+                      <label className="text-12 text-gray mb-1">Account Type</label>
+                      <p className="text-12 text-white mb-2">
                         {bankData?.payAccountData?.accountType}
-                        <span className="mx-2 text-black-50 float-end">
+                        <span className="mx-2 float-end">
                           <i
-                            className="cursor-pointer fa fa-copy"
+                            className="cursor-pointer  text-primary fa fa-copy"
                             onClick={() => {
                               copy(bankData?.payAccountData?.accountType || "");
                               toast.success("Account Type copied");
@@ -447,32 +446,30 @@ const InrDepositRequest = (props) => {
         <Modal.Body className="pb-1 pt-3">
           <div className="row">
             <div className="col-md-12 text-center">
-              <div className="mb-5 mt-5">
-                <span className="wardi">
-                  <i className="fa-exclamation-triangle fas text-black font-23"></i>
-                </span>
+              <div className="mb-4">
+                  <Image alt="warning" src="/assets/images/deposit-warning.png" width={80} height={72}/>
               </div>
 
-              <h3>Do not pay via UPI for this deposit</h3>
-              <p className="font-17 mt-3">
+              <h3 className="dep-title">Do not pay via UPI for this deposit</h3>
+              <p className="text-14 text-white mt-3 mb-3">
                 Please deposit funds only via NEFT, RTGS or IMPS. DO NOT use UPI
                 apps such as GooglePay, PhonePe, Paytm, BHIM, etc.
               </p>
 
-              <p className="font-17 mt-3">
+              <p className="text-14 text-white">
                 Note: UPI deposits will be rejected and refunded within 15 days.
                 Infliv will not be responsible for any loss of funds sent via
                 UPI.
               </p>
-
-              <button className="btn btn-danger btn-sm btn-block m-2 w-auto">
+            </div>
+            <div className="col-md-12 mb-3">
+              <button className="btn btn-danger text-16">
                 IMPS, NEFT & RTGS Deposit reflect in INR wallet within 48 hours
               </button>
             </div>
-
-            <div className="col-md-8 m-auto mb-3">
+            <div className="col-md-6 m-auto mb-2">
               <button
-                className="btn btn-success btn-sm btn-block"
+                className="btn btn-success w-100 bg-light-success"
                 onClick={() => {
                   setAknDepMdl(false);
                   setAkApp(true);

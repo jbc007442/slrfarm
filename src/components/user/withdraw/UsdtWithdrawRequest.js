@@ -384,11 +384,11 @@ const UsdtWithdrawRequest = (props) => {
   return (
     <>
      <button className='btn-dark-orange w-100'  onClick={() =>handleWithMdl(true)}>Withdraw USDT</button>
-      <Modal show={showMdl} centered onHide={()=>{!addWAddLoader && handleWithMdl(0)}}>
-        <Modal.Header closeButton>
+      <Modal show={showMdl} centered >
+        <Modal.Header>
           <div>
             {usdtWithRule?.maxUsdtWithTime <= usdtWithRule?.totalWithTime ? (
-              <h5 className="mb-0 text-black">
+              <h5 className="mb-0 text-white text-20">
                 <span className="text-warning">
                   <i className="fa fa-info-circle"></i> Your withdrawal limit has
                   been reached. You can make another withdrawal after 24 hours
@@ -398,7 +398,7 @@ const UsdtWithdrawRequest = (props) => {
               <>
                 <h5 className="mb-0 text-black">
                   {authData?.kycStatus != 1 ? (
-                    <span className="text-warning">
+                    <span className="text-warning text-20">
                       <i className="fa fa-info-circle"></i> Complete Your KYC
                       first{" "}
                       <a href="/kyc">
@@ -424,7 +424,7 @@ const UsdtWithdrawRequest = (props) => {
                 </h5>
 
                 {usdtWithRule?.maxUsdtWithTime > 0 ? (
-                  <p className="mb-0 font-17">
+                  <p className="mb-0 text-16 text-gray">
                     You can withdrawal maximum {usdtWithRule.maxUsdtWithTime}{" "}
                     times in 24 Hours
                   </p>
@@ -716,15 +716,12 @@ const UsdtWithdrawRequest = (props) => {
               </div>
             </div>
           </div>
-        </Modal.Body>
-
-        <Modal.Footer className="justify-content-center">
-          
-
-          {withPinSt &&
+           <div className="row mt-4">
+        {withPinSt &&
           authData?.kycStatus == 1 &&
           authData?.state &&
           usdtWithRule?.maxUsdtWithTime > usdtWithRule?.totalWithTime ? (
+            <div className="col-md-6">
             <button
               className="btn-dark-orange w-100 m-auto"
               onClick={() => sendWithReq()}
@@ -736,11 +733,17 @@ const UsdtWithdrawRequest = (props) => {
                 }
               ></i>{" "}
               Submit
-            </button>
+            </button> </div>
           ) : (
             ""
           )}
-        </Modal.Footer>
+          <div className="col-md-6 m-auto">
+              <button className="btn-outline-secondary w-100" disabled={addWAddLoader} onClick={()=>{!addWAddLoader && handleWithMdl(0)}}>Cancel</button>
+          </div>
+        </div>
+        </Modal.Body>
+
+       
       </Modal>
     </>
   );
