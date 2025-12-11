@@ -8338,3 +8338,57 @@ a{
     line-height: 20px;
     color: rgba(255, 255, 255, 0.8);
 }
+.font-w400{
+     font-weight: 400;
+}
+.bg-info{
+    background-color: rgba(0, 148, 148, 1) !important;
+}
+.bg-light-info{
+    background: rgba(255, 255, 255, 0.6);
+}
+.box-light-info{
+    background: rgba(0, 148, 148, 0.32);
+}
+.bg-light-primary{
+    background:rgba(224, 104, 14, 0.12) !important;
+}
+.liquidity-lp-box{
+    width: 48px;
+    height: 48px;
+    background:linear-gradient(90deg, rgba(0, 201, 141, 1) 0%, rgba(0, 168, 114, 1) 100%);
+    border-radius: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+.liquidity-vlp-box{
+    width: 48px;
+    height: 48px;
+    background:rgba(255, 221, 87, 0.12);
+    border-radius: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+.text-liq-success {
+    color: rgba(3, 142, 40, 1) !important;
+}
+.font-w600{
+    font-weight: 600 !important;
+}
+.text-lpbalance{
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 36px;
+    color: rgba(255, 255, 255, 1);
+}
+.box-purple{
+    width: 40px !important;
+    height: 40px !important;
+    background:linear-gradient(90deg, rgba(99, 102, 241, 1) 0%, rgba(79, 70, 229, 1) 100%);
+}
+.box-primary-40px{
+     width: 40px !important;
+    height: 40px !important;
+}

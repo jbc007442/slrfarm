@@ -25,7 +25,8 @@ export default function Layout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
         <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet"/>
-	
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+
     </Head>
     <body>
       <Authcontext>
@@ -46,6 +47,9 @@ export default function Layout({ children }) {
       <Script src="/assets/js/SmoothScroll.js"></Script>
       <Script src="/assets/js/wow.min.js"></Script>
       <Script src="/assets/js/function.js"></Script>
+      <Script src="/assets/js/bootstrap.bundle.min.js"></Script>
+
+
     </body>
     </html>
   );

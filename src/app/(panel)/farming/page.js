@@ -2,7 +2,7 @@
 import { useEffect,useContext, useState } from "react"
 import {ContextData} from "@/context/authcontext"
 import { getAuth, toFloat,dateconvert, get_currenttime } from "@/utils/comman"
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import Modal from 'react-bootstrap/Modal';
 import CountFillingDays from "@/components/user/farm/CountFillingDays";
 import CountLockingDays from "@/components/user/farm/CountLockingDays";
@@ -10,6 +10,7 @@ import CountRewardTime from "@/components/user/farm/CountRewardTime";
 import {useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image"
+import $ from "jquery"
 export default function Farming() {
 	const Router = useRouter()
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
@@ -40,9 +41,11 @@ export default function Farming() {
 			response = await response.json()
 			setPlanList(response.data)
 			setGstPerc(response.gstPer)
-			// setTimeout(()=>{
-			// 	$('[data-toggle="tooltip"]').tooltip()
-			// },[100])
+			setTimeout(()=>{
+				if (typeof window !== "undefined" && (window).$) {
+						(window).$('[data-toggle="tooltip"]').tooltip();
+					}
+			},[100])
 		}else{
 			response = await response.json()
 			if(response.message == 'Unauthorized'){
@@ -115,9 +118,11 @@ export default function Farming() {
 				// 	openSubbox[k] = false
 				//    setOpenSubbox([...openSubbox])
 				// }
-				// setTimeout(()=>{
-				// 	$('[data-toggle="tooltip"]').tooltip()
-				// },[1000])
+				setTimeout(()=>{
+					if (typeof window !== "undefined" && (window).$) {
+						(window).$('[data-toggle="tooltip"]').tooltip();
+					}
+				},[1000])
 			}else{
 				response = await response.json()
 				if(response.message == 'Unauthorized'){
@@ -310,7 +315,9 @@ export default function Farming() {
             
     } 
 	useEffect(()=>{
-		// $('[data-toggle="tooltip"]').tooltip()
+		if (typeof window !== "undefined" && (window).$) {
+			(window).$('[data-toggle="tooltip"]').tooltip();
+		}
 	},[])
 	const calStakeAmt = (amt) =>{
         let dAmt = amt.split('.')
