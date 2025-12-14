@@ -5,6 +5,7 @@ import {ContextData} from "@/context/authcontext"
 import { getAuth } from "@/utils/comman";
 import toast from "react-hot-toast";
 import Modal from 'react-bootstrap/Modal';
+import {RETAILER_OCCUPATION,RETAILER_INDUSTRI,RETAILER_SOURCEOFINCOME,RETAILER_INCOMERANGE,RETAILER_NONEED_IND} from "@/utils/comman"
 const RetailerForm = (props) =>{
 	const {setIsLogout,authData,setAuthData} = useContext(ContextData)
     const [retailData, setRetailData] = useState({
@@ -17,11 +18,11 @@ const RetailerForm = (props) =>{
         agree: false,
     });
     const [formLoader, setFormLoader] = useState(false);
-    const occupations = process?.env?.RETAILER_OCCUPATION ? JSON.parse(process.env?.RETAILER_OCCUPATION) : [];
-    const industries = process.env?.RETAILER_INDUSTRI ? JSON.parse(process.env?.RETAILER_INDUSTRI) : [];
-    const sourcesOfFund = process.env?.RETAILER_SOURCEOFINCOME ? JSON.parse(process.env?.RETAILER_SOURCEOFINCOME) : [];
-    const incomeRanges = process.env?.RETAILER_INCOMERANGE ? JSON.parse(process.env?.RETAILER_INCOMERANGE) : [];
-    const occ_noneed_ind = process.env.RETAILER_NONEED_IND ? JSON.parse(process.env.RETAILER_NONEED_IND) : [];
+    const occupations = RETAILER_OCCUPATION
+    const industries = RETAILER_INDUSTRI
+    const sourcesOfFund = RETAILER_SOURCEOFINCOME
+    const incomeRanges = RETAILER_INCOMERANGE
+    const occ_noneed_ind = RETAILER_NONEED_IND
     const handleChange = (field, value) => {
         setRetailData((prev) => ({
         ...prev,

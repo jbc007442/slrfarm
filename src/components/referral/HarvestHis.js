@@ -7,7 +7,7 @@ import "flatpickr/dist/flatpickr.css";
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-
+import {EARNLIMIT} from "@/utils/comman"
 const HarvestHis = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [harvestData,setHarvestData] = useState([])
@@ -26,7 +26,7 @@ const HarvestHis = (props) =>{
             page,
             sdate:filterdate(dateRange[0],0),
             edate:filterdate(dateRange[1],1),
-            limit:process.env.EARNLIMIT
+            limit: EARNLIMIT
         })
         });
         if(response.status == 200){
@@ -144,7 +144,7 @@ const HarvestHis = (props) =>{
                         breakLabel="..."
                         nextLabel=">"
                         onPageChange={handlePageClick}
-                        pageRangeDisplayed={process.env.EARNLIMIT}
+                        pageRangeDisplayed={ EARNLIMIT}
                         pageCount={hrtotalPage}
                         previousLabel="<"
                         renderOnZeroPageCount={null}

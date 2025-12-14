@@ -185,7 +185,7 @@ tbody td {
   width: 30px;
 }
 .quisel{
-  margin-left: -10px;
+  margin-left: -13px;
 }
 .w-25px{
   width: 25px !important;
@@ -344,12 +344,12 @@ tbody td {
     100% { -webkit-transform: scale(50) rotate(45deg); opacity: 0; }
 }
 .badge-cyan{
-    background: #5d469e;
+    background: rgba(183, 101, 20, 1);
     border-radius: 4px;
     font-size: 13px;
     align-items: center;
     justify-content: center;
-    border: #765dbf 1px solid;
+    border: 1px solid rgba(183, 101, 20, 1);
     font-weight: 600;
 }
 .swapicon{
@@ -474,13 +474,13 @@ tbody td {
     position: absolute; 
   top: 0; 
   right: 50%;
-    border-top: 2px solid #b4a2e1;
+    border-top: 2px solid #dcdcdc78;
     width: 50%; 
   height: 18px;
 }
 .genealogy-tree li::after{
     right: auto; left: 50%;
-    border-left: 2px solid #ccc;
+    border-left: 2px solid #dcdcdc78;
 }
 .genealogy-tree li:only-child::after, .genealogy-tree li:only-child::before {
     display: none;
@@ -492,7 +492,7 @@ tbody td {
     border: 0 none;
 }
 .genealogy-tree li:last-child::before{
-    border-right: 2px solid #ccc;
+    border-right: 2px solid #dcdcdc78;
     border-radius: 0 5px 0 0;
     -webkit-border-radius: 0 5px 0 0;
     -moz-border-radius: 0 5px 0 0;
@@ -505,7 +505,7 @@ tbody td {
 .genealogy-tree ul ul::before{
     content: '';
     position: absolute; top: 0; left: 50%;
-    border-left: 2px solid #b4a2e1;
+    border-left: 2px solid #dcdcdc78;
     width: 0; height: 20px;
 }
 .genealogy-tree li a{
@@ -528,7 +528,7 @@ tbody td {
 
 /*--------------memeber-card-design----------*/
 .member-view-box{
-    padding:0px 20px;
+    padding:0px 26px;
     text-align: center;
     border-radius: 4px;
     position: relative;
@@ -558,7 +558,7 @@ font-size: 13px !important;
   height: 20px;
   font-size: 10px;
   background: white;
-  color: #5b64cf;
+  color: rgb(14 15 17);
   font-weight: 600;
   margin-right: 7px;
   padding: 10px;
@@ -2231,4 +2231,7 @@ border: #34bdb6 1px solid;
   font-weight: 400;
   line-height: 20px;
   color: rgba(179, 179, 179, 1);
+}
+.liq-mdl{
+  --bs-modal-width: 600px !important;
 }

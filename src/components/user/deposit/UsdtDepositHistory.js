@@ -9,7 +9,7 @@ import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
-
+import {PAGELIMIT} from "@/utils/comman"
 const UsdtDepositHistory = ({ getUsdtDeplist }) => {
   const { setIsLogout } = useContext(ContextData);
 
@@ -40,7 +40,7 @@ const UsdtDepositHistory = ({ getUsdtDeplist }) => {
             type: "1",
             sdate: filterdate(dateRange[0], 0),
             edate: filterdate(dateRange[1], 1),
-            limit: process.env.PAGELIMIT,
+            limit:  PAGELIMIT,
           }),
         }
       );

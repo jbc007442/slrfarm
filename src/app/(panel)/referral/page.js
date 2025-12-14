@@ -19,6 +19,8 @@ import HarvestHis from "@/components/referral/HarvestHis";
 import LpFarming from "@/components/referral/LpFarming";
 import Link from "next/link";
 import Image from "next/image"
+import {MINIMUM_HARVEST_AMOUNT} from "@/utils/comman"
+
 export default function Referral() {
         const [tabType, setTabType] = useState(0);  
         const {setPageLoader,setIsLogout,authData,setAuthData } = useContext(ContextData)
@@ -139,8 +141,8 @@ export default function Referral() {
         const [harMdl,setHarMdl] = useState(false)
         const [harvestDetail,setHarvestDetail] = useState({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
         const handleHarMdl = (t) =>{
-            if(t == 1 && parseFloat(teamFarmActiveAmt) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
-                toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+            if(t == 1 && parseFloat(teamFarmActiveAmt) < parseFloat(MINIMUM_HARVEST_AMOUNT)){
+                toast.error(`You can harvest minimum ₹${MINIMUM_HARVEST_AMOUNT}`)
                 return false
             }
             setHarMdl(t == 1 ? true : false)
@@ -160,8 +162,8 @@ export default function Referral() {
             if(harvestTeamRewardLoader || !teamFarmActiveAmt){
                 return false
             }
-            if(parseFloat(teamFarmActiveAmt) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
-                toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+            if(parseFloat(teamFarmActiveAmt) < parseFloat(MINIMUM_HARVEST_AMOUNT)){
+                toast.error(`You can harvest minimum ₹${MINIMUM_HARVEST_AMOUNT}`)
                 return false
             }
             let authTkn = getAuth()
@@ -289,7 +291,7 @@ export default function Referral() {
                             <div className="preDataLoader h-100"><i className="fa fa-spin spinner-border"></i></div>
                         :
                         <>
-                        <div className="d-flex align-items-center"><p className="refreicons mb-0"><Image src="/assets/images/wallet-refer.png" width={20} height={20} alt="wallet"/></p> <p className="text-14 text-gray mb-0">IFV Balance</p></div>
+                        <div className="d-flex align-items-center"><p className="refreicons mb-0"><Image src="/assets/images/coin-bag.png" width={20} height={20} alt="wallet"/></p> <p className="text-14 text-gray mb-0">IFV Balance</p></div>
                         <div className="row text-center mt-4">
                             <div className="col-6">
                                 <div className="myfriend-active-box">
@@ -315,7 +317,7 @@ export default function Referral() {
                             <>
                             <div className="d-flex align-items-center">
                                 <p className="refreicons mb-0">
-                                    <Image src="/assets/images/wallet-refer.png" width={20} height={20} alt="wallet"/>
+                                    <Image src="/assets/images/coins.svg" width={20} height={20} alt="wallet"/>
                                 </p> 
                                 <p className="text-14 text-gray mb-0">Earned</p>
                                 <p className={(earnStatus == 1 ? "active-box" : "inactive-box")+" text-12 mb-0 ml-auto d-flex align-items-center "}> {earnStatus == 1 ? "Active" : "Inactive"}</p>
@@ -469,9 +471,6 @@ export default function Referral() {
 			</Modal.Body>
         </Modal>
         <Modal show={showPromoMdl} centered className="airdrop-modal" backdrop="static" onHide={()=>setShowPromoMdl(false)}>
-			<Modal.Header closeButton className="mb-0">
-                 
-			</Modal.Header>
 			<Modal.Body>
                 <h5 className="mb-3 airdropmain-tit">Get PROMO Airdrop</h5>
 				<div className="row">

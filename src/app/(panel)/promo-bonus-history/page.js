@@ -7,6 +7,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 import NoDataFound from "@/components/includes/NoDataFound";
+import {PAGELIMIT,PROMOIFV_BONUS_TYPE} from "@/utils/comman"
 export default function PromoBonusHistory() {
    const {setPageLoader,setIsLogout} = useContext(ContextData)
   const [promoBonusData,setPromoBonusData] = useState([])
@@ -29,7 +30,7 @@ export default function PromoBonusHistory() {
 		promoType,
         sdate:filterdate(dateRange[0],0),
         edate:filterdate(dateRange[1],1),
-		limit:process.env.PAGELIMIT
+		limit: PAGELIMIT
       })
     });
    
@@ -61,7 +62,7 @@ export default function PromoBonusHistory() {
       getPromoBonusData()
     }
   }
-  let promoDataType = (process?.env?.PROMOIFV_BONUS_TYPE ? JSON.parse(process.env.PROMOIFV_BONUS_TYPE) : [])
+  let promoDataType = PROMOIFV_BONUS_TYPE
   console.log({promoDataType})
   return (
 		<>
@@ -167,7 +168,7 @@ export default function PromoBonusHistory() {
                     breakLabel="..."
                     nextLabel=">"
                     onPageChange={handlePageClick}
-                    pageRangeDisplayed={process.env.PAGELIMIT}
+                    pageRangeDisplayed={PAGELIMIT}
                     pageCount={totalPage}
                     previousLabel="<"
                     renderOnZeroPageCount={null}

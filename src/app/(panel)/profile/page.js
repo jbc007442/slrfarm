@@ -10,6 +10,7 @@ import WhitelistAddress from "@/components/user/profile/WhitelistAddress";
 import WithdrawalPin from "@/components/user/profile/WithdrawalPin";
 import BankDetails from "@/components/user/profile/Bankdetails";
 import Image from "next/image";
+import {RELATIONTYPE,VERIFICATIONDOCTYPE} from "@/utils/comman"
 export default function Profile() {
   const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const router = useRouter()
@@ -497,8 +498,8 @@ export default function Profile() {
         }
     }
     const [nomineeLoader,setNomineeLoader] = useState(false)
-    let reletives = process?.env?.RELATIONTYPE ? JSON.parse(process?.env?.RELATIONTYPE) : []
-    let docType = process?.env?.VERIFICATIONDOCTYPE ? JSON.parse(process?.env?.VERIFICATIONDOCTYPE) : []
+    let reletives = RELATIONTYPE
+    let docType = VERIFICATIONDOCTYPE
     const changeNominee = async() =>{
         if(nomineeLoader || authData?.kycStatus!=1){
             return false

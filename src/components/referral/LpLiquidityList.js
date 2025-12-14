@@ -4,7 +4,7 @@ import { dateconvert,getAuth,truncEmail } from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-
+import {EARNLIMIT} from "@/utils/comman"
 const LpLiquidityList = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [vlpLoader,setVlpLoader] = useState(true)
@@ -17,7 +17,7 @@ const LpLiquidityList = (props) =>{
 		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
 		body:JSON.stringify({
 			page:p,
-			limit:process.env.EARNLIMIT
+			limit:EARNLIMIT
 		})
 		});
 		if(response.status == 200){
@@ -93,7 +93,7 @@ const LpLiquidityList = (props) =>{
 					breakLabel="..."
 			nextLabel=">"
 			onPageChange={handleVlpPageClick}
-			pageRangeDisplayed={process.env.EARNLIMIT}
+			pageRangeDisplayed={ EARNLIMIT}
 			pageCount={vlpTotalPage}
 			previousLabel="<"
 			renderOnZeroPageCount={null}

@@ -9,6 +9,8 @@ import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import Modal from 'react-bootstrap/Modal';
 import Image from "next/image"
+import NoDataFound from "@/components/includes/NoDataFound"
+import {PAGELIMIT} from "@/utils/comman"
 export default function Liquidity() {
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const LiqType = ['INR-USDT']
@@ -42,7 +44,7 @@ export default function Liquidity() {
 			type,
 			sdate:filterdate(dateRange[0],0),
 			edate:filterdate(dateRange[1],1),
-			limit:process.env.PAGELIMIT
+			limit:PAGELIMIT
 		})
 		});
 	
@@ -454,7 +456,7 @@ export default function Liquidity() {
                                 </div>
                                 <div className="row">
                                     <div className="col-md-12">
-                                    <div className="card">
+                                    <div className="card ">
                                         <div className="row">
                                             <div className="col-md-12"><p className="mb-2 text-white text-20 font-w600">Open LP</p></div>
                                             {lqLoader ? 
@@ -463,7 +465,7 @@ export default function Liquidity() {
                                             <div className="col-md-12">
                                                 <div className="row">
                                                     <div className="col-md-6">
-                                                        <div className="card">
+                                                        <div className="card subcard-bg">
                                                             <div className='row'>
                                                                 <div className='col-md-12 d-flex align-items-center'>
                                                                     <div className='card-icon-box box-purple'>
@@ -480,7 +482,7 @@ export default function Liquidity() {
                                                         </div>
                                                     </div>
                                                     <div className="col-md-6">
-                                                        <div className="card">
+                                                        <div className="card subcard-bg">
                                                             <div className='row'>
                                                                 <div className='col-md-12 d-flex align-items-center'>
                                                                     <div className='card-icon-box box-primary box-primary-40px'>
@@ -546,63 +548,75 @@ export default function Liquidity() {
 										</div>
 									</div>
 								    <div className="card h-auto">
-										<div className="card-header d-block pb-0 border-0">
-											<div className="row">
-												<div className="col-md-5 col-5">
-												    <h4 className="fs-20 text-black">Liquidity</h4>
-												</div>
-												<div className="col-md-7 col-7 text-end">
-													{/* <div className="dropdown"> */}
-														<button className="btn light btn-info p-1">
-														<div className="header-info">
-															<div className="align-items-center d-flex">
-															<img className="w-25px " src={"/assets/user/images/"+liqData?.pair.split('-')[0]+".png"} alt="Icons"/>
-																<img src={"/assets/user/images/"+liqData?.pair.split('-')[1]+".png"} alt="Icons" className="w-25px quisel"/>
-																<h6 className="mb-0 px-2 font-14">{liqData?.pair}</h6></div></div>
-														</button>
-														{/* <div className="dropdown-menu dropdown-menu-end">
-															<div className="dropdown-item ai-icon">
-																{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
-																	return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
-																	<div className="align-items-center d-flex">
-																		<img src={"/assets/user/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
-																		<img className="w-25px quisel" src={"/assets/user/images/"+l.split('-')[1]+".png"} alt="Icons"/>
-																		<h6 className="mb-0 px-2">{l}</h6>
-																	</div>
+										<div className="row">
+											<div className="col-md-5 col-5">
+												<p class="mb-2 text-white text-20 font-w600">Liquidity</p>
+											</div>
+											<div className="col-md-7 col-7 text-end">
+												{/* <div className="dropdown"> */}
+													<button className="btn p-0">
+													<div className="header-info">
+														<div className="align-items-center d-flex">
+															<div className="liq-inrtype"><Image width={15} height={15} src={"/assets/images/"+(liqData?.pair.split('-')[0] == "INR" ? "rupees-icon" : "USDT-sm")+".png"} alt="Icons"/></div>
+															<div className="quisel"><Image width={32} height={32} src={"/assets/images/"+(liqData?.pair.split('-')[1] == "INR" ? "rupees-icon" : "USDT-sm")+".png"} alt="Icons"/></div>
+															<p className="text-14 text-white mb-0 pl-3">{liqData?.pair}</p></div></div>
+													</button>
+													{/* <div className="dropdown-menu dropdown-menu-end">
+														<div className="dropdown-item ai-icon">
+															{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
+																return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
+																<div className="align-items-center d-flex">
+																	<img src={"/assets/user/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
+																	<img className="w-25px quisel" src={"/assets/user/images/"+l.split('-')[1]+".png"} alt="Icons"/>
+																	<h6 className="mb-0 px-2">{l}</h6>
 																</div>
-																})}
-																
 															</div>
-														</div> */}
-													{/* </div> */}
-												</div>
-												<div className="col-md-12 mt-2">
-													{liqInfo?.isOffer ?
-													<p className="mb-0 fs-12"><span className="badge badge-success offeranimation"><span className="">Enjoy {liqInfo?.offerPerc}% VLP Offer</span></span></p>
-													: <p className="mb-0 fs-12"><span className="badge badge-success light">LP Balance : {liqInfo?.LPBalance} LP</span></p>
-													}
-												</div>
-											</div>
-											
-										</div>
-										<div className="card-body pt-3">
-											<div className="form-wrapper">
-												<div className="form-group">
-													<div className="input-group">
-														<div className="input-group-prepend">
-															<span className="input-group-text qui-input">Value of INR-USDT</span>
+															})}
+															
 														</div>
-														<input type="text"  onChange={(e)=>calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="form-control" value={liqData.amount} placeholder="0"/>
+													</div> */}
+												{/* </div> */}
+											</div>
+											<div className="col-md-12 mt-2 mb-2">
+												{liqInfo?.isOffer ?
+												<p className="mb-0 fs-12"><span className="badge badge-success offeranimation"><span className="">Enjoy {liqInfo?.offerPerc}% VLP Offer</span></span></p>
+												: ''
+												}
+											</div>
+										</div>
+										<div className="card subcard-bg pb-2">
+											<div className="row">
+												<div className="col-md-12"><p className="mb-0 text-primary text-12">LP Balance : {liqInfo?.LPBalance} LP</p></div>
+											</div>
+											<div className="row mt-2">
+												<div className="col-md-12">
+													<div className="liq-text">
+														<span>Value of INR-USDT</span>
 													</div>
-													<div className="mt-1 text-end"><span>Minimum Liquidity Value : <b className="text-black">{liqInfo?.minLiquidityAmount} {liqInfo?.ticker}</b></span></div>
+													<input type="text"  onChange={(e)=>calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="liq-input" value={liqData.amount} placeholder="0"/>
 												</div>
 											</div>
-											
-											<div className="row pt-3 align-items-center">
-												<div className="col-sm-12 text-end">
-												<button className='btn  btn-common'  onClick={()=>openCfmModal(1)}>Confirm</button>
-
-												</div>
+										</div>
+										<div className="liq-info-box mt-3">
+											<div className="d-flex align-content-center justify-content-lg-between">
+												<p className="mb-0 text-12 text-gray"><Image alt="icon" src="/assets/images/info-icon.png" width={16} height={18}/> Minimum Liquidity Value</p>
+												<p className="mb-0 text-14 text-white">{liqInfo?.minLiquidityAmount} {liqInfo?.ticker}</p>
+											</div>
+										</div>
+										<div className="mt-3">
+											<button className='btn-dark-orange w-100'  onClick={()=>openCfmModal(1)}>Confirm</button>
+										</div>
+									</div>
+									<div className="liq-info-box mt-3">
+										<div className="w-100 d-flex">
+											<div className="liq-info-subbox">
+												<Image alt="icon" src="/assets/images/info-icon.png" width={16} height={18}/>
+											</div>
+											<div>
+												<p className="mb-2 text-14 text-white">How Liquidity Works</p>
+												<p className="mb-0 text-12 text-gray">
+													Add equal values of INR and USDT to the pool. You'll receive LP tokens representing your share and earn trading fees.
+												</p>
 											</div>
 										</div>
 									</div>
@@ -643,89 +657,55 @@ export default function Liquidity() {
                                         <div className="col-md-12">
                                             <div className='table-box table-responsive'>
                                                 <table className='table'>
+													<thead>
+														<tr>
+															<th className="w-maxcontent">Date</th>
+															<th><div className="w-maxcontent m-auto">Mode</div></th>
+															<th><div className="w-maxcontent m-auto">Pair</div></th>
+															<th><div className="w-maxcontent m-auto">Volume(LPs)</div></th>
+															<th><div className="w-maxcontent m-auto">Amount(INR)</div></th>
+															<th><div className="w-maxcontent m-auto">Amount(USDT)</div></th>
+															<th><div className="w-maxcontent ml-auto">Total (INR)</div></th>
+														</tr>
+													</thead>
                                                     <tbody>
                                                     {liquidityHis.map((s,k)=>{
                                                         return <tr key={k}>
                                                             <td>
-                                                                <div className="w-maxcontent">
-                                                                    <span>Date</span>
-                                                                    <div className="text-dark"><b>{dateconvert(s.date)}</b></div>
+                                                                <div className="w-maxcontent">{dateconvert(s.date)}
                                                                 </div>
                                                             </td>
                                                             <td>
-                                                                <div className="w-maxcontent">
-                                                                    <span>Mode</span>
-                                                                    <div className="text-dark"><span className={"badge light badge-"+(s.mode == 2 ? 'danger' : 'success')}><b>{s.mode == 2 ? 'Remove' : 'Add'}</b></span></div>
+                                                                <div className="w-maxcontent m-auto"><span className={"badge badge-"+(s.mode == 2 ? 'danger' : 'success')}>{s.mode == 2 ? 'Remove' : 'Add'}</span></div>
+                                                            </td>
+                                                            <td>
+                                                                <div className="w-maxcontent m-auto">{s.pair}
                                                                 </div>
                                                             </td>
                                                             <td>
-                                                                <div className="w-maxcontent">
-                                                                    <span>Pair</span>
-                                                                    <div className="text-dark"><b>{s.pair}</b></div>
-                                                                </div>
+                                                                <div className="w-maxcontent m-auto">{s.lpToken} LP</div>
                                                             </td>
                                                             <td>
-                                                                <div className="w-maxcontent">
-                                                                    <span>Volume(LPs)</span>
-                                                                    <div className="text-dark"><b>{s.lpToken} LP</b></div>
-                                                                </div>
+																<div className="w-maxcontent m-auto d-flex">
+																	{s.pair != 'USDT-USDT' ? <><p className='table-rupees-icon mb-0'>₹</p> <span>{s.pair == 'INR-INR' ? s.totalAmount : (s.ticker == 'INR' ? s.amount1 : s.amount2)} INR</span></> : '-'}
+																</div>
                                                             </td>
                                                             <td>
-                                                                <div className="w-maxcontent">
-                                                                    <span>Amount(INR)</span>
-                                                                    <div className="d-flex align-items-center">
-                                                                    {s.pair == 'USDT-USDT' ? 
-                                                                        <h5>-</h5>
-                                                                        :
-                                                                        <>
-                                                                        <div className="mt-1 project-media">
-                                                                                <img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
-                                                                        </div>
-                                                                        <div className="ms-1">
-                                                                            <h5 className="mb-0 pt-1 font-w50 text-black">{s.pair == 'INR-INR' ? s.totalAmount : (s.ticker == 'INR' ? s.amount1 : s.amount2)} INR</h5>
-                                                                        </div></>}
-                                                                    </div>
-                                                                </div>
+																<div className='d-flex w-maxcontent m-auto'>
+																	{s.pair != 'INR-INR' ? <><Image className='table-usdt-icon' src={'/assets/images/USDT-sm.png'} alt={'usdt-icon'} width={20} height={20} unoptimized />{s.pair == 'USDT-USDT' ? toFloat(s.amount1 + s.amount2) : (s.ticker == 'USDT' ? s.amount1 : s.amount2)} USDT <small className="font-12">(₹{s.inrPrice} Each)</small></> : '-'}
+																</div>
                                                             </td>
                                                             <td>
-                                                                <div className="w-maxcontent">
-                                                                    <span>Amount(USDT)</span>
-                                                                    <div className="d-flex align-items-center">
-                                                                        {s.pair == 'INR-INR' ? 
-                                                                        <h5>-</h5>
-                                                                        :
-                                                                        <>
-                                                                        <div className="mt-1 project-media">
-                                                                            <img src={"/assets/user/images/USDT.png"} alt="" className="w-25px h-25px"/>
-                                                                        </div>
-                                                                        <div className="ms-1">
-                                                                            <h5 className="mb-0 pt-1 font-w50 text-black">{s.pair == 'USDT-USDT' ? toFloat(s.amount1 + s.amount2) : (s.ticker == 'USDT' ? s.amount1 : s.amount2)} USDT <small className="font-12">(₹{s.inrPrice} Each)</small></h5>
-                                                                        </div></>
-                                                                        }
-                                                                            
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <div className="w-maxcontent">
-                                                                    <span>Total (INR)</span>
-                                                                    <div className="d-flex align-items-center">
-                                                                        <div className="mt-1 project-media">
-                                                                            <img src={"/assets/user/images/INR.png"} alt="" className="w-25px h-25px"/>
-                                                                        </div>
-                                                                        <div className="ms-1">
-                                                                            <h5 className="mb-0 pt-1 font-w50 text-black">{s.ticker == 'INR' ? s.totalAmount : s.amount2}</h5>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
+																<div className='d-flex w-maxcontent ml-auto'>
+																	<p className='table-rupees-icon mb-0'>₹</p>{s.ticker == 'INR' ? s.totalAmount : s.amount2} INR
+																</div>
                                                             </td>
                                                         </tr>
                                                     })}
                                                     {liquidityHis.length <= 0 ?
                                                         <tr>
-                                                            <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
-                                                                <img src="/assets/user/images/nodata.jpg" className="nodataimg"/>
-                                                                <p><b className="text-black">Liquidity History Not Found</b></p>
+                                                            <td colSpan={7} className="col-md-12 text-center">
+																 <NoDataFound text='Liquidity History Not Found' subText="You don't have any liquidity history yet."/>
                                                             </td>
                                                         </tr>
                                                     :''}
@@ -734,23 +714,17 @@ export default function Liquidity() {
                                             </div>
                                         </div>
                                         {liquidityHis.length > 0 ? 
-                                        <div className="col-xl-12">
+                                        <div className="col-xl-12 page-pagination">
                                             <ReactPaginate
                                                 breakLabel="..."
                                                 nextLabel=">"
                                                 onPageChange={handlePageClick}
-                                                pageRangeDisplayed={process.env.PAGELIMIT}
+                                                pageRangeDisplayed={PAGELIMIT}
                                                 pageCount={totalPage}
                                                 previousLabel="<"
                                                 renderOnZeroPageCount={null}
-                                                containerClassName="float-end pagination pagination-sm pagination-gutter pagination-primary"
-                                                pageClassName="page-item"
-                                                pageLinkClassName="page-link"
-                                                previousLinkClassName="page-link"
-                                                nextLinkClassName="page-link"
+                                                containerClassName="pagination"
                                                 activeClassName="active"
-                                                previousClassName="page-item page-indicator"
-                                                nextClassName="page-item page-indicator"
                                                 />
                                         </div>:''}
                                     </div>
@@ -761,78 +735,94 @@ export default function Liquidity() {
 				</div>
 			</div>
 		</div>
-		<Modal show={showMdl} centered onHide={()=>openCfmModal(0)}>
+		<Modal show={showMdl} centered onHide={()=>openCfmModal(0)} className="liq-mdl">
 			<Modal.Header closeButton>
-                 <h5>Liquidity Confirmation Details</h5>
+                 <p className="liq-text mb-0">Liquidity Confirmation Details</p>
 			</Modal.Header>
 			<Modal.Body>
 			    <div className="col-md-12 mb-1">
-					<div className="row ">
-					{liqData?.liqAmount ? 
-						<div className="col-md-4 border-right-warning">
-							<label className="mb-1">Pay {liqInfo?.ticker}</label>
-							<div>
-								<img src={"/assets/user/images/"+liqInfo?.ticker+".png"} alt="Icons" className=" w-25px"/> <b className="text-black">{toFloat(liqData?.amount / 2,0)} {liqInfo?.ticker}</b>
+					<div className="row mt-3">
+						{liqData?.liqAmount ? 
+						<div className="col-md-4 border-right-warning mb-2">
+							<div className='col-md-12 d-flex align-items-center'>
+								<div className='card-icon-box box-primary box-primary-40px'>
+									<Image src={"/assets/images/"+(liqInfo?.ticker == "INR" ? "rupees-icon" : "doller-icon")+".png"} alt="icon" width={20} height={20} unoptimized />
+								</div>
+								<div>
+									<p className='text-12 text-gray mb-0'>Pay {liqInfo?.ticker}</p>
+									<p className="text-20 text-white font-w400 mb-0">{toFloat(liqData?.amount / 2,0)} <span className="text-12 text-gray">{liqInfo?.ticker}</span></p>
+								</div>
 							</div>
 						</div>:''}
 						{liqData?.liqAmount ? 
-						<div className="col-md-4 border-right-warning">
-							<label className="mb-1">Pay Liquidity Coin</label>
-							<div>
-								<img src={"/assets/user/images/"+liqInfo?.LiqCoinTicker+".png"} alt="Icons" className="w-25px"/> <b className="text-black">{liqData?.liqAmount} {liqInfo?.LiqCoinTicker}</b>
+						<div className="col-md-4 border-right-warning  mb-2">
+							<div className='col-md-12 d-flex align-items-center'>
+								<div className='card-icon-box box-success box-success-40px'>
+									<Image src={"/assets/images/"+(liqInfo?.LiqCoinTicker == "INR" ? "rupees-icon" : "doller-icon")+".png"} alt="icon" width={20} height={20} unoptimized />
+								</div>
+								<div>
+									<p className='text-12 text-gray mb-0'>Pay Liquidity Coin</p>
+									<p className="text-20 text-white font-w400 mb-0">{liqData?.liqAmount} <span className="text-12 text-gray"> {liqInfo?.LiqCoinTicker}</span></p>
+								</div>
 							</div>
 						</div>:''}
 						{liqData?.amount ? 
-						<div className="col-md-4">
-							<label className="mb-1">Total ₹Value</label>
-							<div><b className="text-black">{liqData?.amount} {liqInfo?.ticker}</b></div>
-					
-						</div>
-						: ''}
-						</div>
-						<hr/>
-						{liqData?.lpAmount ? 
-						<>
-						<div className="row ">
-							{liqInfo?.isOffer && <div className="col-md-6">
-								<div className="border-bottom pb-3 text-center">
-									<label className="mb-1">You will Get {liqInfo?.offerPerc}% VLP Offer</label>
-									<div><b className="text-black">{parseFloat((liqData?.lpAmount * liqInfo?.offerPerc)/100,4)} VLP</b></div>
+						<div className="col-md-4  mb-2">
+							<div className='col-md-12 d-flex align-items-center'>
+								<div className='card-icon-box box-primary box-primary-40px'>
+									<Image src={"/assets/images/rupees-icon.png"} alt="icon" width={20} height={20} unoptimized />
 								</div>
-							</div>}
-							<div className="col-md-6 ml-auto">
-								<div className="border-bottom pb-3 text-center">
-									<label className="mb-1">You will Get</label>
-									<div><b className="text-black">{liqData?.lpAmount} LP {liqInfo?.isOffer && liqInfo?.offerPerc > 0 ? '| '+toFloat(liqData?.lpAmount * (liqInfo?.offerPerc / 100))+' VLP' : ''}</b> </div>
+								<div>
+									<p className='text-12 text-gray mb-0'>Total Value</p>
+									<p className="text-20 text-white font-w400 mb-0">{liqData?.amount} <span className="text-12 text-gray">INR</span></p>
 								</div>
 							</div>
 						</div>
-						</>
 						: ''}
-						
-					    <div className="col-md-12">
-						<div className="form-group">
-							<div className="form-check custom-checkbox mt-3 checkbox-info">
-								<input type="checkbox" checked={liqTerms ? true : false} onChange={(e)=>setLiqTerms(e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
-								<label className="form-check-label cursor-pointer" for="customCheckBox3">I understand impermanent loss and no guaranteed APR.</label>
+					</div>
+					{liqData?.lpAmount ? 
+					<>
+					<div className="row mt-4">
+						<div className="col-md-12">
+							<div className="card subcard-bg">
+								{liqInfo?.isOffer &&<div className="col-md-12 text-center mb-3">
+									<p className="mb-1 text-16 text-gray font-w400">You will Get {liqInfo?.offerPerc}% VLP Offer</p>
+									<p className="liq-text mb-0">{parseFloat((liqData?.lpAmount * liqInfo?.offerPerc)/100,4)} VLP</p>
+								</div>}
+								<div className="col-md-12 text-center">
+									<p className="mb-1 text-16 text-gray font-w400">You will Get</p>
+									<p className="liq-text mb-0"><b>{liqData?.lpAmount} LP {liqInfo?.isOffer && liqInfo?.offerPerc > 0 ? '| '+toFloat(liqData?.lpAmount * (liqInfo?.offerPerc / 100))+' VLP' : ''}</b></p>
+								</div>
 							</div>
 						</div>
+					</div>
+					</>
+					: ''}
+					<div className="row">
+						<div className="col-md-12">
+							<div className="form-group">
+								<div className="custom-checkbox mt-3 checkbox-info">
+									<input type="checkbox" checked={liqTerms ? true : false} onChange={(e)=>setLiqTerms(e.target.checked)} className="form-check-input"  id="customCheckBox3" required/>
+									<label className="form-check-label cursor-pointer" htmlFor="customCheckBox3">I understand impermanent loss and no guaranteed APR.</label>
+								</div>
+							</div>
 						</div>
+					</div>
 				</div>
-			   <div className="col-md-4 m-auto">
-				    <button className='btn btn-block btn-sm btn-success' disabled={LiqLoader} onClick={()=>addCoinLiq()}><i className={(LiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> ADD LIQUIDITY</button>
+			   <div className="col-md-12 mt-3">
+				    <button className='btn-dark-orange w-100' disabled={LiqLoader} onClick={()=>addCoinLiq()}><i className={(LiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> ADD LIQUIDITY</button>
 				</div>
 			</Modal.Body>
         </Modal>
-		<Modal show={removelpMdl} centered onHide={()=>openRemoveLpCfmModal(0)}>
-			<Modal.Header closeButton>
-                 <h5>Remove Liquidity LPs</h5>
+		<Modal show={removelpMdl} centered>
+			<Modal.Header>
+                 <p className="liq-text mb-0">Remove Liquidity LPs</p>
 			</Modal.Header>
 			<Modal.Body>
 			    <div className="col-md-12 mb-1">
 					<div className="col-md-12">
 						 <div className="form-group">
-							<label><strong>Available Lp : {liqInfo?.LPBalance} LP</strong></label>
+							<label className="mb-1">Available Lp : {liqInfo?.LPBalance} LP</label>
 							<input onChange={(e)=>countRemoveLpAmt(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} type="text" placeholder="0" value={removeLpAmt} className="form-control"/>
 						</div>
 					</div>
@@ -862,9 +852,13 @@ export default function Liquidity() {
 						:''}
 					</div>
 				</div>
-			   <div className="col-md-12 text-center mt-4">
-				    <button className='btn btn-dark light btn-sm me-1' disabled={removeLiqLoader} onClick={()=>openRemoveLpCfmModal(0)}>Cancel</button>
-				    <button className='btn  btn-sm btn-success' disabled={removeLiqLoader} onClick={()=>removelp()}><i className={(removeLiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Remove</button>
+			   <div className="row mt-4 mb-2">
+					<div className="col-md-6">
+						<button className='btn-outline-secondary w-100' disabled={removeLiqLoader} onClick={()=>openRemoveLpCfmModal(0)}>Cancel</button>
+					</div>
+					<div className="col-md-6">
+				        <button className='btn-dark-orange w-100' disabled={removeLiqLoader} onClick={()=>removelp()}><i className={(removeLiqLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Remove</button>
+					</div>
 				</div>
 			</Modal.Body>
         </Modal>

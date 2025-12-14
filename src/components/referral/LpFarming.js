@@ -4,7 +4,7 @@ import { dateconvert,getAuth} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-
+import {EARNLIMIT} from "@/utils/comman"
 const LpFarming = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [lpFarmLoader,setLpFarmLoader] = useState(true)
@@ -17,7 +17,7 @@ const LpFarming = (props) =>{
 		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
 		body:JSON.stringify({
 			page:p,
-			limit:process.env.EARNLIMIT
+			limit: EARNLIMIT
 		})
 		});
 		if(response.status == 200){
@@ -90,7 +90,7 @@ const LpFarming = (props) =>{
 						breakLabel="..."
 						nextLabel=">"
 						onPageChange={handleHoldVlpPageClick}
-						pageRangeDisplayed={process.env.EARNLIMIT}
+						pageRangeDisplayed={ EARNLIMIT}
 						pageCount={lpFarmListTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}

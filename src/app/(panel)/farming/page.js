@@ -10,7 +10,7 @@ import CountRewardTime from "@/components/user/farm/CountRewardTime";
 import {useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image"
-import $ from "jquery"
+import {MINIMUM_HARVEST_AMOUNT} from "@/utils/comman"
 export default function Farming() {
 	const Router = useRouter()
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
@@ -262,8 +262,8 @@ export default function Farming() {
 	const [harKey,setHarKey] = useState(-1)
 	const [harvestDetail,setHarvestDetail] = useState({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
 	const handleHarMdl = (t,key=-1) =>{
-		if(t == 1 && parseFloat(activeFarmData[key]?.totalRemainHarvestEarn) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
-			toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+		if(t == 1 && parseFloat(activeFarmData[key]?.totalRemainHarvestEarn) < parseFloat(MINIMUM_HARVEST_AMOUNT)){
+			toast.error(`You can harvest minimum ₹${MINIMUM_HARVEST_AMOUNT}`)
 			return false
 		}
 		setHarMdl(t == 1 ? true : false)
@@ -284,8 +284,8 @@ export default function Farming() {
         if(harvestLoader || k < 0 || activeFarmData[k]?.totalRemainHarvestEarn <= 0){
            return false
         }
-		if(parseFloat(activeFarmData[k]?.totalRemainHarvestEarn) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
-			toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+		if(parseFloat(activeFarmData[k]?.totalRemainHarvestEarn) < parseFloat(MINIMUM_HARVEST_AMOUNT)){
+			toast.error(`You can harvest minimum ₹${MINIMUM_HARVEST_AMOUNT}`)
 			return false
 		}
 		setharvestLoader(true)

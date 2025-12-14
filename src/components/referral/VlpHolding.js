@@ -4,7 +4,7 @@ import { dateconvert,getAuth} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-
+import {EARNLIMIT} from "@/utils/comman"
 const VlpHolding = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [holdVlpLoader,setHoldVlpLoader] = useState(true)
@@ -17,7 +17,7 @@ const VlpHolding = (props) =>{
 		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
 		body:JSON.stringify({
 			page:p,
-			limit:process.env.EARNLIMIT
+			limit: EARNLIMIT
 		})
 		});
 		if(response.status == 200){
@@ -87,7 +87,7 @@ const VlpHolding = (props) =>{
 						breakLabel="..."
 						nextLabel=">"
 						onPageChange={handleHoldVlpPageClick}
-						pageRangeDisplayed={process.env.EARNLIMIT}
+						pageRangeDisplayed={ EARNLIMIT}
 						pageCount={holdVlpTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}

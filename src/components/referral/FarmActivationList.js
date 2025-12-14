@@ -4,7 +4,7 @@ import { dateconvert,getAuth,truncEmail } from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-
+import {EARNLIMIT} from "@/utils/comman"
 const FarmActivationList = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [earnInrLoader,setEarnInrLoader] = useState(true)
@@ -17,7 +17,7 @@ const FarmActivationList = (props) =>{
 		headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
 		body:JSON.stringify({
 			page:p,
-			limit:process.env.EARNLIMIT
+			limit: EARNLIMIT
 		})
 		});
 		if(response.status == 200){
@@ -96,7 +96,7 @@ const FarmActivationList = (props) =>{
 						breakLabel="..."
 						nextLabel=">"
 						onPageChange={handleEarnInrPageClick}
-						pageRangeDisplayed={process.env.EARNLIMIT}
+						pageRangeDisplayed={ EARNLIMIT}
 						pageCount={earnInrTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}

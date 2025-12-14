@@ -8,9 +8,8 @@ import "flatpickr/dist/flatpickr.css";
 import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import Link from "next/link";
-import Image from "next/image";
 import NoDataFound from "@/components/includes/NoDataFound";
-
+import {PAGELIMIT} from "@/utils/comman"
 const UsdtWithdrawHistory = (props) => {
   const { setIsLogout } = useContext(ContextData);
   const [dLoader, setdLoader] = useState(true);
@@ -45,7 +44,7 @@ const UsdtWithdrawHistory = (props) => {
             status,
             sdate: filterdate(dateRange[0], 0),
             edate: filterdate(dateRange[1], 1),
-            limit: process.env.PAGELIMIT,
+            limit:  PAGELIMIT,
           }),
         }
       );

@@ -10,6 +10,7 @@ import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
+import {PAGELIMIT} from "@/utils/comman"
 export default function DepositHistory() {
  const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const [depositList,setDepositList] = useState([])
@@ -31,7 +32,7 @@ export default function DepositHistory() {
 			type,
 			sdate:filterdate(dateRange[0],0),
 			edate:filterdate(dateRange[1],1),
-			limit:process.env.PAGELIMIT
+			limit:PAGELIMIT
 		  })
 		});
 	   
@@ -165,7 +166,7 @@ export default function DepositHistory() {
                     breakLabel="..."
                     nextLabel=">"
                     onPageChange={handlePageClick}
-                    pageRangeDisplayed={process.env.PAGELIMIT}
+                    pageRangeDisplayed={PAGELIMIT}
                     pageCount={totalPage}
                     previousLabel="<"
                     renderOnZeroPageCount={null}

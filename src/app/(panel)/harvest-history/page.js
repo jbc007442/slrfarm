@@ -7,6 +7,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 import NoDataFound from "@/components/includes/NoDataFound";
+import {PAGELIMIT} from "@/utils/comman"
 export default function HarvestHistory() {
   const {setPageLoader,setIsLogout} = useContext(ContextData)
   const [harvestData,setHarvestData] = useState([])
@@ -25,7 +26,7 @@ export default function HarvestHistory() {
         page,
         sdate:filterdate(dateRange[0],0),
         edate:filterdate(dateRange[1],1),
-		limit:process.env.PAGELIMIT
+		    limit:PAGELIMIT
       })
     });
    
@@ -160,7 +161,7 @@ export default function HarvestHistory() {
                     breakLabel="..."
                     nextLabel=">"
                     onPageChange={handlePageClick}
-                    pageRangeDisplayed={process.env.PAGELIMIT}
+                    pageRangeDisplayed={PAGELIMIT}
                     pageCount={totalPage}
                     previousLabel="<"
                     renderOnZeroPageCount={null}

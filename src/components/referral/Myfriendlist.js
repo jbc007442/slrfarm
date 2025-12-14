@@ -6,6 +6,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth, truncEmail } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 import NoDataFound from "../includes/NoDataFound";
+import {PAGELIMIT} from "@/utils/comman"
 const Myfriendlist = () =>{
     const {setPageLoader,setIsLogout} = useContext(ContextData)
     
@@ -125,7 +126,7 @@ const Myfriendlist = () =>{
                   breakLabel="..."
                   nextLabel=">"
                   onPageChange={handlePageClick}
-                  pageRangeDisplayed={process.env.PAGELIMIT}
+                  pageRangeDisplayed={ PAGELIMIT}
                   pageCount={totalPage}
                   previousLabel="<"
                   renderOnZeroPageCount={null}

@@ -8,7 +8,7 @@ import "flatpickr/dist/flatpickr.css";
 import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import NoDataFound from "@/components/includes/NoDataFound";
-
+import {PAGELIMIT} from "@/utils/comman"
 const InrWithdrawHistory = (props) => {
   const { setIsLogout } = useContext(ContextData);
 
@@ -41,7 +41,7 @@ const InrWithdrawHistory = (props) => {
             status,
             sdate: filterdate(dateRange[0], 0),
             edate: filterdate(dateRange[1], 1),
-            limit: Number(process.env.PAGELIMIT) || 10,
+            limit:  PAGELIMIT ,
           }),
         }
       );

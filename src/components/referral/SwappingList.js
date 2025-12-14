@@ -4,7 +4,7 @@ import { dateconvert,getAuth, truncEmail} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-
+import {EARNLIMIT} from "@/utils/comman"
 const SwappingList = (props) =>{
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const [swapLoader,setSwapLoader] = useState(true)
@@ -18,7 +18,7 @@ const SwappingList = (props) =>{
             headers:{'content-type': 'application/json','Authentication':'Bearer '+authTkn},
             body:JSON.stringify({
                 page:swapPage,
-                limit:process.env.EARNLIMIT
+                limit: EARNLIMIT
             })
             });
             setPageLoader(false)
@@ -105,7 +105,7 @@ const SwappingList = (props) =>{
 						breakLabel="..."
 						nextLabel=">"
 						onPageChange={handleSwapPageClick}
-						pageRangeDisplayed={process.env.EARNLIMIT}
+						pageRangeDisplayed={ EARNLIMIT}
 						pageCount={swapTotalPage}
 						previousLabel="<"
 						renderOnZeroPageCount={null}

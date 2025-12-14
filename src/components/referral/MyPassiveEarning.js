@@ -5,6 +5,8 @@ import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import toast, { Toaster } from "react-hot-toast"
 import Image from "next/image";
+import {MINIMUM_HARVEST_AMOUNT} from "@/utils/comman"
+
 const MyPassiveEarning = (props) =>{
 	const [referralData,setReferralData] = useState()
 	const [passiveDataLoader,setPassiveDataLoader] = useState(true)
@@ -36,8 +38,8 @@ const MyPassiveEarning = (props) =>{
 	const [harMdl,setHarMdl] = useState(false)
 	const [harvestDetail,setHarvestDetail] = useState({totalAmt:0,serviceFee:0,tds:0,remainAmt:0})
 	const handleHarMdl = (t) =>{
-		if(t == 1 && parseFloat(referralData?.totalAmount) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
-			toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+		if(t == 1 && parseFloat(referralData?.totalAmount) < parseFloat(MINIMUM_HARVEST_AMOUNT)){
+			toast.error(`You can harvest minimum ₹${MINIMUM_HARVEST_AMOUNT}`)
 			return false
 		}
 		setHarMdl(t == 1 ? true : false)
@@ -56,8 +58,8 @@ const MyPassiveEarning = (props) =>{
 		if(harvestLoader || !referralData?.totalAmount){
 			return false
 		}
-		if(parseFloat(referralData?.totalAmount) < parseFloat(process.env.MINIMUM_HARVEST_AMOUNT)){
-			toast.error(`You can harvest minimum ₹${process.env.MINIMUM_HARVEST_AMOUNT}`)
+		if(parseFloat(referralData?.totalAmount) < parseFloat(MINIMUM_HARVEST_AMOUNT)){
+			toast.error(`You can harvest minimum ₹${MINIMUM_HARVEST_AMOUNT}`)
 			return false
 		}
 		let authTkn = getAuth()

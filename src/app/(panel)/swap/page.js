@@ -11,6 +11,7 @@ import Modal from 'react-bootstrap/Modal'
 import { ContextData } from '@/context/authcontext'
 import { getAuth, toFloat, dateconvert, dateconverttime, filterdate, formatCurrency, getCookieData, setCookieData } from '@/utils/comman'
 import NoDataFound from '@/components/includes/NoDataFound'
+import {PAGELIMIT,TWITTER,TELEGRAM,INSTAGRAM,YOUTUBE} from "@/utils/comman"
 export default function Swap() {
   const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
   const swapTypes = ['INR-USDT', 'USDT-INR']
@@ -100,7 +101,7 @@ export default function Swap() {
           type,
           sdate: filterdate(dateRange[0], 0),
           edate: filterdate(dateRange[1], 1),
-          limit: process.env.PAGELIMIT
+          limit: PAGELIMIT
         })
       })
       if (response.status == 200) {
@@ -819,7 +820,7 @@ export default function Swap() {
 							{swapInfo?.promoReward?.followTwitter ? 
 								<button className="promobtn-bg-lightblue promobtn cursor-not-allowed"><i className="mdi mdi-twitter"></i> Following</button>
 							: 
-								<a  href={followStatus._t  >= "2" ? "#" : process.env.TWITTER}><button className="promobtn-bg-lightblue promobtn" onClick={()=>fllowSocial(1,"followTwitter")}><i className="mdi mdi-twitter"></i> {followStatus._t  >= "2" ? "Get Reward" : "Follow"}</button></a>
+								<a  href={followStatus._t  >= "2" ? "#" : TWITTER}><button className="promobtn-bg-lightblue promobtn" onClick={()=>fllowSocial(1,"followTwitter")}><i className="mdi mdi-twitter"></i> {followStatus._t  >= "2" ? "Get Reward" : "Follow"}</button></a>
 
 							}
 							
@@ -834,7 +835,7 @@ export default function Swap() {
 							{swapInfo?.promoReward?.followTelegram ?
 								<button className="promobtn-bg-braown promobtn cursor-not-allowed"><i className="mdi mdi-telegram"></i> Joined</button>
 							: 
-								<a  href={followStatus._tg  >= "2" ? "#" : process.env.TELEGRAM}><button className="promobtn-bg-braown promobtn" onClick={()=>fllowSocial(2,"followTelegram")}><i className="mdi mdi-telegram"></i> {followStatus._tg  >= "2" ? "Get Reward" : "Join"}</button></a>
+								<a  href={followStatus._tg  >= "2" ? "#" : TELEGRAM}><button className="promobtn-bg-braown promobtn" onClick={()=>fllowSocial(2,"followTelegram")}><i className="mdi mdi-telegram"></i> {followStatus._tg  >= "2" ? "Get Reward" : "Join"}</button></a>
 
 							}
 							
@@ -849,7 +850,7 @@ export default function Swap() {
 							{swapInfo?.promoReward?.followInstagram ?
 								<button className="promobtn-bg-pink promobtn cursor-not-allowed" ><i className="mdi mdi-instagram"></i> Following</button>
 							: 
-								<a  href={followStatus._i  >= "2" ? "#" : process.env.INSTAGRAM}><button className="promobtn-bg-pink promobtn" onClick={()=>fllowSocial(3,"followInstagram")}><i className="mdi mdi-instagram"></i> {followStatus._i  >= "2" ? "Get Reward" : "Follow"}</button></a>
+								<a  href={followStatus._i  >= "2" ? "#" : INSTAGRAM}><button className="promobtn-bg-pink promobtn" onClick={()=>fllowSocial(3,"followInstagram")}><i className="mdi mdi-instagram"></i> {followStatus._i  >= "2" ? "Get Reward" : "Follow"}</button></a>
 
 							}
 							
@@ -864,7 +865,7 @@ export default function Swap() {
 							{swapInfo?.promoReward?.followYoutube ? 
 							<button className="promobtn-bg-red promobtn cursor-not-allowed"><i className="mdi mdi-youtube"></i> Subscribed</button>
 							: 
-							<a  href={followStatus._y  >= "2" ? "#" : process.env.YOUTUBE}><button className="promobtn-bg-red promobtn" onClick={()=>fllowSocial(4,"followYoutube")}><i className="mdi mdi-youtube"></i> {followStatus._y  >= "2" ? "Get Reward" :"Subscribe"}</button></a>
+							<a  href={followStatus._y  >= "2" ? "#" : YOUTUBE}><button className="promobtn-bg-red promobtn" onClick={()=>fllowSocial(4,"followYoutube")}><i className="mdi mdi-youtube"></i> {followStatus._y  >= "2" ? "Get Reward" :"Subscribe"}</button></a>
 
 							}
 							

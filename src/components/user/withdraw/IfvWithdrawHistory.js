@@ -8,7 +8,7 @@ import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
-
+import {PAGELIMIT} from "@/utils/comman"
 const IfvWithdrawHistory = (props) => {
   const { setIsLogout } = useContext(ContextData);
   const [dLoader, setdLoader] = useState(true);
@@ -40,7 +40,7 @@ const IfvWithdrawHistory = (props) => {
           status,
           sdate: filterdate(dateRange[0], 0),
           edate: filterdate(dateRange[1], 1),
-          limit: process.env.PAGELIMIT,
+          limit:  PAGELIMIT,
         }),
       }
     );
@@ -239,7 +239,7 @@ const IfvWithdrawHistory = (props) => {
               breakLabel="..."
               nextLabel=">"
               onPageChange={handlePageClick}
-              pageRangeDisplayed={process.env.PAGELIMIT}
+              pageRangeDisplayed={ PAGELIMIT}
               pageCount={totalPage}
               previousLabel="<"
               renderOnZeroPageCount={null}

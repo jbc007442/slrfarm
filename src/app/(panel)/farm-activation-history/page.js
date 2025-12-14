@@ -7,6 +7,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 import NoDataFound from "@/components/includes/NoDataFound";
+import {PAGELIMIT} from "@/utils/comman"
 export default function FarmActivationHistory() {
   const {setPageLoader,setIsLogout} = useContext(ContextData)
   const [farmData,setFarmData] = useState([])
@@ -30,7 +31,7 @@ export default function FarmActivationHistory() {
         status,
         sdate:filterdate(dateRange[0],0),
         edate:filterdate(dateRange[1],1),
-		limit:process.env.PAGELIMIT
+		    limit:PAGELIMIT
       })
     });
    
@@ -150,7 +151,7 @@ export default function FarmActivationHistory() {
                     breakLabel="..."
                     nextLabel=">"
                     onPageChange={handlePageClick}
-                    pageRangeDisplayed={process.env.PAGELIMIT}
+                    pageRangeDisplayed={PAGELIMIT}
                     pageCount={totalPage}
                     previousLabel="<"
                     renderOnZeroPageCount={null}
