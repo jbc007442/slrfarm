@@ -57,8 +57,8 @@ export function FeaturesSection() {
                 <p className='features-des'>Continuous Innovation: We believe in constant improvement and innovation. Our team is always working on new features and enhancements to ensure that InflivExchange remains a leader in the cryptocurrency exchange space, providing our users with the best possible buy experience.</p>
             </div>
         </div>
-        <div className='row'>
-            <div className='col-md-12 feature-note d-flex'>
+        <div className='col-md-12 '>
+            <div className='feature-note d-flex'>
               <i className='mt-1 mx-2 text-info fa fa-info-circle'></i> <p className='mb-0'>At Infliv Exchange, we’re more than just a cryptocurrency exchange, we’re a complete ecosystem built to meet the needs of today’s digital asset traders. Our unwavering commitment to security, performance, and dedicated support makes us a trusted partner in your cryptocurrency trading journey.</p>
             </div>
         </div>

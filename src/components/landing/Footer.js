@@ -6,7 +6,7 @@ export default function Footer(){
 		<footer className="container-fluid custom-section footer-section">
 		<div className="footer-inner">
 			<div className="row">
-				<div className="col-lg-4 col-md-4 wow fadeInUp" data-wow-delay="0.8s">
+				<div className="col-lg-4 col-md-6 col-sm-6  wow fadeInUp" data-wow-delay="0.8s">
 					<div>
 						<Image src="/assets/images/logo/footer-logo.png" alt="Footer Logo" width={95} height={28} /> {/* Adjust width/height as needed */}
 						<p className="footer-des">Infliv is India's most secure peer liquid crypto
@@ -32,13 +32,13 @@ export default function Footer(){
 					</div>
 				</div>
 
-				<div className="col-lg-3 col-md-8 wow fadeInUp offset-lg-1 " data-wow-delay="0.9s">
+				<div className="col-lg-3 col-md-6 col-sm-6 wow fadeInUp offset-lg-1 " data-wow-delay="0.9s">
 					<div>
 
 					{/* Footer Links Start */}
 					<div className="footer-links">
 						<h3 className='footer-link-title'>Company</h3>
-						<ul className="list-inline">
+						<ul className="list-inline mb-0">
 							<li><Link href="/assets/terms-condition.pdf" target="_blank" className='footer-lnk'>Blog</Link></li>
 							<li><Link href="/assets/terms-condition.pdf" target="_blank" className='footer-lnk'>Term Of Use</Link></li>
 							<li><Link href="/assets/privacy-policy.pdf" target="_blank" className='footer-lnk'>Privacy Policy</Link></li>
@@ -50,7 +50,7 @@ export default function Footer(){
 					</div>
 				</div>
 
-				<div className="col-lg-4 wow fadeInUp" data-wow-delay="1s">
+				<div className="col-lg-4 mb-0 wow fadeInUp" data-wow-delay="1s">
 					{/* Footer Links Start */}
 					<div className="footer-links">
 						<h3 className='footer-link-title'>Our Location</h3>
@@ -70,7 +70,7 @@ export default function Footer(){
 					{/* Footer Links End */}
 				</div>
 				<div className="col-lg-12 wow fadeInUp footer-disclaimer" data-wow-delay="1.2s"><div><span className="text-warning">Disclaimer:</span> Cryptocurrency are subject to highly risky investment ideas, here always made security, market, technical, hack and legal risks. Do it at your own risk and never invest more money you can't afford to lose, the prices fluctuate on market demand and supply, Infliv does not guarantee any returns. Use Infliv's services at your own risk.</div></div>
-				<div className="col-lg-12 wow fadeInUp" data-wow-delay="1.3s">
+				<div className="col-lg-12 wow fadeInUp mb-0" data-wow-delay="1.3s">
 					{/* Footer Copyright Text Start */}
 					<div className="footer-copyright-text">
 					<p>Company@ 2024, Infliv Technology Pvt. Ltd. All Rights Reserved.</p>

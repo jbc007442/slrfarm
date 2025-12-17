@@ -5149,7 +5149,7 @@ background: #f0f8ff0d;
     }
 
     .footer-copyright-text{
-        margin-top: 30px;
+        margin-top: 0px;
         padding: 15px 0;
     }
 
@@ -6976,7 +6976,6 @@ tr > td{
 {
     font-weight: 500;        /* Medium */
     font-size: 60px;
-    line-height: 72px;
     letter-spacing: 0;       /* 0% */
     text-align: center;
     text-transform: capitalize;  /* Title Case */
@@ -7091,7 +7090,6 @@ tr > td{
 }
 .features-des{
     font-size: 18px;
-    line-height: 31.5px;
     font-weight: 400;
     color: rgba(255, 255, 255, 1);
     margin-bottom: 20px;
@@ -8359,4 +8357,156 @@ a{
 }
 .navbar1 .main-menu ul .active a{
     color: rgba(187, 103, 21, 1) !important;
+}
+.spinner-border {
+    --bs-spinner-width: 15px !important;
+    --bs-spinner-height: 15px !important;
+}
+@media only screen and (max-width: 766px){
+    .mb-hide{
+        display: none !important;
+    }
+}
+@media only screen and (max-width: 768px){
+    .maintitle{
+        font-size: 30px !important;
+    }
+    .subtitle{
+         font-size: 18px !important;
+    }
+    .accordion-card .accordion-button:after{
+        top: 11px;
+        right: 16px
+    }
+    .journey-des{
+        padding-left: 20px;
+       padding-right: 20px;
+       font-size: 16px;
+    }
+    .journey-title{
+        font-size: 28px;
+    }
+    .accordion-card .accordion-body{
+        margin: 10px 16px;
+    }
+    .journey-box{
+        display: block;
+    }
+    .footer-inner{
+        padding: 26px 0px;
+    }
+    .footer-inner > .row > div{
+        margin-bottom: 25px;
+    }
+    .footer-inner > div{
+        padding-left: 17px;
+    padding-right: 17px;
+    }
+    .contact-box{
+        margin: 0;
+        text-align: center;
+    }
+    
+}
+@media only screen and (max-width: 425px){
+    .maintitle{
+        font-size: 24px !important;
+        display: block;
+    }
+    .subtitle{
+         font-size: 15px !important;
+         text-align: justify;
+         margin-bottom: 31px !important;
+    }
+    .start-countbox{
+        width: 55px;
+        height: 55px;
+    }
+    .start-countbox > img{
+        height: 35px !important;
+        width: 35px !important;
+    }
+    .custom-section{
+        padding-top: 30px !important;
+    }
+    .crypto-icon > img{
+        width: 55px !important;
+        height: 55px !important;
+    }
+    .crypto-item{
+        padding: 5px !important;
+        gap: 0px !important;
+    }
+    .crypto-row{
+        gap: 0 !important;
+    }
+    .header-icon > img{
+        width: 50px !important;
+        height: 50px !important;
+    }
+    .card-header > h2{
+        font-size: 25px !important;
+    }
+    .contact-box{
+        height: 114px;
+        border-radius: 29px;
+    }
+    .contact-email-box{
+        display: block;
+    }
+    .contact-email-input{
+        width: 95%;
+        margin-bottom: 6px;
+        margin-top: 0px;
+        margin-left: 0px;
+    }
+    .contact-email-box > button{
+        width: 95%;
+        margin-right: 0;
+        margin: 0 auto;
+        text-align: center;
+        justify-content: center;
+    }
+    .hero{
+        padding: 102px 0 40px;
+    }
+    .slider-wrapper{
+        height: 300px !important;
+    }
+    .features-title{
+        text-align: center;
+        font-size: 25px;
+    }
+    .features-des{
+        font-size: 15px !important;
+        text-align: justify;
+    }
+    .features-img-box > img{
+        width: 100%;
+        height: auto;
+    }
+    .features-img-box{
+        height: 290px;
+    }
+    .feature-note{
+        padding: 15px 9px;
+    }
+    .startjourney{
+        padding: 46px 3px;
+    }
+    .accordion-card .accordion-body p{
+        font-size: 13px;
+    }
+    .footer-inner{
+        padding: 22px 0px;
+        padding-bottom: 5px;
+    }
+    .footer-inner > div{
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .footer-disclaimer{
+        margin-top: 23px;
+    }
+    
 }

@@ -59,7 +59,7 @@ export function HeroSection() {
                   </p>
                 </div>
 
-                <div className="contact-box">
+                <div className="contact-box mb-2">
                   <div className="contact-email-box">
                     <input type="email" className="contact-email-input" placeholder="Enter your email" />
                     <button className="register-btn">
@@ -191,36 +191,36 @@ export function HeroSection() {
       {/* STATS SECTION */}
       <div className="container">
         <div className='row justify-content-center align-items-center text-center gap-70 pt-55'>
-          <div className='col-md-auto text-center'>
+          <div className='col-md-auto col-sm text-center'>
             <p className='text-grediant mb-0'>230+</p>
-            <p className='infosubtext'>Countries</p>
+            <p className='infosubtext mb-0'>Countries</p>
           </div>
 
-          <div className="col-md-auto d-flex">
+          <div className="col-md-auto d-flex mb-hide">
             <div className="line-gradient mx-4"></div>
           </div>
 
-          <div className='col-md-auto text-center'>
+          <div className='col-md-auto col-sm text-center'>
             <p className='text-grediant mb-0'>32k+</p>
-            <p className='infosubtext'>Qualified Analysis</p>
+            <p className='infosubtext mb-0'>Qualified Analysis</p>
           </div>
 
-          <div className="col-md-auto d-flex">
+          <div className="col-md-auto d-flex mb-hide">
             <div className="line-gradient mx-4"></div>
           </div>
 
-          <div className='col-md-auto text-center'>
+          <div className='col-md-auto col-sm text-center'>
             <p className='text-grediant mb-0'>320+</p>
-            <p className='infosubtext'>Traders</p>
+            <p className='infosubtext mb-0'>Traders</p>
           </div>
 
-          <div className="col-md-auto d-flex">
+          <div className="col-md-auto d-flex mb-hide">
             <div className="line-gradient mx-4"></div>
           </div>
 
-          <div className='col-md-auto text-center'>
+          <div className='col-md-auto col-sm text-center '>
             <p className='text-grediant mb-0'>27k+</p>
-            <p className='infosubtext'>Virtual Strategies</p>
+            <p className='infosubtext mb-0'>Virtual Strategies</p>
           </div>
         </div>
       </div>

@@ -114,7 +114,7 @@ export function CommunityReward() {
           </div>
         </div>
 
-        <div className="col-md-6 d-flex">
+        <div className="col-md-6 mb-4 d-flex">
           <div className="howtostartbox">
             <div className="row">
               <div className="col-md-12">
