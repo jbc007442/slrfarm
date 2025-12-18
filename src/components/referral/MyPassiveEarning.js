@@ -5,7 +5,7 @@ import {ContextData} from "@/context/authcontext"
 import Modal from 'react-bootstrap/Modal';
 import toast, { Toaster } from "react-hot-toast"
 import Image from "next/image";
-import {MINIMUM_HARVEST_AMOUNT} from "@/utils/comman"
+import {MINIMUM_HARVEST_AMOUNT} from "@/utils/constants"
 
 const MyPassiveEarning = (props) =>{
 	const [referralData,setReferralData] = useState()
@@ -96,11 +96,11 @@ const MyPassiveEarning = (props) =>{
 				<div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
 			: <>
 		<div className="row mb-4">
-			<div className="col-md-10"><p className="ref-title">My Passive Earnings</p></div>
+			<div className="col-md-10 mb-2"><p className="ref-title">My Passive Earnings</p></div>
 			<div className="col-md-2"><button className="w-100 btn-dark-orange" disabled={harvestLoader || !referralData?.totalAmount} onClick={()=>{!harvestLoader && referralData?.totalAmount ? handleHarMdl(1) : ''}}>Harvest</button></div>
 		</div>
 		<div className="row">
-			<div className="col-xl-3 col-md-6 col-sm-6 d-flex">
+			<div className="col-xl-3 col-md-6 col-sm-6 d-flex mb-2">
 				<div className="income-card">
 					<div className="d-flex align-items-center">
 						<p className="income-text-heading">
@@ -113,7 +113,7 @@ const MyPassiveEarning = (props) =>{
 					</div>
 				</div>
 			</div>
-			<div className="col-xl-3 col-md-6 col-sm-6 d-flex">
+			<div className="col-xl-3 col-md-6 col-sm-6 d-flex mb-2">
 				<div className="income-card">
 					<div className="d-flex align-items-center">
 						<p className="income-text-heading">
@@ -126,7 +126,7 @@ const MyPassiveEarning = (props) =>{
 					</div>
 				</div>
 			</div>
-			<div className="col-xl-3 col-md-6 col-sm-6 d-flex">
+			<div className="col-xl-3 col-md-6 col-sm-6 d-flex mb-2">
 				<div className="income-card">
 					<div className="d-flex align-items-center">
 						<p className="income-text-heading">
@@ -139,7 +139,7 @@ const MyPassiveEarning = (props) =>{
 					</div>
 				</div>
 			</div>
-			<div className="col-xl-3 col-md-6 col-sm-6 d-flex">
+			<div className="col-xl-3 col-md-6 col-sm-6 d-flex mb-2">
 				<div className="income-card bg-success">
 					<div className="d-flex align-items-center">
 						<p className="income-text-heading">

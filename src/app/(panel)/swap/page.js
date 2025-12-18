@@ -11,7 +11,7 @@ import Modal from 'react-bootstrap/Modal'
 import { ContextData } from '@/context/authcontext'
 import { getAuth, toFloat, dateconvert, dateconverttime, filterdate, formatCurrency, getCookieData, setCookieData } from '@/utils/comman'
 import NoDataFound from '@/components/includes/NoDataFound'
-import {PAGELIMIT,TWITTER,TELEGRAM,INSTAGRAM,YOUTUBE} from "@/utils/comman"
+import {PAGELIMIT,TWITTER,TELEGRAM,INSTAGRAM,YOUTUBE} from "@/utils/constants"
 export default function Swap() {
   const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
   const swapTypes = ['INR-USDT', 'USDT-INR']
@@ -335,10 +335,10 @@ export default function Swap() {
             </div>
           </div>
           <div className='row'>
-            <div className='col-md-4'>
+            <div className='col-xl-4 col-md-6 mb-2'>
               <div className='card'>
                 <div className='row'>
-                  <div className='col-md-7 d-flex align-items-center'>
+                  <div className='col-md-7 col-6 d-flex align-items-center'>
                     <div className='card-icon-box box-primary'>
                       <Image src={'/assets/images/rupees-icon.png'} alt={'rupees-icon'} width={24} height={24} unoptimized />
                     </div>
@@ -347,18 +347,18 @@ export default function Swap() {
                       <p className='card-balance-label mb-0'>INR Balance</p>
                     </div>
                   </div>
-                  <div className='col-md-5 text-right'>
-                    <button className='btn-green mb-2'>Deposit</button>
+                  <div className='col-md-5 col-6 text-right'>
+                    <button className='btn-green mb-2'>Deposit</button><br/>
                     <button className='btn-red'>Withdrawal</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className='col-md-4'>
+            <div className='col-xl-4 col-md-6 mb-2'>
               <div className='card'>
                 <div className='row'>
-                  <div className='col-md-7 d-flex align-items-center'>
+                  <div className='col-md-7 col-6 d-flex align-items-center'>
                     <div className='card-icon-box box-success'>
                       <Image src={'/assets/images/doller-icon.png'} alt={'doller-icon'} width={24} height={24} unoptimized />
                     </div>
@@ -367,18 +367,18 @@ export default function Swap() {
                       <p className='card-balance-label mb-0'>USDT Balance</p>
                     </div>
                   </div>
-                  <div className='col-md-5 text-right'>
-                    <button className='btn-green mb-2'>Deposit</button>
+                  <div className='col-md-5 col-6 text-right'>
+                    <button className='btn-green mb-2'>Deposit</button><br/>
                     <button className='btn-red'>Withdrawal</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className='col-md-4'>
+            <div className='col-xl-4 col-md-6 '>
               <div className='card'>
                 <div className='row'>
-                  <div className='col-md-7 d-flex align-items-center'>
+                  <div className='col-md-7 col-6 d-flex align-items-center'>
                     <div className='card-icon-box box-info'>
                       <Image src={'/assets/images/ifv-icon.png'} alt={'ifv-icon'} width={24} height={24} unoptimized />
                     </div>
@@ -387,18 +387,18 @@ export default function Swap() {
                       <p className='card-balance-label mb-0'>IFV Balance</p>
                     </div>
                   </div>
-                  <div className='col-md-5 text-right'>
-                    <button className='btn-green mb-2'>Deposit</button>
+                  <div className='col-md-5 col-6 text-right'>
+                    <button className='btn-green mb-2'>Deposit</button><br/>
                     <button className='btn-red'>Withdrawal</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className='col-md-4 mt-4'>
+            <div className='col-xl-4 col-md-6 mt-4 '>
               <div className='card'>
                 <div className='row'>
-                  <div className='col-md-7 d-flex align-items-center'>
+                  <div className='col-md-7  col-6 d-flex align-items-center'>
                     <div className='card-icon-box box-pink'>
                       <Image src={'/assets/images/gift-icon.png'} alt={'gift-icon'} width={24} height={24} unoptimized />
                     </div>
@@ -407,7 +407,7 @@ export default function Swap() {
                       <p className='card-balance-label mb-0'>Promo Balance</p>
                     </div>
                   </div>
-                  <div className='col-md-5 text-right'>
+                  <div className='col-md-5 col-6 text-right'>
                     <p className='mb-2 text-white text-18'>Refer and Earn</p>
                     <p className='mb-0 text-14 text-primary'>Copy Link <i className='fa fa-copy'></i></p>
                   </div>
@@ -415,10 +415,10 @@ export default function Swap() {
               </div>
             </div>
 
-            <div className='col-md-4 mt-4'>
+            <div className='col-xl-4 col-md-6 mt-4'>
               <div className='card'>
                 <div className='row'>
-                  <div className='col-md-7 d-flex align-items-center'>
+                  <div className='col-md-7  d-flex align-items-center'>
                     <div className='card-icon-box box-orange'>
                       <Image src={'/assets/images/trade-icon.png'} alt={'trade-icon'} width={24} height={24} unoptimized />
                     </div>
@@ -436,7 +436,7 @@ export default function Swap() {
               </div>
             </div>
 
-            <div className='col-md-4 mt-4'>
+            <div className='col-xl-4 col-md-6 mt-4'>
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-7 d-flex align-items-center'>
@@ -459,7 +459,7 @@ export default function Swap() {
           </div>
 
           <div className='row mt-4'>
-            <div className='col-md-8'>
+            <div className='col-xl-8 col-md-12 mb-3'>
               <div className='card'>
                 <div className='col-lg-12'>
                   <ul className='nav nav-tabs tsm mb-4' role='tablist'>
@@ -593,7 +593,7 @@ export default function Swap() {
               </div>
             </div>
 
-            <div className='col-md-4'>
+            <div className='col-xl-4 col-md-12'>
               <div className='card'>
                   <div className='mb-25'>
 										<h4>Swap <span className='text-swapinfo'>{swapInfo?.pair}</span></h4>

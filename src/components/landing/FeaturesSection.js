@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export function FeaturesSection() {
   return (
-    <div className="container custom-section">
+    <div className="container custom-section" id="features">
         <div className="row align-items-center justify-content-center">
           <div className="row text-center wow fadeInUp" data-wow-delay="0.3s">
              <p className='maintitle'>Our <span> Features</span></p>

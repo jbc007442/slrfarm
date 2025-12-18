@@ -36,19 +36,19 @@ const MyActiveEarning = () =>{
 				:<>
 				<div className="mb-4"><p className="ref-title">My Active VLPs</p></div>
 				<div className="mb-3 row">
-					<div className="col-md-4 d-flex">
+					<div className="col-md-4 d-flex mb-2">
 						<div className="vlpcard">
 							<p className="mb-0 text-14 text-gray">Liquid Level VLP</p>
 							<p className="mb-0 text-20 text-white">{activeEarning?.vlpFromRefLiq} VLP</p>
 						</div>
 					</div>
-					<div className="col-md-4 d-flex">
+					<div className="col-md-4 d-flex mb-2">
 						<div className="vlpcard">
 							<p className="mb-0 text-14 text-gray">Self VLPs</p>
 							<p className="mb-0 text-20 text-white">{activeEarning?.vlpFromSelf} VLP</p>
 						</div>
 					</div>
-					<div className="col-md-4 d-flex">
+					<div className="col-md-4 d-flex mb-2">
 						<div className="vlpcard">
 							<p className="mb-0 text-14 text-gray">Balance</p>
 							<p className="mb-0 text-20 text-white">{activeEarning?.vlpBalance} VLP</p>

@@ -10,7 +10,7 @@ import moment from 'moment';
 import Modal from 'react-bootstrap/Modal';
 import Image from "next/image"
 import NoDataFound from "@/components/includes/NoDataFound"
-import {PAGELIMIT} from "@/utils/comman"
+import {PAGELIMIT} from "@/utils/constants"
 export default function Liquidity() {
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const LiqType = ['INR-USDT']

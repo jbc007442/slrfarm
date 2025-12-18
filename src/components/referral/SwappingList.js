@@ -4,7 +4,7 @@ import { dateconvert,getAuth, truncEmail} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-import {EARNLIMIT} from "@/utils/comman"
+import {EARNLIMIT} from "@/utils/constants"
 const SwappingList = (props) =>{
 	const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const [swapLoader,setSwapLoader] = useState(true)

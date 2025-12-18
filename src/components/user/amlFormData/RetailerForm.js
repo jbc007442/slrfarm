@@ -5,7 +5,7 @@ import {ContextData} from "@/context/authcontext"
 import { getAuth } from "@/utils/comman";
 import toast from "react-hot-toast";
 import Modal from 'react-bootstrap/Modal';
-import {RETAILER_OCCUPATION,RETAILER_INDUSTRI,RETAILER_SOURCEOFINCOME,RETAILER_INCOMERANGE,RETAILER_NONEED_IND} from "@/utils/comman"
+import {RETAILER_OCCUPATION,RETAILER_INDUSTRI,RETAILER_SOURCEOFINCOME,RETAILER_INCOMERANGE,RETAILER_NONEED_IND} from "@/utils/constants"
 const RetailerForm = (props) =>{
 	const {setIsLogout,authData,setAuthData} = useContext(ContextData)
     const [retailData, setRetailData] = useState({

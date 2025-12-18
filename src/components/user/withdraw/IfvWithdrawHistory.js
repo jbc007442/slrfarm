@@ -8,7 +8,7 @@ import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
-import {PAGELIMIT} from "@/utils/comman"
+import {PAGELIMIT} from "@/utils/constants"
 const IfvWithdrawHistory = (props) => {
   const { setIsLogout } = useContext(ContextData);
   const [dLoader, setdLoader] = useState(true);

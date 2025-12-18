@@ -10,7 +10,7 @@ import CountRewardTime from "@/components/user/farm/CountRewardTime";
 import {useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image"
-import {MINIMUM_HARVEST_AMOUNT} from "@/utils/comman"
+import {MINIMUM_HARVEST_AMOUNT} from "@/utils/constants"
 export default function Farming() {
 	const Router = useRouter()
 	const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
@@ -517,7 +517,7 @@ export default function Farming() {
 																							<td style={{"border-bottom": "#33a0964f 1px solid"}}>
 																								<div className="w-maxcontent">
 																									{f?.invoiceId ? <small className="text-success text-12">{f.invoiceId}</small> : ''}
-																									<h5 className="text-16 font-w600 mb-1 mt-2"><span>Farm Enabled</span></h5>
+																									<h5 className="text-14 font-w600 mb-1 mt-2"><span>Farm Enabled</span></h5>
 																									<div className="text-gray text-12">{dateconvert(f.date)}</div>
 																								</div>
 																							</td>

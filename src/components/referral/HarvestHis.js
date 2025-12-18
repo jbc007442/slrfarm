@@ -7,7 +7,7 @@ import "flatpickr/dist/flatpickr.css";
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-import {EARNLIMIT} from "@/utils/comman"
+import {EARNLIMIT} from "@/utils/constants"
 const HarvestHis = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [harvestData,setHarvestData] = useState([])

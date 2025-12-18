@@ -7,7 +7,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 import NoDataFound from "@/components/includes/NoDataFound";
-import {PAGELIMIT} from "@/utils/comman"
+import {PAGELIMIT} from "@/utils/constants"
 export default function FarmActivationHistory() {
   const {setPageLoader,setIsLogout} = useContext(ContextData)
   const [farmData,setFarmData] = useState([])

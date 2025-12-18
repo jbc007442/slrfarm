@@ -8,7 +8,7 @@ import "flatpickr/dist/flatpickr.css";
 import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import NoDataFound from "@/components/includes/NoDataFound";
-import {PAGELIMIT} from "@/utils/comman"
+import {PAGELIMIT} from "@/utils/constants"
 const InrWithdrawHistory = (props) => {
   const { setIsLogout } = useContext(ContextData);
 

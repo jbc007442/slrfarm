@@ -10,7 +10,7 @@ import "flatpickr/dist/flatpickr.css";
 import moment from 'moment';
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
-import {PAGELIMIT} from "@/utils/comman"
+import {PAGELIMIT} from "@/utils/constants"
 export default function DepositHistory() {
  const {setPageLoader,setIsLogout} = useContext(ContextData)
 	const [depositList,setDepositList] = useState([])

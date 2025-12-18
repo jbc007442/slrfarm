@@ -4,7 +4,7 @@ import { dateconvert,getAuth} from "@/utils/comman"
 import {ContextData} from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "../includes/NoDataFound";
-import {EARNLIMIT} from "@/utils/comman"
+import {EARNLIMIT} from "@/utils/constants"
 const LpFarming = (props) =>{
 	const {setIsLogout} = useContext(ContextData)
 	const [lpFarmLoader,setLpFarmLoader] = useState(true)

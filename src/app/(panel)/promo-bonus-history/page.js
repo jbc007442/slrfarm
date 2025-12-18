@@ -7,7 +7,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 import NoDataFound from "@/components/includes/NoDataFound";
-import {PAGELIMIT,PROMOIFV_BONUS_TYPE} from "@/utils/comman"
+import {PAGELIMIT,PROMOIFV_BONUS_TYPE} from "@/utils/constants"
 export default function PromoBonusHistory() {
    const {setPageLoader,setIsLogout} = useContext(ContextData)
   const [promoBonusData,setPromoBonusData] = useState([])

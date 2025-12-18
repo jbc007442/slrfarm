@@ -10,7 +10,7 @@ import WhitelistAddress from "@/components/user/profile/WhitelistAddress";
 import WithdrawalPin from "@/components/user/profile/WithdrawalPin";
 import BankDetails from "@/components/user/profile/Bankdetails";
 import Image from "next/image";
-import {RELATIONTYPE,VERIFICATIONDOCTYPE} from "@/utils/comman"
+import {RELATIONTYPE,VERIFICATIONDOCTYPE} from "@/utils/constants"
 export default function Profile() {
   const {setPageLoader,setIsLogout,authData,setAuthData} = useContext(ContextData)
 	const router = useRouter()

@@ -6,7 +6,7 @@ import moment from 'moment';
 import { dateconvert, filterdate, getAuth, truncEmail } from "@/utils/comman";
 import {ContextData} from "@/context/authcontext"
 import NoDataFound from "../includes/NoDataFound";
-import {PAGELIMIT} from "@/utils/comman"
+import {PAGELIMIT} from "@/utils/constants"
 const Myfriendlist = () =>{
     const {setPageLoader,setIsLogout} = useContext(ContextData)
     
@@ -71,7 +71,7 @@ const Myfriendlist = () =>{
               <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
             :<>
               <div className="row">
-                  <div className="col-md-5 col-sm-6 col-xl-3">
+                  <div className="col-md-5 col-sm-6 col-xl-3 mb-2">
                       <div className="form-group">
                           <label className="mb-1">Date</label>
                           <div>
@@ -79,7 +79,7 @@ const Myfriendlist = () =>{
                           </div>
                       </div>
                   </div>
-                  <div className="col-md-4 col-sm-4 col-sm-6 col-xl-2">
+                  <div className="col-md-4 col-sm-4 col-sm-6 col-xl-2 mb-2">
                       <div className="form-group">
                           <label className="mb-1">Username</label>
                           <input  value={username} onChange={(e)=>setUsername(e.target.value)} className="form-control" placeholder="Enter Username"/>
