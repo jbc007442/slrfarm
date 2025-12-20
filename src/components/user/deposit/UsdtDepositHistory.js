@@ -9,7 +9,7 @@ import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
-import {PAGELIMIT} from "@/utils/constants"
+import { PAGELIMIT } from "@/utils/constants"
 const UsdtDepositHistory = ({ getUsdtDeplist }) => {
   const { setIsLogout } = useContext(ContextData);
 
@@ -40,7 +40,7 @@ const UsdtDepositHistory = ({ getUsdtDeplist }) => {
             type: "1",
             sdate: filterdate(dateRange[0], 0),
             edate: filterdate(dateRange[1], 1),
-            limit:  PAGELIMIT,
+            limit: PAGELIMIT,
           }),
         }
       );
@@ -89,16 +89,11 @@ const UsdtDepositHistory = ({ getUsdtDeplist }) => {
             <div className="col-md-3">
               <div className="form-group">
                 <label className="mb-1">
-                  <strong>Date</strong>
+                  Date
                 </label>
                 <div>
-                  <Flatpickr
-                    className="form-control"
-                    options={{ mode: "range" }}
-                    value={dateRange}
-                    dateFormat="Y-m-d"
-                    onChange={(e) => setDateRange(e)}
-                  />
+                  <Flatpickr className="form-control" options={{ mode: "range", dateFormat: "Y-m-d" }} value={dateRange} onClose={(selectedDates) => { if (selectedDates.length === 2) setDateRange(selectedDates) }} />
+
                 </div>
               </div>
             </div>
@@ -122,80 +117,80 @@ const UsdtDepositHistory = ({ getUsdtDeplist }) => {
             </div>
           </div>
 
-        <div className='table-box table-responsive'>
-           <table className='table'>
-            <thead>
-                    <tr>
-                    <th className="text-left">Date</th>
-                    <th><div className="w-maxcontent m-auto">Amount</div></th>
-                    <th><div className="w-maxcontent m-auto">Address</div></th>
-                    <th><div className="w-maxcontent ml-auto">Hash</div></th>
-                    </tr>
-            </thead>
-                <tbody>
+          <div className='table-box table-responsive'>
+            <table className='table'>
+              <thead>
+                <tr>
+                  <th className="text-left">Date</th>
+                  <th><div className="w-maxcontent m-auto">Amount</div></th>
+                  <th><div className="w-maxcontent m-auto">Address</div></th>
+                  <th><div className="w-maxcontent ml-auto">Hash</div></th>
+                </tr>
+              </thead>
+              <tbody>
                 {depositList.map((d, k) => (
-                    <tr key={k}>
+                  <tr key={k}>
                     <td>
-                        <div className="w-maxcontent">{dateconvert(d.date)}</div>
+                      <div className="w-maxcontent">{dateconvert(d.date)}</div>
                     </td>
                     <td>
-                        <div className="w-maxcontent m-auto">{d.amount} USDT</div>
+                      <div className="w-maxcontent m-auto">{d.amount} USDT</div>
                     </td>
                     <td>
-                        <div className="w-maxcontent m-auto">
+                      <div className="w-maxcontent m-auto">
                         <Link
-                            href={`${process.env.EXPURL}address/${d.address}`}
-                            className="text-white"
-                            target="_blank"
+                          href={`${process.env.EXPURL}address/${d.address}`}
+                          className="text-white"
+                          target="_blank"
                         >
-                            {d.address.substr(0, 5) +
-                                "....." +
-                                d.address.substr(-5)}
-                           
+                          {d.address.substr(0, 5) +
+                            "....." +
+                            d.address.substr(-5)}
+
                         </Link>
-                        </div>
+                      </div>
                     </td>
 
                     <td>
-                        <div className="w-maxcontent ml-auto">
+                      <div className="w-maxcontent ml-auto">
                         <Link
-                            href={`${process.env.EXPURL}tx/${d.hash}`}
-                            className="text-white"
-                            target="_blank"
+                          href={`${process.env.EXPURL}tx/${d.hash}`}
+                          className="text-white"
+                          target="_blank"
                         >
-                            {d.hash.substr(0, 5) +
-                                "....." +
-                                d.hash.substr(-5)}
+                          {d.hash.substr(0, 5) +
+                            "....." +
+                            d.hash.substr(-5)}
                         </Link>
-                        </div>
+                      </div>
                     </td>
-                    </tr>
+                  </tr>
                 ))}
-                 {depositList.length <= 0 ?
-                    <tr>
-                        <td colSpan={4} className="col-md-12 text-center">
-                            <NoDataFound text="Transaction History Not Found" subText="You don't have any deposit history yet."/>
-                        </td>
-                    </tr>
-                    : ''}
-                </tbody>
-            
+                {depositList.length <= 0 ?
+                  <tr>
+                    <td colSpan={4} className="col-md-12 text-center">
+                      <NoDataFound text="Transaction History Not Found" subText="You don't have any deposit history yet." />
+                    </td>
+                  </tr>
+                  : ''}
+              </tbody>
+
             </table>
-        </div>
+          </div>
 
           {depositList.length > 0 && (
             <div className="col-xl-12 page-pagination">
-            <ReactPaginate
-              breakLabel="..."
-              nextLabel=">"
-              onPageChange={handlePageClick}
-              pageRangeDisplayed={3}
-              pageCount={totalPage}
-              previousLabel="<"
-              renderOnZeroPageCount={null}
-              containerClassName="pagination"
-              activeClassName="active"
-            /></div>
+              <ReactPaginate
+                breakLabel="..."
+                nextLabel=">"
+                onPageChange={handlePageClick}
+                pageRangeDisplayed={3}
+                pageCount={totalPage}
+                previousLabel="<"
+                renderOnZeroPageCount={null}
+                containerClassName="pagination"
+                activeClassName="active"
+              /></div>
           )}
         </>
       )}

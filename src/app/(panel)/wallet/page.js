@@ -225,7 +225,7 @@ export default function Wallet() {
           </div>
 
           <div className='row'>
-            <div className='col-md-4 d-flex'>
+            <div className='col-md-6 col-xl-4 col-sm-6 mb-4 d-flex'>
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-12 d-flex align-items-center'>
@@ -239,13 +239,13 @@ export default function Wallet() {
                   </div>
                 </div>
                 <div className='row mt-3'>
-                  <div className='col-md-6 pr-0'><InrWithdrawRequest bankData={bankData} isWithPinSet={withPinSt} refreshWithHis = {()=>get_inr_with_history()}/></div>
-                  <div className='col-md-6'><InrDepositRequest bankData={bankData} getInrdepData={()=>get_inr_dep_history()}/></div>
+                  <div className='col-md-6 col-6 d-flex pr-0'><InrWithdrawRequest bankData={bankData} isWithPinSet={withPinSt} refreshWithHis={() => get_inr_with_history()} /></div>
+                  <div className='col-md-6 col-6 d-flex'><InrDepositRequest bankData={bankData} getInrdepData={() => get_inr_dep_history()} /></div>
                 </div>
               </div>
             </div>
 
-            <div className='col-md-4 d-flex'>
+            <div className='col-md-6 col-xl-4 col-sm-6 mb-4 d-flex'>
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-12 d-flex align-items-center'>
@@ -259,14 +259,14 @@ export default function Wallet() {
                   </div>
                 </div>
                 <div className='row mt-3'>
-                  <div className='col-md-6 pr-0'><UsdtWithdrawRequest withFee = {walletData?.usdtWithFee} usdtWithRule = {walletData?.usdtWithRule} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis = {()=>get_usdt_with_history()}/></div>
-                  <div className='col-md-6'><button className="btn-dark-secondary w-100" disabled={!isDeposit} onClick={()=>{setDepCoin('USDT');setShowMdl(isDeposit ? true : false)}}>Deposit USDT</button>
+                  <div className='col-md-6 col-6 d-flex pr-0'><UsdtWithdrawRequest withFee={walletData?.usdtWithFee} usdtWithRule={walletData?.usdtWithRule} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis={() => get_usdt_with_history()} /></div>
+                  <div className='col-md-6 col-6 d-flex'><button className="btn-dark-secondary w-100" disabled={!isDeposit} onClick={() => { setDepCoin('USDT'); setShowMdl(isDeposit ? true : false) }}>Deposit USDT</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className='col-md-4 d-flex'>
+            <div className='col-md-6 col-xl-4 col-sm-6 mb-4 d-flex'>
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-12 d-flex align-items-center'>
@@ -280,17 +280,17 @@ export default function Wallet() {
                   </div>
                 </div>
                 <div className='row mt-3'>
-                  <div className='col-md-6 pr-0'>    
-                    <IfvWithdrawRequest withFee = {walletData?.ifvWithFee} ifvUsdtPrice={walletData?.ifvUsdtPrice} ifvWithRule={walletData?.ifvWithRule}  refreshWithHis = {()=>get_ifv_with_history()}/>
+                  <div className='col-md-6 col-6 d-flex pr-0'>
+                    <IfvWithdrawRequest withFee={walletData?.ifvWithFee} ifvUsdtPrice={walletData?.ifvUsdtPrice} ifvWithRule={walletData?.ifvWithRule} refreshWithHis={() => get_ifv_with_history()} />
                   </div>
-                  <div className='col-md-6'>
-                      <button className="btn-dark-secondary w-100" disabled={!isDeposit} onClick={()=>{setDepCoin('IFV');setShowMdl(isDeposit ? true : false)}}>Deposit IFV</button>
-                    </div>
+                  <div className='col-md-6 col-6 d-flex'>
+                    <button className="btn-dark-secondary w-100" disabled={!isDeposit} onClick={() => { setDepCoin('IFV'); setShowMdl(isDeposit ? true : false) }}>Deposit IFV</button>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className='col-md-4 mt-4 d-flex'>
+            <div className='col-md-6 col-xl-4 col-sm-6 mb-4 d-flex'>
               <div className='card justify-content-center'>
                 <div className='row'>
                   <div className='col-md-12 d-flex align-items-center'>
@@ -306,7 +306,7 @@ export default function Wallet() {
               </div>
             </div>
 
-            <div className='col-md-4 mt-4 d-flex'>
+            <div className='col-md-6 col-xl-4 col-sm-6 mb-4 d-flex'>
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-12 d-flex align-items-center'>
@@ -325,7 +325,7 @@ export default function Wallet() {
               </div>
             </div>
 
-            <div className='col-md-4 mt-4 d-flex'>
+            <div className='col-md-6 col-xl-4 col-sm-6 mb-4 d-flex'>
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-12 d-flex align-items-center'>
@@ -339,79 +339,79 @@ export default function Wallet() {
                   </div>
                 </div>
                 <div className='row mt-3'>
-                  <div className='col-md-6 pr-0'><button className='btn-outline-secondary w-100'>USDT: <span className='text-success'>₹94.09</span></button></div>
-                  <div className='col-md-6'><button className='btn-outline-secondary  w-100'>IFV: <span className='text-success'>₹0.3579</span></button></div>
+                  <div className='col-md-6 col-6 d-flex pr-0'><button className='btn-outline-secondary w-100'>USDT: <span className='text-success'>₹94.09</span></button></div>
+                  <div className='col-md-6 col-6 d-flex'><button className='btn-outline-secondary  w-100'>IFV: <span className='text-success'>₹0.3579</span></button></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className='row mt-4'>
+          <div className='row'>
             <div className='col-md-12'>
               <div className='card'>
                 <div className="col-lg-12">
-                  <ul className="nav nav-tabs tsm mb-4" role="tablist">
+                  <ul className="nav nav-tabs tsm friendtab  mb-4" role="tablist">
                     <li className="nav-item">
-                      <a className={"nav-link cursor-pointer "+(fdType == 0 ? "active" : "")} data-bs-toggle="tab" onClick={()=>{setFdType(0);setTabType(0);get_inr_with_history()}}><span>Withdraw History</span></a>
+                      <a className={"nav-link cursor-pointer " + (fdType == 0 ? "active" : "")} data-bs-toggle="tab" onClick={() => { setFdType(0); setTabType(0); get_inr_with_history() }}><span>Withdraw History</span></a>
                     </li>
                     <li className="nav-item">
-                      <a className={"nav-link cursor-pointer "+(fdType == 1 ? "active" : "")} data-bs-toggle="tab" onClick={()=>{setFdType(1);setTabType(0);get_inr_dep_history()}}><span>Deposit History</span></a>
+                      <a className={"nav-link cursor-pointer " + (fdType == 1 ? "active" : "")} data-bs-toggle="tab" onClick={() => { setFdType(1); setTabType(0); get_inr_dep_history() }}><span>Deposit History</span></a>
                     </li>
                   </ul>
                   <div className="tab-content">
-                    <div className={"tab-pane "+(fdType == 0 ? "active" : "")}>
+                    <div className={"tab-pane " + (fdType == 0 ? "active" : "")}>
                       <div className='row'>
                         <div className='col-md-7'>
                           <ul className="nav nav-tabs wallet-tab tsm mb-4" role="tablist">
                             <li className="nav-item">
-                              <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} data-bs-toggle="tab" onClick={()=>{setTabType(0);get_inr_with_history()}}><span>INR Withdraw History</span></a>
+                              <a className={"nav-link cursor-pointer " + (tabType == 0 ? 'active' : '')} data-bs-toggle="tab" onClick={() => { setTabType(0); get_inr_with_history() }}><span>INR Withdraw History</span></a>
                             </li>
                             <li className="nav-item">
-                              <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} data-bs-toggle="tab" onClick={()=>{setTabType(1);get_usdt_with_history()}}><span>USDT Withdraw History</span></a>
+                              <a className={"nav-link cursor-pointer " + (tabType == 1 ? 'active' : '')} data-bs-toggle="tab" onClick={() => { setTabType(1); get_usdt_with_history() }}><span>USDT Withdraw History</span></a>
                             </li>
                             <li className="nav-item">
-                              <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} data-bs-toggle="tab" onClick={()=>{setTabType(2);get_ifv_with_history()}}><span>IFV Withdraw History</span></a>
+                              <a className={"nav-link cursor-pointer " + (tabType == 2 ? 'active' : '')} data-bs-toggle="tab" onClick={() => { setTabType(2); get_ifv_with_history() }}><span>IFV Withdraw History</span></a>
                             </li>
                           </ul>
                         </div>
                       </div>
                       <div className="tab-content">
-                        <div className={"tab-pane "+(tabType == 0 ? 'active' : '')}>
-                          <InrWithdrawHistory getInrWithlist={getInrWithlist}/>
+                        <div className={"tab-pane " + (tabType == 0 ? 'active' : '')}>
+                          <InrWithdrawHistory getInrWithlist={getInrWithlist} />
                         </div>
-                        <div className={"tab-pane "+(tabType == 1 ? 'active' : '')}>
-                          <UsdtWithdrawHistory getUsdtWithlist={getUsdtWithlist}/>
+                        <div className={"tab-pane " + (tabType == 1 ? 'active' : '')}>
+                          <UsdtWithdrawHistory getUsdtWithlist={getUsdtWithlist} />
                         </div>
-                        <div className={"tab-pane "+(tabType == 2 ? 'active' : '')}>
-                          <IfvWithdrawHistory getIfvWithlist={getIfvWithlist}/>
+                        <div className={"tab-pane " + (tabType == 2 ? 'active' : '')}>
+                          <IfvWithdrawHistory getIfvWithlist={getIfvWithlist} />
                         </div>
                       </div>
                     </div>
-                    <div className={"tab-pane "+(fdType == 1 ? "active" : "")}>
+                    <div className={"tab-pane " + (fdType == 1 ? "active" : "")}>
                       <div className='row'>
                         <div className='col-md-7'>
                           <ul className="nav nav-tabs wallet-tab tsm mb-4" role="tablist">
                             <li className="nav-item">
-                              <a className={"nav-link cursor-pointer "+(tabType == 0 ? 'active' : '')} data-bs-toggle="tab" onClick={()=>{setTabType(0);get_inr_dep_history()}}><span>INR Deposit History</span></a>
+                              <a className={"nav-link cursor-pointer " + (tabType == 0 ? 'active' : '')} data-bs-toggle="tab" onClick={() => { setTabType(0); get_inr_dep_history() }}><span>INR Deposit History</span></a>
                             </li>
                             <li className="nav-item">
-                              <a className={"nav-link cursor-pointer "+(tabType == 1 ? 'active' : '')} data-bs-toggle="tab" onClick={()=>{setTabType(1);get_usdt_dep_history()}}><span>USDT Deposit History</span></a>
+                              <a className={"nav-link cursor-pointer " + (tabType == 1 ? 'active' : '')} data-bs-toggle="tab" onClick={() => { setTabType(1); get_usdt_dep_history() }}><span>USDT Deposit History</span></a>
                             </li>
                             <li className="nav-item">
-                              <a className={"nav-link cursor-pointer "+(tabType == 2 ? 'active' : '')} data-bs-toggle="tab" onClick={()=>{setTabType(2);get_ifv_dep_history()}}><span>IFV Deposit History</span></a>
+                              <a className={"nav-link cursor-pointer " + (tabType == 2 ? 'active' : '')} data-bs-toggle="tab" onClick={() => { setTabType(2); get_ifv_dep_history() }}><span>IFV Deposit History</span></a>
                             </li>
                           </ul>
                         </div>
                       </div>
                       <div className="tab-content">
-                        <div className={"tab-pane "+(tabType == 0 ? 'active' : '')}>
-                          <InrDepositHistory getInrDeplist={getInrDeplist}/>  
+                        <div className={"tab-pane " + (tabType == 0 ? 'active' : '')}>
+                          <InrDepositHistory getInrDeplist={getInrDeplist} />
                         </div>
-                        <div className={"tab-pane "+(tabType == 1 ? 'active' : '')}>
-                          <UsdtDepositHistory getUsdtDeplist={getUsdtDeplist}/>
+                        <div className={"tab-pane " + (tabType == 1 ? 'active' : '')}>
+                          <UsdtDepositHistory getUsdtDeplist={getUsdtDeplist} />
                         </div>
-                        <div className={"tab-pane "+(tabType == 2 ? 'active' : '')}>
-                          <IfvDepositHistory getIfvDeplist={getIfvDeplist}/>
+                        <div className={"tab-pane " + (tabType == 2 ? 'active' : '')}>
+                          <IfvDepositHistory getIfvDeplist={getIfvDeplist} />
                         </div>
                       </div>
                     </div>
@@ -423,49 +423,49 @@ export default function Wallet() {
 
         </div>
       </div>
-      <Modal show={showMdl} className="cusmdl" centered  backdrop="static" onHide={()=>setShowMdl(false)}>
-			<Modal.Header closeButton>
-			    <div className="text-center">
-              <h5 className="mb-0 text-black-50">{authData?.kycStatus!=1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "BEP20"}</h5>
-			    </div>
-			</Modal.Header>
-			<Modal.Body>
-               <div className={"col-md-12 "}>
-                    {authData?.kycStatus!=1 ? 
-                        <div className="withoverlay"></div>
-                    : ''}
-                    <div className={"row "+(authData?.kycStatus!=1 ? "withopecity" : "")}>
-                        <div className="col-md-12">
-                            <p className="mb-1 deposit-warning">
-                                {/* <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23}/></span> */}
-                                <span>
-                                    {walletData?.depositPrimaryAdd!='' ? <>Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted <span className="text-success">{walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6)}</span> deposit wallet address.</> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
-                                </span>
-                            </p>
-                        </div>
-                        <div className="col-md-12 mt-3">
-                            <label className='mb-1 font-13'>DESTINATION ADDRESS</label>
-                            <span className="form-control d-flex w-100 align-items-center"><span className="dep-padd text-success">{process.env.MOTHER_WALLET}</span><span className="dep-cpy"><i className="fa fa-copy cursor-pointer text-success" onClick={()=>copyAddress()}></i></span></span>
-                        </div>
-                        <div className="col-md-12 mt-3">
-                            <label className='font-13 mb-1'>CONFIRMATION</label>
-                            <p className="text-12 text-white mb-0">1 network confirmation(s)</p>
-                        </div>
-                        <div className="col-md-12 mt-3">
-                            <div className='d-flex'><h6 className="text-white mb-2"><Image alt='info' width={16} height={16} src="/assets/images/info-white.png"/></h6><p className='mb-2 disclaimer'>Disclaimer</p>  </div>
-                            <ul className="text-black">
-                                <li className='mb-2 text-12 text-gray'>{walletData?.depositPrimaryAdd!='' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0,8)+'.....'+walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
-                                <li className='mb-2 text-12 text-gray'>If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0,8)+'.....'+process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
-                                <li className='mb-2 text-12 text-gray'>Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
-                                <li className='mb-2 text-12 text-gray'>Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
-                            </ul>
-                        </div>
-				    </div>
-                </div>
-			</Modal.Body>
-			
-        </Modal>
-      <AddWhitelistAddress showMdl={addWltMdl} setShowMdl={setAddWltMdl} userData={userData}  />
+      <Modal show={showMdl} className="cusmdl" centered backdrop="static" onHide={() => setShowMdl(false)}>
+        <Modal.Header closeButton>
+          <div className="text-center">
+            <h5 className="mb-0 text-black-50">{authData?.kycStatus != 1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "BEP20"}</h5>
+          </div>
+        </Modal.Header>
+        <Modal.Body>
+          <div className={"col-md-12 "}>
+            {authData?.kycStatus != 1 ?
+              <div className="withoverlay"></div>
+              : ''}
+            <div className={"row " + (authData?.kycStatus != 1 ? "withopecity" : "")}>
+              <div className="col-md-12">
+                <p className="mb-1 deposit-warning">
+                  {/* <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23}/></span> */}
+                  <span>
+                    {walletData?.depositPrimaryAdd != '' ? <>Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted <span className="text-success">{walletData?.depositPrimaryAdd?.substr(0, 8) + '.....' + walletData?.depositPrimaryAdd?.substr(-6)}</span> deposit wallet address.</> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
+                  </span>
+                </p>
+              </div>
+              <div className="col-md-12 mt-3">
+                <label className='mb-1 font-13'>DESTINATION ADDRESS</label>
+                <span className="form-control d-flex w-100 align-items-center"><span className="dep-padd text-success">{process.env.MOTHER_WALLET}</span><span className="dep-cpy"><i className="fa fa-copy cursor-pointer text-success" onClick={() => copyAddress()}></i></span></span>
+              </div>
+              <div className="col-md-12 mt-3">
+                <label className='font-13 mb-1'>CONFIRMATION</label>
+                <p className="text-12 text-white mb-0">1 network confirmation(s)</p>
+              </div>
+              <div className="col-md-12 mt-3">
+                <div className='d-flex'><h6 className="text-white mb-2"><Image alt='info' width={16} height={16} src="/assets/images/info-white.png" /></h6><p className='mb-2 disclaimer'>Disclaimer</p>  </div>
+                <ul className="text-black">
+                  <li className='mb-2 text-12 text-gray'>{walletData?.depositPrimaryAdd != '' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0, 8) + '.....' + walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
+                  <li className='mb-2 text-12 text-gray'>If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0, 8) + '.....' + process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
+                  <li className='mb-2 text-12 text-gray'>Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
+                  <li className='mb-2 text-12 text-gray'>Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Modal.Body>
+
+      </Modal>
+      <AddWhitelistAddress showMdl={addWltMdl} setShowMdl={setAddWltMdl} userData={userData} />
 
     </>
   );

@@ -8,7 +8,7 @@ import "flatpickr/dist/flatpickr.css";
 import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import NoDataFound from "@/components/includes/NoDataFound";
-import {PAGELIMIT} from "@/utils/constants"
+import { PAGELIMIT } from "@/utils/constants"
 const InrWithdrawHistory = (props) => {
   const { setIsLogout } = useContext(ContextData);
 
@@ -41,7 +41,7 @@ const InrWithdrawHistory = (props) => {
             status,
             sdate: filterdate(dateRange[0], 0),
             edate: filterdate(dateRange[1], 1),
-            limit:  PAGELIMIT ,
+            limit: PAGELIMIT,
           }),
         }
       );
@@ -95,13 +95,7 @@ const InrWithdrawHistory = (props) => {
               <div className="form-group">
                 <label className="mb-1">Date</label>
                 <div>
-                  <Flatpickr
-                    className="form-control"
-                    options={{ mode: "range" }}
-                    value={dateRange}
-                    onChange={(e) => setDateRange(e)}
-                    dateFormat="Y-m-d"
-                  />
+                  <Flatpickr className="form-control" options={{ mode: "range", dateFormat: "Y-m-d" }} value={dateRange} onClose={(selectedDates) => { if (selectedDates.length === 2) setDateRange(selectedDates) }} />
                 </div>
               </div>
             </div>
@@ -143,71 +137,71 @@ const InrWithdrawHistory = (props) => {
 
           <div className='table-box table-responsive'>
             <table className='table'>
-                    <thead>
-                    <tr>
-                    <th className="text-left">Date</th>
-                    <th><div className="w-maxcontent m-auto">Amount</div></th>
-                    <th><div className="w-maxcontent m-auto">Fees</div></th>
-                    <th><div className="w-maxcontent m-auto">Total Amount</div></th>
-                    <th><div className="w-maxcontent m-auto">Remark</div></th>
-                    <th><div className="w-maxcontent m-auto">System Remark</div></th>
-                    <th><div className="w-maxcontent ml-auto">Status</div></th>
-                    </tr>
-                </thead>
-                  <tbody>
-                    {withList.map((d, k) => (
-                      <tr key={k}>
-                        <td>{dateconvert(d.date)}</td>
-                        <td><div className='w-maxcontent m-auto'>₹{d.amount}</div></td>
-                        <td><div className='w-maxcontent m-auto'>₹{d.fees}</div></td>
-                        <td><div className='w-maxcontent m-auto'>₹{d.amountWithFee}</div></td>
-                        <td><div className='w-maxcontent m-auto'> {d.remark}</div></td>
-                        <td><div className='w-maxcontent m-auto'> {d.systemRemark}</div></td>
-                        <td><div className="w-maxcontent ml-auto">
-                              <span
-                                className={
-                                  "badge-custom badge-custom-" +
-                                  (d.status == 0
-                                    ? "warning"
-                                    : d.status == 1
-                                    ? "success"
-                                    : "danger")
-                                }
-                              >
-                                {d.status == 0
-                                  ? "Pending"
-                                  : d.status == 1
-                                  ? "Approved"
-                                  : "Rejected"}
-                              </span>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                    {withList.length <= 0 ?
-                    <tr>
-                        <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
-                           <NoDataFound text="Transaction History Not Found" subText="You don't have any withdraw history yet."/>
-                        </td>
-                    </tr>
-                    : ''}
-                  </tbody>
-              </table>
-            </div>
+              <thead>
+                <tr>
+                  <th className="text-left">Date</th>
+                  <th><div className="w-maxcontent m-auto">Amount</div></th>
+                  <th><div className="w-maxcontent m-auto">Fees</div></th>
+                  <th><div className="w-maxcontent m-auto">Total Amount</div></th>
+                  <th><div className="w-maxcontent m-auto">Remark</div></th>
+                  <th><div className="w-maxcontent m-auto">System Remark</div></th>
+                  <th><div className="w-maxcontent ml-auto">Status</div></th>
+                </tr>
+              </thead>
+              <tbody>
+                {withList.map((d, k) => (
+                  <tr key={k}>
+                    <td>{dateconvert(d.date)}</td>
+                    <td><div className='w-maxcontent m-auto'>₹{d.amount}</div></td>
+                    <td><div className='w-maxcontent m-auto'>₹{d.fees}</div></td>
+                    <td><div className='w-maxcontent m-auto'>₹{d.amountWithFee}</div></td>
+                    <td><div className='w-maxcontent m-auto'> {d.remark}</div></td>
+                    <td><div className='w-maxcontent m-auto'> {d.systemRemark}</div></td>
+                    <td><div className="w-maxcontent ml-auto">
+                      <span
+                        className={
+                          "badge-custom badge-custom-" +
+                          (d.status == 0
+                            ? "warning"
+                            : d.status == 1
+                              ? "success"
+                              : "danger")
+                        }
+                      >
+                        {d.status == 0
+                          ? "Pending"
+                          : d.status == 1
+                            ? "Approved"
+                            : "Rejected"}
+                      </span>
+                    </div>
+                    </td>
+                  </tr>
+                ))}
+                {withList.length <= 0 ?
+                  <tr>
+                    <td colSpan={7} className="col-md-12 pb-3 pt-3 text-center">
+                      <NoDataFound text="Transaction History Not Found" subText="You don't have any withdraw history yet." />
+                    </td>
+                  </tr>
+                  : ''}
+              </tbody>
+            </table>
+          </div>
 
           {withList.length > 0 ? (
-             <div className="col-xl-12 page-pagination">
-            <ReactPaginate
-              breakLabel="..."
-              nextLabel=">"
-              onPageChange={handlePageClick}
-              pageRangeDisplayed={5}
-              pageCount={totalPage}
-              previousLabel="<"
-              renderOnZeroPageCount={null}
-              containerClassName="pagination"
-              activeClassName="active"
-            /></div>
+            <div className="col-xl-12 page-pagination">
+              <ReactPaginate
+                breakLabel="..."
+                nextLabel=">"
+                onPageChange={handlePageClick}
+                pageRangeDisplayed={5}
+                pageCount={totalPage}
+                previousLabel="<"
+                renderOnZeroPageCount={null}
+                containerClassName="pagination"
+                activeClassName="active"
+              /></div>
           ) : (
             ""
           )}

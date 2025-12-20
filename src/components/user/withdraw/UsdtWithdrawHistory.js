@@ -9,7 +9,7 @@ import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
-import {PAGELIMIT} from "@/utils/constants"
+import { PAGELIMIT } from "@/utils/constants"
 const UsdtWithdrawHistory = (props) => {
   const { setIsLogout } = useContext(ContextData);
   const [dLoader, setdLoader] = useState(true);
@@ -44,7 +44,7 @@ const UsdtWithdrawHistory = (props) => {
             status,
             sdate: filterdate(dateRange[0], 0),
             edate: filterdate(dateRange[1], 1),
-            limit:  PAGELIMIT,
+            limit: PAGELIMIT,
           }),
         }
       );
@@ -98,13 +98,7 @@ const UsdtWithdrawHistory = (props) => {
                 <label className="mb-1">
                   Date
                 </label>
-                <Flatpickr
-                  className="form-control"
-                  options={{ mode: "range" }}
-                  value={dateRange}
-                  dateFormat="Y-m-d"
-                  onChange={(e) => setDateRange(e)}
-                />
+                <Flatpickr className="form-control" options={{ mode: "range", dateFormat: "Y-m-d" }} value={dateRange} onClose={(selectedDates) => { if (selectedDates.length === 2) setDateRange(selectedDates) }} />
               </div>
             </div>
 
@@ -146,120 +140,122 @@ const UsdtWithdrawHistory = (props) => {
           </div>
 
           {/* ================= Table ================= */}
-            <div className='table-box table-responsive'>
-                <table className='table'>
-                    <thead>
-                        <tr>
-                            <th className="text-left">Date</th>
-                            <th><div className="w-maxcontent m-auto">Amount</div></th>
-                            <th><div className="w-maxcontent m-auto">Fee</div></th>
-                            <th><div className="w-maxcontent m-auto">Total Amount</div></th>
-                            <th><div className="w-maxcontent m-auto">Address</div></th>
-                            <th><div className="w-maxcontent m-auto">Hash</div></th>
-                            <th><div className="w-maxcontent m-auto">Status</div></th>
-                            <th><div className="w-maxcontent ml-auto">Action</div></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    {withList.map((d, k) => (
-                      <tr key={k}>
-                        <td><div className="w-maxcontent">{dateconvert(d.date)}</div></td>
-                        <td><div className='w-maxcontent m-auto'>{d.amount} USDT</div></td>
-                        <td><div className='w-maxcontent m-auto'>{d.fee} USDT</div></td>
-                        <td><div className='w-maxcontent m-auto'>{d.totalAmount} USDT</div></td>
-                        <td>
-                          <div className="w-maxcontent m-auto">
-                            <Link
-                              href={`${process.env.EXPURL}address/${d.address}`}
-                              className="text-white"
-                              target="_blank"
-                            >
-                                {d.address.substr(0, 5) +
-                                  "....." +
-                                  d.address.substr(-5)}
-                             
-                            </Link>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="w-maxcontent m-auto">
-                            {d.hash ? (
-                              <Link
-                                href={`${process.env.EXPURL}tx/${d.hash}`}
-                                className="text-white"
-                                target="_blank"
-                              >
-                                  {d.hash.substr(0, 5) +
-                                    "....." +
-                                    d.hash.substr(-5)}
-                                
-                              </Link>
-                            ) : (
-                              "-"
-                            )}
-                          </div>
-                        </td>
-                        <td>
-                          <div className="w-maxcontent m-auto">
-                            <span
-                              className={
-                                "badge-custom badge-custom-" +
-                                (d.status == 0
-                                  ? "warning"
-                                  : d.status == 1
-                                  ? "success"
-                                  : "danger")
-                              }
-                            >
-                              {d.status == 0
-                                ? "Pending"
-                                : d.status == 1
-                                ? "Approved"
-                                : "Rejected"}
-                            </span>
-                          </div>
-                        </td>
+          <div className='table-box table-responsive'>
+            <table className='table'>
+              <thead>
+                <tr>
+                  <th className="text-left">Date</th>
+                  <th><div className="w-maxcontent m-auto">Amount</div></th>
+                  <th><div className="w-maxcontent m-auto">Fee</div></th>
+                  <th><div className="w-maxcontent m-auto">Total Amount</div></th>
+                  <th><div className="w-maxcontent m-auto">Address</div></th>
+                  <th><div className="w-maxcontent m-auto">Hash</div></th>
+                  <th><div className="w-maxcontent m-auto">Status</div></th>
+                  <th><div className="w-maxcontent ml-auto">Action</div></th>
+                </tr>
+              </thead>
+              <tbody>
+                {withList.map((d, k) => (
+                  <tr key={k}>
+                    <td><div className="w-maxcontent">{dateconvert(d.date)}</div></td>
+                    <td><div className='w-maxcontent m-auto'>{d.amount} USDT</div></td>
+                    <td><div className='w-maxcontent m-auto'>{d.fee} USDT</div></td>
+                    <td><div className='w-maxcontent m-auto'>{d.totalAmount} USDT</div></td>
+                    <td>
+                      <div className="w-maxcontent m-auto">
+                        <Link
+                          href={`${process.env.EXPURL}address/${d.address}`}
+                          className="text-white"
+                          target="_blank"
+                        >
+                          {d.address.substr(0, 5) +
+                            "....." +
+                            d.address.substr(-5)}
 
-                        <td className="text-right">
-                          {d.invoiceUrl ? (
-                            <a
-                              download={true}
-                              href={`/invoices/withdraw/${d.invoiceUrl}`} className="btn-download"
-                            >
-                                <i className="fa fa-download"></i>
-                            </a>
-                          ) : (
-                            ""
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                    {withList.length <= 0 ?
-                        <tr>
-                            <td colSpan={8} className="col-md-12 pb-3 pt-3 text-center">
-                                <NoDataFound text="Transaction History Not Found" subText="You don't have any withdraw history yet."/>
-                            </td>
-                        </tr>
-                        : ''}
-                  </tbody>
-                
-              </table>
-            </div>
+                        </Link>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="w-maxcontent m-auto">
+                        {d.hash ? (
+                          <Link
+                            href={`${process.env.EXPURL}tx/${d.hash}`}
+                            className="text-white"
+                            target="_blank"
+                          >
+                            {d.hash.substr(0, 5) +
+                              "....." +
+                              d.hash.substr(-5)}
+
+                          </Link>
+                        ) : (
+                          "-"
+                        )}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="w-maxcontent m-auto">
+                        <span
+                          className={
+                            "badge-custom badge-custom-" +
+                            (d.status == 0
+                              ? "warning"
+                              : d.status == 1
+                                ? "success"
+                                : "danger")
+                          }
+                        >
+                          {d.status == 0
+                            ? "Pending"
+                            : d.status == 1
+                              ? "Approved"
+                              : "Rejected"}
+                        </span>
+                      </div>
+                    </td>
+
+                    <td>
+                      <div className="w-maxcontent ml-auto">
+                        {d.invoiceUrl ? (
+                          <a
+                            download={true}
+                            href={`/invoices/withdraw/${d.invoiceUrl}`}
+                          >
+                            <span className="btn-download"><i className="fa fa-download"></i></span>
+                          </a>
+                        ) : (
+                          ""
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {withList.length <= 0 ?
+                  <tr>
+                    <td colSpan={8} className="col-md-12 pb-3 pt-3 text-center">
+                      <NoDataFound text="Transaction History Not Found" subText="You don't have any withdraw history yet." />
+                    </td>
+                  </tr>
+                  : ''}
+              </tbody>
+
+            </table>
+          </div>
 
           {/* ================= Pagination ================= */}
           {withList.length > 0 && (
             <div className="col-xl-12 page-pagination">
-            <ReactPaginate
-              breakLabel="..."
-              nextLabel=">"
-              onPageChange={handlePageClick}
-              pageRangeDisplayed={5}
-              pageCount={totalPage}
-              previousLabel="<"
-              renderOnZeroPageCount={null}
-              containerClassName="pagination"
-              activeClassName="active"
-            /></div>
+              <ReactPaginate
+                breakLabel="..."
+                nextLabel=">"
+                onPageChange={handlePageClick}
+                pageRangeDisplayed={5}
+                pageCount={totalPage}
+                previousLabel="<"
+                renderOnZeroPageCount={null}
+                containerClassName="pagination"
+                activeClassName="active"
+              /></div>
           )}
         </>
       )}

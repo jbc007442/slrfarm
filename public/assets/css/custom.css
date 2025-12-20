@@ -8887,9 +8887,44 @@ a {
     .card-balance {
         font-size: 17px !important;
     }
+
+    .ref-title {
+        font-size: 18px !important;
+    }
+
+    .btn-share-link {
+        padding: 12px 44px !important;
+    }
+
+    .btn-cpy {
+        display: none;
+    }
+
+    .ser-btn {
+        margin-top: 5px !important;
+    }
+}
+
+.btn-cpy {
+    padding-left: 5px;
+}
+
+@media only screen and (max-width: 532px) {
+    .wallet-tab {
+        background: transparent;
+        box-shadow: none;
+        border-top: none;
+        border-right: none;
+        border-left: none;
+        border-radius: 0px !important;
+        width: inherit;
+    }
 }
 
 @media only screen and (max-width: 425px) {
+
+
+
     .friendtab {
         font-size: 14px !important;
     }
@@ -9049,6 +9084,26 @@ a {
     }
 }
 
+@media only screen and (max-width: 350px) {
+    .no-data-title {
+        font-size: 14px !important;
+        margin-bottom: 1px !important;
+    }
+
+    .no-data-text {
+        font-size: 13px !important;
+    }
+
+    .card-balance {
+        font-size: 16px !important;
+    }
+
+    .card-icon-box {
+        width: 40px;
+        height: 40px;
+    }
+}
+
 @media only screen and (max-width: 330px) {
     .friendtab {
         font-size: 12px !important;
@@ -9094,4 +9149,14 @@ a {
 
 .liq-border {
     border-right: rgba(81, 81, 81, 1) 1px solid;
+}
+
+.swal2-popup {
+    color: #dfdfdf !important;
+    background: #1e1d1d !important;
+}
+
+div:where(.swal2-icon).swal2-warning {
+    border-color: #ab600f !important;
+    color: #ab600f !important;
 }
