@@ -2996,8 +2996,8 @@ header.main-header .header-sticky.active {
     background: var(--divider-color);
     color: var(--primary-color);
     border-radius: 10px;
-    width: 40px;
-    height: 40px;
+    width: 35px;
+    height: 35px;
     margin: 0 5px;
     font-weight: 600;
     line-height: 1em;
@@ -8238,7 +8238,7 @@ a {
 }
 
 .text-gray {
-    color: rgba(179, 179, 179, 1);
+    color: rgba(179, 179, 179, 1) !important;
 }
 
 .alert-success {
@@ -8812,7 +8812,25 @@ a {
     }
 }
 
+.swap-wallet-btn {
+    text-align: right;
+}
+
+.swap-wallet-btn>button {
+    margin-bottom: .5rem;
+}
+
 @media only screen and (max-width: 768px) {
+    .swap-wallet-btn {
+        text-align: center;
+        margin-top: 10px;
+        margin-bottom: 0px !important;
+    }
+
+    .swap-wallet-btn>button {
+        margin: 5px;
+    }
+
     .maintitle {
         font-size: 30px !important;
     }
@@ -8865,9 +8883,22 @@ a {
     .friendtab {
         width: inherit;
     }
+
+    .card-balance {
+        font-size: 17px !important;
+    }
 }
 
 @media only screen and (max-width: 425px) {
+    .friendtab {
+        font-size: 14px !important;
+    }
+
+    .page-title {
+        font-size: 24px !important;
+        margin-bottom: 12px !important;
+    }
+
     .maintitle {
         font-size: 24px !important;
         display: block;
@@ -9012,8 +9043,55 @@ a {
         height: 32px;
         width: 32px;
     }
+
+    .card-balance {
+        font-size: 19px !important;
+    }
+}
+
+@media only screen and (max-width: 330px) {
+    .friendtab {
+        font-size: 12px !important;
+    }
+
+    .nav-tabs .nav-item.show .nav-link,
+    .nav-tabs .nav-link {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
 }
 
 ::-webkit-scrollbar {
     height: 5px;
+}
+
+.btn-close {
+    --bs-btn-close-bg: url(/assets/images/close-icon.svg);
+}
+
+/* Order Details Modal - First Row Border Radius */
+.orderdetail tr:first-child th:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.orderdetail tr:first-child td:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.orderdetail-pair-success {
+    background: rgba(5, 223, 114, 0.32);
+    border-radius: 3px;
+    border: none;
+}
+
+.orderdetail-pair-danger {
+    background: rgba(251, 44, 54, 0.32);
+    border-radius: 3px;
+    border: none;
+}
+
+.liq-border {
+    border-right: rgba(81, 81, 81, 1) 1px solid;
 }
