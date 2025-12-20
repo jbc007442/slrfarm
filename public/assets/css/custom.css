@@ -7646,7 +7646,7 @@ tr>td {
     background: linear-gradient(90deg, rgba(173, 70, 255, 1) 0%, rgba(246, 51, 154, 1) 100%);
 }
 
-.box-purple {
+.box-wallet-purple {
     background: linear-gradient(90deg, rgba(99, 102, 241, 1) 0%, rgba(79, 70, 229, 1) 100%);
 }
 
@@ -8900,13 +8900,46 @@ a {
         display: none;
     }
 
-    .ser-btn {
-        margin-top: 5px !important;
+
+
+    .mother-wallet {
+        margin-bottom: 10px;
+        margin-top: 10px;
+        justify-content: left;
     }
 }
 
 .btn-cpy {
     padding-left: 5px;
+}
+
+@media only screen and (max-width: 543px) {
+    .mother-wallet {
+        display: block;
+    }
+
+    .mother-wallet>div {
+        display: flex;
+    }
+
+    .mother-wallet>div>span {
+        color: #fff;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        border-radius: 12px;
+        width: auto;
+        font-size: 14px;
+        font-weight: 400;
+        display: flex;
+        overflow: hidden;
+    }
+
+    .mother-wallet>div>span>span {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 92%;
+        overflow: hidden;
+    }
 }
 
 @media only screen and (max-width: 532px) {

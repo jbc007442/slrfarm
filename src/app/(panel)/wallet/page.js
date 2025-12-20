@@ -270,7 +270,7 @@ export default function Wallet() {
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-12 d-flex align-items-center'>
-                    <div className='card-icon-box box-purple'>
+                    <div className='card-icon-box box-wallet-purple'>
                       <Image src="/assets/images/trade-icon.png" alt='trade icon' width={24} height={24} unoptimized />
                     </div>
                     <div>
@@ -329,7 +329,7 @@ export default function Wallet() {
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-12 d-flex align-items-center'>
-                    <div className='card-icon-box box-purple'>
+                    <div className='card-icon-box box-wallet-purple'>
                       <Image src="/assets/images/trade-icon.png" alt="trade icon" width={24} height={24} unoptimized />
                     </div>
                     <div>
