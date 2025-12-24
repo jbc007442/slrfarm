@@ -152,7 +152,7 @@ export function Navbar() {
         </div>
 
       </header>
-      {openReg ? <Register openMdl={openReg} /> : ''}
+      {openReg ? <Register openMdl={openReg} closeRegMdl={() => setOpenReg(false)} /> : ''}
       {openLogin ? <Login openMdl={openLogin} /> : ''}
     </>
   );

@@ -648,8 +648,8 @@ export default function Profile() {
                         <div className='col-md-12'>
                             <div className='card'>
                                 <div className="row">
-                                    <div className="col-md-10">
-                                        <div className="d-flex align-content-center">
+                                    <div className="col-md-8 col-xl-10">
+                                        <div className="d-flex align-content-center profile-img-box">
                                             <div>
                                                 <Image src="/assets/images/user.jpg" className="profile-img" alt="profile" width={100} height={100} />
                                             </div>
@@ -660,7 +660,7 @@ export default function Profile() {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="col-md-2 text-right align-content-center">
+                                    <div className="col-md-4 col-xl-2 badge-box">
                                         {authData?.userRole == 2 ?
                                             <button className="btn-dark-orange">
                                                 <i className="fas fa-crown  mr-1"></i> Super Trader
@@ -746,7 +746,7 @@ export default function Profile() {
                                                     <p className="text-12 mb-0 text-gray">Add an extra layer of security</p>
                                                 </div>
                                             </div>
-                                            <div className="col-md-2 align-items-center col-md-2 d-flex justify-content-lg-end">
+                                            <div className="col-md-2 align-items-center col-md-2 d-flex justify-content-end">
                                                 <div className="custom-control custom-switch">
                                                     <input type="checkbox" className="custom-control-input" checked={isOnOff} id="customSwitch1" onChange={(e) => getQrcode(e)} />
                                                     <label className="custom-control-label" htmlFor="customSwitch1"></label>
@@ -926,12 +926,12 @@ export default function Profile() {
                                     <h4>MY GST No.</h4>
                                 </div>
                                 <div className="row">
-                                    <div className="col-md-10">
+                                    <div className="col-md-8 col-xl-10">
                                         <div className="form-group mb-2">
                                             <input type="text" className="form-control" value={gstno} onKeyDown={e => e.key === 'Enter' && changeGstno()} onChange={(e) => setGstno(e.target.value)} placeholder="Enter Your GST No." />
                                         </div>
                                     </div>
-                                    <div className="col-md-2 align-items-center d-flex">
+                                    <div className="col-md-4 col-xl-2 align-items-center d-flex">
                                         <button className="w-100  btn-dark-orange" onClick={() => changeGstno()} disabled={gstLoader}>{gstLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
                                     </div>
                                 </div>
@@ -939,13 +939,13 @@ export default function Profile() {
                                     <h4>Your Nickname</h4>
                                 </div>
                                 <div className="row">
-                                    <div className="col-md-10">
-                                        <div className="form-group">
+                                    <div className="col-md-8 col-xl-10">
+                                        <div className="form-group mb-2">
                                             <input type="text" className="form-control" value={nickname} onKeyDown={e => e.key === 'Enter' && addnickname()} onChange={(e) => setNickname(e.target.value)} placeholder="Enter Your Nickname" />
                                         </div>
                                     </div>
-                                    <div className="col-md-2 align-items-center d-flex">
-                                        <button className="btn-dark-orange" onClick={() => addnickname()} disabled={nicknameLoader}>{nicknameLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
+                                    <div className="col-md-4 col-xl-2 align-items-center d-flex">
+                                        <button className="w-100 btn-dark-orange" onClick={() => addnickname()} disabled={nicknameLoader}>{nicknameLoader ? <i className={"fa spinner-border fa-spin"}></i> : ""} Save</button>
                                     </div>
                                 </div>
                             </div>

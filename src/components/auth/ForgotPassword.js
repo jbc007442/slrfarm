@@ -281,7 +281,7 @@ export default function ForgotPassword({ openMdl }) {
                     }
                 </Modal.Body>
             </Modal>
-            {openMdlReg ? <Register openMdl={openMdlReg} /> : ''}
+            {openMdlReg ? <Register openMdl={openMdlReg} closeRegMdl={() => setOpenMdlReg(false)} /> : ''}
         </>
     )
 }

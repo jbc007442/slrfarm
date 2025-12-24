@@ -7722,7 +7722,6 @@ tr>td {
 
 .text-20 {
     font-size: 20px;
-    line-height: 32px;
     font-weight: bold;
 }
 
@@ -8820,6 +8819,29 @@ a {
     margin-bottom: .5rem;
 }
 
+.badge-box {
+    align-items: center;
+    display: flex;
+    justify-content: end;
+}
+
+@media only screen and (max-width: 518px) {
+    .badge-box {
+        align-items: center;
+        display: flex;
+        justify-content: start;
+        margin-top: 10px;
+    }
+
+    .profile-img-box>div>img {
+        display: none;
+    }
+
+    .profile-sub {
+        padding-left: 0px;
+    }
+}
+
 @media only screen and (max-width: 768px) {
     .swap-wallet-btn {
         text-align: center;
@@ -9138,6 +9160,10 @@ a {
 }
 
 @media only screen and (max-width: 330px) {
+    .text-20 {
+        font-size: 18px !important;
+    }
+
     .friendtab {
         font-size: 12px !important;
     }

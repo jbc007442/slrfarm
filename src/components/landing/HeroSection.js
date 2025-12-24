@@ -1,6 +1,9 @@
 'use client'
 import Image from 'next/image';
 import React, { useEffect, useState, useRef } from 'react';
+import Register from '../auth/Register';
+import toast from 'react-hot-toast';
+import { checkEmail } from '@/utils/comman';
 
 export function HeroSection() {
   const totalSlides = 3;
@@ -40,7 +43,19 @@ export function HeroSection() {
     if (index === (currentSlide + 2) % totalSlides) return 'invest-card prev2';
     return 'invest-card hidden';
   };
-
+  const [openMdlReg, setOpenMdlReg] = useState(false);
+  const [regEmail, setRegEmail] = useState("");
+  const handleRegModal = () => {
+    if (!regEmail) {
+      toast.error("Please enter your email");
+      return;
+    }
+    if (!checkEmail(regEmail)) {
+      toast.error("Invalid email");
+      return;
+    }
+    setOpenMdlReg(true);
+  };
   return (
     <>
       <div className="hero">
@@ -61,9 +76,9 @@ export function HeroSection() {
 
                 <div className="contact-box mb-2">
                   <div className="contact-email-box">
-                    <input type="email" className="contact-email-input" placeholder="Enter your email" />
-                    <button className="register-btn">
-                      Register 
+                    <input type="email" className="contact-email-input" placeholder="Enter your email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} />
+                    <button className="register-btn" onClick={() => handleRegModal()}>
+                      Register
                       <Image src="/assets/images/arrow.png" width={20} height={20} alt="Arrow Icon" />
                     </button>
                   </div>
@@ -224,6 +239,7 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+      <Register openMdl={openMdlReg} closeRegMdl={() => { setOpenMdlReg(false); setRegEmail('') }} details={{ email: regEmail }} />
 
     </>
   );

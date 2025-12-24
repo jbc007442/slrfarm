@@ -231,7 +231,7 @@ export default function Security() {
                         </div>
                     </div>
                     <div className="row">
-                        <div className="col-xl-6 mb-3">
+                        <div className="col-xl-6 col-md-6 mb-3">
                             <div className="card">
                                 <div className="mb-4">
                                     <div className="d-flex align-items-center">
@@ -283,7 +283,7 @@ export default function Security() {
                                 </div>
                             </div>
                         </div>
-                        <div className="col-xl-6 mb-3">
+                        <div className="col-xl-6 col-md-6 mb-3">
                             <div className="card">
                                 <div className="row">
                                     <div className="col-md-10">
