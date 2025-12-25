@@ -338,7 +338,7 @@ export default function Security() {
                                                 </div>
                                             </div>
                                         }
-                                        <p className="two-fector-instruction mt-3">
+                                        <div className="two-fector-instruction mt-3">
                                             <div className="row">
                                                 <div className="col-md-12 d-flex">
                                                     <div className="mr-10">
@@ -349,7 +349,7 @@ export default function Security() {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </p>
+                                        </div>
                                         <div className="emergency-backup mt-3">
                                             <div className="row">
                                                 <div className="col-md-12 d-flex">

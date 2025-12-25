@@ -4,10 +4,10 @@ import Image from 'next/image';
 import Register from '../auth/Register';
 import { Toaster } from 'react-hot-toast';
 import Login from '../auth/Login';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useContext } from 'react';
 import { setCookieData, getCookieData } from '@/utils/comman';
 import { usePathname } from 'next/navigation';
-
+import { ContextData } from "@/context/authcontext"
 export function Navbar() {
   const pathname = usePathname();
   const [openLogin, setOpenLogin] = useState(false)
@@ -16,7 +16,7 @@ export function Navbar() {
   const [active, setActive] = useState('');
   const [mounted, setMounted] = useState(false);
   const sections = ['benefits', 'features', 'community', 'faq'];
-
+  const { authData } = useContext(ContextData)
   const checkBanner = getCookieData("phifgnrtsfoclose");
 
   const closePhisingBanner = () => {
@@ -140,10 +140,16 @@ export function Navbar() {
                     </li>
                   </ul>
                 </div>
-                <div className="header-btn">
-                  <button className="login-btn mr-2" onClick={() => setOpenLogin(true)}>Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
-                  <button className="register-btn" onClick={() => setOpenReg(true)}>Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
-                </div>
+                {authData?.email ?
+                  <div className="header-btn">
+                    <a href="/swap"><button className="login-btn mr-2">{authData?.username ? authData.username : ''}</button></a>
+                  </div> :
+                  <div className="header-btn">
+                    <button className="login-btn mr-2" onClick={() => setOpenLogin(true)}>Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
+                    <button className="register-btn" onClick={() => setOpenReg(true)}>Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
+                  </div>
+                }
+
               </div>
               <div className="navbar-toggle"></div>
             </div>

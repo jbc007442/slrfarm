@@ -84,7 +84,7 @@ const IfvWithdrawHistory = (props) => {
       ) : (
         <>
           <div className="row">
-            <div className="col-md-5 col-sm-5 col-xl-3">
+            <div className="col-md-5 col-sm-5 col-xl-3 mb-2">
               <div className="form-group">
                 <label className="mb-1">
                   Date
@@ -95,7 +95,7 @@ const IfvWithdrawHistory = (props) => {
               </div>
             </div>
 
-            <div className="col-md-4 col-sm-4 col-xl-2">
+            <div className="col-md-4 col-sm-4 col-xl-2 mb-2">
               <div className="form-group">
                 <label className="mb-1">
                   Status

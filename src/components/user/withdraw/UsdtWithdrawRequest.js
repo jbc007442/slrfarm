@@ -10,7 +10,6 @@ import { useRouter } from "next/navigation";
 
 const UsdtWithdrawRequest = (props) => {
   const { authData, setIsLogout, setAuthData } = useContext(ContextData);
-  const router = useRouter();
 
   const [showMdl, setShowMdl] = useState(false);
   const [isTwoFaon, setIsTwoFaon] = useState(false);
@@ -376,14 +375,17 @@ const UsdtWithdrawRequest = (props) => {
       }
 
       toast.success(response.message);
-      props.refreshWithHis();
+      props?.type != 1 && props.refreshWithHis();
       handleWithMdl(false);
     }
   };
 
   return (
     <>
-     <button className='btn-dark-orange w-100'  onClick={() =>handleWithMdl(true)}>Withdraw USDT</button>
+      {props?.type == 1 ?
+        <button className='btn-red' onClick={() => handleWithMdl(true)}>Withdraw</button>
+        : <button className='btn-dark-orange w-100' onClick={() => handleWithMdl(true)}>Withdraw USDT</button>
+      }
       <Modal show={showMdl} centered >
         <Modal.Header>
           <div>
@@ -439,9 +441,9 @@ const UsdtWithdrawRequest = (props) => {
         <Modal.Body>
           <div className={"col-md-12 "}>
             {!withPinSt ||
-            authData?.kycStatus != 1 ||
-            !authData?.state ||
-            usdtWithRule?.maxUsdtWithTime <= usdtWithRule?.totalWithTime ? (
+              authData?.kycStatus != 1 ||
+              !authData?.state ||
+              usdtWithRule?.maxUsdtWithTime <= usdtWithRule?.totalWithTime ? (
               <div className="withoverlay"></div>
             ) : (
               ""
@@ -451,9 +453,9 @@ const UsdtWithdrawRequest = (props) => {
               className={
                 "row text-start " +
                 (!withPinSt ||
-                !authData?.state ||
-                authData?.kycStatus != 1 ||
-                usdtWithRule?.maxUsdtWithTime <= usdtWithRule?.totalWithTime
+                  !authData?.state ||
+                  authData?.kycStatus != 1 ||
+                  usdtWithRule?.maxUsdtWithTime <= usdtWithRule?.totalWithTime
                   ? "withopecity"
                   : "")
               }
@@ -486,15 +488,15 @@ const UsdtWithdrawRequest = (props) => {
               <div className="col-md-12">
                 <div className="form-group mb-3">
                   <label className="mb-1 w-100">
-                    
-                      USDT Amount{" "}
-                      <span className="float-end text-success">
-                    
-                          Min {"$" + usdtWithRule?.minWithAmt},Max{" "}
-                          {"$" + usdtWithRule?.maxWithAmt}
-                        
-                      </span>
-                    
+
+                    USDT Amount{" "}
+                    <span className="float-end text-success">
+
+                      Min {"$" + usdtWithRule?.minWithAmt},Max{" "}
+                      {"$" + usdtWithRule?.maxWithAmt}
+
+                    </span>
+
                   </label>
 
                   <div className="input-group">
@@ -522,7 +524,7 @@ const UsdtWithdrawRequest = (props) => {
                           ...withdata,
                           amount:
                             parseFloat(usdtWithRule?.maxWithAmt) >
-                            parseFloat(authData?.balance?.USDT)
+                              parseFloat(authData?.balance?.USDT)
                               ? authData?.balance?.USDT
                               : usdtWithRule?.maxWithAmt,
                         })
@@ -594,7 +596,7 @@ const UsdtWithdrawRequest = (props) => {
               <div className="col-md-12">
                 <div className="form-group mb-3">
                   <label className="mb-1">
-                   Remark
+                    Remark
                   </label>
 
                   <select
@@ -665,9 +667,9 @@ const UsdtWithdrawRequest = (props) => {
               <div className="col-md-6">
                 <div className="form-group">
                   <label className="mb-1">
-                  
-                      {isTwoFaon ? "2FA Code" : "Mobile OTP"}
-                   
+
+                    {isTwoFaon ? "2FA Code" : "Mobile OTP"}
+
                   </label>
 
                   <input
@@ -716,34 +718,34 @@ const UsdtWithdrawRequest = (props) => {
               </div>
             </div>
           </div>
-           <div className="row mt-4">
-        {withPinSt &&
-          authData?.kycStatus == 1 &&
-          authData?.state &&
-          usdtWithRule?.maxUsdtWithTime > usdtWithRule?.totalWithTime ? (
-            <div className="col-md-6">
-            <button
-              className="btn-dark-orange w-100 m-auto"
-              onClick={() => sendWithReq()}
-              disabled={addWAddLoader}
-            >
-              <i
-                className={
-                  addWAddLoader ? "p-1 fa fa-spin spinner-border" : ""
-                }
-              ></i>{" "}
-              Submit
-            </button> </div>
-          ) : (
-            ""
-          )}
-          <div className="col-md-6 m-auto">
-              <button className="btn-outline-secondary w-100" disabled={addWAddLoader} onClick={()=>{!addWAddLoader && handleWithMdl(0)}}>Cancel</button>
+          <div className="row mt-4">
+            {withPinSt &&
+              authData?.kycStatus == 1 &&
+              authData?.state &&
+              usdtWithRule?.maxUsdtWithTime > usdtWithRule?.totalWithTime ? (
+              <div className="col-md-6">
+                <button
+                  className="btn-dark-orange w-100 m-auto"
+                  onClick={() => sendWithReq()}
+                  disabled={addWAddLoader}
+                >
+                  <i
+                    className={
+                      addWAddLoader ? "p-1 fa fa-spin spinner-border" : ""
+                    }
+                  ></i>{" "}
+                  Submit
+                </button> </div>
+            ) : (
+              ""
+            )}
+            <div className="col-md-6 m-auto">
+              <button className="btn-outline-secondary w-100" disabled={addWAddLoader} onClick={() => { !addWAddLoader && handleWithMdl(0) }}>Cancel</button>
+            </div>
           </div>
-        </div>
         </Modal.Body>
 
-       
+
       </Modal>
     </>
   );

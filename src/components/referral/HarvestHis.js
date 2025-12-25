@@ -64,7 +64,7 @@ const HarvestHis = (props) => {
             <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
             : <>
                 <div className="row mt-4">
-                    <div className="col-md-6 col-sm-7 col-xl-4">
+                    <div className="col-md-6 col-sm-7 col-xl-4 mb-2">
                         <div className="form-group">
                             <label className="mb-1">Date</label>
                             <div>

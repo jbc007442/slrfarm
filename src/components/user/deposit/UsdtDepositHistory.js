@@ -86,7 +86,7 @@ const UsdtDepositHistory = ({ getUsdtDeplist }) => {
       ) : (
         <>
           <div className="row">
-            <div className="col-md-3">
+            <div className="col-md-3 mb-2">
               <div className="form-group">
                 <label className="mb-1">
                   Date

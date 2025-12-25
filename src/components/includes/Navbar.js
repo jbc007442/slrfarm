@@ -1,17 +1,27 @@
 'use client'
 import Link from 'next/link';
 import Image from 'next/image';
-import Register from '../auth/Register';
-import Login from '../auth/Login';
 import { useContext, useState } from 'react';
 import { ContextData } from "@/context/authcontext"
 import { Toaster } from 'react-hot-toast';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import Modal from 'react-bootstrap/Modal'
 export function Navbar() {
   const { authData } = useContext(ContextData)
-  const [openLogin, setOpenLogin] = useState(false)
-  const [openReg, setOpenReg] = useState(false)
+  console.log({ authData })
   const pathName = usePathname()
+  const [showMdl, setShowMdl] = useState(false);
+  const logout = () => {
+    setShowMdl(true)
+  }
+  const handleLogoutMdl = (type) => {
+    setShowMdl(false)
+    if (type == 1) {
+      setAuth('')
+      setCookieData("openAirdropPopup", 'false')
+      window.location.href = "/"
+    }
+  }
   return (
     <>
       <Toaster />
@@ -77,53 +87,58 @@ export function Navbar() {
                     </li>
                   </ul>
                 </div>
-                {authData?.email ?
-                  <>
-                    <div className="setting-btn">
-                      <Link href="/security"><Image src="/assets/images/setting.png" alt='setting' width={24} height={24} /></Link>
-                    </div>
-                    <div>
-                      <ul className='mb-0 pl-3'>
-                        <li className="nav-item submenu">
-                          <div className='userprofile-icon'>
-                            {/* <Image src="/assets/images/setting.png" alt='profile' width={24} height={24}/>  */}
-                            {authData?.username ? authData.username.substr(0, 1).toUpperCase() : ''}
-                          </div>
-                          <div className='profilename'>
-                            <div>
-                              <p className='mb-0 text-white'>{authData?.username}</p>
-                              <p className='mb-0'>{authData?.userRole == 2 ? "Super Trader" : (authData?.userRole == 1 ? "Retailer" : "Trader")}</p>
-                            </div>
-                            <div>
-                              <Image width={10} height={5} alt='down-arrow' src="/assets/images/down-arrow.png" />
-                            </div>
-                          </div>
-                          <ul>
-                            <li className="nav-item"><Link className="nav-link" href="/profile">Profile</Link></li>
-                            <li className="nav-item"><Link className="nav-link" href="/kyc">KYC</Link></li>
-                            <li className="nav-item"><Link className="nav-link" href="/security">Security</Link></li>
-
-                          </ul>
-                        </li>
-                      </ul>
-                    </div>
-
-                  </>
-                  :
-                  <div className="header-btn">
-                    <button className="login-btn mr-2" onClick={() => setOpenLogin(true)}>Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
-                    <button className="register-btn" onClick={() => setOpenReg(true)}>Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
-                  </div>
-                }
               </div>
+              {/* Mobile Profile Section - Always visible */}
+              {authData?.email ?
+                <div className="mobile-profile-section">
+                  <div className="setting-btn">
+                    <Link href="/security"><Image src="/assets/images/setting.png" alt='setting' width={24} height={24} /></Link>
+                  </div>
+                  <div className="main-menu">
+                    <ul className='mb-0 pl-3'>
+                      <li className="nav-item submenu">
+                        <div className='userprofile-icon'>
+                          {authData?.username ? authData.username.substr(0, 1).toUpperCase() : ''}
+                        </div>
+                        <div className='profilename'>
+                          <div>
+                            <p className='mb-0 text-white'>{authData?.username}</p>
+                            <p className='mb-0'>{authData?.userRole == 2 ? "Super Trader" : (authData?.userRole == 1 ? "Retailer" : "Trader")}</p>
+                          </div>
+                          <div>
+                            <Image width={10} height={5} alt='down-arrow' src="/assets/images/down-arrow.png" />
+                          </div>
+                        </div>
+                        <ul>
+                          <li className="nav-item"><Link className="nav-link" href="/profile">Profile</Link></li>
+                          <li className="nav-item"><Link className="nav-link" href="/kyc">KYC</Link></li>
+                          <li className="nav-item"><Link className="nav-link" href="/security">Security</Link></li>
+                          <li className="nav-item"><Link className="nav-link" href="#" onClick={() => logout()}>Logout</Link></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                :
+                ''
+              }
               <div className="navbar-toggle"></div>
             </div>
           </nav>
           <div className="responsive-menu"></div>
         </div>
       </header>
-      <Register openMdl={openReg} closeRegMdl={() => setOpenReg(false)} />
-      <Login openMdl={openLogin} closeLoginMdl={() => setOpenLogin(false)} />
+      <Modal show={showMdl}>
+        <Modal.Body><div className="text-center"><h6 className="mb-0">Are you sure,You want to logout ?</h6></div></Modal.Body>
+        <Modal.Footer className="justify-content-center">
+          <button className="btn-outline-secondary" onClick={() => handleLogoutMdl(0)}>
+            No
+          </button>
+          <button className="btn-dark-orange" onClick={() => handleLogoutMdl(1)}>
+            Yes
+          </button>
+        </Modal.Footer>
+      </Modal>
     </>
   );
 }

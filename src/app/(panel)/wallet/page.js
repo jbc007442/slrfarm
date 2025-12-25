@@ -1,10 +1,8 @@
 "use client"
 import Image from 'next/image';
 import { useState, useContext, useEffect } from "react"
-import { toast, Toaster } from 'react-hot-toast';
+import { toast } from 'react-hot-toast';
 import { ContextData } from "@/context/authcontext"
-import Modal from 'react-bootstrap/Modal';
-import copy from 'copy-text-to-clipboard';
 import UsdtDepositHistory from "@/components/user/deposit/UsdtDepositHistory";
 import IfvDepositHistory from "@/components/user/deposit/IfvDepositHistory";
 import IfvWithdrawHistory from "@/components/user/withdraw/IfvWithdrawHistory";
@@ -16,21 +14,19 @@ import { getAuth, formatCurrency } from "@/utils/comman";
 import InrDepositRequest from "@/components/user/deposit/InrDepositRequest";
 import AddWhitelistAddress from "@/components/user/profile/AddWhitelistAddress";
 
-import Link from "next/link";
 import UsdtWithdrawRequest from "@/components/user/withdraw/UsdtWithdrawRequest";
 import IfvWithdrawRequest from "@/components/user/withdraw/IfvWithdrawRequest";
+import UsdtDepositRequest from '@/components/user/deposit/UsdtDepositRequest';
+import IfvDepositRequest from '@/components/user/deposit/IfvDepositRequest';
 
 export default function Wallet() {
   const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
 
-  const [showMdl, setShowMdl] = useState(false)
   const [tabType, setTabType] = useState(0)
   const [fdType, setFdType] = useState(0)
-  const [depCoin, setDepCoin] = useState()
   const [walletData, setWalletData] = useState()
   const [whiteAddressList, setWhiteAddressList] = useState([])
   const [bankData, setBankData] = useState([])
-  const [marketPrice, setMarketPrice] = useState({ usdt: 0, ifv: 0 })
   const [userData, setUserData] = useState()
   const [addWltMdl, setAddWltMdl] = useState(false)
 
@@ -64,7 +60,6 @@ export default function Wallet() {
         ifvWithRule: response?.data?.ifvWithRule
       })
       setBankData(response?.data?.bankData)
-      setMarketPrice({ usdt: response?.data?.askpriceInr, ifv: response?.data?.ifvInrPrice })
     }
   }
 
@@ -96,10 +91,7 @@ export default function Wallet() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const copyAddress = () => {
-    copy(process.env.MOTHER_WALLET)
-    toast.success("Address copied")
-  }
+
 
   const [getInrDeplist, setGetInrDeplist] = useState(false)
   const get_inr_dep_history = async () => {
@@ -260,7 +252,7 @@ export default function Wallet() {
                 </div>
                 <div className='row mt-3'>
                   <div className='col-md-6 col-6 d-flex pr-0'><UsdtWithdrawRequest withFee={walletData?.usdtWithFee} usdtWithRule={walletData?.usdtWithRule} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} refreshWithHis={() => get_usdt_with_history()} /></div>
-                  <div className='col-md-6 col-6 d-flex'><button className="btn-dark-secondary w-100" disabled={!isDeposit} onClick={() => { setDepCoin('USDT'); setShowMdl(isDeposit ? true : false) }}>Deposit USDT</button>
+                  <div className='col-md-6 col-6 d-flex'><UsdtDepositRequest walletData={walletData} isDeposit={isDeposit} />
                   </div>
                 </div>
               </div>
@@ -284,7 +276,7 @@ export default function Wallet() {
                     <IfvWithdrawRequest withFee={walletData?.ifvWithFee} ifvUsdtPrice={walletData?.ifvUsdtPrice} ifvWithRule={walletData?.ifvWithRule} refreshWithHis={() => get_ifv_with_history()} />
                   </div>
                   <div className='col-md-6 col-6 d-flex'>
-                    <button className="btn-dark-secondary w-100" disabled={!isDeposit} onClick={() => { setDepCoin('IFV'); setShowMdl(isDeposit ? true : false) }}>Deposit IFV</button>
+                    <IfvDepositRequest walletData={walletData} isDeposit={isDeposit} />
                   </div>
                 </div>
               </div>
@@ -423,48 +415,6 @@ export default function Wallet() {
 
         </div>
       </div>
-      <Modal show={showMdl} className="cusmdl" centered backdrop="static" onHide={() => setShowMdl(false)}>
-        <Modal.Header closeButton>
-          <div className="text-center">
-            <h5 className="mb-0 text-black-50">{authData?.kycStatus != 1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "BEP20"}</h5>
-          </div>
-        </Modal.Header>
-        <Modal.Body>
-          <div className={"col-md-12 "}>
-            {authData?.kycStatus != 1 ?
-              <div className="withoverlay"></div>
-              : ''}
-            <div className={"row " + (authData?.kycStatus != 1 ? "withopecity" : "")}>
-              <div className="col-md-12">
-                <p className="mb-1 deposit-warning">
-                  {/* <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23}/></span> */}
-                  <span>
-                    {walletData?.depositPrimaryAdd != '' ? <>Please ensure to select Binance Smart Chain (BEP20) network at your whitelisted <span className="text-success">{walletData?.depositPrimaryAdd?.substr(0, 8) + '.....' + walletData?.depositPrimaryAdd?.substr(-6)}</span> deposit wallet address.</> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}
-                  </span>
-                </p>
-              </div>
-              <div className="col-md-12 mt-3">
-                <label className='mb-1 font-13'>DESTINATION ADDRESS</label>
-                <span className="form-control d-flex w-100 align-items-center"><span className="dep-padd text-success">{process.env.MOTHER_WALLET}</span><span className="dep-cpy"><i className="fa fa-copy cursor-pointer text-success" onClick={() => copyAddress()}></i></span></span>
-              </div>
-              <div className="col-md-12 mt-3">
-                <label className='font-13 mb-1'>CONFIRMATION</label>
-                <p className="text-12 text-white mb-0">1 network confirmation(s)</p>
-              </div>
-              <div className="col-md-12 mt-3">
-                <div className='d-flex'><h6 className="text-white mb-2"><Image alt='info' width={16} height={16} src="/assets/images/info-white.png" /></h6><p className='mb-2 disclaimer'>Disclaimer</p>  </div>
-                <ul className="text-black">
-                  <li className='mb-2 text-12 text-gray'>{walletData?.depositPrimaryAdd != '' ? <>Please ensure to select <b>Binance Smart Chain (BEP20)</b> network at your whitelisted <b>{walletData?.depositPrimaryAdd ? walletData?.depositPrimaryAdd?.substr(0, 8) + '.....' + walletData?.depositPrimaryAdd?.substr(-6) : ''}</b> deposit wallet address </> : <>Please select your Primary wallet address <Link href="/profile"><b className="text-warning">Click Here</b></Link></>}</li>
-                  <li className='mb-2 text-12 text-gray'>If you don't <b>Deposit from</b> the whitelisted address to <b>{process.env.MOTHER_WALLET?.substr(0, 8) + '.....' + process.env.MOTHER_WALLET?.substr(-6)}</b>, the deposit may not be recognized.</li>
-                  <li className='mb-2 text-12 text-gray'>Send only using the  <b>Binance Smart Chain (BEP20)</b> network. Using any other network will result in loss of funds.</li>
-                  <li className='mb-2 text-12 text-gray'>Deposit only <b>{depCoin}</b> to this deposit address. Depositing any other asset will result in a loss of funds.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </Modal.Body>
-
-      </Modal>
       <AddWhitelistAddress showMdl={addWltMdl} setShowMdl={setAddWltMdl} userData={userData} />
 
     </>

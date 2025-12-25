@@ -13,6 +13,12 @@ import { ContextData } from '@/context/authcontext'
 import { getAuth, toFloat, dateconvert, dateconverttime, filterdate, formatCurrency, getCookieData, setCookieData } from '@/utils/comman'
 import NoDataFound from '@/components/includes/NoDataFound'
 import { PAGELIMIT, TWITTER, TELEGRAM, INSTAGRAM, YOUTUBE } from "@/utils/constants"
+import InrDepositRequest from '@/components/user/deposit/InrDepositRequest'
+import InrWithdrawRequest from '@/components/user/withdraw/InrWithdrawRequest'
+import UsdtWithdrawRequest from '@/components/user/withdraw/UsdtWithdrawRequest'
+import UsdtDepositRequest from '@/components/user/deposit/UsdtDepositRequest'
+import IfvWithdrawRequest from '@/components/user/withdraw/IfvWithdrawRequest'
+import IfvDepositRequest from '@/components/user/deposit/IfvDepositRequest'
 export default function Swap() {
   const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
   const swapTypes = ['INR-USDT', 'USDT-INR']
@@ -193,6 +199,7 @@ export default function Swap() {
         setTimeout(() => {
           $('[data-toggle="tooltip"]').tooltip()
         }, [100])
+        getWalletData()
       } else {
         const data = await response.json()
         if (data.message == 'Unauthorized') setIsLogout(true)
@@ -271,8 +278,14 @@ export default function Swap() {
     setOrderDetails(t && k != -1 ? swapList[k] : {})
     setShowMdl(t)
   }
+  const [withPinSt, setWithPinSt] = useState(false)
 
   useEffect(() => {
+    if (authData?.isSetWithPin) {
+      setWithPinSt(authData?.isSetWithPin)
+    } else {
+      setWithPinSt(false)
+    }
     if (authData?.email && swapInfo) {
       if (authData?.email && authData?.amlData?.status == 1 && (authData?.kycStatus != 1 || !authData?.state || !authData?.bankVerify || !authData?.whitelistCrypto || !authData?.whitePrimaryAdd || !authData?.isSetWithPin)) {
         setStmodel(true)
@@ -328,7 +341,62 @@ export default function Swap() {
     setShowPromoMdl(false)
     setCookieData('openAirdropPopup', 'true')
   }
+  const [walletData, setWalletData] = useState()
+  const [bankData, setBankData] = useState([])
+  const getWalletData = async () => {
+    let authTkn = getAuth()
+    let response = await fetch(`${process.env.API_URL}get-wallet-data`, {
+      method: "POST",
+      headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
+      body: JSON.stringify({
+        a: 1
+      })
+    })
+    if (response.status != 200) {
+      response = await response.json()
+      if (response.message == 'Unauthorized') {
+        setIsLogout(true)
+      } else {
+        toast.error(response.message)
+      }
+    } else {
+      response = await response.json()
+      setWalletData({
+        depositPrimaryAdd: response?.data?.depositPrimaryAdd,
+        usdtWithFee: response?.data?.usdtWithFee,
+        usdtWithRule: response?.data?.usdtWithRule,
+        minIfvWithAmt: response?.data?.minIfvWithAmt,
+        ifvWithFee: response?.data?.ifvWithFee,
+        ifvUsdtPrice: response?.data?.ifvUsdtPrice,
+        ifvWithRule: response?.data?.ifvWithRule
+      })
+      setBankData(response?.data?.bankData)
+      getWhiteListAddress()
+    }
+  }
+  const [whiteAddressList, setWhiteAddressList] = useState([])
+  const [isDeposit, setisDeposit] = useState(false)
+  const getWhiteListAddress = async () => {
+    let authTkn = getAuth()
+    let response = await fetch(process.env.API_URL + "get-whitelist-address", {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
+      body: JSON.stringify({
+        a: 1
+      })
+    });
 
+    if (response.status == 200) {
+      response = await response.json()
+      setWhiteAddressList(response.data)
+      setisDeposit(response?.data?.findIndex((d => d.isDepositPrimary == 1)) >= 0 ? true : false)
+    } else {
+      response = await response.json()
+      if (response.message == 'Unauthorized') {
+        setIsLogout(true)
+      }
+    }
+  }
   return (
     <>
       <div className='inner-section'>
@@ -352,8 +420,8 @@ export default function Swap() {
                     </div>
                   </div>
                   <div className='col-md-5 swap-wallet-btn'>
-                    <button className='btn-green'>Deposit</button>
-                    <button className='btn-red'>Withdrawal</button>
+                    <InrDepositRequest type={1} bankData={bankData} />
+                    <InrWithdrawRequest type={1} bankData={bankData} isWithPinSet={withPinSt} />
                   </div>
                 </div>
               </div>
@@ -372,8 +440,8 @@ export default function Swap() {
                     </div>
                   </div>
                   <div className='col-md-5  swap-wallet-btn'>
-                    <button className='btn-green'>Deposit</button>
-                    <button className='btn-red'>Withdrawal</button>
+                    <UsdtDepositRequest type={1} walletData={walletData} isDeposit={isDeposit} />
+                    <UsdtWithdrawRequest type={1} withFee={walletData?.usdtWithFee} usdtWithRule={walletData?.usdtWithRule} whiteAddressList={whiteAddressList} isWithPinSet={withPinSt} />
                   </div>
                 </div>
               </div>
@@ -392,8 +460,9 @@ export default function Swap() {
                     </div>
                   </div>
                   <div className='col-md-5 swap-wallet-btn'>
-                    <button className='btn-green'>Deposit</button>
-                    <button className='btn-red'>Withdrawal</button>
+                    <IfvDepositRequest type={1} walletData={walletData} isDeposit={isDeposit} />
+                    <IfvWithdrawRequest type={1} withFee={walletData?.ifvWithFee} ifvUsdtPrice={walletData?.ifvUsdtPrice} ifvWithRule={walletData?.ifvWithRule} />
+
                   </div>
                 </div>
               </div>

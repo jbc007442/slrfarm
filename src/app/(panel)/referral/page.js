@@ -34,6 +34,7 @@ export default function Referral() {
     const [earnStatus, setEarnStatus] = useState(true)
     const [farmExpiredOn, setFarmExpiredOn] = useState(0)
     const [showPromoMdl, setShowPromoMdl] = useState(false)
+    const [ifvInrPrice, setIfvInrPrice] = useState()
 
 
     const get_referraldata = async () => {
@@ -49,6 +50,7 @@ export default function Referral() {
 
         if (response.status == 200) {
             response = await response.json()
+            setIfvInrPrice(response.data.IFV_INR)
             setReferralCode(response.data.referralCode)
             setEarnStatus(response?.data?.farmStatus || 0)
             setEarningAmt(response?.data?.earningAmt)
@@ -273,12 +275,14 @@ export default function Referral() {
                                                 <div className="myfriend-active-box">
                                                     <p className="mb-0 text-12 text-success">Main Balance</p>
                                                     <p className="mb-0 text-18 text-success">{authData?.balance?.IFV}</p>
+                                                    <p className="mb-0 text-12 text-success">₹{toFloat(authData?.balance?.IFV * ifvInrPrice, 2)}</p>
                                                 </div>
                                             </div>
                                             <div className="col-6">
                                                 <div className="myfriend-primary-box">
                                                     <p className="mb-0 text-12">Promo Balance</p>
                                                     <p className="mb-0 text-18">{authData?.balance?.PROMOIFV}</p>
+                                                    <p className="mb-0 text-12">₹{toFloat(authData?.balance?.PROMOIFV * ifvInrPrice, 2)}</p>
                                                 </div>
                                             </div>
                                         </div>

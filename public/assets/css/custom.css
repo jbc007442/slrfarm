@@ -8976,9 +8976,34 @@ a {
     }
 }
 
+@media only screen and (max-width: 386px) {
+    .liq-border {
+        border-right: none !important;
+    }
+}
+
 @media only screen and (max-width: 425px) {
+    .income-text-data {
+        font-size: 25px;
+    }
 
+    .text-lpbalance {
+        font-size: 20px;
+    }
 
+    .liq-inrtype {
+        width: 25px;
+        height: 25px;
+    }
+
+    .quisel>img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .liq-text {
+        font-size: 19px !important;
+    }
 
     .friendtab {
         font-size: 14px !important;
@@ -9218,4 +9243,119 @@ a {
 div:where(.swal2-icon).swal2-warning {
     border-color: #ab600f !important;
     color: #ab600f !important;
+}
+
+.p-0 {
+    padding: 0 !important;
+}
+
+@media (min-width: 576px) {
+    .liqmdl>.modal-dialog {
+        max-width: 540px;
+    }
+}
+
+/* Mobile Profile Section Styles */
+.mobile-profile-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.setting-btn {
+    display: flex;
+    align-items: center;
+}
+
+.profilename {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.profilename p:first-child {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.profilename p:last-of-type {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.mobile-profile-section .main-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-profile-section .nav-item.submenu {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.mobile-profile-section .nav-item.submenu>ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 150px;
+    background: #29292a;
+    border-radius: 12px;
+    padding: 10px 0;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-profile-section .nav-item.submenu>ul li {
+    margin: 0;
+    padding: 0;
+}
+
+.mobile-profile-section .nav-item.submenu>ul li a {
+    display: block;
+    padding: 10px 20px !important;
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+}
+
+.mobile-profile-section .nav-item.submenu>ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent-color) !important;
+}
+
+.mobile-profile-section .nav-item.submenu:hover>ul {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive styles for mobile */
+@media only screen and (max-width: 991px) {
+    .mobile-profile-section {
+        margin-left: auto;
+        margin-right: 10px;
+    }
+
+    .mobile-profile-section .profilename>div:first-child {
+        display: none;
+    }
+
+    .mobile-profile-section .profilename>div:last-child {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 576px) {
+    .mobile-profile-section {
+        gap: 8px;
+    }
+
 }

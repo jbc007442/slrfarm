@@ -598,8 +598,8 @@ export default function Liquidity() {
 													</div>
 												</div>
 												<div className="liq-info-box mt-3">
-													<div className="d-flex align-content-center justify-content-lg-between">
-														<p className="mb-0 text-12 text-gray"><Image alt="icon" src="/assets/images/info-icon.png" width={16} height={18} /> Minimum Liquidity Value</p>
+													<div className="d-flex align-content-center justify-content-between">
+														<p className="mb-0 text-12 text-gray align-items-center justify-content-center d-flex"><Image alt="icon" src="/assets/images/info-icon.png" width={16} height={18} /> <span className="pl-3">Minimum Liquidity Value</span></p>
 														<p className="mb-0 text-14 text-white">{liqInfo?.minLiquidityAmount} {liqInfo?.ticker}</p>
 													</div>
 												</div>
@@ -608,11 +608,13 @@ export default function Liquidity() {
 												</div>
 											</div>
 											<div className="liq-info-box mt-3">
-												<div className="w-100 d-flex">
-													<div className="liq-info-subbox">
-														<Image alt="icon" src="/assets/images/info-icon.png" width={16} height={18} />
+												<div className="row">
+													<div className="col-auto pr-0">
+														<div className="liq-info-subbox">
+															<Image alt="icon" src="/assets/images/info-icon.png" width={16} height={18} />
+														</div>
 													</div>
-													<div>
+													<div className="col pl-0">
 														<p className="mb-2 text-14 text-white">How Liquidity Works</p>
 														<p className="mb-0 text-12 text-gray">
 															Add equal values of INR and USDT to the pool. You'll receive LP tokens representing your share and earn trading fees.
@@ -630,7 +632,7 @@ export default function Liquidity() {
 									<div className="card">
 										<div className="col-md-12"><p className="mb-2 text-white text-20 font-w600">Liquidity History</p></div>
 										<div className="row mt-2">
-											<div className="col-xl-3 col-md-4 col-sm-5">
+											<div className="col-xl-3 col-md-4 col-sm-5 mb-2">
 												<div className="form-group">
 													<label className="mb-1">Date</label>
 													<div>
@@ -638,7 +640,7 @@ export default function Liquidity() {
 													</div>
 												</div>
 											</div>
-											<div className="col-xl-2 col-md-3 col-sm-4">
+											<div className="col-xl-2 col-md-3 col-sm-4 mb-2">
 												<div className="form-group">
 													<label className="mb-1">Type</label>
 													<select className='form-control' value={type} onChange={(e) => setType(e.target.value)}>
@@ -743,7 +745,7 @@ export default function Liquidity() {
 					<div className="col-md-12 mb-1">
 						<div className="row mt-3">
 							{liqData?.liqAmount ?
-								<div className="col-md-4 liq-border mb-2">
+								<div className="col-auto liq-border mb-2">
 									<div className='col-md-12 d-flex align-items-center'>
 										<div className='card-icon-box box-primary box-primary-40px'>
 											<Image src={"/assets/images/" + (liqInfo?.ticker == "INR" ? "rupees-icon" : "doller-icon") + ".png"} alt="icon" width={20} height={20} unoptimized />
@@ -755,7 +757,7 @@ export default function Liquidity() {
 									</div>
 								</div> : ''}
 							{liqData?.liqAmount ?
-								<div className="col-md-4 liq-border  mb-2">
+								<div className="col-auto liq-border  mb-2">
 									<div className='col-md-12 d-flex align-items-center'>
 										<div className='card-icon-box box-success box-success-40px'>
 											<Image src={"/assets/images/" + (liqInfo?.LiqCoinTicker == "INR" ? "rupees-icon" : "doller-icon") + ".png"} alt="icon" width={20} height={20} unoptimized />
@@ -767,7 +769,7 @@ export default function Liquidity() {
 									</div>
 								</div> : ''}
 							{liqData?.amount ?
-								<div className="col-md-4  mb-2">
+								<div className="col-auto mb-2">
 									<div className='col-md-12 d-flex align-items-center'>
 										<div className='card-icon-box box-primary box-primary-40px'>
 											<Image src={"/assets/images/rupees-icon.png"} alt="icon" width={20} height={20} unoptimized />
@@ -814,42 +816,57 @@ export default function Liquidity() {
 					</div>
 				</Modal.Body>
 			</Modal>
-			<Modal show={removelpMdl} centered>
-				<Modal.Header>
+			<Modal show={removelpMdl} centered onHide={() => openRemoveLpCfmModal(0)} className="liqmdl">
+				<Modal.Header closeButton>
 					<p className="liq-text mb-0">Remove Liquidity LPs</p>
 				</Modal.Header>
 				<Modal.Body>
 					<div className="col-md-12 mb-1">
+						<div className="row mt-3">
+							{removeLpData?.INR > 0 ?
+								<div className="col-auto liq-border mb-2">
+									<div className='col-md-12 d-flex align-items-center'>
+										<div className='card-icon-box box-primary box-primary-40px'>
+											<Image src={"/assets/images/rupees-icon.png"} alt="icon" width={20} height={20} unoptimized />
+										</div>
+										<div>
+											<p className='text-12 text-gray mb-0'>Recieve INR</p>
+											<p className="text-20 text-white font-w400 mb-0">{toFloat(removeLpData?.INR)} <span className="text-12 text-gray">INR</span></p>
+										</div>
+									</div>
+								</div> : ''}
+							{removeLpData?.USDT > 0 ?
+								<div className="col-auto liq-border  mb-2">
+									<div className='col-md-12 d-flex align-items-center'>
+										<div className='card-icon-box box-success box-success-40px'>
+											<Image src={"/assets/images/doller-icon.png"} alt="icon" width={20} height={20} unoptimized />
+										</div>
+										<div>
+											<p className='text-12 text-gray mb-0'>Recieve USDT</p>
+											<p className="text-20 text-white font-w400 mb-0">{removeLpData?.USDT} <span className="text-12 text-gray">USDT</span></p>
+											<p className="text-12 text-white font-w400 mb-0"><small>Value : ₹{toFloat(removeLpData?.USDT / removeLiqRate)}</small></p>
+										</div>
+									</div>
+								</div> : ''}
+							{removeLpData?.USDT > 0 || removeLpData?.INR > 0 ?
+								<div className="col-auto mb-2">
+									<div className='col-md-12 d-flex align-items-center'>
+										<div className='card-icon-box box-primary box-primary-40px'>
+											<Image src={"/assets/images/rupees-icon.png"} alt="icon" width={20} height={20} unoptimized />
+										</div>
+										<div>
+											<p className='text-12 text-gray mb-0'>Net ₹Value</p>
+											<p className="text-20 text-white font-w400 mb-0">₹{removeLpAmt > 0 ? toFloat(removeLpAmt * LpToInr) : 0} <span className="text-12 text-gray">INR</span></p>
+										</div>
+									</div>
+								</div>
+								: ''}
+						</div>
 						<div className="col-md-12">
 							<div className="form-group">
 								<label className="mb-1">Available Lp : {liqInfo?.LPBalance} LP</label>
 								<input onChange={(e) => countRemoveLpAmt(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} type="text" placeholder="0" value={removeLpAmt} className="form-control" />
 							</div>
-						</div>
-						<div className="row ">
-							{removeLpData?.INR > 0 ?
-								<div className="col-md-4 border-right-warning ml-auto">
-									<label className="mb-1">Recieve INR</label>
-									<div>
-										<img src={"/assets/user/images/INR.png"} alt="Icons" className=" w-25px" /> <b className="text-black">{removeLpData?.INR} INR</b>
-									</div>
-								</div>
-								: ''}
-							{removeLpData?.USDT > 0 ?
-								<div className="col-md-4 border-right-warning ml-auto">
-									<label className="mb-1">Recieve USDT</label>
-									<div className="border-bottom pb-1">
-										<img src={"/assets/user/images/USDT.png"} alt="Icons" className="w-25px" /> <b className="text-black">{removeLpData?.USDT} USDT</b>
-									</div>
-									<div><p className="mb-0"><small>Value : ₹{toFloat(removeLpData?.USDT / removeLiqRate)}</small></p></div>
-								</div>
-								: ''}
-							{removeLpData?.USDT > 0 || removeLpData?.INR > 0 ?
-								<div className="col-md-4 mr-auto">
-									<label className="mb-1">Net ₹Value</label>
-									<div><b className="text-black">₹{removeLpAmt > 0 ? toFloat(removeLpAmt * LpToInr) : 0}</b></div>
-								</div>
-								: ''}
 						</div>
 					</div>
 					<div className="row mt-4">

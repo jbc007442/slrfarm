@@ -249,16 +249,18 @@ const InrWithdrawRequest = (props) => {
       }
 
       toast.success(data.message);
-      props.refreshWithHis();
+      props?.type != 1 && props.refreshWithHis();
       handleWithMdl(false);
     }
   };
 
   return (
     <>
-      <button className="btn-dark-orange w-100" onClick={() => handleWithMdl(true)}>
+      {props?.type == 1 ? <button className="btn-red" onClick={() => handleWithMdl(true)}>
+        Withdraw
+      </button> : <button className="btn-dark-orange w-100" onClick={() => handleWithMdl(true)}>
         Withdraw INR
-      </button>
+      </button>}
 
       <Modal show={showMdl} centered className="cusmdl">
         <Modal.Header>
@@ -289,7 +291,7 @@ const InrWithdrawRequest = (props) => {
           {/* Warning message */}
           {!withPinSt || !authData?.state ? (
             <p className="mb-2 deposit-warning">
-              <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23}/></span>
+              <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23} /></span>
               <span>
                 {!authData?.state
                   ? "Please fill your state in profile."
@@ -311,11 +313,10 @@ const InrWithdrawRequest = (props) => {
             )}
 
             <div
-              className={`row text-start ${
-                !withPinSt || bankData.account == "" || authData?.kycStatus != 1 || !authData?.state
+              className={`row text-start ${!withPinSt || bankData.account == "" || authData?.kycStatus != 1 || !authData?.state
                   ? "withopecity"
                   : ""
-              }`}
+                }`}
             >
               <div className="col-md-12">
                 <p className="text-danger mb-2">
@@ -468,7 +469,7 @@ const InrWithdrawRequest = (props) => {
               <div className="col-md-6">
                 <div className="form-group">
                   <label className="mb-1">
-                   {isTwoFaon ? "2FA Code" : "Mobile OTP"}
+                    {isTwoFaon ? "2FA Code" : "Mobile OTP"}
                   </label>
 
                   <input
@@ -511,23 +512,23 @@ const InrWithdrawRequest = (props) => {
             </div>
           </div>
           <div className="row mt-4 mb-2">
-          {withPinSt && bankData.account != "" && authData?.kycStatus == 1 ? (
-            <div className="col-md-6">
-            <button
-              className="btn-dark-orange w-100"
-              onClick={() => sendWithReq()}
-              disabled={addWAddLoader}
-            >
-              <i className={addWAddLoader ? "p-1 fa fa-spin spinner-border" : ""}></i>
-              Submit
-            </button></div>
-          ) : (
-            ""
-          )}
-          <div className="col-md-6 m-auto">
-            <button className="btn-outline-secondary w-100" onClick={()=>(!addWAddLoader ? handleWithMdl(0) : "")}>Cancel</button>
+            {withPinSt && bankData.account != "" && authData?.kycStatus == 1 ? (
+              <div className="col-md-6">
+                <button
+                  className="btn-dark-orange w-100"
+                  onClick={() => sendWithReq()}
+                  disabled={addWAddLoader}
+                >
+                  <i className={addWAddLoader ? "p-1 fa fa-spin spinner-border" : ""}></i>
+                  Submit
+                </button></div>
+            ) : (
+              ""
+            )}
+            <div className="col-md-6 m-auto">
+              <button className="btn-outline-secondary w-100" onClick={() => (!addWAddLoader ? handleWithMdl(0) : "")}>Cancel</button>
+            </div>
           </div>
-        </div>
         </Modal.Body>
       </Modal>
     </>

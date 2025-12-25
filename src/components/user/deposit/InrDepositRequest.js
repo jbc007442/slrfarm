@@ -70,7 +70,7 @@ const InrDepositRequest = (props) => {
     setDepReqLoader(false);
     setTerms(false);
 
-    if (reload === 1 && props.getInrdepData) props.getInrdepData();
+    if (reload === 1 && props?.type != 1 && props.getInrdepData) props.getInrdepData();
   };
 
   const submitDepositReq = async () => {
@@ -167,9 +167,11 @@ const InrDepositRequest = (props) => {
 
   return (
     <>
-      <button className="btn-dark-secondary w-100" onClick={checkVBankverify}>
+      {props?.type === 1 ? <button className="btn-green" onClick={checkVBankverify}>
+        Deposit
+      </button> : <button className="btn-dark-secondary w-100" onClick={checkVBankverify}>
         Deposit INR
-      </button>
+      </button>}
 
       {/* ------- MAIN DEPOSIT MODAL ------- */}
       <Modal
@@ -212,7 +214,7 @@ const InrDepositRequest = (props) => {
                 {/* LEFT SIDE */}
                 <div className="col-xl-6 col-md-12">
                   <p className="mb-1 deposit-warning">
-                    <span className="deposit-warning-info"><Image src="/assets/images/annauncement.png" alt="info" width={16} height={16}/></span>
+                    <span className="deposit-warning-info"><Image src="/assets/images/annauncement.png" alt="info" width={16} height={16} /></span>
                     <span>
                       Please deposit funds
                       only from your own account. Third party deposits will be
@@ -447,7 +449,7 @@ const InrDepositRequest = (props) => {
           <div className="row">
             <div className="col-md-12 text-center">
               <div className="mb-4">
-                  <Image alt="warning" src="/assets/images/deposit-warning.png" width={80} height={72}/>
+                <Image alt="warning" src="/assets/images/deposit-warning.png" width={80} height={72} />
               </div>
 
               <h3 className="dep-title">Do not pay via UPI for this deposit</h3>
