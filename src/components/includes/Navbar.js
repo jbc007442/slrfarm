@@ -6,6 +6,7 @@ import { ContextData } from "@/context/authcontext"
 import { Toaster } from 'react-hot-toast';
 import { usePathname } from 'next/navigation';
 import Modal from 'react-bootstrap/Modal'
+import { setAuth, setCookieData } from '@/utils/comman';
 export function Navbar() {
   const { authData } = useContext(ContextData)
   console.log({ authData })

@@ -95,7 +95,7 @@ export default function Login(props) {
             setAccountVerifyToken(response.data?.token)
             setTimeout(() => {
                 if (response.data?.verify == false) {
-                    handleModel(false)
+                    setShowLoginMdl(false)
                     setOpenVerifyMdl(true)
                 }
             }, 3000)
@@ -217,7 +217,9 @@ export default function Login(props) {
         }
     }
     const handleModel = (t) => {
-        // props.closeLoginMdl()
+        if (!t && props.closeLoginMdl) {
+            props.closeLoginMdl()
+        }
         setShowLoginMdl(t)
         setSignInData({ signInBy: 1, email: '', mobile: '+91', code: 'in', password: '' })
     }
@@ -277,7 +279,7 @@ export default function Login(props) {
                                     <button className="btn-theme" onClick={() => signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
                                 </div>
                                 <div className="col-md-12 mt-2">
-                                    <p className="mb-0 auth-info">Don't have an account? <span onClick={() => { handleModel(false); setOpenMdlReg(true) }} className="text-primary cursor-pointer"> Register</span> <span className="text-primary float-end cursor-pointer" onClick={() => { handleModel(false); setOpenMdlForgot(true) }} >Forgot password?</span></p>
+                                    <p className="mb-0 auth-info">Don't have an account? <span onClick={() => { if (props.openRegMdl) { props.openRegMdl() } else { handleModel(false); setOpenMdlReg(true) } }} className="text-primary cursor-pointer"> Register</span> <span className="text-primary float-end cursor-pointer" onClick={() => { setShowLoginMdl(false); setOpenMdlForgot(true) }} >Forgot password?</span></p>
                                     <p className="mb-2 auth-info"><Link href={process.env.MIGRATEIFV} className="text-primary" target="_blank"> MigrateIFV Login </Link></p>
                                 </div>
                             </div>
@@ -332,7 +334,7 @@ export default function Login(props) {
                     }
                 </Modal.Body>
             </Modal>
-            {openMdlReg ? <Register openMdl={openMdlReg} closeRegMdl={setOpenMdlReg(false)} /> : ''}
+            {!props.openRegMdl && openMdlReg ? <Register openMdl={openMdlReg} closeRegMdl={() => setOpenMdlReg(false)} /> : ''}
             {openMdlForgot ? <ForgotPassword openMdl={openMdlForgot} /> : ''}
             {openVerifyMdl ? <VerifyEmail openMdl={openVerifyMdl} /> : ''}
             <ReCAPTCHA sitekey={process.env.SITE_KEY} size="invisible" ref={reRef} />

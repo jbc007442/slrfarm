@@ -9300,10 +9300,10 @@ div:where(.swal2-icon).swal2-warning {
     position: absolute;
     top: 100%;
     right: 0;
-    min-width: 150px;
+    min-width: 130px;
     background: #29292a;
     border-radius: 12px;
-    padding: 10px 0;
+    padding: 8px 0;
     visibility: hidden;
     opacity: 0;
     transform: translateY(10px);
@@ -9358,4 +9358,10 @@ div:where(.swal2-icon).swal2-warning {
         gap: 8px;
     }
 
+    .mobile-profile-section .main-menu ul ul {
+        right: auto !important;
+        left: auto !important;
+        transform: translateX(-30%) translateY(0) !important;
+        min-width: 110px !important;
+    }
 }

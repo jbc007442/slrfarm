@@ -119,13 +119,15 @@ export default function Register(props) {
             toast.success("Registration successfully")
             setAccountVerifyToken(response.data)
             setTimeout(() => {
-                handleModel(false)
+                setShowRegMdl(false)
                 setOpenVerifyMdl(true)
             }, 1000)
         }
     }
     const handleModel = (type) => {
-        // props.closeRegMdl()
+        if (!type && props.closeRegMdl) {
+            props.closeRegMdl()
+        }
         setShowRegMdl(type)
         setSignUpData({ username: '', email: '', mobile: '', code: 'in', password: '', cfmPassword: '', terms: false })
     }
@@ -210,16 +212,14 @@ export default function Register(props) {
                     </div>
                     <div className="col-md-12 mt-3 text-right">
                         <p className="mb-0 auth-info">Already have an account? <span onClick={() => {
-                            setOpenLogin(true); setTimeout(() => {
-                                handleModel(false)
-                            }, 2000);
+                            if (props.openLoginMdl) { props.openLoginMdl() } else { handleModel(false); setOpenLogin(true); }
                         }} className='text-primary cursor-pointer'>Login</span></p>
 
                     </div>
                 </div>
             </Modal.Body>
         </Modal>
-        {openLogin ? <Login openMdl={openLogin} /> : ''}
+        {!props.openLoginMdl && openLogin ? <Login openMdl={openLogin} /> : ''}
         {openVerifyMdl ? <VerifyEmail openMdl={openVerifyMdl} /> : ''}
     </>
 }
