@@ -55,15 +55,14 @@ export function Navbar() {
                           <path d="M3.5 14.99H20.5" stroke={pathName == "/swap" ? "rgba(187, 103, 21, 1)" : "white"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M3.5 9.01L8.51 3.99" stroke={pathName == "/swap" ? "rgba(187, 103, 21, 1)" : "white"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M20.5 9.01H3.5" stroke={pathName == "/swap" ? "rgba(187, 103, 21, 1)" : "white"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg> Swap
+                        </svg>Swap
                       </Link>
                     </li>
                     <li className="nav-item">
-                      <Link className="nav-link" href="/liquidity"><Image src="/assets/images/security.png" alt="security" width={24} height={24} /> Liquidity</Link>
+                      <Link className="nav-link" href="/liquidity"><Image src="/assets/images/security.png" alt="security" className='mr-10' width={24} height={24} />Liquidity</Link>
                     </li>
                     <li className="nav-item submenu"><Link className="nav-link" href="#">
-                      <svg className='mr-10' xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"><path fill="#fff" d="M18.5 21.75h-13A1.76 1.76 0 0 1 3.75 20V6a.76.76 0 0 1 .75-.75h15a.76.76 0 0 1 .75.75v14a1.76 1.76 0 0 1-1.75 1.75m-13.25-15V20a.25.25 0 0 0 .25.25h13a.25.25 0 0 0 .25-.25V6.75z" /><path fill="#fff" d="M12 17.33a1.75 1.75 0 0 1-1.24-.51l-2.29-2.29a.75.75 0 0 1 1.06-1.06l2.29 2.29a.25.25 0 0 0 .36 0l2.29-2.29a.75.75 0 0 1 1.06 1.06l-2.29 2.29a1.75 1.75 0 0 1-1.24.51" /><path fill="#fff" d="M12 17.75a.76.76 0 0 1-.75-.75v-7a.75.75 0 1 1 1.5 0v7a.76.76 0 0 1-.75.75" /><path fill="#fff" d="M22 11.75a.76.76 0 0 1-.75-.75V4a.25.25 0 0 0-.25-.25H3a.25.25 0 0 0-.25.25v7a.75.75 0 1 1-1.5 0V4A1.76 1.76 0 0 1 3 2.25h18A1.76 1.76 0 0 1 22.75 4v7a.76.76 0 0 1-.75.75" /></svg>
-                      Earn</Link>
+                      <svg className='mr-10' xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"><path fill="#fff" d="M18.5 21.75h-13A1.76 1.76 0 0 1 3.75 20V6a.76.76 0 0 1 .75-.75h15a.76.76 0 0 1 .75.75v14a1.76 1.76 0 0 1-1.75 1.75m-13.25-15V20a.25.25 0 0 0 .25.25h13a.25.25 0 0 0 .25-.25V6.75z" /><path fill="#fff" d="M12 17.33a1.75 1.75 0 0 1-1.24-.51l-2.29-2.29a.75.75 0 0 1 1.06-1.06l2.29 2.29a.25.25 0 0 0 .36 0l2.29-2.29a.75.75 0 0 1 1.06 1.06l-2.29 2.29a1.75 1.75 0 0 1-1.24.51" /><path fill="#fff" d="M12 17.75a.76.76 0 0 1-.75-.75v-7a.75.75 0 1 1 1.5 0v7a.76.76 0 0 1-.75.75" /><path fill="#fff" d="M22 11.75a.76.76 0 0 1-.75-.75V4a.25.25 0 0 0-.25-.25H3a.25.25 0 0 0-.25.25v7a.75.75 0 1 1-1.5 0V4A1.76 1.76 0 0 1 3 2.25h18A1.76 1.76 0 0 1 22.75 4v7a.76.76 0 0 1-.75.75" /></svg>Earn</Link>
                       <ul>
                         <li className="nav-item"><Link className="nav-link" href="/farming">Farm</Link></li>
                         <li className="nav-item"><Link className="nav-link" href="/referral">Referral</Link></li>
@@ -71,13 +70,11 @@ export function Navbar() {
                     </li>
                     <li className={"nav-item " + (pathName == "/wallet" ? "active mt-2" : "")}>
                       <Link className="nav-link" href="/wallet">
-                        <svg className='mr-10' xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"><g fill={pathName == "/wallet" ? "rgba(187, 103, 21, 1)" : "white"} clipPath="url(#a)"><path d="M21.635 4.25a3.245 3.245 0 0 0-3.23-2.989H3.24A3.245 3.245 0 0 0 0 4.502v14.996a3.245 3.245 0 0 0 3.241 3.24h17.518A3.245 3.245 0 0 0 24 19.499V7.37a3.246 3.246 0 0 0-2.365-3.12M3.241 2.775h15.164c.824 0 1.514.58 1.686 1.354H3.24a3.2 3.2 0 0 0-1.727.5v-.127c0-.952.775-1.727 1.727-1.727m17.518 18.45H3.241a1.73 1.73 0 0 1-1.727-1.727V7.37c0-.953.775-1.727 1.727-1.727h17.518c.952 0 1.727.774 1.727 1.727v2.641h-4.827a3.473 3.473 0 0 0-3.47 3.47 3.473 3.473 0 0 0 3.47 3.469h4.827v2.548c0 .952-.775 1.727-1.727 1.727m1.727-5.79h-4.827a1.957 1.957 0 0 1-1.955-1.954c0-1.078.877-1.956 1.955-1.956h4.827z" /><path d="M17.94 14.326a.788.788 0 1 0 0-1.576.788.788 0 0 0 0 1.576" /></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h24v24H0z" /></clipPath></defs></svg>
-                        Wallet</Link>
+                        <svg className='mr-10' xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"><g fill={pathName == "/wallet" ? "rgba(187, 103, 21, 1)" : "white"} clipPath="url(#a)"><path d="M21.635 4.25a3.245 3.245 0 0 0-3.23-2.989H3.24A3.245 3.245 0 0 0 0 4.502v14.996a3.245 3.245 0 0 0 3.241 3.24h17.518A3.245 3.245 0 0 0 24 19.499V7.37a3.246 3.246 0 0 0-2.365-3.12M3.241 2.775h15.164c.824 0 1.514.58 1.686 1.354H3.24a3.2 3.2 0 0 0-1.727.5v-.127c0-.952.775-1.727 1.727-1.727m17.518 18.45H3.241a1.73 1.73 0 0 1-1.727-1.727V7.37c0-.953.775-1.727 1.727-1.727h17.518c.952 0 1.727.774 1.727 1.727v2.641h-4.827a3.473 3.473 0 0 0-3.47 3.47 3.473 3.473 0 0 0 3.47 3.469h4.827v2.548c0 .952-.775 1.727-1.727 1.727m1.727-5.79h-4.827a1.957 1.957 0 0 1-1.955-1.954c0-1.078.877-1.956 1.955-1.956h4.827z" /><path d="M17.94 14.326a.788.788 0 1 0 0-1.576.788.788 0 0 0 0 1.576" /></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h24v24H0z" /></clipPath></defs></svg>Wallet</Link>
                     </li>
 
                     <li className="nav-item submenu"><Link className="nav-link" href="#">
-                      <svg className='mr-10' xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"><path fill="#fff" d="M18.5 21.75h-13A1.76 1.76 0 0 1 3.75 20V6a.76.76 0 0 1 .75-.75h15a.76.76 0 0 1 .75.75v14a1.76 1.76 0 0 1-1.75 1.75m-13.25-15V20a.25.25 0 0 0 .25.25h13a.25.25 0 0 0 .25-.25V6.75z" /><path fill="#fff" d="M12 17.33a1.75 1.75 0 0 1-1.24-.51l-2.29-2.29a.75.75 0 0 1 1.06-1.06l2.29 2.29a.25.25 0 0 0 .36 0l2.29-2.29a.75.75 0 0 1 1.06 1.06l-2.29 2.29a1.75 1.75 0 0 1-1.24.51" /><path fill="#fff" d="M12 17.75a.76.76 0 0 1-.75-.75v-7a.75.75 0 1 1 1.5 0v7a.76.76 0 0 1-.75.75" /><path fill="#fff" d="M22 11.75a.76.76 0 0 1-.75-.75V4a.25.25 0 0 0-.25-.25H3a.25.25 0 0 0-.25.25v7a.75.75 0 1 1-1.5 0V4A1.76 1.76 0 0 1 3 2.25h18A1.76 1.76 0 0 1 22.75 4v7a.76.76 0 0 1-.75.75" /></svg>
-                      History</Link>
+                      <svg className='mr-10' xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"><path fill="#fff" d="M18.5 21.75h-13A1.76 1.76 0 0 1 3.75 20V6a.76.76 0 0 1 .75-.75h15a.76.76 0 0 1 .75.75v14a1.76 1.76 0 0 1-1.75 1.75m-13.25-15V20a.25.25 0 0 0 .25.25h13a.25.25 0 0 0 .25-.25V6.75z" /><path fill="#fff" d="M12 17.33a1.75 1.75 0 0 1-1.24-.51l-2.29-2.29a.75.75 0 0 1 1.06-1.06l2.29 2.29a.25.25 0 0 0 .36 0l2.29-2.29a.75.75 0 0 1 1.06 1.06l-2.29 2.29a1.75 1.75 0 0 1-1.24.51" /><path fill="#fff" d="M12 17.75a.76.76 0 0 1-.75-.75v-7a.75.75 0 1 1 1.5 0v7a.76.76 0 0 1-.75.75" /><path fill="#fff" d="M22 11.75a.76.76 0 0 1-.75-.75V4a.25.25 0 0 0-.25-.25H3a.25.25 0 0 0-.25.25v7a.75.75 0 1 1-1.5 0V4A1.76 1.76 0 0 1 3 2.25h18A1.76 1.76 0 0 1 22.75 4v7a.76.76 0 0 1-.75.75" /></svg>History</Link>
                       <ul>
                         <li className="nav-item"><Link className="nav-link" href="/harvest-history">Harvest History</Link></li>
                         <li className="nav-item"><Link className="nav-link" href="/deposit-history">Deposit History</Link></li>
@@ -102,8 +99,8 @@ export function Navbar() {
                           {authData?.username ? authData.username.substr(0, 1).toUpperCase() : ''}
                         </div>
                         <div className='profilename'>
-                          <div>
-                            <p className='mb-0 text-white'>{authData?.username}</p>
+                          <div className='userprofiledetails'>
+                            <p className='mb-0 text-white'>{authData?.username.substr(0, 5)}...</p>
                             <p className='mb-0'>{authData?.userRole == 2 ? "Super Trader" : (authData?.userRole == 1 ? "Retailer" : "Trader")}</p>
                           </div>
                           <div>
@@ -126,7 +123,7 @@ export function Navbar() {
               <div className="navbar-toggle"></div>
             </div>
           </nav>
-          <div className="responsive-menu"></div>
+          <div className="responsive-menu navbar-nav1"></div>
         </div>
       </header>
       <Modal show={showMdl}>

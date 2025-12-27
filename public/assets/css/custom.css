@@ -637,7 +637,7 @@ header.main-header .header-sticky.active {
 }
 
 .main-menu ul li.submenu:first-child ul {
-    width: 235px;
+    width: 180px;
 }
 
 .main-menu ul ul ul {
@@ -742,12 +742,6 @@ header.main-header .header-sticky.active {
     background-color: var(--primary-color);
 }
 
-.slicknav_menu {
-    position: absolute;
-    width: 100%;
-    padding: 0;
-    background: #1a1614;
-}
 
 .slicknav_menu ul {
     margin: 5px 0;
@@ -763,7 +757,7 @@ header.main-header .header-sticky.active {
     font-size: 16px;
     font-weight: 400;
     text-transform: capitalize;
-    padding: 7px 20px;
+    padding: 10px 20px;
     color: var(--primary-color);
     line-height: normal;
     margin: 0;
@@ -7587,7 +7581,6 @@ tr>td {
 }
 
 .profilename>div {
-    margin-right: 15px;
     margin-left: 5px;
 }
 
@@ -8789,7 +8782,6 @@ a {
     align-items: center;
     justify-content: center;
     display: flex;
-    width: 13%;
 }
 
 .pl-3px {
@@ -9348,12 +9340,9 @@ div:where(.swal2-icon).swal2-warning {
         display: none;
     }
 
-    .mobile-profile-section .profilename>div:last-child {
-        display: none;
-    }
 }
 
-@media only screen and (max-width: 576px) {
+@media only screen and (max-width: 1451px) {
     .mobile-profile-section {
         gap: 8px;
     }
@@ -9361,7 +9350,44 @@ div:where(.swal2-icon).swal2-warning {
     .mobile-profile-section .main-menu ul ul {
         right: auto !important;
         left: auto !important;
-        transform: translateX(-30%) translateY(0) !important;
+        transform: translateX(-19%) translateY(0) !important;
         min-width: 110px !important;
     }
+}
+
+@media only screen and (max-width: 999px) {
+    .mobile-profile-section {
+        gap: 8px;
+    }
+
+    .mobile-profile-section .main-menu ul ul {
+        right: auto !important;
+        left: auto !important;
+        transform: translateX(-40%) translateY(0) !important;
+        min-width: 110px !important;
+    }
+}
+
+
+@media only screen and (max-width: 990px) {
+    .active-gradient-border:before {
+        margin: 0 !important;
+        width: 75px !important;
+        left: 18px;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .userprofiledetails {
+        display: none;
+    }
+}
+
+.slicknav_nav .slicknav_row,
+.slicknav_nav li a {
+    color: var(--primary-color) !important;
+}
+
+.active>.nav-link {
+    color: rgba(187, 103, 21, 1) !important
 }
