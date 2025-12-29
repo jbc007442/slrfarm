@@ -445,8 +445,8 @@ export default function Referral() {
                         </div>
                     </div>
                     <div className="row text-center mt-4">
-                        <button className='btn-dark-orange  col-md-6' disabled={harvestTeamRewardLoader} onClick={() => harvestTeamrewardAmt()}><i className={(harvestTeamRewardLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button>
-                        <button className='btn-outline-secondary col-md-6' disabled={harvestTeamRewardLoader} onClick={() => handleHarMdl(0)}>Cancel</button>
+                        <div className="col-md-6"><button className='btn-dark-orange' disabled={harvestTeamRewardLoader} onClick={() => harvestTeamrewardAmt()}><i className={(harvestTeamRewardLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Harvest</button></div>
+                        <div className="col-md-6"><button className='btn-outline-secondary' disabled={harvestTeamRewardLoader} onClick={() => handleHarMdl(0)}>Cancel</button></div>
                     </div>
                 </Modal.Body>
             </Modal>
