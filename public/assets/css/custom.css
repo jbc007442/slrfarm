@@ -9391,3 +9391,29 @@ div:where(.swal2-icon).swal2-warning {
 .active>.nav-link {
     color: rgba(187, 103, 21, 1) !important
 }
+
+.btn-trademark {
+    padding: 6px 13px;
+    height: 32px;
+    width: 101px;
+    max-width: 100%;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+}
+
+.btn-supertrader {
+    background: rgba(99, 102, 241, 1);
+    border: rgba(175, 177, 255, 0.6) 1px solid;
+}
+
+.btn-retailer {
+    background: rgba(0, 201, 141, 1);
+    border: rgba(136, 255, 220, 0.8) 1px solid;
+}
+
+.btn-trader {
+    background: rgba(250, 171, 47, 1);
+    border: rgba(255, 198, 108, 1) 1px solid;
+}
