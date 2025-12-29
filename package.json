@@ -12,7 +12,9 @@
   "dependencies": {
     "cookies-next": "^6.1.1",
     "copy-text-to-clipboard": "^3.2.2",
+    "dotenv": "^17.2.3",
     "ethereum-address": "^0.0.4",
+    "express": "^5.2.1",
     "jquery": "^3.7.1",
     "lodash": "^4.17.21",
     "moment": "^2.30.1",
