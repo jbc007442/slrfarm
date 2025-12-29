@@ -1010,8 +1010,8 @@ export default function Swap() {
         <Modal.Body className="pb-2">
           <div className="row pb-3 sthead">
             <div className="col-11">
-              <div className="text-dark font-w600 font-17">Complete mandatory step to continue
-              </div>
+              <h5>Complete mandatory step to continue
+              </h5>
             </div>
             <div className="col-1">
               <div className="text-center cursor-pointer" onClick={() => setShowPromoMdl2(false)}><i className="fa fa-times"></i>

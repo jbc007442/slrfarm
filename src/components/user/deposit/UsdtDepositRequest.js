@@ -5,6 +5,7 @@ import Modal from "react-bootstrap/Modal";
 import Image from "next/image";
 import copy from "copy-text-to-clipboard";
 import toast from "react-hot-toast";
+import Link from 'next/link'
 
 const UsdtDepositRequest = (props) => {
   const { authData } = useContext(ContextData);
