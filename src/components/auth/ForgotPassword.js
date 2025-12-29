@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from "react"
+import { useEffect, useState, useContext } from "react"
 import 'react-phone-input-2/lib/style.css'
 import toast from 'react-hot-toast';
 import { checkEmail, setAccountVerifyToken, getAccountVerifyToken } from "@/utils/comman";
@@ -7,7 +7,10 @@ import { useRouter } from "next/navigation";
 import Modal from 'react-bootstrap/Modal';
 import AuthHeader from "./AuthHeader";
 import Register from "./Register";
+import { ContextData } from "@/context/authcontext"
+
 export default function ForgotPassword({ openMdl }) {
+    const { authData } = useContext(ContextData)
     const router = useRouter()
     const [signInStep, setSignInStep] = useState(1)
     const [signInLoader, setSignInLoader] = useState(false)
@@ -207,81 +210,83 @@ export default function ForgotPassword({ openMdl }) {
     }
     return (
         <>
-            <Modal show={showMdl} centered onHide={() => handleModel(false)}>
-                <Modal.Body>
-                    {signInStep == 1 ? <>
-                        <AuthHeader text="Forgot Password" subtext="Enter your email and forgot password" />
-                        <div className="row mt-3">
-                            <div className="col-md-12 mb-3">
-                                <div className="form-group">
-                                    <label className="mb-1">Email</label>
-                                    <div className='input-icon'>
-                                        <i className='fa fa-envelope'></i>
-                                        <input type="text" className="form-control" value={forgotpass.email} onKeyDown={e => e.key === 'Enter' && signFirstStep()} onChange={(e) => setforgotpass({ ...forgotpass, email: e.target.value })} placeholder="Email" />
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="col-md-12">
-                                <button className="btn-theme" onClick={() => signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
-                            </div>
-                            <div className="col-md-12 text-right mt-3">
-                                <p className="mb-0 auth-info">Don't have an account? <span onClick={() => { handleModel(false); setOpenMdlReg(true) }} className="text-primary cursor-pointer">Register</span></p>
-                            </div>
-                        </div>
-                    </> :
-                        <>
-                            <AuthHeader text="Reset password" subtext="Enter the OTP sent to your email to create a new password" />
+            {!authData?.email && <>
+                <Modal show={showMdl} centered onHide={() => handleModel(false)}>
+                    <Modal.Body>
+                        {signInStep == 1 ? <>
+                            <AuthHeader text="Forgot Password" subtext="Enter your email and forgot password" />
                             <div className="row mt-3">
-                                <div className="col-md-12">
-                                    <div className="form-group">
-                                        <label className="mb-1">Email OTP</label>
-                                        <input type="text" value={resetdata.otp} onKeyDown={e => e.key === 'Enter' && resetpassword()} onChange={(e) => setResetdata({ ...resetdata, otp: e.target.value })} maxLength={6} className="form-control" placeholder="Email OTP" />
-                                        <div className={"mt-1 auth-info text-right " + (!otptime ? 'cursor-pointer' : '')} onClick={() => { !otptime ? sendOtp() : '' }}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime ? 'Resend after ' : 'Resend OTP'} <span className="text-primary">{otptime}</span></span></div>
-                                    </div>
-                                </div>
-                                <div className="col-md-12">
-                                    <div className="form-group">
-                                        <label className="mb-1">New Password</label>
-                                        <div className="input-group">
-                                            <input type={passTlg ? "password" : "text"} className="form-control" value={resetdata.newpass} onKeyDown={e => e.key === 'Enter' && resetpassword()} onKeyUp={chk_psw} onChange={(e) => setResetdata({ ...resetdata, newpass: e.target.value })} placeholder="Create a strong password" />
-                                            <div className="input-group-text" onClick={() => setPassTlg(!passTlg)}><i className={"fa fa-" + (!passTlg ? 'eye' : 'eye-slash') + ""}></i></div>
-                                        </div>
-                                        <div className="mt-2">
-                                            <p className="pass-valid-info">
-                                                At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
                                 <div className="col-md-12 mb-3">
                                     <div className="form-group">
-                                        <label className="mb-1">Confirm Password</label>
-                                        <div className="input-group">
-                                            <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={resetdata.cfmpass} onKeyDown={e => e.key === 'Enter' && resetpassword()} onChange={(e) => setResetdata({ ...resetdata, cfmpass: e.target.value })} placeholder="Re-enter your password" />
-                                            <div className="input-group-text" onClick={() => setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-" + (!cfmpassTlg ? 'eye' : 'eye-slash') + ""}></i></div>
+                                        <label className="mb-1">Email</label>
+                                        <div className='input-icon'>
+                                            <i className='fa fa-envelope'></i>
+                                            <input type="text" className="form-control" value={forgotpass.email} onKeyDown={e => e.key === 'Enter' && signFirstStep()} onChange={(e) => setforgotpass({ ...forgotpass, email: e.target.value })} placeholder="Email" />
                                         </div>
                                     </div>
                                 </div>
-                                {isTwoFa ?
+                                <div className="col-md-12">
+                                    <button className="btn-theme" onClick={() => signFirstStep()} disabled={signInLoader}>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</button>
+                                </div>
+                                <div className="col-md-12 text-right mt-3">
+                                    <p className="mb-0 auth-info">Don't have an account? <span onClick={() => { handleModel(false); setOpenMdlReg(true) }} className="text-primary cursor-pointer">Register</span></p>
+                                </div>
+                            </div>
+                        </> :
+                            <>
+                                <AuthHeader text="Reset password" subtext="Enter the OTP sent to your email to create a new password" />
+                                <div className="row mt-3">
+                                    <div className="col-md-12">
+                                        <div className="form-group">
+                                            <label className="mb-1">Email OTP</label>
+                                            <input type="text" value={resetdata.otp} onKeyDown={e => e.key === 'Enter' && resetpassword()} onChange={(e) => setResetdata({ ...resetdata, otp: e.target.value })} maxLength={6} className="form-control" placeholder="Email OTP" />
+                                            <div className={"mt-1 auth-info text-right " + (!otptime ? 'cursor-pointer' : '')} onClick={() => { !otptime ? sendOtp() : '' }}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime ? 'Resend after ' : 'Resend OTP'} <span className="text-primary">{otptime}</span></span></div>
+                                        </div>
+                                    </div>
+                                    <div className="col-md-12">
+                                        <div className="form-group">
+                                            <label className="mb-1">New Password</label>
+                                            <div className="input-group">
+                                                <input type={passTlg ? "password" : "text"} className="form-control" value={resetdata.newpass} onKeyDown={e => e.key === 'Enter' && resetpassword()} onKeyUp={chk_psw} onChange={(e) => setResetdata({ ...resetdata, newpass: e.target.value })} placeholder="Create a strong password" />
+                                                <div className="input-group-text" onClick={() => setPassTlg(!passTlg)}><i className={"fa fa-" + (!passTlg ? 'eye' : 'eye-slash') + ""}></i></div>
+                                            </div>
+                                            <div className="mt-2">
+                                                <p className="pass-valid-info">
+                                                    At least <span id="er4">8 to 32 characters </span> long with <span id="er5">one uppercase letter</span>, <span id="er2">one lowercase letter</span>, <span id="er3">one special character</span>, and <span id="er1">one number</span>.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div className="col-md-12 mb-3">
                                         <div className="form-group">
-                                            <label className="mb-1">Two-Factor Authentication</label>
-                                            <input type="text" value={resetdata.twoFaOtp} onKeyDown={e => e.key === 'Enter' && resetpassword()} onChange={(e) => setResetdata({ ...resetdata, twoFaOtp: e.target.value })} maxLength={6} className="form-control" placeholder="Enter 2Fa Code" />
+                                            <label className="mb-1">Confirm Password</label>
+                                            <div className="input-group">
+                                                <input type={cfmpassTlg ? "password" : "text"} className="form-control" value={resetdata.cfmpass} onKeyDown={e => e.key === 'Enter' && resetpassword()} onChange={(e) => setResetdata({ ...resetdata, cfmpass: e.target.value })} placeholder="Re-enter your password" />
+                                                <div className="input-group-text" onClick={() => setCfmpassTlg(!cfmpassTlg)}><i className={"fa fa-" + (!cfmpassTlg ? 'eye' : 'eye-slash') + ""}></i></div>
+                                            </div>
                                         </div>
                                     </div>
-                                    : ''}
-                                <div className="col-md-12 mb-3">
-                                    <button className="btn-theme" onClick={() => resetpassword()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                                    {isTwoFa ?
+                                        <div className="col-md-12 mb-3">
+                                            <div className="form-group">
+                                                <label className="mb-1">Two-Factor Authentication</label>
+                                                <input type="text" value={resetdata.twoFaOtp} onKeyDown={e => e.key === 'Enter' && resetpassword()} onChange={(e) => setResetdata({ ...resetdata, twoFaOtp: e.target.value })} maxLength={6} className="form-control" placeholder="Enter 2Fa Code" />
+                                            </div>
+                                        </div>
+                                        : ''}
+                                    <div className="col-md-12 mb-3">
+                                        <button className="btn-theme" onClick={() => resetpassword()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                                    </div>
+                                    <div className="col-md-12 text-center">
+                                        <p className="mb-0 text-primary">Back To Login</p>
+                                    </div>
                                 </div>
-                                <div className="col-md-12 text-center">
-                                    <p className="mb-0 text-primary">Back To Login</p>
-                                </div>
-                            </div>
-                        </>
-                    }
-                </Modal.Body>
-            </Modal>
-            {openMdlReg ? <Register openMdl={openMdlReg} closeRegMdl={() => setOpenMdlReg(false)} /> : ''}
+                            </>
+                        }
+                    </Modal.Body>
+                </Modal>
+                {openMdlReg ? <Register openMdl={openMdlReg} closeRegMdl={() => setOpenMdlReg(false)} /> : ''}</>
+            }
         </>
     )
 }

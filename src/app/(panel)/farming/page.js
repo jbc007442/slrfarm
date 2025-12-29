@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useContext, useState } from "react"
+import { useEffect, useContext, useState, Fragment } from "react"
 import { ContextData } from "@/context/authcontext"
 import { getAuth, toFloat, dateconvert, get_currenttime } from "@/utils/comman"
 import toast from "react-hot-toast"
@@ -311,7 +311,9 @@ export default function Farming() {
 
 	}
 	useEffect(() => {
-		$('[data-toggle="tooltip"]').tooltip()
+		setTimeout(() => {
+			$('[data-toggle="tooltip"]').tooltip()
+		}, [100])
 	}, [])
 	const calStakeAmt = (amt) => {
 		let dAmt = amt.split('.')
@@ -380,7 +382,7 @@ export default function Farming() {
 										<table className='table farmtbl'>
 											<tbody>
 												{planList.map((s, k) => {
-													return <>
+													return <Fragment key={k}>
 														<tr key={k} className={(openbox[k] ? "open-farm-box" : "") + " farm-row"}>
 															<td>
 																<div className="w-maxcontent">
@@ -574,7 +576,7 @@ export default function Farming() {
 																</td>
 															</tr>
 															: ''}
-													</>
+													</Fragment>
 												})}
 											</tbody>
 										</table>

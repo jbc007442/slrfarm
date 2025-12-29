@@ -16,7 +16,7 @@ import ReCAPTCHA from "react-google-recaptcha";
 export default function Login(props) {
     console.log({ propslogin: props.openMdl })
     const reRef = useRef(null);
-    const { setAuthData } = useContext(ContextData)
+    const { setAuthData, authData } = useContext(ContextData)
     const [signInStep, setSignInStep] = useState(1)
     const [signInLoader, setSignInLoader] = useState(false)
     const [passTlg, setPassTlg] = useState(true)
@@ -225,120 +225,121 @@ export default function Login(props) {
     }
     return (
         <>
-            <Modal backdrop="static" show={showLoginMdl} centered onHide={() => handleModel(false)}>
-                <Modal.Header closeButton>
-                </Modal.Header>
-                <Modal.Body>
-                    {signInStep == 1 ?
-                        <>
-                            <AuthHeader text="Login your account" />
-                            <div className="row mt-3">
-                                <div className="col-md-12">
-                                    <ul className="nav nav-tabs wallet-tab w-100">
-                                        <li className="nav-item w-50 text-center" onClick={() => setSignInData({ ...signInData, signInBy: 1 })}>
-                                            <a className="nav-link active" data-bs-toggle="tab" href="#home1"><i className="fa fa-envelope me-2"></i> Email</a>
-                                        </li>
-                                        <li className="nav-item w-50 text-center" onClick={() => setSignInData({ ...signInData, signInBy: 2 })}>
-                                            <a className="nav-link" data-bs-toggle="tab" href="#profile1"><i className="fa fa-phone me-2"></i> Mobile</a>
-                                        </li>
-                                    </ul>
-                                    <div className="tab-content pt-3">
-                                        <div className="tab-pane fade show active" id="home1" role="tabpanel">
-                                            <div className="col-md-12 mb-3">
-                                                <div className="form-group">
-                                                    <label className="mb-1">Email</label>
-                                                    <div className='input-icon'>
-                                                        <i className='fa fa-envelope'></i>
-                                                        <input type="text" className="form-control" value={signInData.email} onKeyDown={e => e.key === 'Enter' && signFirstStep()} onChange={(e) => setSignInData({ ...signInData, email: e.target.value })} placeholder="Email" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="tab-pane fade" id="profile1">
-                                            <div className="col-md-12 mb-3">
-                                                <div className="form-group">
-                                                    <label className="mb-1">Mobile</label>
-                                                    <PhoneInput countryCodeEditable={false} searchclassName={true} className="w-100" onKeyDown={e => e.key === 'Enter' && signFirstStep()} value={signInData.mobile} country={signInData.code}
-                                                        onChange={(e) => getphoneData(e)} />
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                                <div className="col-md-12 mb-2">
-                                    <div className="form-group">
-                                        <label className="mb-1">Password</label>
-                                        <div className="input-group">
-                                            <input type={passTlg ? "password" : "text"} className="form-control" value={signInData.password} onKeyDown={e => e.key === 'Enter' && signFirstStep()} onChange={(e) => setSignInData({ ...signInData, password: e.target.value })} placeholder="Password" />
-                                            <div className="input-group-text" onClick={() => setPassTlg(!passTlg)}><i className={"fa fa-" + (!passTlg ? 'eye' : 'eye-slash') + ""}></i></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-md-12 mt-3">
-                                    <button className="btn-theme" onClick={() => signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
-                                </div>
-                                <div className="col-md-12 mt-2">
-                                    <p className="mb-0 auth-info">Don't have an account? <span onClick={() => { if (props.openRegMdl) { props.openRegMdl() } else { handleModel(false); setOpenMdlReg(true) } }} className="text-primary cursor-pointer"> Register</span> <span className="text-primary float-end cursor-pointer" onClick={() => { setShowLoginMdl(false); setOpenMdlForgot(true) }} >Forgot password?</span></p>
-                                    <p className="mb-2 auth-info"><Link href={process.env.MIGRATEIFV} className="text-primary" target="_blank"> MigrateIFV Login </Link></p>
-                                </div>
-                            </div>
-                        </> :
-                        (signInStep == 2 ?
+            {!authData?.email &&
+                <> <Modal backdrop="static" show={showLoginMdl} centered onHide={() => handleModel(false)}>
+                    <Modal.Header closeButton>
+                    </Modal.Header>
+                    <Modal.Body>
+                        {signInStep == 1 ?
                             <>
                                 <AuthHeader text="Login your account" />
                                 <div className="row mt-3">
-                                    {signInData.signInBy == 1 ?
-                                        <div className="col-md-12 mb-2">
-                                            <div className="form-group">
-                                                <label className="mb-1">Email OTP</label>
-                                                <div className='input-icon'>
-                                                    <i className='fa fa-envelope'></i>
-                                                    <input type="text" onKeyDown={e => e.key === 'Enter' && verify()} value={otp} onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Email OTP" />
+                                    <div className="col-md-12">
+                                        <ul className="nav nav-tabs wallet-tab w-100">
+                                            <li className="nav-item w-50 text-center" onClick={() => setSignInData({ ...signInData, signInBy: 1 })}>
+                                                <a className="nav-link active" data-bs-toggle="tab" href="#home1"><i className="fa fa-envelope me-2"></i> Email</a>
+                                            </li>
+                                            <li className="nav-item w-50 text-center" onClick={() => setSignInData({ ...signInData, signInBy: 2 })}>
+                                                <a className="nav-link" data-bs-toggle="tab" href="#profile1"><i className="fa fa-phone me-2"></i> Mobile</a>
+                                            </li>
+                                        </ul>
+                                        <div className="tab-content pt-3">
+                                            <div className="tab-pane fade show active" id="home1" role="tabpanel">
+                                                <div className="col-md-12 mb-3">
+                                                    <div className="form-group">
+                                                        <label className="mb-1">Email</label>
+                                                        <div className='input-icon'>
+                                                            <i className='fa fa-envelope'></i>
+                                                            <input type="text" className="form-control" value={signInData.email} onKeyDown={e => e.key === 'Enter' && signFirstStep()} onChange={(e) => setSignInData({ ...signInData, email: e.target.value })} placeholder="Email" />
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <div className={"mt-1 auth-info text-right " + (!otptime ? 'cursor-pointer' : '')} onClick={() => { !otptime ? sendOtp() : '' }}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
                                             </div>
-                                        </div> :
-                                        <div className="col-md-12 mb-2">
-                                            <div className="form-group">
-                                                <label className="mb-1">Mobile OTP</label>
-                                                <div className='input-icon'>
-                                                    <i className='fa fa-phone'></i>
-                                                    <input type="text" onKeyDown={e => e.key === 'Enter' && verify()} value={otp} onChange={(e) => setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Mobile OTP" />
+                                            <div className="tab-pane fade" id="profile1">
+                                                <div className="col-md-12 mb-3">
+                                                    <div className="form-group">
+                                                        <label className="mb-1">Mobile</label>
+                                                        <PhoneInput countryCodeEditable={false} searchclassName={true} className="w-100" onKeyDown={e => e.key === 'Enter' && signFirstStep()} value={signInData.mobile} country={signInData.code}
+                                                            onChange={(e) => getphoneData(e)} />
+                                                    </div>
                                                 </div>
-                                                <div className={"mt-1 text-end text-custom " + (!otptime ? 'cursor-pointer' : '')} onClick={() => { !otptime ? sendOtp() : '' }}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
                                             </div>
+
                                         </div>
-                                    }
-                                    <div className="col-md-12 mt-3">
-                                        <button className="btn-theme" onClick={() => verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
                                     </div>
-                                </div>
-                            </>
-                            :
-                            <>
-                                <AuthHeader text="Two-Factor Authentication" />
-                                <div className="row mt-3">
                                     <div className="col-md-12 mb-2">
                                         <div className="form-group">
-                                            <label className="mb-1">Two-Factor Authentication</label>
-                                            <input type="text" onKeyDown={e => e.key === 'Enter' && verify_twofa()} value={twofaotp} onChange={(e) => setTwofaotp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Enter 2Fa Code" />
+                                            <label className="mb-1">Password</label>
+                                            <div className="input-group">
+                                                <input type={passTlg ? "password" : "text"} className="form-control" value={signInData.password} onKeyDown={e => e.key === 'Enter' && signFirstStep()} onChange={(e) => setSignInData({ ...signInData, password: e.target.value })} placeholder="Password" />
+                                                <div className="input-group-text" onClick={() => setPassTlg(!passTlg)}><i className={"fa fa-" + (!passTlg ? 'eye' : 'eye-slash') + ""}></i></div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div className="text-center mt-3 mb-2">
-                                        <button className="btn-theme" onClick={() => verify_twofa()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                                    <div className="col-md-12 mt-3">
+                                        <button className="btn-theme" onClick={() => signFirstStep()} disabled={signInLoader}><span>{signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Next"}</span></button>
+                                    </div>
+                                    <div className="col-md-12 mt-2">
+                                        <p className="mb-0 auth-info">Don't have an account? <span onClick={() => { if (props.openRegMdl) { props.openRegMdl() } else { handleModel(false); setOpenMdlReg(true) } }} className="text-primary cursor-pointer"> Register</span> <span className="text-primary float-end cursor-pointer" onClick={() => { setShowLoginMdl(false); setOpenMdlForgot(true) }} >Forgot password?</span></p>
+                                        <p className="mb-2 auth-info"><Link href={process.env.MIGRATEIFV} className="text-primary" target="_blank"> MigrateIFV Login </Link></p>
                                     </div>
                                 </div>
-                            </>
-                        )
-                    }
-                </Modal.Body>
-            </Modal>
-            {!props.openRegMdl && openMdlReg ? <Register openMdl={openMdlReg} closeRegMdl={() => setOpenMdlReg(false)} /> : ''}
-            {openMdlForgot ? <ForgotPassword openMdl={openMdlForgot} /> : ''}
-            {openVerifyMdl ? <VerifyEmail openMdl={openVerifyMdl} /> : ''}
-            <ReCAPTCHA sitekey={process.env.SITE_KEY} size="invisible" ref={reRef} />
-
+                            </> :
+                            (signInStep == 2 ?
+                                <>
+                                    <AuthHeader text="Login your account" />
+                                    <div className="row mt-3">
+                                        {signInData.signInBy == 1 ?
+                                            <div className="col-md-12 mb-2">
+                                                <div className="form-group">
+                                                    <label className="mb-1">Email OTP</label>
+                                                    <div className='input-icon'>
+                                                        <i className='fa fa-envelope'></i>
+                                                        <input type="text" onKeyDown={e => e.key === 'Enter' && verify()} value={otp} onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Email OTP" />
+                                                    </div>
+                                                    <div className={"mt-1 auth-info text-right " + (!otptime ? 'cursor-pointer' : '')} onClick={() => { !otptime ? sendOtp() : '' }}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
+                                                </div>
+                                            </div> :
+                                            <div className="col-md-12 mb-2">
+                                                <div className="form-group">
+                                                    <label className="mb-1">Mobile OTP</label>
+                                                    <div className='input-icon'>
+                                                        <i className='fa fa-phone'></i>
+                                                        <input type="text" onKeyDown={e => e.key === 'Enter' && verify()} value={otp} onChange={(e) => setOtp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Mobile OTP" />
+                                                    </div>
+                                                    <div className={"mt-1 text-end text-custom " + (!otptime ? 'cursor-pointer' : '')} onClick={() => { !otptime ? sendOtp() : '' }}><span>{otpLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {otptime ? 'Resend after ' : 'Resend OTP'} {otptime}</span></div>
+                                                </div>
+                                            </div>
+                                        }
+                                        <div className="col-md-12 mt-3">
+                                            <button className="btn-theme" onClick={() => verify()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                                        </div>
+                                    </div>
+                                </>
+                                :
+                                <>
+                                    <AuthHeader text="Two-Factor Authentication" />
+                                    <div className="row mt-3">
+                                        <div className="col-md-12 mb-2">
+                                            <div className="form-group">
+                                                <label className="mb-1">Two-Factor Authentication</label>
+                                                <input type="text" onKeyDown={e => e.key === 'Enter' && verify_twofa()} value={twofaotp} onChange={(e) => setTwofaotp(e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'))} maxLength={6} className="form-control" placeholder="Enter 2Fa Code" />
+                                            </div>
+                                        </div>
+                                        <div className="text-center mt-3 mb-2">
+                                            <button className="btn-theme" onClick={() => verify_twofa()} disabled={signInLoader}> {signInLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                                        </div>
+                                    </div>
+                                </>
+                            )
+                        }
+                    </Modal.Body>
+                </Modal>
+                    {!props.openRegMdl && openMdlReg ? <Register openMdl={openMdlReg} closeRegMdl={() => setOpenMdlReg(false)} /> : ''}
+                    {openMdlForgot ? <ForgotPassword openMdl={openMdlForgot} /> : ''}
+                    {openVerifyMdl ? <VerifyEmail openMdl={openVerifyMdl} /> : ''}
+                    <ReCAPTCHA sitekey={process.env.SITE_KEY} size="invisible" ref={reRef} /></>
+            }
         </>
     )
 }

@@ -11,6 +11,7 @@ import Modal from 'react-bootstrap/Modal';
 import Image from "next/image"
 import NoDataFound from "@/components/includes/NoDataFound"
 import { PAGELIMIT } from "@/utils/constants"
+import Link from "next/link"
 export default function Liquidity() {
 	const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
 	const LiqType = ['INR-USDT']
@@ -502,7 +503,7 @@ export default function Liquidity() {
 																	<div><button className="btn-outline-secondary w-100" disabled={liqInfo?.LPBalance == 0} onClick={() => { liqInfo?.LPBalance > 0 ? openRemoveLpCfmModal(1) : '' }}><i className={(removeLiqLoader ? 'fa fa-spin spinner-border mx-2' : 'fa fa-times mx-2')}></i>Remove</button></div>
 																</div>
 																<div className="col-md-6 col-sm-6 mt-3">
-																	<div><a href="/farming"><button className="btn-dark-orange w-100" disabled={removeLiqLoader}><Image className="mx-2" src={"/assets/images/trade-icon.png"} alt="icon" width={18} height={18} unoptimized />Farming</button></a></div>
+																	<div><Link href="/farming"><button className="btn-dark-orange w-100" disabled={removeLiqLoader}><Image className="mx-2" src={"/assets/images/trade-icon.png"} alt="icon" width={18} height={18} unoptimized />Farming</button></Link></div>
 																</div>
 															</div>
 														</div>

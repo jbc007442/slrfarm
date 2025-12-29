@@ -2238,20 +2238,29 @@ tbody td {
 }
 
 .mimage {
-  display: none;
+  display: none !important;
 }
 
-.dimage {
-  display: block;
+.features-img-box>img {
+  max-height: 100%;
+  width: auto !important;
 }
 
 @media (max-width: 768px) {
+
+  .features-img-left,
+  .features-img-right {
+    transform: translateX(50%);
+    left: auto !important;
+    right: 50% !important;
+  }
+
   .mimage {
-    display: block;
+    display: flex !important;
   }
 
   .dimage {
-    display: none;
+    display: none !important;
   }
 }
 

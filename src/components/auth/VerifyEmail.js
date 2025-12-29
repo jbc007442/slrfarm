@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from "react"
+import { useEffect, useState, useContext } from "react"
 import Link from "next/link"
 import 'react-phone-input-2/lib/style.css'
 import toast from 'react-hot-toast';
@@ -7,7 +7,9 @@ import { getAccountVerifyToken, setAccountVerifyToken } from "@/utils/comman";
 import { useRouter } from "next/navigation";
 import Modal from 'react-bootstrap/Modal';
 import AuthHeader from "./AuthHeader";
+import ContextData from "@/context/authcontext";
 export default function VerifyEmail({ openMdl }) {
+    const { authData } = useContext(ContextData)
     const router = useRouter()
     const [mobileLoader, setMobileLoader] = useState(false)
     const [emailLoader, setEmailLoader] = useState(false)
@@ -172,39 +174,41 @@ export default function VerifyEmail({ openMdl }) {
     }
     return (
         <>
-            <Modal show={showMdl} centered onHide={() => handleOrderModel(false)}>
-                <Modal.Body>
-                    <AuthHeader text="OTP Verification" subtext="Having trouble? Click 'Resend OTP' to get another verification code. Enter both to verify and activate your account." />
-                    <div className="row mt-3">
-                        <div className="col-md-12">
-                            <div className="form-group">
-                                <label className="mb-1">Mobile OTP</label>
-                                <div className='input-icon'>
-                                    <i className='fa fa-mobile'></i>
-                                    <input type="text" onKeyDown={e => e.key === 'Enter' && verify()} maxLength={6} className="form-control" placeholder="Enter 6-digit Mobile OTP" value={otpData.mobileOtp} onChange={(e) => setOtpData({ ...otpData, mobileOtp: e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1') })} />
+            {!authData?.email && <>
+                <Modal show={showMdl} centered onHide={() => handleOrderModel(false)}>
+                    <Modal.Body>
+                        <AuthHeader text="OTP Verification" subtext="Having trouble? Click 'Resend OTP' to get another verification code. Enter both to verify and activate your account." />
+                        <div className="row mt-3">
+                            <div className="col-md-12">
+                                <div className="form-group">
+                                    <label className="mb-1">Mobile OTP</label>
+                                    <div className='input-icon'>
+                                        <i className='fa fa-mobile'></i>
+                                        <input type="text" onKeyDown={e => e.key === 'Enter' && verify()} maxLength={6} className="form-control" placeholder="Enter 6-digit Mobile OTP" value={otpData.mobileOtp} onChange={(e) => setOtpData({ ...otpData, mobileOtp: e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1') })} />
+                                    </div>
+                                    <div className={"mt-1 auth-info text-right " + (!mobileOtptime ? 'cursor-pointer' : '')} onClick={() => { !mobileOtptime ? sendMobileOtp() : '' }}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime ? 'Resend after ' : 'Resend OTP'} <span className="text-primary">{mobileOtptime}</span></span></div>
                                 </div>
-                                <div className={"mt-1 auth-info text-right " + (!mobileOtptime ? 'cursor-pointer' : '')} onClick={() => { !mobileOtptime ? sendMobileOtp() : '' }}><span>{mobileLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {mobileOtptime ? 'Resend after ' : 'Resend OTP'} <span className="text-primary">{mobileOtptime}</span></span></div>
+                            </div>
+                            <div className="col-md-12">
+                                <div className="form-group mb-3">
+                                    <label className="mb-1">Email OTP</label>
+                                    <div className='input-icon'>
+                                        <i className='fa fa-envelope'></i>
+                                        <input type="text" onKeyDown={e => e.key === 'Enter' && verify()} maxLength={6} className="form-control" placeholder="Enter 6-digit Email OTP" value={otpData.emailOtp} onChange={(e) => setOtpData({ ...otpData, emailOtp: e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1') })} />
+                                    </div>
+                                    <div className={"mt-1 auth-info text-right " + (!emailOtptime ? 'cursor-pointer' : '')} onClick={() => { !emailOtptime ? sendEmailOtp() : '' }}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime ? 'Resend after ' : 'Resend OTP'} <span className="text-primary">{emailOtptime}</span></span></div>
+                                </div>
+                            </div>
+                            <div className="col-md-12 mt-2">
+                                <button className="btn-theme" disabled={verifyLoader} onClick={() => verify()}>{verifyLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
+                            </div>
+                            <div className="col-md-12 mt-3 text-right">
+                                <p className="mb-0 auth-info">Already have an account? <Link href="/auth/login" className="text-primary">Login</Link></p>
                             </div>
                         </div>
-                        <div className="col-md-12">
-                            <div className="form-group mb-3">
-                                <label className="mb-1">Email OTP</label>
-                                <div className='input-icon'>
-                                    <i className='fa fa-envelope'></i>
-                                    <input type="text" onKeyDown={e => e.key === 'Enter' && verify()} maxLength={6} className="form-control" placeholder="Enter 6-digit Email OTP" value={otpData.emailOtp} onChange={(e) => setOtpData({ ...otpData, emailOtp: e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1') })} />
-                                </div>
-                                <div className={"mt-1 auth-info text-right " + (!emailOtptime ? 'cursor-pointer' : '')} onClick={() => { !emailOtptime ? sendEmailOtp() : '' }}><span>{emailLoader ? <i className="fa fa-spin spinner-border otpSpin"></i> : ''} {emailOtptime ? 'Resend after ' : 'Resend OTP'} <span className="text-primary">{emailOtptime}</span></span></div>
-                            </div>
-                        </div>
-                        <div className="col-md-12 mt-2">
-                            <button className="btn-theme" disabled={verifyLoader} onClick={() => verify()}>{verifyLoader ? <i className={"fa spinner-border fa-spin"}></i> : "Submit"}</button>
-                        </div>
-                        <div className="col-md-12 mt-3 text-right">
-                            <p className="mb-0 auth-info">Already have an account? <Link href="/auth/login" className="text-primary">Login</Link></p>
-                        </div>
-                    </div>
-                </Modal.Body>
-            </Modal>
+                    </Modal.Body>
+                </Modal></>
+            }
         </>
     )
 }

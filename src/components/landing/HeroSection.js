@@ -1,11 +1,12 @@
 'use client'
 import Image from 'next/image';
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useContext } from 'react';
 import Register from '../auth/Register';
 import toast from 'react-hot-toast';
 import { checkEmail } from '@/utils/comman';
-
+import { ContextData } from "@/context/authcontext"
 export function HeroSection() {
+  const { authData } = useContext(ContextData)
   const totalSlides = 3;
   const [currentSlide, setCurrentSlide] = useState(0);
   const startY = useRef(0);
@@ -73,17 +74,17 @@ export function HeroSection() {
                     India&apos;s leading crypto exchange that makes crypto buying-selling easiest and secure with transparent liquidity.
                   </p>
                 </div>
-
-                <div className="contact-box mb-2">
-                  <div className="contact-email-box">
-                    <input type="email" className="contact-email-input" placeholder="Enter your email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} />
-                    <button className="register-btn" onClick={() => handleRegModal()}>
-                      Register
-                      <Image src="/assets/images/arrow.png" width={20} height={20} alt="Arrow Icon" />
-                    </button>
+                {!authData?.email ?
+                  <div className="contact-box mb-2">
+                    <div className="contact-email-box">
+                      <input type="email" className="contact-email-input" placeholder="Enter your email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} />
+                      <button className="register-btn" onClick={() => handleRegModal()}>
+                        Register
+                        <Image src="/assets/images/arrow.png" width={20} height={20} alt="Arrow Icon" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-
+                  : ''}
               </div>
             </div>
 
