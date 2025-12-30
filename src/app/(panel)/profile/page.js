@@ -710,7 +710,7 @@ export default function Profile() {
                                             <div className="form-group">
                                                 <label className="mb-1">State</label>
                                                 <div className="row">
-                                                    <div className="col-md-8 col-sm-8  col-8">
+                                                    <div className="col-md-8 col-sm-8  col-6">
                                                         <select className="form-control" value={stateName} onChange={(e) => setStateName(e.target.value)}>
                                                             <option value="">Select...</option>
                                                             {stateList?.map((r, k) => {
@@ -718,8 +718,8 @@ export default function Profile() {
                                                             })}
                                                         </select>
                                                     </div>
-                                                    <div className="col-md-4 col-sm-4  col-4">
-                                                        <button className="btn  btn-common" disabled={submitStateLoader} onClick={() => updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
+                                                    <div className="col-md-4 col-sm-4  col-6 mt-1">
+                                                        <button className="btn-dark-orange" disabled={submitStateLoader} onClick={() => updateState()}>{submitStateLoader && (<i className="spinner-border"></i>)} Submit</button>
                                                     </div>
                                                 </div>
                                             </div> :
@@ -954,7 +954,7 @@ export default function Profile() {
                                     <h4>Nominee Details</h4>
                                     {authData?.kycStatus != 1 ?
                                         <div className="col-md-12">
-                                            <h6 className="mb-0 text-black-50"><span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></h6>
+                                            <p className="mb-0 text-black-50"><span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span></p>
                                         </div> : ''}
                                 </div>
                                 <div className={(authData?.kycStatus != 1 ? "position-relative" : "")}>

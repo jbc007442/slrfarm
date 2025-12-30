@@ -160,7 +160,7 @@ export default function Kyc() {
                         <div className='col-md-12'>
                             <div className={kycst == 1 ? "kyc-verify-box" : "kyc-pending-box"}>
                                 <div className="row">
-                                    <div className="d-flex col-md-10">
+                                    <div className="d-flex col-md-10 col-sm-8">
                                         <p className={kycst == 1 ? "kyc-verify-icon" : "kyc-pending-icon"}>
                                             {kycst == 1 ? <Image src="/assets/images/kyc-verify.png" width={28} height={28} alt="verify" /> :
                                                 <Image src="/assets/images/info-icon.png" width={28} height={31} alt="info" />
@@ -171,7 +171,7 @@ export default function Kyc() {
                                             <p className="mb-0"><span className="text-14 text-gray">{kycst == 1 ? 'Your account is now verified.' : (userInfo?.kycRejectReason && kycst == 3 ? userInfo.kycRejectReason : 'Complete your KYC verification')}</span></p>
                                         </p>
                                     </div>
-                                    <div className="col-md-2 align-content-center">
+                                    <div className="col-md-2 col-sm-4 align-content-center">
                                         {kycst != 1 ?
                                             <button className="btn-dark-orange w-100" disabled={kycst == 2} onClick={() => setShowMdl(true)}>
                                                 {kycst == -1 ? "Start KYC Verification" : "Retry KYC Verification"}

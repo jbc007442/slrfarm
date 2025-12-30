@@ -1,6 +1,6 @@
 'use client'
 import Modal from 'react-bootstrap/Modal';
-import { useState, useEffect, useContext } from "react"
+import { useState, useEffect, useContext, useRef } from "react"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import toast from 'react-hot-toast';
@@ -10,9 +10,10 @@ import AuthHeader from './AuthHeader';
 import Login from './Login';
 import VerifyEmail from './VerifyEmail';
 import { ContextData } from "@/context/authcontext"
+import ReCAPTCHA from "react-google-recaptcha";
+
 export default function Register(props) {
     const { authData } = useContext(ContextData)
-    console.log({ regprop: props })
     const router = useRouter()
     const reffer = (router?.query?.ref ? router.query.ref : '');
 
@@ -64,6 +65,7 @@ export default function Register(props) {
     useEffect(() => {
         setRef(reffer)
     }, [reffer]);
+    const reRef = useRef(null);
     const signFirstStep = async () => {
         if (signUpLoader) {
             return false
@@ -100,10 +102,9 @@ export default function Register(props) {
             toast.error("Please accept Term and Condition")
             return false
         }
-        if (capchaTkn == '') {
-            toast.error("Please verify you are human");
-            return false
-        }
+        const re_token = await reRef.current.executeAsync();
+        signUpData.re_token = re_token
+        reRef.current.reset();
         setSignUpLoader(true)
         let response = await fetch(process.env.API_URL + "register", {
             method: 'POST',
@@ -224,7 +225,9 @@ export default function Register(props) {
             </Modal>
                 {!props.openLoginMdl && openLogin ? <Login openMdl={openLogin} /> : ''}
                 {openVerifyMdl ? <VerifyEmail openMdl={openVerifyMdl} /> : ''}
+                <ReCAPTCHA sitekey={process.env.SITE_KEY} size="invisible" ref={reRef} />
             </>
+
             : ''}
     </>
 }

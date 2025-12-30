@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { ContextData } from "@/context/authcontext"
 import copy from 'copy-text-to-clipboard';
 import AddWhitelistAddress from "@/components/user/profile/AddWhitelistAddress";
+import NoDataFound from "@/components/includes/NoDataFound";
 const WhitelistAddress = (props) => {
     const { setPageLoader, setIsLogout } = useContext(ContextData)
     const [whiteAddress, setWhiteAddress] = useState([])
@@ -123,7 +124,7 @@ const WhitelistAddress = (props) => {
                     : ''}
                 {whiteAddress.length <= 0 ?
                     <div className="col-md-12">
-                        <p className="text-danger"><i className="fa fa-info-circle mb-0"></i> You need to whitelist your crypto wallet address to deposit.</p>
+                        <p className="text-warning"><i className="fa fa-info-circle mb-0"></i> You need to whitelist your crypto wallet address to deposit.</p>
                     </div> : ''}
             </div>
             <div className="row mt-4">
@@ -139,8 +140,7 @@ const WhitelistAddress = (props) => {
                 })}
                 {whiteAddress.length <= 0 ?
                     <div className="col-md-12 text-center">
-                        <img src="/assets/user/images/nodata.jpg" className="nodataimg" />
-                        <p><b className="text-black">Whitelist Addresses Not Found</b></p>
+                        <NoDataFound text={"Whitelist Addresses Not Found"} />
                     </div>
                     : ''}
             </div>
@@ -150,7 +150,7 @@ const WhitelistAddress = (props) => {
                 <div className="col-md-12">
                     <h4>Set Primary Wallet  Address</h4>
                     {!primaryAddresses?.deposit || !primaryAddresses?.withdraw ?
-                        <p className="text-danger"><i className="fa fa-info-circle mb-0"></i> You need to set a primary wallet address before {!primaryAddresses?.deposit && !primaryAddresses?.withdraw ? 'deposit & withdrawal' : (!primaryAddresses?.deposit ? 'deposit' : 'withdrawal')}.</p>
+                        <p className="text-warning"><i className="fa fa-info-circle mb-0"></i> You need to set a primary wallet address before {!primaryAddresses?.deposit && !primaryAddresses?.withdraw ? 'deposit & withdrawal' : (!primaryAddresses?.deposit ? 'deposit' : 'withdrawal')}.</p>
                         : ''}
                 </div>
             </div>

@@ -336,10 +336,10 @@ const IfvWithdrawRequest = (props) => {
                 <div className="text-center">
                     <h6 className="mb-0 text-black-50">
                         {authData?.kycStatus != 1 ?
-                            <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> :
-                            (!authData?.state ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please fillup your state in profile section.</span> :
-                                (!withPinSt ? <span className="text-warning"><i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> :
-                                    (ifvWithRule?.isIfvReqPending ? <span className="text-warning"><i className="fa fa-info-circle"></i> Your IFV withdrawal request is currently pending</span> :
+                            <span className="text-warning text-16"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> :
+                            (!authData?.state ? <span className="text-warning text-16"><i className="fa fa-info-circle"></i> Please fillup your state in profile section.</span> :
+                                (!withPinSt ? <span className="text-warning text-16"><i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> :
+                                    (ifvWithRule?.isIfvReqPending ? <span className="text-warning text-16"><i className="fa fa-info-circle"></i> Your IFV withdrawal request is currently pending</span> :
                                         "Send IFV Withdraw Request")))}</h6>
                 </div>
             </Modal.Header>

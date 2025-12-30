@@ -796,7 +796,7 @@ header.main-header .header-sticky.active {
 
 .slicknav_open>a .slicknav_arrow:after {
     transform: translateY(-50%) rotate(-180deg);
-    color: var(--bg-color);
+    color: #f8f8f8;
 }
 
 /************************************/
@@ -7565,6 +7565,7 @@ tr>td {
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    height: 100vh;
 }
 
 .page-title {

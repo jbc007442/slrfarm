@@ -452,7 +452,7 @@ export default function Swap() {
                 <div className='row'>
                   <div className='col-md-7  d-flex align-items-center'>
                     <div className='card-icon-box box-info'>
-                      <Image src={'/assets/images/ifv-icon.png'} alt={'ifv-icon'} width={24} height={24} unoptimized />
+                      <Image src={'/assets/images/ifv-icon.png'} alt={'ifv-icon'} width={30} height={30} unoptimized />
                     </div>
                     <div>
                       <p className='card-balance mb-0'>{authData?.balance?.IFV} <span>IFV</span></p>
@@ -546,7 +546,7 @@ export default function Swap() {
                   :
                   <> {!swapInfo?.userState ? (
                     <p className='deposit-warning'>
-                      <span className="deposit-warning-info">
+                      <span>
                         Please fillup your state in profile section. <Link href={'/profile'}><b className='text-warning'>Click Here</b></Link>
                       </span>
                     </p>

@@ -91,7 +91,9 @@ export default function Login(props) {
         if (response.status != 200) {
             response = await response.json()
             setSignInLoader(false)
-            toast.error(response.message)
+            if (response.data?.verify != false && response.message) {
+                toast.error(response.message)
+            }
             setAccountVerifyToken(response.data?.token)
             setTimeout(() => {
                 if (response.data?.verify == false) {
@@ -99,8 +101,6 @@ export default function Login(props) {
                     setOpenVerifyMdl(true)
                 }
             }, 3000)
-
-
         } else {
             response = await response.json()
             setAccountVerifyToken(response.data?.token)
@@ -147,13 +147,15 @@ export default function Login(props) {
             toast.error(keyWord + " OTP length must be 6 digit")
             return false
         }
+        const re_token = await reRef.current.executeAsync();
+        reRef.current.reset();
         setSignInLoader(true)
         let authTkn = getAccountVerifyToken()
         let response = await fetch(process.env.API_URL + "verify-login", {
             method: 'POST',
             headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
             body: JSON.stringify({
-                otp, authValue: (signInData.signInBy == 1 ? signInData.email : signInData.mobile), type: signInData.signInBy
+                re_token, otp, authValue: (signInData.signInBy == 1 ? signInData.email : signInData.mobile), type: signInData.signInBy
             })
         });
         if (response.status != 200) {

@@ -267,43 +267,39 @@ const InrWithdrawRequest = (props) => {
           <div className="text-center">
             <h5 className="mb-0 text-black-50">
               {authData?.kycStatus != 1 ? (
-                <span className="text-warning">
+                <span className="text-warning text-16">
                   <i className="fa fa-info-circle"></i> Complete Your KYC first
                   <a href="/kyc">
                     <b className="text-warning"> Click Here</b>
                   </a>
                 </span>
               ) : bankData.account == "" ? (
-                <span className="text-warning">
+                <span className="text-warning text-16">
                   <i className="fa fa-info-circle"></i> Verify your Bank Details
                   <Link href="/profile">
                     <b className="text-warning"> Click Here</b>
                   </Link>
                 </span>
-              ) : (
-                "Send INR Withdraw Request"
-              )}
+              ) : (!withPinSt ? (
+                <span className="text-warning text-16">
+                  <i className="fa fa-info-circle"></i> Withdrawal PIN required.
+                  <Link href="/profile">
+                    <b className="text-warning"> Click Here</b>
+                  </Link>
+                </span>
+              ) : (!authData?.state ? (
+                <span className="text-warning text-16">
+                  <i className="fa fa-info-circle"></i> Please fill your state in profile.
+                  <Link href="/profile">
+                    <b className="text-warning"> Click Here</b>
+                  </Link>
+                </span>
+              ) : "Send INR Withdraw Request"))}
             </h5>
           </div>
         </Modal.Header>
 
         <Modal.Body>
-          {/* Warning message */}
-          {!withPinSt || !authData?.state ? (
-            <p className="mb-2 deposit-warning">
-              <span className="deposit-warning-info"><Image src="/assets/images/info-icon.png" alt="info" width={20} height={23} /></span>
-              <span>
-                {!authData?.state
-                  ? "Please fill your state in profile."
-                  : "Withdrawal PIN required."}{" "}
-                <Link href="/profile">
-                  <b className="text-warning">Click Here</b>
-                </Link>
-              </span>
-            </p>
-          ) : (
-            ""
-          )}
 
           <div className={`col-md-12 ${!withPinSt ? "position-relative" : ""}`}>
             {!withPinSt || bankData.account == "" || authData?.kycStatus != 1 || !authData?.state ? (
@@ -314,8 +310,8 @@ const InrWithdrawRequest = (props) => {
 
             <div
               className={`row text-start ${!withPinSt || bankData.account == "" || authData?.kycStatus != 1 || !authData?.state
-                  ? "withopecity"
-                  : ""
+                ? "withopecity"
+                : ""
                 }`}
             >
               <div className="col-md-12">
