@@ -899,7 +899,7 @@ export default function Swap() {
       <Modal show={showPromoMdl} size="xl" centered backdrop="static" onHide={() => closeAirdropModel()}>
         <Modal.Header closeButton>
           <div className='modal-gifticon'><Image src="/assets/images/gift-icon.png" width={28} height={28} alt="gift icon" /></div>
-          <h5>Get ₹100 worth of IFV token PROMO Airdrop</h5>
+          <div className='col'><h5>Get ₹100 worth of IFV token PROMO Airdrop</h5></div>
         </Modal.Header>
         <Modal.Body>
           <div className="row">
@@ -941,7 +941,7 @@ export default function Swap() {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-sm-6  d-flex">
+            <div className="col-xl-3 col-sm-6 mb-4 d-flex">
               <div className={"card card-coin promobox-" + (swapInfo?.promoReward?.followTwitter ? "success" : "secondary")}>
                 <div className="card-body pl-1 pr-1 text-center">
                   <p className={'currency-icon mb-3 user-box userbox-' + (swapInfo?.promoReward?.followTwitter ? "success" : "secondary")}><i className="fa fa-check"></i></p>
@@ -956,7 +956,7 @@ export default function Swap() {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-sm-6 d-flex">
+            <div className="col-xl-3 col-sm-6 mb-4 d-flex">
               <div className={"card card-coin promobox-" + (swapInfo?.promoReward?.followTelegram ? "success" : "secondary")}>
                 <div className="card-body pl-1 pr-1 text-center">
                   <p className={'currency-icon mb-3 user-box userbox-' + (swapInfo?.promoReward?.followTelegram ? "success" : "secondary")}><i className="fa fa-check"></i></p>
@@ -971,7 +971,7 @@ export default function Swap() {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-sm-6  d-flex">
+            <div className="col-xl-3 col-sm-6 mb-4 d-flex">
               <div className={"card card-coin promobox-" + (swapInfo?.promoReward?.followInstagram ? "success" : "secondary")}>
                 <div className="card-body pl-1 pr-1 text-center">
                   <p className={'currency-icon mb-3 user-box userbox-' + (swapInfo?.promoReward?.followInstagram ? "success" : "secondary")}><i className="fa fa-check"></i></p>
@@ -986,7 +986,7 @@ export default function Swap() {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-sm-6  d-flex">
+            <div className="col-xl-3 col-sm-6 mb-4 d-flex">
               <div className={"card card-coin promobox-" + (swapInfo?.promoReward?.followYoutube ? "success" : "secondary")}>
                 <div className="card-body pl-1 pr-1 text-center">
                   <p className={'currency-icon mb-3 user-box userbox-' + (swapInfo?.promoReward?.followYoutube ? "success" : "secondary")}><i className="fa fa-check"></i></p>
