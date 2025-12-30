@@ -2400,14 +2400,6 @@ header.main-header .header-sticky.active {
     padding: 20px;
 }
 
-.solution-item:nth-child(4n - 3),
-.solution-item:nth-child(4n - 4) {
-    background: url('../images/solution-item-bg.svg') no-repeat;
-    background-position: center center;
-    background-size: cover;
-    border: 1px solid var(--divider-color);
-    border-radius: 20px;
-}
 
 .solution-item .icon-box {
     position: relative;
@@ -2599,15 +2591,6 @@ header.main-header .header-sticky.active {
     margin-right: 15px;
 }
 
-.page-catagery-list {
-    background: var(--secondary-color) url('../images/sidebar-catagery-list-bg.svg') no-repeat;
-    background-position: center center;
-    background-size: cover;
-    border: 1px solid var(--divider-color);
-    border-radius: 20px;
-    margin-bottom: 60px;
-    overflow: hidden;
-}
 
 .page-catagery-list h3 {
     font-size: 20px;
@@ -3244,16 +3227,6 @@ header.main-header .header-sticky.active {
     padding: 80px 0 160px;
 }
 
-.project-category {
-    border: 1px solid var(--divider-color);
-    background: var(--secondary-color) url('../images/sidebar-catagery-list-bg.svg') no-repeat;
-    background-position: center center;
-    background-size: cover;
-    border-radius: 20px;
-    margin-bottom: 60px;
-    padding: 30px;
-    overflow: hidden;
-}
 
 .project-category-list ul {
     margin: 0;
@@ -5210,13 +5183,6 @@ header.main-header .header-sticky.active {
         gap: 20px;
     }
 
-    .solution-item:nth-child(4n - 1) {
-        background: url('../images/solution-item-bg.svg') no-repeat;
-        background-size: cover;
-        background-position: center center;
-        border: 1px solid var(--divider-color);
-        border-radius: 20px;
-    }
 
     .solution-item:nth-child(4n - 4) {
         background: transparent;
