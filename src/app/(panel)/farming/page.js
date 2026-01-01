@@ -387,7 +387,7 @@ export default function Farming() {
 															<td>
 																<div className="w-maxcontent">
 																	<h5 className="title font-w600 mb-2 w-maxcontent"><span className="text-16 text-white">{s.name}</span></h5>
-																	<div className="w-maxcontent"><span className="text-14 text-gray">Filling Period</span> <span className="text-14 text-white">{s.fillPeriod} days</span> <i className="fa fa-question-circle cursor-pointer text-gray" data-toggle="tooltip" data-placement="top" title="Max LP limit filling day’s in Farm"></i></div>
+																	<div className="w-maxcontent"><span className="text-14 text-gray">Filling Period</span> <span className="text-14 text-white">{s.fillPeriod} days</span> <i className="fa fa-question-circle cursor-pointer text-gray font-12" data-toggle="tooltip" data-placement="top" title="Max LP limit filling day’s in Farm"></i></div>
 																</div>
 															</td>
 															<td>
