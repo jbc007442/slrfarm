@@ -111,6 +111,8 @@ export function Navbar() {
                           <li className="nav-item"><Link className="nav-link" href="/profile">Profile</Link></li>
                           <li className="nav-item"><Link className="nav-link" href="/kyc">KYC</Link></li>
                           <li className="nav-item"><Link className="nav-link" href="/security">Security</Link></li>
+                          <li className="nav-item"><Link className="nav-link" href="/invoices-history">Invoices</Link></li>
+                          <li className="nav-item"><Link className="nav-link" href="/tds-certificates">TDS Certificates</Link></li>
                           <li className="nav-item"><Link className="nav-link" href="#" onClick={() => logout()}>Logout</Link></li>
                         </ul>
                       </li>

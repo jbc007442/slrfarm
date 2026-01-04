@@ -62,8 +62,8 @@ export const TRANSACTIONTYPE = [
 ]
 export const PAGELIMIT = 10
 export const EARNLIMIT = 10
-export const RELATIONTYPE = ["Mother","Father","Husband","Spouse","Son","Daughter","Other"]
-export const VERIFICATIONDOCTYPE = ["Aadharcard","Pancard"]
+export const RELATIONTYPE = ["Mother", "Father", "Husband", "Spouse", "Son", "Daughter", "Other"]
+export const VERIFICATIONDOCTYPE = ["Aadharcard", "Pancard"]
 export const PROMOIFV_BONUS_TYPE = [
   {
     "type": 0,
@@ -118,12 +118,12 @@ export const PROMOIFV_BONUS_TYPE = [
     "text": "First Trade by Refferal User"
   }
 ]
-export const TWITTER="https://x.com/inflivexchange"
-export const TELEGRAM="https://t.me/inflivexchange"
-export const INSTAGRAM="https://www.instagram.com/inflivex/"
-export const YOUTUBE="https://www.youtube.com/@InflivExchange"
+export const TWITTER = "https://x.com/inflivexchange"
+export const TELEGRAM = "https://t.me/inflivexchange"
+export const INSTAGRAM = "https://www.instagram.com/inflivex/"
+export const YOUTUBE = "https://www.youtube.com/@InflivExchange"
 export const MINIMUM_HARVEST_AMOUNT = 100
-export const RETAILER_OCCUPATION=[
+export const RETAILER_OCCUPATION = [
   "Employed",
   "Self-Employed",
   "Student",
@@ -135,7 +135,7 @@ export const RETAILER_OCCUPATION=[
   "Professional",
   "Homemaker"
 ]
-export const RETAILER_INDUSTRI= [
+export const RETAILER_INDUSTRI = [
   "Agriculture",
   "Arnment industry",
   "Art & Media",
@@ -163,7 +163,7 @@ export const RETAILER_INDUSTRI= [
   "Trade-distribution",
   "Other Industry or Services"
 ]
-export const RETAILER_SOURCEOFINCOME=[
+export const RETAILER_SOURCEOFINCOME = [
   "Salary",
   "Wages",
   "Business Income",
@@ -175,7 +175,7 @@ export const RETAILER_SOURCEOFINCOME=[
   "Grants",
   "Sale Of Assets"
 ]
-export const RETAILER_INCOMERANGE=[
+export const RETAILER_INCOMERANGE = [
   "0 to 1 Lakh",
   "1 to 5 Lakh",
   "5 to 10 Lakh",
@@ -185,7 +185,7 @@ export const RETAILER_INCOMERANGE=[
   "50 Lakh to 5cr",
   "More Than 5cr"
 ]
-export const RETAILER_NONEED_IND=[
+export const RETAILER_NONEED_IND = [
   "Employed",
   "Self-Employed",
   "Entrepreneur",
@@ -193,4 +193,13 @@ export const RETAILER_NONEED_IND=[
   "Government Employee",
   "Professional"
 ]
-  
+export const INVOICETYPE = [
+  { "type": 0, "text": "Swap" },
+  { "type": 1, "text": "Purchase Farm" },
+  { "type": 2, "text": "IFV Withdraw" },
+  { "type": 3, "text": "USDT Withdraw" },
+  { "type": 4, "text": "INR Withdraw" },
+  { "type": 5, "text": "Farm Earning Harvest" },
+  { "type": 6, "text": "Passive Earning Harvest" },
+  { "type": 7, "text": "Farm Level Earning Harvest" }
+]
