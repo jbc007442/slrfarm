@@ -78,7 +78,7 @@ export default function InvoicesHistory() {
             <div className='col-md-12'>
               <div className="card">
                 <div className="row">
-                  <div className="col-md-5 col-sm-6 col-xl-4">
+                  <div className="col-md-5 col-sm-6 col-xl-3">
                     <div className="form-group">
                       <label className="mb-1">Date</label>
                       <div>
@@ -86,7 +86,7 @@ export default function InvoicesHistory() {
                       </div>
                     </div>
                   </div>
-                  <div className="col-md-4 col-sm-6 col-xl-4">
+                  <div className="col-md-4 col-sm-6 col-xl-3">
                     <div className="form-group">
                       <label className="mb-1">Type</label>
                       <select value={type} onChange={(e) => setType(e.target.value)} className="form-control">
