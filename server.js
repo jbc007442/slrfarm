@@ -16,6 +16,7 @@ app.prepare().then(() => {
     const server = express();
     server.use("/invoices", express.static(__dirname + "/public/invoices"));
     server.use("/liveness/kyc", express.static(__dirname + "/public/liveness/kyc"));
+    server.use("/usertds", express.static(__dirname + "/public/usertds"));
     server.all("*path", (req, res) => {
         return handle(req, res);
     });
