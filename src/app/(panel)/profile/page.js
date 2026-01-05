@@ -827,9 +827,8 @@ export default function Profile() {
                                                 <embed src={"liveness/kyc/itrfile/" + itrFileData?.itrFile} type="application/pdf" class="w-100 h-64 rounded border" />
                                             </div>
                                             <div className="col-md-12 text-center mt-2">
-                                                <a href={"liveness/kyc/itrfile/" + itrFileData?.itrFile} download
-                                                    className="btn btn-common">
-                                                    <i className="fa fa-download"></i> Download
+                                                <a href={"liveness/kyc/itrfile/" + itrFileData?.itrFile} download>
+                                                    <button className="btn-dark-orange"><i className="fa fa-download"></i> Download</button>
                                                 </a>
                                             </div></>
                                         :
