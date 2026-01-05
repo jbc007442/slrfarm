@@ -90,7 +90,7 @@ export default function TdsCertificates() {
         <div className='container'>
           <div className='row'>
             <div className='col-md-12'>
-              <p className='page-title'>Transaction History</p>
+              <p className='page-title'>TDS History</p>
             </div>
           </div>
           <div className='row'>
