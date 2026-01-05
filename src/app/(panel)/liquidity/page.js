@@ -567,8 +567,8 @@ export default function Liquidity() {
 															{LiqType.filter((lqt)=>lqt != liqData?.pair).map((l,k)=>{
 																return <div className="header-info cursor-pointer" key={k} onClick={()=>setLiqData({pair:l,amount:0,liqAmount:0,lpAmount:0})}>
 																<div className="align-items-center d-flex">
-																	<img src={"/assets/user/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
-																	<img className="w-25px quisel" src={"/assets/user/images/"+l.split('-')[1]+".png"} alt="Icons"/>
+																	<img src={"/assets/images/"+l.split('-')[0]+".png"} alt="Icons" className="w-25px"/>
+																	<img className="w-25px quisel" src={"/assets/images/"+l.split('-')[1]+".png"} alt="Icons"/>
 																	<h6 className="mb-0 px-2">{l}</h6>
 																</div>
 															</div>
