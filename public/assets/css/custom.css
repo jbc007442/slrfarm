@@ -799,6 +799,29 @@ header.main-header .header-sticky.active {
     color: #f8f8f8;
 }
 
+.mobile-nav-login-btn,
+.mobile-nav-register-btn {
+    background: transparent !important;
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+
+.slicknav_nav .mobile-nav-login-btn,
+.slicknav_nav .mobile-nav-register-btn {
+    color: var(--primary-color) !important;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: capitalize;
+    display: block;
+}
+
+.slicknav_nav .mobile-nav-register-btn {
+    color: var(--accent-color) !important;
+    font-weight: 600;
+}
+
 /************************************/
 /***        04. Hero css	      ***/
 /************************************/

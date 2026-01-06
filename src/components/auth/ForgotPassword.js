@@ -8,8 +8,11 @@ import Modal from 'react-bootstrap/Modal';
 import AuthHeader from "./AuthHeader";
 import Register from "./Register";
 import { ContextData } from "@/context/authcontext"
+import { useRef } from "react";
+import ReCAPTCHA from "react-google-recaptcha";
 
 export default function ForgotPassword({ openMdl }) {
+    const reRef = useRef(null);
     const { authData } = useContext(ContextData)
     const router = useRouter()
     const [signInStep, setSignInStep] = useState(1)
@@ -62,16 +65,15 @@ export default function ForgotPassword({ openMdl }) {
             toast.error("Invalid email")
             return false
         }
-        if (capchaTkn == '') {
-            toast.error("Please verify you are human");
-            return false
-        }
+        const re_token = await reRef.current.executeAsync();
+        reRef.current.reset();
         setSignInLoader(true)
         let response = await fetch(process.env.API_URL + "forgot-password", {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({
-                email: forgotpass.email
+                email: forgotpass.email,
+                re_token
             })
         });
 
@@ -177,17 +179,15 @@ export default function ForgotPassword({ openMdl }) {
             toast.error("2Fa Code length must be 6 digit")
             return false
         }
-        if (capchaResetTkn == '') {
-            toast.error("Please verify you are human");
-            return false
-        }
+        const re_token = await reRef.current.executeAsync();
+        reRef.current.reset();
         setSignInLoader(true)
         let authTkn = getAccountVerifyToken()
         let response = await fetch(process.env.API_URL + "reset-password", {
             method: 'POST',
             headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
             body: JSON.stringify({
-                otp: resetdata.otp, email: forgotpass.email, password: resetdata.newpass, twoFaOtp: resetdata.twoFaOtp, isTwoFa
+                otp: resetdata.otp, email: forgotpass.email, password: resetdata.newpass, twoFaOtp: resetdata.twoFaOtp, isTwoFa, re_token
             })
         });
         if (response.status != 200) {
@@ -199,7 +199,7 @@ export default function ForgotPassword({ openMdl }) {
             setAccountVerifyToken('')
             toast.success("Password has been reset successfully")
             setTimeout(() => {
-                router.push('/')
+                window.location.reload()
             }, 3000)
         }
     }
@@ -287,6 +287,7 @@ export default function ForgotPassword({ openMdl }) {
                 </Modal>
                 {openMdlReg ? <Register openMdl={openMdlReg} closeRegMdl={() => setOpenMdlReg(false)} /> : ''}</>
             }
+            <ReCAPTCHA sitekey={process.env.SITE_KEY} size="invisible" ref={reRef} />
         </>
     )
 }

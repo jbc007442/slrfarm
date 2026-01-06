@@ -95,8 +95,31 @@ export function Navbar() {
       setActive(hash);
     };
 
+    const handleMobileClick = (e) => {
+      const target = e.target.closest('[data-mobile-action]');
+      if (target) {
+        const action = target.getAttribute('data-mobile-action');
+        if (action === 'login') {
+          setOpenLogin(true);
+          // Close slicknav menu if open
+          if (window.jQuery && window.jQuery('#menu').slicknav) {
+            window.jQuery('#menu').slicknav('close');
+          }
+        } else if (action === 'register') {
+          setOpenReg(true);
+          if (window.jQuery && window.jQuery('#menu').slicknav) {
+            window.jQuery('#menu').slicknav('close');
+          }
+        }
+      }
+    };
+
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    document.addEventListener('click', handleMobileClick);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      document.removeEventListener('click', handleMobileClick);
+    }
   }, [mounted]);
   return (
     <>
@@ -138,6 +161,20 @@ export function Navbar() {
                     <li className={"nav-item " + (active == "faq" ? "active-gradient-border" : "")}>
                       <Link className="nav-link" href="#faq">Faq</Link>
                     </li>
+                    {authData?.email ? (
+                      <li className="nav-item d-lg-none">
+                        <Link className="nav-link" href="/swap">{authData?.username || 'Profile'}</Link>
+                      </li>
+                    ) : (
+                      <>
+                        <li className="nav-item d-lg-none">
+                          <button className="nav-link mobile-nav-login-btn" data-mobile-action="login">Login</button>
+                        </li>
+                        <li className="nav-item d-lg-none">
+                          <button className="nav-link mobile-nav-register-btn" data-mobile-action="register">Register</button>
+                        </li>
+                      </>
+                    )}
                   </ul>
                 </div>
                 {authData?.email ?
