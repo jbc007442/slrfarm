@@ -231,7 +231,6 @@ const IfvWithdrawRequest = (props) => {
         }
     }
     const handleWithMdl = (t) => {
-        console.log({ ifvWithRule })
         let address = []
         if (props?.whiteAddressList) {
             address = props?.whiteAddressList.filter((a) => a.isWithdrawPrimary == 1)

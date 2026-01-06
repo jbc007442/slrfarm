@@ -134,9 +134,7 @@ export default function Register(props) {
         setShowRegMdl(type)
         setSignUpData({ username: '', email: '', mobile: '', code: 'in', password: '', cfmPassword: '', terms: false })
     }
-    useEffect(() => {
-        console.log(openLogin)
-    }, [openLogin])
+
     return <>
         {!authData?.email ?
             <><Modal show={showRegMdl} backdrop="static" centered onHide={() => handleModel(false)}>

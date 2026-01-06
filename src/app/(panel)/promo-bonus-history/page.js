@@ -63,7 +63,6 @@ export default function PromoBonusHistory() {
     }
   }
   let promoDataType = PROMOIFV_BONUS_TYPE
-  console.log({ promoDataType })
   return (
     <>
       <div className='inner-section'>

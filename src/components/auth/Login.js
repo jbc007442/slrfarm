@@ -14,7 +14,6 @@ import ForgotPassword from "./ForgotPassword";
 import VerifyEmail from "./VerifyEmail";
 import ReCAPTCHA from "react-google-recaptcha";
 export default function Login(props) {
-    console.log({ propslogin: props.openMdl })
     const reRef = useRef(null);
     const { setAuthData, authData } = useContext(ContextData)
     const [signInStep, setSignInStep] = useState(1)
@@ -31,7 +30,6 @@ export default function Login(props) {
     const [openVerifyMdl, setOpenVerifyMdl] = useState(false)
     useEffect(() => {
         setShowLoginMdl(props.openMdl)
-        console.log("open llogin md")
     }, [props.openMdl])
     const getphoneData = (e) => {
         setSignInData({ ...signInData, mobile: e })

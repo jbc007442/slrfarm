@@ -35,7 +35,6 @@ const RetailerForm = (props) => {
             if (authData?.kycStatus == 1 && (!authData?.amlData || authData?.amlData?.status != 1)) {
                 handleRetailModel(1)
                 if (authData?.amlData) {
-                    console.log({ "authData": authData })
                     let rdata = {
                         occupation: authData?.amlData?.occupation || "",
                         industry: authData?.amlData?.industry || "",
@@ -55,9 +54,6 @@ const RetailerForm = (props) => {
         }
 
     }, [authData])
-    useEffect(() => {
-        console.log({ "updret": retailData })
-    }, [retailData])
     const handleSubmit = async () => {
         try {
             if (!retailData.occupation) {
