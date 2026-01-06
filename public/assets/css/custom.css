@@ -817,7 +817,8 @@ header.main-header .header-sticky.active {
     display: block;
 }
 
-.slicknav_nav .mobile-nav-register-btn {
+.slicknav_nav .mobile-nav-register-btn,
+.slicknav_nav .mobile-nav-login-btn {
     color: var(--accent-color) !important;
     font-weight: 600;
 }
