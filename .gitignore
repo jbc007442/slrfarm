@@ -41,4 +41,5 @@ package-lock.json
 public/invoices/*
 public/liveness/*
 public/usertds/*
+public/maintenance_status.json
 .env

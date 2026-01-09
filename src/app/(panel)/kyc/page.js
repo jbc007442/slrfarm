@@ -161,15 +161,15 @@ export default function Kyc() {
                             <div className={kycst == 1 ? "kyc-verify-box" : "kyc-pending-box"}>
                                 <div className="row">
                                     <div className="d-flex col-md-10 col-sm-8">
-                                        <p className={kycst == 1 ? "kyc-verify-icon" : "kyc-pending-icon"}>
+                                        <div className={kycst == 1 ? "kyc-verify-icon" : "kyc-pending-icon"}>
                                             {kycst == 1 ? <Image src="/assets/images/kyc-verify.png" width={28} height={28} alt="verify" /> :
                                                 <Image src="/assets/images/info-icon.png" width={28} height={31} alt="info" />
                                             }
-                                        </p>
-                                        <p className="kycstatus">
+                                        </div>
+                                        <div className="kycstatus">
                                             <p className="mb-0"><span className="text-white">KYC Status: </span><span className={"text-" + (kycst == 0 ? 'primary' : (kycst == 1 ? 'success' : (kycst == 2 ? 'primary' : (kycst == 3 ? 'danger' : 'primary'))))}>{kycst == 0 ? 'Pending' : (kycst == 1 ? 'Verified' : (kycst == 2 ? 'Under Review' : (kycst == 3 ? 'Rejected' : 'Not Applied')))}</span></p>
                                             <p className="mb-0"><span className="text-14 text-gray">{kycst == 1 ? 'Your account is now verified.' : (userInfo?.kycRejectReason && kycst == 3 ? userInfo.kycRejectReason : 'Complete your KYC verification')}</span></p>
-                                        </p>
+                                        </div>
                                     </div>
                                     <div className="col-md-2 col-sm-4 align-content-center">
                                         {kycst != 1 ?
@@ -189,7 +189,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label className="mb-1">Your Name</label>
-                                            <input type="text" value={userInfo.username} className="form-control" readOnly disabled />
+                                            <input type="text" value={userInfo.username || ""} className="form-control" readOnly disabled />
                                         </div>
                                     </div>
                                     : ''}
@@ -197,7 +197,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label className="mb-1">State</label>
-                                            <input type="text" readOnly className="form-control" value={userInfo.state} onChange={(e) => setUserInfo({ ...userInfo, "state": e.target.value })} />
+                                            <input type="text" readOnly className="form-control" value={userInfo.state || ""} onChange={(e) => setUserInfo({ ...userInfo, "state": e.target.value })} />
                                         </div>
                                     </div>
                                     : ''}
@@ -208,7 +208,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label className="mb-1">PAN Number</label>
-                                            <input type="text" readOnly className="form-control" value={userInfo.pan_number} />
+                                            <input type="text" readOnly className="form-control" value={userInfo.pan_number || ""} />
                                         </div>
                                     </div>
                                     : ''}
@@ -216,7 +216,7 @@ export default function Kyc() {
                                     <div className="col-md-6">
                                         <div className="form-group">
                                             <label className="mb-1">{userInfo.otherDocName} Number</label>
-                                            <input type="text" readOnly className="form-control" value={userInfo.other_number} />
+                                            <input type="text" readOnly className="form-control" value={userInfo.other_number || ""} />
                                         </div>
                                     </div>
                                     : ''}
@@ -290,26 +290,26 @@ export default function Kyc() {
                                 <div className="col-md-6 mb-3">
                                     <div className="form-group">
                                         <label className="mb-1">Occupation</label>
-                                        <input type="text" readOnly value={amlData.occupation} className="form-control" disabled />
+                                        <input type="text" readOnly value={amlData?.occupation || ""} className="form-control" disabled />
                                     </div>
                                 </div>
                                 <div className="col-md-6 mb-3">
                                     <div className="form-group">
                                         <label className="mb-1">Title Industry / Nature Of Work</label>
-                                        {amlData.otherIndustry ? <input type="text" readOnly value={amlData.otherIndustry} className="form-control" disabled /> : <input type="text" readOnly value={amlData.industry} className="form-control" disabled />}
+                                        {amlData.otherIndustry ? <input type="text" readOnly value={amlData.otherIndustry || ""} className="form-control" disabled /> : <input type="text" readOnly value={amlData.industry || ""} className="form-control" disabled />}
 
                                     </div>
                                 </div>
                                 <div className="col-md-6">
                                     <div className="form-group">
                                         <label className="mb-1">Source of Fund</label>
-                                        <input type="text" readOnly value={amlData.sourceOfFund} className="form-control" disabled />
+                                        <input type="text" readOnly value={amlData.sourceOfFund || ""} className="form-control" disabled />
                                     </div>
                                 </div>
                                 <div className="col-md-6">
                                     <div className="form-group">
                                         <label className="mb-1">Income Range</label>
-                                        <input type="text" readOnly value={amlData.incomeRange} className="form-control" disabled />
+                                        <input type="text" readOnly value={amlData.incomeRange || ""} className="form-control" disabled />
                                     </div>
                                 </div>
                             </div>
