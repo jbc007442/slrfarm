@@ -265,43 +265,41 @@ const InrWithdrawRequest = (props) => {
       <Modal show={showMdl} centered className="cusmdl">
         <Modal.Header>
           <div className="text-center">
-            <h5 className="mb-0 text-black-50">
+            <h6>
               {authData?.kycStatus != 1 ? (
-                <span className="text-warning text-16">
+                <span className="text-warning">
                   <i className="fa fa-info-circle"></i> Complete Your KYC first
-                  <a href="/kyc">
-                    <b className="text-warning"> Click Here</b>
-                  </a>
+                  <a href="/kyc" className="text-warning"> Click Here</a>
                 </span>
               ) : bankData.account == "" ? (
-                <span className="text-warning text-16">
+                <span className="text-warning">
                   <i className="fa fa-info-circle"></i> Verify your Bank Details
-                  <Link href="/profile">
-                    <b className="text-warning"> Click Here</b>
+                  <Link href="/profile" className="text-warning">
+                    Click Here
                   </Link>
                 </span>
               ) : (!withPinSt ? (
-                <span className="text-warning text-16">
+                <span className="text-warning">
                   <i className="fa fa-info-circle"></i> Withdrawal PIN required.
-                  <Link href="/profile">
-                    <b className="text-warning"> Click Here</b>
+                  <Link href="/profile" className="text-warning">
+                    Click Here
                   </Link>
                 </span>
               ) : (!authData?.state ? (
-                <span className="text-warning text-16">
+                <span className="text-warning">
                   <i className="fa fa-info-circle"></i> Please fill your state in profile.
-                  <Link href="/profile">
-                    <b className="text-warning"> Click Here</b>
+                  <Link href="/profile" className="text-warning">
+                    Click Here
                   </Link>
                 </span>
               ) : "Send INR Withdraw Request"))}
-            </h5>
+            </h6>
           </div>
         </Modal.Header>
 
         <Modal.Body>
 
-          <div className={`col-md-12 ${!withPinSt ? "position-relative" : ""}`}>
+          <div className={`col-md-12 position-relative`}>
             {!withPinSt || bankData.account == "" || authData?.kycStatus != 1 || !authData?.state ? (
               <div className="withoverlay"></div>
             ) : (

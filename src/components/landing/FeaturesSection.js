@@ -6,7 +6,7 @@ export function FeaturesSection() {
             <div className="row align-items-center justify-content-center">
                 <div className="row text-center wow fadeInUp" data-wow-delay="0.3s">
                     <p className='maintitle'>Our <span> Features</span></p>
-                    <p className='subtitle'>At InflivExchange, we are committed to providing our users with a platform that is not only advanced and user-friendly but also secure and reliable. Here’s a closer look at the core features that make InflivExchange stand out in the crowded landscape of cryptocurrency exchanges:</p>
+                    <p className='subtitle'>Infliv Exchange is committed to providing a platform that's as powerful as it is easy to use, ensuring a seamless experience for our users. Here's what makes us tick:</p>
                 </div>
             </div>
             <div className='row'>

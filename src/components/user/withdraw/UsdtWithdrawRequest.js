@@ -390,17 +390,17 @@ const UsdtWithdrawRequest = (props) => {
         <Modal.Header>
           <div>
             {usdtWithRule?.maxUsdtWithTime <= usdtWithRule?.totalWithTime ? (
-              <h5 className="mb-0 text-white text-20">
+              <h6>
                 <span className="text-warning">
                   <i className="fa fa-info-circle"></i> Your withdrawal limit has
                   been reached. You can make another withdrawal after 24 hours
                 </span>
-              </h5>
+              </h6>
             ) : (
               <>
-                <h5 className="mb-0 text-black">
+                <h6>
                   {authData?.kycStatus != 1 ? (
-                    <span className="text-warning text-20">
+                    <span className="text-warning">
                       <i className="fa fa-info-circle"></i> Complete Your KYC
                       first{" "}
                       <a href="/kyc">
@@ -417,13 +417,13 @@ const UsdtWithdrawRequest = (props) => {
                       <i className="fa fa-info-circle"></i> Withdrawal password
                       required to make your crypto withdrawals more secure.{" "}
                       <Link href="/profile">
-                        <b className="text-warning">Click Here</b>
+                        Click Here
                       </Link>
                     </span>
                   ) : (
                     "Send USDT Withdraw Request"
                   )}
-                </h5>
+                </h6>
 
                 {usdtWithRule?.maxUsdtWithTime > 0 ? (
                   <p className="mb-0 text-16 text-gray">
@@ -439,7 +439,7 @@ const UsdtWithdrawRequest = (props) => {
         </Modal.Header>
 
         <Modal.Body>
-          <div className={"col-md-12 "}>
+          <div className={"col-md-12 position-relative"}>
             {!withPinSt ||
               authData?.kycStatus != 1 ||
               !authData?.state ||

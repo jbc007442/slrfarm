@@ -318,10 +318,10 @@ export default function Kyc() {
             </div>
             <Modal show={showMdl} centered onHide={() => setShowMdl(false)} size="lg" >
                 <Modal.Header closeButton>
-                    <h5>{authData?.state == "" ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please submit your state first <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> : "KYC Guide"}</h5>
+                    <h5>{authData?.state == "" ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please submit your state first <Link href="/profile">Click Here</Link></span> : "KYC Guide"}</h5>
                 </Modal.Header>
                 <Modal.Body>
-                    <div className="col-md-12">
+                    <div className="col-md-12 position-relative">
                         {authData?.state == "" ?
                             <div className="withoverlay"></div>
                             : ''}

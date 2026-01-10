@@ -61,7 +61,7 @@ export function HeroSection() {
     <>
       <div className="hero">
         <div className="container">
-          <div className="row align-items-center">
+          <div className="row">
 
             {/* LEFT SECTION */}
             <div className="col-lg-6">

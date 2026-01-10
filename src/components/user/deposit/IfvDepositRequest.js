@@ -25,11 +25,11 @@ const IfvDepositRequest = (props) => {
       <Modal show={showMdl} className="cusmdl" centered backdrop="static" onHide={() => setShowMdl(false)}>
         <Modal.Header closeButton>
           <div className="text-center">
-            <h5 className="mb-0 text-black-50">{authData?.kycStatus != 1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> : "BEP20"}</h5>
+            <h6>{authData?.kycStatus != 1 ? <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc" className="text-warning">Click Here</a></span> : "BEP20"}</h6>
           </div>
         </Modal.Header>
         <Modal.Body>
-          <div className={"col-md-12 "}>
+          <div className={"col-md-12 position-relative"}>
             {authData?.kycStatus != 1 ?
               <div className="withoverlay"></div>
               : ''}

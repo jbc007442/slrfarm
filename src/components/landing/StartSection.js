@@ -6,7 +6,7 @@ export function StartSection() {
       <div className="row align-items-center justify-content-center">
         <div className="text-center wow fadeInUp" data-wow-delay="0.3s">
           <p className='maintitle'>How To Start In <span> 3 Steps</span></p>
-          <p className='subtitle'>At InflivExchange, we are committed to providing our users with a platform that is not only advanced and user-friendly but also secure and reliable. Here’s a closer look at the core features that make InflivExchange stand out in the crowded landscape of cryptocurrency exchanges:</p>
+          <p className='subtitle'>It is very simple and safe to start your cryptocurrency trading journey. Follow these simple steps to get started:</p>
         </div>
       </div>
       <div className='row'>

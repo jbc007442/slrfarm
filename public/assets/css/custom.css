@@ -397,7 +397,7 @@ body {
 }
 
 .section-title {
-    margin-bottom: 40px;
+    margin-bottom: 20px;
 }
 
 .section-title h3 {
@@ -6633,9 +6633,9 @@ strong {
 }
 
 .badge-danger {
-    background: #f978781c;
-    border: #e4000003 1px solid;
-    color: #ff4d4d;
+    background: rgba(251, 44, 54, 0.12);
+    border: rgba(251, 44, 54, 0.2) 1px solid;
+    color: rgba(255, 100, 103, 1) !important;
 }
 
 tr>th {

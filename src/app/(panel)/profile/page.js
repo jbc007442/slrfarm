@@ -663,15 +663,15 @@ export default function Profile() {
                                     <div className="col-md-4 col-xl-2 badge-box">
                                         {authData?.userRole == 2 ?
                                             <button className="btn-trademark btn-supertrader">
-                                                <Image src="/assets/images/trademark.png" width={16} height={16} /> Super Trader
+                                                <Image src="/assets/images/trademark.png" width={16} height={16} alt="trademark" /> Super Trader
                                             </button>
                                             : (authData?.userRole == 1 ?
                                                 <button className="btn-trademark btn-retailer">
-                                                    <Image src="/assets/images/trademark.png" width={16} height={16} /> Retailer
+                                                    <Image src="/assets/images/trademark.png" width={16} height={16} alt="trademark" /> Retailer
                                                 </button>
                                                 :
                                                 <button className="btn-trademark btn-trader">
-                                                    <Image src="/assets/images/trademark.png" width={16} height={16} /> Trader
+                                                    <Image src="/assets/images/trademark.png" width={16} height={16} alt="trademark" /> Trader
                                                 </button>
                                             )}
                                     </div>

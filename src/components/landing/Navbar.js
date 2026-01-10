@@ -145,7 +145,7 @@ export function Navbar() {
               </Link>
               <div className="collapse navbar-collapse main-menu">
                 <div className="nav-menu-wrapper">
-                  <ul className="navbar-nav mr-auto" id="menu">
+                  {/* <ul className="navbar-nav mr-auto" id="menu">
                     <li className={"nav-item " + (active === "benefits" ? "active-gradient-border" : "")}>
                       <Link className="nav-link" href="#benefits">Benefits</Link>
                     </li>
@@ -175,7 +175,7 @@ export function Navbar() {
                         </li>
                       </>
                     )}
-                  </ul>
+                  </ul> */}
                 </div>
                 {authData?.email ?
                   <div className="header-btn">

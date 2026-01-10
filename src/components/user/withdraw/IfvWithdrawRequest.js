@@ -333,17 +333,17 @@ const IfvWithdrawRequest = (props) => {
         <Modal show={showMdl} centered onHide={() => !addWAddLoader ? handleWithMdl(0) : ''}>
             <Modal.Header closeButton>
                 <div className="text-center">
-                    <h6 className="mb-0 text-black-50">
+                    <h6>
                         {authData?.kycStatus != 1 ?
-                            <span className="text-warning text-16"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc"><b className="text-warning">Click Here</b></a></span> :
-                            (!authData?.state ? <span className="text-warning text-16"><i className="fa fa-info-circle"></i> Please fillup your state in profile section.</span> :
-                                (!withPinSt ? <span className="text-warning text-16"><i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure. <Link href="/profile"><b className="text-warning">Click Here</b></Link></span> :
-                                    (ifvWithRule?.isIfvReqPending ? <span className="text-warning text-16"><i className="fa fa-info-circle"></i> Your IFV withdrawal request is currently pending</span> :
+                            <span className="text-warning"><i className="fa fa-info-circle"></i> Complete Your KYC first <a href="/kyc" className="text-warning">Click Here</a></span> :
+                            (!authData?.state ? <span className="text-warning"><i className="fa fa-info-circle"></i> Please fillup your state in profile section.</span> :
+                                (!withPinSt ? <span className="text-warning"><i className="fa fa-info-circle"></i> Withdrawal password required to make your crypto withdrawals more secure. <Link href="/profile" className="text-warning">Click Here</Link></span> :
+                                    (ifvWithRule?.isIfvReqPending ? <span className="text-warning"><i className="fa fa-info-circle"></i> Your IFV withdrawal request is currently pending</span> :
                                         "Send IFV Withdraw Request")))}</h6>
                 </div>
             </Modal.Header>
             <Modal.Body>
-                <div className={"col-md-12 "}>
+                <div className={"col-md-12 position-relative"}>
                     {!withPinSt || authData?.kycStatus != 1 || !authData?.state || ifvWithRule?.isIfvReqPending == 1 ?
                         <div className="withoverlay"></div>
                         : ''}
