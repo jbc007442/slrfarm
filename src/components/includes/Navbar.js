@@ -3,10 +3,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useContext, useState } from 'react';
 import { ContextData } from "@/context/authcontext"
-import { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 import { usePathname } from 'next/navigation';
 import Modal from 'react-bootstrap/Modal'
 import { setAuth, setCookieData } from '@/utils/comman';
+import copy from 'copy-text-to-clipboard';
 export function Navbar() {
   const { authData } = useContext(ContextData)
   const pathName = usePathname()
@@ -88,8 +89,25 @@ export function Navbar() {
               {/* Mobile Profile Section - Always visible */}
               {authData?.email ?
                 <div className="mobile-profile-section">
+                  {authData?.referralCode && (
+                    <div
+                      className="mr-3 text-white badge-cyan cursor-pointer referral-badge align-items-center"
+                      style={{ padding: '6px 12px', borderRadius: '8px', backgroundColor: 'rgba(183, 101, 20, 1)' }}
+                      onClick={() => {
+                        copy(authData.referralCode);
+                        toast.success("Referral Code Copied!");
+                      }}
+                    >
+                      <span className="mr-2">Referral Code : {authData.referralCode}</span>
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.33333 9.33333H11.6667V2.33333H4.66667V4.66667" stroke="white" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M9.33333 4.66667H2.33333V11.6667H9.33333V4.66667Z" stroke="white" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                  )}
                   <div className="setting-btn">
                     <Link href="/security"><Image src="/assets/images/setting.png" alt='setting' width={24} height={24} /></Link>
+
                   </div>
                   <div className="main-menu">
                     <ul className='mb-0 pl-3'>

@@ -9433,3 +9433,20 @@ div:where(.swal2-icon).swal2-warning {
         transform: translateY(0);
     }
 }
+
+/* Referral Badge Responsive Visibility */
+.referral-badge {
+    display: flex !important;
+}
+
+@media (max-width: 575px) {
+    .referral-badge {
+        display: none !important;
+    }
+}
+
+@media (min-width: 993px) and (max-width: 1250px) {
+    .referral-badge {
+        display: none !important;
+    }
+}
