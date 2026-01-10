@@ -377,7 +377,7 @@ export default function Kyc() {
                 </div>
                 <Modal.Footer className="d-block">
                     <div className="text-center">
-                        <button className="btn btn-common" onClick={() => { setKycResMdl(false), setResponseStatus({ status: false, reason: "" }) }}>
+                        <button className="btn-dark-orange col-6" onClick={() => { setKycResMdl(false), setResponseStatus({ status: false, reason: "" }) }}>
                             Close
                         </button>
                     </div>
