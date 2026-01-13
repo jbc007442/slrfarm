@@ -6,15 +6,22 @@ import { ContextData } from "@/context/authcontext"
 import toast, { Toaster } from 'react-hot-toast';
 import { usePathname } from 'next/navigation';
 import Modal from 'react-bootstrap/Modal'
-import { setAuth, setCookieData } from '@/utils/comman';
+import { getAuth, setAuth, setCookieData } from '@/utils/comman';
 import copy from 'copy-text-to-clipboard';
 export function Navbar() {
-  const { authData } = useContext(ContextData)
+  const { authData, setIsLogout } = useContext(ContextData)
   const pathName = usePathname()
   const [showMdl, setShowMdl] = useState(false);
+  const [showNotificationMdl, setShowNotificationMdl] = useState(false);
+  const [notificationData, setNotificationData] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notificationType, setNotificationType] = useState(0); // 0: All, 1: Read, 2: Unread
+  const [notificationLoader, setNotificationLoader] = useState(false);
+
   const logout = () => {
     setShowMdl(true)
   }
+
   const handleLogoutMdl = (type) => {
     setShowMdl(false)
     if (type == 1) {
@@ -23,6 +30,124 @@ export function Navbar() {
       window.location.href = "/"
     }
   }
+
+  const getUnreadCount = async () => {
+    let authTkn = getAuth();
+    if (!authTkn) return;
+    try {
+      let response = await fetch(process.env.API_URL + "get-unread-count", {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
+        body: JSON.stringify({})
+      });
+      if (response.status == 200) {
+        let res = await response.json();
+        setUnreadCount(res.data.unreadCount || 0);
+      } else {
+        let res = await response.json();
+        if (res.message == 'Unauthorized') {
+          setIsLogout(true)
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching unread count", error);
+    }
+  }
+
+  const getNotifications = async (type = notificationType) => {
+    let authTkn = getAuth();
+    if (!authTkn) return;
+    setNotificationLoader(true);
+    try {
+      let response = await fetch(process.env.API_URL + "get-notifications", {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
+        body: JSON.stringify({ type: type, page: 1, limit: 50 })
+      });
+      if (response.status == 200) {
+        let res = await response.json();
+        setNotificationData(res.data || []);
+      } else {
+        let res = await response.json();
+        if (res.message == 'Unauthorized') {
+          setIsLogout(true)
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching notifications", error);
+    } finally {
+      setNotificationLoader(false);
+    }
+  }
+
+  const markNotificationRead = async (id) => {
+    let authTkn = getAuth();
+    if (!authTkn) return;
+    try {
+      let response = await fetch(process.env.API_URL + "mark-notification-read", {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
+        body: JSON.stringify({ notificationId: id })
+      });
+      if (response.status == 200) {
+        // getNotifications();
+        // getUnreadCount();
+      } else {
+        let res = await response.json();
+        if (res.message == 'Unauthorized') {
+          setIsLogout(true)
+        } else {
+          toast.error(res.message || "Error marking notification read")
+        }
+      }
+    } catch (error) {
+      console.error("Error marking notification read", error);
+    }
+  }
+
+  const markAllNotificationsRead = async () => {
+    let authTkn = getAuth();
+    if (!authTkn) return;
+    try {
+      let response = await fetch(process.env.API_URL + "mark-all-notifications-read", {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
+        body: JSON.stringify({})
+      });
+      if (response.status == 200) {
+        toast.success("All notifications marked as read");
+        getNotifications();
+        getUnreadCount();
+      } else {
+        let res = await response.json();
+        if (res.message == 'Unauthorized') {
+          setIsLogout(true)
+        } else {
+          toast.error(res.message || "Error marking all read")
+        }
+      }
+    } catch (error) {
+      console.error("Error marking all read", error);
+    }
+  }
+
+
+  useState(() => {
+    // getUnreadCount();
+  }, []);
+
+  const handleNotificationMdl = (isOpen) => {
+    setShowNotificationMdl(isOpen);
+    if (isOpen) {
+      getNotifications();
+    }
+  }
+
+  const handleTypeChange = (type) => {
+    setNotificationType(type);
+    getNotifications(type);
+  }
+
   return (
     <>
       <Toaster />
@@ -108,7 +233,26 @@ export function Navbar() {
                       </svg>
                     </div>
                   )}
-                  <div className="setting-btn">
+                  {/* <div className="setting-btn mr-3" style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                    <Link href="#" onClick={() => handleNotificationMdl(true)}>
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.0201 2.90992C8.71007 2.90992 6.02007 5.59992 6.02007 8.90992V11.8C6.02007 12.41 5.76007 13.34 5.45007 13.86L4.30007 15.77C3.59007 16.96 4.08007 18.26 5.38007 18.26H18.7201C19.7701 18.26 20.4001 17.38 20.4001 16.66C20.4001 16.36 20.3201 16.06 20.1701 15.82L18.8301 13.58C18.4501 12.99 18.0201 11.96 18.0201 11.24V8.90992C18.0201 5.60992 15.3201 2.90992 12.0201 2.90992Z" stroke="white" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" />
+                        <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="white" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" />
+                      </svg>
+                      {unreadCount > 0 && (
+                        <span style={{
+                          position: 'absolute',
+                          top: '9px',
+                          right: '10px',
+                          width: '8px',
+                          height: '8px',
+                          backgroundColor: '#ea8d24',
+                          borderRadius: '50%',
+                        }}></span>
+                      )}
+                    </Link>
+                  </div> */}
+                  <div className="setting-btn d-none d-lg-block">
                     <Link href="/security"><Image src="/assets/images/setting.png" alt='setting' width={24} height={24} /></Link>
 
                   </div>
@@ -158,6 +302,71 @@ export function Navbar() {
             Yes
           </button>
         </Modal.Footer>
+      </Modal>
+
+      <Modal show={showNotificationMdl} onHide={() => handleNotificationMdl(false)} centered className='notification-modal'>
+        <Modal.Body>
+          <div className="text-center mb-4">
+            <h5 className="modal-title font-weight-bold">Notifications</h5>
+          </div>
+
+          <div className="notification-header-actions mb-4">
+            <div className="d-flex align-items-center rounded notification-filter-container">
+              <button type="button" onClick={() => handleTypeChange(0)} className={"btn btn-sm font-weight-bold px-4 notification-filter-btn " + (notificationType == 0 ? "active" : "inactive")}>All</button>
+              <button type="button" onClick={() => handleTypeChange(1)} className={"btn btn-sm px-3 notification-filter-btn " + (notificationType == 1 ? "active" : "inactive")}>Read</button>
+              <button type="button" onClick={() => handleTypeChange(2)} className={"btn btn-sm px-3 notification-filter-btn " + (notificationType == 2 ? "active" : "inactive")}>Unread</button>
+            </div>
+            <button className="btn btn-sm d-flex align-items-center mark-read-btn" onClick={() => markAllNotificationsRead()}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
+                <path d="M9 11L12 14L22 4" stroke="#ccc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16" stroke="#ccc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Mark all as read
+            </button>
+          </div>
+
+          <div className="notification-list">
+            {notificationLoader ? (
+              <div className="text-center p-5"><i className="fa fa-spin spinner-border text-orange"></i></div>
+            ) : (
+              <>
+                {notificationData.length > 0 ? (
+                  notificationData.map((item, index) => (
+                    <div key={index} className={"notification-item p-3 mb-3 " + (item.isRead == 0 ? "unread" : "")} onClick={() => item.isRead == 0 && markNotificationRead(item._id)} style={{ cursor: item.isRead == 0 ? 'pointer' : 'default' }}>
+                      <div className="notification-icon mr-4 flex-shrink-0">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M16 21V19C16 16.7909 14.2091 15 12 15H5C2.79086 15 1 16.7909 1 19V21" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M8.5 11C10.7091 11 12.5 9.20914 12.5 7C12.5 4.79086 10.7091 3 8.5 3C6.29086 3 4.5 4.79086 4.5 7C4.5 9.20914 6.29086 11 8.5 11Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M20 8V14" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M23 11H17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                      <div className="notification-content w-100">
+                        <div className="d-flex justify-content-between align-items-start mb-1">
+                          <p className="mb-0 font-14 text-white">{item.title}</p>
+                          <small className="text-gray font-12">{dateconvert(item.createdOn)}</small>
+                        </div>
+                        <p className="mb-0 font-12 text-gray">
+                          {item.message}
+                        </p>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="text-center p-5">
+                    <p className="text-white">No notifications found</p>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          <div className="mt-4">
+            <button className="btn-dark-orange w-100" onClick={() => handleNotificationMdl(false)}>
+              Close
+            </button>
+          </div>
+        </Modal.Body>
       </Modal>
     </>
   );

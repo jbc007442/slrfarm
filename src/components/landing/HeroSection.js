@@ -57,6 +57,18 @@ export function HeroSection() {
     }
     setOpenMdlReg(true);
   };
+  const [data, setData] = useState()
+  const getdata = async () => {
+    let response = await fetch(process.env.API_URL + "get-realtime-data", {
+      method: 'GET',
+      headers: { 'content-type': 'application/json' }
+    });
+    response = await response.json()
+    setData(response.data)
+  }
+  useEffect(() => {
+    getdata()
+  }, [])
   return (
     <>
       <div className="hero">
@@ -208,8 +220,8 @@ export function HeroSection() {
       <div className="container">
         <div className='row justify-content-center align-items-center text-center gap-70 pt-55'>
           <div className='col-md-auto col-sm text-center'>
-            <p className='text-grediant mb-0'>230+</p>
-            <p className='infosubtext mb-0'>Countries</p>
+            <p className='text-grediant mb-0'>{data?.totalUser || 0}</p>
+            <p className='infosubtext mb-0'>Happy Users</p>
           </div>
 
           <div className="col-md-auto d-flex mb-hide">
@@ -217,8 +229,8 @@ export function HeroSection() {
           </div>
 
           <div className='col-md-auto col-sm text-center'>
-            <p className='text-grediant mb-0'>32k+</p>
-            <p className='infosubtext mb-0'>Qualified Analysis</p>
+            <p className='text-grediant mb-0'>{data?.totalSwap || 0}</p>
+            <p className='infosubtext mb-0'>Quality Swapping</p>
           </div>
 
           <div className="col-md-auto d-flex mb-hide">
@@ -226,17 +238,8 @@ export function HeroSection() {
           </div>
 
           <div className='col-md-auto col-sm text-center'>
-            <p className='text-grediant mb-0'>320+</p>
-            <p className='infosubtext mb-0'>Traders</p>
-          </div>
-
-          <div className="col-md-auto d-flex mb-hide">
-            <div className="line-gradient mx-4"></div>
-          </div>
-
-          <div className='col-md-auto col-sm text-center '>
-            <p className='text-grediant mb-0'>27k+</p>
-            <p className='infosubtext mb-0'>Virtual Strategies</p>
+            <p className='text-grediant mb-0'>{data?.sellPrice || 0}</p>
+            <p className='infosubtext mb-0'>USDT Price</p>
           </div>
         </div>
       </div>

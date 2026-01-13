@@ -217,7 +217,7 @@ export default function Swap() {
   }, [swapData.pair])
 
   const swapCoin = async () => {
-    if (swapLoader || !swapInfo?.userState) return false
+    if (swapLoader || !swapInfo?.userState || !authData?.bankVerify || authData?.kycStatus != 1) return false
     if (!swapData.fromAmount || swapData.fromAmount === '') {
       toast.error('Enter ' + swapInfo.sellTicker + ' amount')
       return false
@@ -476,7 +476,7 @@ export default function Swap() {
                       <Image src={'/assets/images/gift-icon.png'} alt={'gift-icon'} width={24} height={24} unoptimized />
                     </div>
                     <div>
-                      <p className='card-balance mb-0'>{authData?.balance?.PROMOIFV} <span>IFV</span></p>
+                      <p className='card-balance mb-0'>{authData?.balance?.PROMOIFV} <span>IFV</span><sup className='cursor-pointer' data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."><Image src={"/assets/images/wallet-info-icon.png"} alt="wallet ifon icon" width={14} height={14} unoptimized /></sup></p>
                       <p className='card-balance-label mb-0'>Promo Balance</p>
                     </div>
                   </div>
@@ -505,8 +505,8 @@ export default function Swap() {
                     </div>
                   </div>
                   <div className='col-md-5 col-4 text-right'>
+                    <p className='mb-1'><span className='text-success font-12'>APR <i className="fa fa-info-circle text-success" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span></p>
                     <p className='mb-0 text-20 text-success'>{swapInfo?.lpApr}%</p>
-                    <p className='mb-1'><span className='text-white font-12'>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span></p>
 
                   </div>
                 </div>
@@ -526,8 +526,8 @@ export default function Swap() {
                     </div>
                   </div>
                   <div className='col-md-5 col-4 text-right'>
+                    <p className='mb-1'><span className='text-success font-12'>APR <i className="fa fa-info-circle text-success" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span></p>
                     <p className='mb-0 text-20 text-success'>{swapInfo?.vlpApr}%</p>
-                    <p className='mb-1'><span className='text-white font-12'>APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span></p>
                   </div>
                 </div>
               </div>
@@ -727,8 +727,8 @@ export default function Swap() {
                       </span>
                     </p>
                   ) : ''}
-                    <div className={!swapInfo?.userState ? 'position-relative' : ''}>
-                      {!swapInfo?.userState ? <div className='swapover'></div> : ''}
+                    <div className={!swapInfo?.userState || !authData?.bankVerify || authData?.kycStatus != 1 ? 'position-relative' : ''}>
+                      {!swapInfo?.userState || !authData?.bankVerify || authData?.kycStatus != 1 ? <div className='swapover'></div> : ''}
                       <div className='row'>
                         <div className='col-md-12 mb-2 text-center swapbal d-flex'>
                           <span className='swap-buy mr-2'>

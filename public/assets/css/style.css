@@ -453,7 +453,7 @@ tbody td {
 }
 
 .customscroll::-webkit-scrollbar {
-  width: 10px;
+  width: 3px;
   background-color: #F5F5F5;
 }
 

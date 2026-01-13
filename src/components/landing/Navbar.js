@@ -13,9 +13,7 @@ export function Navbar() {
   const [openLogin, setOpenLogin] = useState(false)
   const [openReg, setOpenReg] = useState(false)
   const [openBanner, setOpenBanner] = useState(false)
-  const [active, setActive] = useState('');
   const [mounted, setMounted] = useState(false);
-  const sections = ['benefits', 'features', 'community', 'faq'];
   const { authData } = useContext(ContextData)
   const checkBanner = getCookieData("phifgnrtsfoclose");
 
@@ -37,63 +35,13 @@ export function Navbar() {
     }
   }, [checkBanner]);
 
-  // Initialize active state from URL hash on mount
-  useEffect(() => {
-    if (mounted && typeof window !== 'undefined') {
-      const hash = window.location.hash.replace('#', '') || '';
-      setActive(hash);
-    }
-  }, [mounted, pathname]);
 
-  // Detect section in view based on scroll position
+
+
+
+  // Listen to mobile menu clicks
   useEffect(() => {
     if (!mounted) return;
-
-    const handleScroll = () => {
-      let currentSection = '';
-      const offset = 150; // Account for navbar height
-
-      // Find which section is currently in view (closest to top)
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          // Check if section top is above the offset point
-          if (rect.top <= offset && rect.bottom > offset) {
-            currentSection = id;
-          }
-        }
-      }
-
-      // If no section found in view, check if we're at the top
-      if (!currentSection && window.scrollY < 100) {
-        currentSection = sections[0] || '';
-      }
-
-      // Only update if changed
-      if (currentSection !== active) {
-        setActive(currentSection);
-        if (currentSection) {
-          window.history.replaceState(null, '', `#${currentSection}`);
-        }
-      }
-    };
-
-    // Run once on mount
-    handleScroll();
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [mounted, sections, active]);
-
-  // Listen to manual URL changes (back/forward or click)
-  useEffect(() => {
-    if (!mounted) return;
-
-    const onHashChange = () => {
-      const hash = window.location.hash.replace('#', '') || '';
-      setActive(hash);
-    };
 
     const handleMobileClick = (e) => {
       const target = e.target.closest('[data-mobile-action]');
@@ -114,10 +62,8 @@ export function Navbar() {
       }
     };
 
-    window.addEventListener('hashchange', onHashChange);
     document.addEventListener('click', handleMobileClick);
     return () => {
-      window.removeEventListener('hashchange', onHashChange);
       document.removeEventListener('click', handleMobileClick);
     }
   }, [mounted]);
@@ -144,23 +90,9 @@ export function Navbar() {
                 />
               </Link>
               <div className="collapse navbar-collapse main-menu">
-                <div className="nav-menu-wrapper">
-                  {/* <ul className="navbar-nav mr-auto" id="menu">
-                    <li className={"nav-item " + (active === "benefits" ? "active-gradient-border" : "")}>
-                      <Link className="nav-link" href="#benefits">Benefits</Link>
-                    </li>
-                    <li className={"nav-item " + (active == "features" ? "active-gradient-border" : "")}>
-                      <Link className="nav-link" href="#features">Features</Link>
-                    </li>
-                    <li className={"nav-item " + (active == "community" ? "active-gradient-border" : "")}>
-                      <Link className="nav-link" href="#community">Community</Link>
-                    </li>
-                    <li className="nav-item">
-                      <Link className="nav-link" href="#">Testimonials</Link>
-                    </li>
-                    <li className={"nav-item " + (active == "faq" ? "active-gradient-border" : "")}>
-                      <Link className="nav-link" href="#faq">Faq</Link>
-                    </li>
+                <div className="nav-menu-wrapper d-lg-none">
+                  <ul className="navbar-nav mr-auto" id="menu">
+
                     {authData?.email ? (
                       <li className="nav-item d-lg-none">
                         <Link className="nav-link" href="/swap">{authData?.username || 'Profile'}</Link>
@@ -175,19 +107,20 @@ export function Navbar() {
                         </li>
                       </>
                     )}
-                  </ul> */}
+                  </ul>
                 </div>
-                {authData?.email ?
-                  <div className="header-btn">
-                    <a href="/swap"><button className="login-btn mr-2">{authData?.username ? authData.username : ''}</button></a>
-                  </div> :
-                  <div className="header-btn">
+                {!authData?.email && (
+                  <div className="header-btn ml-auto">
                     <button className="login-btn mr-2" onClick={() => setOpenLogin(true)}>Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
                     <button className="register-btn" onClick={() => setOpenReg(true)}>Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
                   </div>
-                }
-
+                )}
               </div>
+              {authData?.email && (
+                <div className="header-btn ml-auto">
+                  <a href="/swap"><button className="login-btn mr-2">{authData?.username ? authData.username : ''}</button></a>
+                </div>
+              )}
               <div className="navbar-toggle"></div>
             </div>
           </nav>

@@ -154,11 +154,8 @@ export default function Wallet() {
   useEffect(() => {
     // init bootstrap tooltip safely in client
     setTimeout(() => {
-      if (typeof window !== 'undefined' && window.$) {
-        // use data-bs-* attribute for bootstrap 5 compatibility
-        window.$('[data-bs-toggle="tooltip"]').tooltip()
-      }
-    }, 100)
+      $('[data-toggle="tooltip"]').tooltip()
+    }, [100])
   }, [])
 
   const [balInter, setBalInter] = useState()
@@ -290,7 +287,7 @@ export default function Wallet() {
                       <Image src="/assets/images/rupees-icon.png" alt="rupees icon" width={24} height={24} unoptimized />
                     </div>
                     <div>
-                      <p className='card-balance mb-0'>1712.32<sup className='pl-3'><Image src={"/assets/images/wallet-info-icon.png"} alt="wallet ifon icon" width={14} height={14} unoptimized /></sup></p>
+                      <p className='card-balance mb-0'>1712.32<sup className='pl-3' data-toggle="tooltip" data-placement="top" title="This is the current value of your total portfolio, e.i. The value of your crypto holding plus the INR balance in your wallet."><Image src={"/assets/images/wallet-info-icon.png"} alt="wallet ifon icon" width={14} height={14} unoptimized /></sup></p>
                       <p className='card-balance-label mb-0'>Total Portfolio Value</p>
                     </div>
                   </div>
@@ -306,7 +303,7 @@ export default function Wallet() {
                       <Image src="/assets/images/doller-icon.png" alt="doller icon" width={24} height={24} unoptimized />
                     </div>
                     <div>
-                      <p className='card-balance mb-0'>Whitelist Crypto Address<sup className='pl-3'><Image src={"/assets/images/wallet-info-icon.png"} alt="wallet icon" width={14} height={14} unoptimized /></sup></p>
+                      <p className='card-balance mb-0'>Whitelist Crypto Address<sup className='pl-3' data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."><Image src={"/assets/images/wallet-info-icon.png"} alt="wallet icon" width={14} height={14} unoptimized /></sup></p>
                       <p className='card-balance-label mb-0'>Add wallet address</p>
                     </div>
                   </div>
@@ -325,8 +322,7 @@ export default function Wallet() {
                       <Image src="/assets/images/trade-icon.png" alt="trade icon" width={24} height={24} unoptimized />
                     </div>
                     <div>
-                      <p className='card-balance mb-0'>1712.32 <span>VLP</span></p>
-                      <p className='card-balance-label mb-0'>IFV Balance</p>
+                      <p className='card-balance mb-0'>Market Price</p>
                     </div>
                   </div>
                 </div>

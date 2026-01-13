@@ -145,7 +145,8 @@ const InrWithdrawHistory = (props) => {
                   <th><div className="w-maxcontent m-auto">Total Amount</div></th>
                   <th><div className="w-maxcontent m-auto">Remark</div></th>
                   <th><div className="w-maxcontent m-auto">System Remark</div></th>
-                  <th><div className="w-maxcontent ml-auto">Status</div></th>
+                  <th><div className="w-maxcontent m-auto">Status</div></th>
+                  <th><div className="w-maxcontent ml-auto">Action</div></th>
                 </tr>
               </thead>
               <tbody>
@@ -157,7 +158,7 @@ const InrWithdrawHistory = (props) => {
                     <td><div className='w-maxcontent m-auto'>₹{d.amountWithFee}</div></td>
                     <td><div className='w-maxcontent m-auto'> {d.remark}</div></td>
                     <td><div className='w-maxcontent m-auto'> {d.systemRemark}</div></td>
-                    <td><div className="w-maxcontent ml-auto">
+                    <td><div className="w-maxcontent m-auto">
                       <span
                         className={
                           "badge-custom badge-custom-" +
@@ -175,6 +176,20 @@ const InrWithdrawHistory = (props) => {
                             : "Rejected"}
                       </span>
                     </div>
+                    </td>
+                    <td>
+                      <div className="w-maxcontent ml-auto">
+                        {d.invoiceUrl ? (
+                          <a
+                            download={true}
+                            href={`/invoices/withdraw/${d.invoiceUrl}`}
+                          >
+                            <span className="btn-download"><i className="fa fa-download"></i></span>
+                          </a>
+                        ) : (
+                          ""
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}
