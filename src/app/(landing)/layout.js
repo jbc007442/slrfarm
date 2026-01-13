@@ -52,8 +52,8 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
         </Authcontext>
-        {/* <div id="cursor"></div>
-        <div id="cursor-border"></div> */}
+        <div id="cursor"></div>
+        <div id="cursor-border"></div>
         <Script src="/assets/js/jquery-3.7.1.min.js"></Script>
         <Script defer src="/assets/js/bootstrap.min.js"></Script>
         <Script src="/assets/js/jquery.slicknav.js"></Script>

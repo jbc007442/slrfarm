@@ -8199,6 +8199,14 @@ a {
     padding: 10px 13px;
 }
 
+.btn-light-success {
+    background: rgba(5, 223, 114, 0.12);
+    border: rgba(5, 223, 114, 0.2) 1px solid;
+    color: rgba(5, 223, 114, 1);
+    border-radius: 8px;
+    padding: 10px 13px;
+}
+
 .profile-img {
     color: transparent;
     border-radius: 100%;

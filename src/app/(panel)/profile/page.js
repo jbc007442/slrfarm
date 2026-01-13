@@ -653,11 +653,17 @@ export default function Profile() {
                                             <div>
                                                 <Image src="/assets/images/user.jpg" className="profile-img" alt="profile" width={100} height={100} />
                                             </div>
-                                            <div className="profile-sub">
+
+                                            <div className="profile-sub align-content-center">
                                                 <p className="profilesub-title mb-0">{authData?.username}</p>
                                                 <p className="profilesub-subtitle">{authData?.email}</p>
-                                                <button className="btn-light-orange">KYC Completed</button>
+                                                {authData?.kycStatus == 1 ?
+                                                    <><button className="btn-light-success mr-10">✓ Verified</button>
+                                                        <button className="btn-light-orange">KYC Completed</button></>
+                                                    : ''}
                                             </div>
+
+
                                         </div>
                                     </div>
                                     <div className="col-md-4 col-xl-2 badge-box">
