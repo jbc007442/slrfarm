@@ -505,7 +505,7 @@ const InrWithdrawRequest = (props) => {
               </div>
             </div>
           </div>
-          <div className="row mt-4 mb-2">
+          <div className="row mt-4">
             {withPinSt && bankData.account != "" && authData?.kycStatus == 1 ? (
               <div className="col-md-6">
                 <button

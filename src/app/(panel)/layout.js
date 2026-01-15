@@ -61,14 +61,12 @@ export default function Layout({ children }) {
         <Script src="/assets/js/jquery.magnific-popup.min.js"></Script>
         <Script src="/assets/js/parallaxie.js"></Script>
         <Script src="/assets/js/gsap.min.js"></Script>
-        <Script src="/assets/js/custom-cursor.js"></Script>
+        {/* <Script src="/assets/js/custom-cursor.js"></Script> */}
         <Script src="/assets/js/ScrollTrigger.min.js"></Script>
         <Script src="/assets/js/SmoothScroll.js"></Script>
         <Script src="/assets/js/wow.min.js"></Script>
         <Script src="/assets/js/function.js"></Script>
         <Script src="/assets/js/bootstrap.bundle.min.js"></Script>
-
-
       </body>
     </html>
   );

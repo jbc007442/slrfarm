@@ -12,6 +12,7 @@ import Image from "next/image"
 import NoDataFound from "@/components/includes/NoDataFound"
 import { PAGELIMIT } from "@/utils/constants"
 import Link from "next/link"
+import CustomTooltip from "@/components/ui/CustomTooltip"
 export default function Liquidity() {
 	const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
 	const LiqType = ['INR-USDT']
@@ -81,9 +82,7 @@ export default function Liquidity() {
 			setLpToInr(response?.data?.lpToinrRate || 0)
 			setLiqData({ ...liqData, amount: '', liqAmount: 0, lpAmount: 0 })
 			setPageLoader(false)
-			setTimeout(() => {
-				$('[data-toggle="tooltip"]').tooltip()
-			}, [100])
+
 		} else {
 			response = await response.json()
 			if (response.message == 'Unauthorized') {
@@ -526,7 +525,7 @@ export default function Liquidity() {
 																<div className="text-12 text-gray text-center mb-1">LP</div>
 																<div className="text-liq-success text-20 mb-0 text-center">{liqInfo?.lpApr || 0}%</div>
 																<div>
-																	<p className="mb-0 text-12 text-liq-success">APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></p>
+																	<p className="mb-0 text-12 text-liq-success">APR <CustomTooltip text="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis" placement="top"><i className="fa fa-info-circle"></i></CustomTooltip></p>
 																</div>
 															</div>
 														}
@@ -541,7 +540,7 @@ export default function Liquidity() {
 																<div className="text-12 text-gray text-center mb-1">VLP</div>
 																<div className="text-liq-success text-20 mb-0 text-center">{liqInfo?.vlpApr || 0}%</div>
 																<div>
-																	<p className="mb-0 text-12 text-liq-success">APR <i className="fa fa-info-circle" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></p>
+																	<p className="mb-0 text-12 text-liq-success">APR <CustomTooltip text="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis" placement="top"><i className="fa fa-info-circle"></i></CustomTooltip></p>
 																</div>
 															</div>
 														}

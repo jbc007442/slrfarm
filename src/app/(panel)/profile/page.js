@@ -11,6 +11,7 @@ import WithdrawalPin from "@/components/user/profile/WithdrawalPin";
 import BankDetails from "@/components/user/profile/Bankdetails";
 import Image from "next/image";
 import { RELATIONTYPE, VERIFICATIONDOCTYPE } from "@/utils/constants"
+import { Modal } from 'react-bootstrap';
 export default function Profile() {
     const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
     const router = useRouter()
@@ -585,6 +586,8 @@ export default function Profile() {
     const [file, setFile] = useState(null);
     const handleFileChange = (e) => {
         const file = e.target.files[0];
+        if (!file) return;
+
         if (file.type !== "application/pdf") {
             toast.error("Only PDF files are allowed.");
             return;
@@ -593,12 +596,36 @@ export default function Profile() {
             toast.error("File size must be less than 10 MB.");
             return;
         }
-        setFile(e.target.files[0]);
+        setFile(file);
+    };
+
+    const handleDragOver = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+    };
+
+    const handleDrop = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const droppedFile = e.dataTransfer.files[0];
+        if (!droppedFile) return;
+
+        if (droppedFile.type !== "application/pdf") {
+            toast.error("Only PDF files are allowed.");
+            return;
+        }
+        if (droppedFile.size > 10 * 1024 * 1024) {
+            toast.error("File size must be less than 10 MB.");
+            return;
+        }
+        setFile(droppedFile);
     };
     const [itrFileLoader, setItrFileLoader] = useState(false)
+    const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
     const handleSubmit = async () => {
         if (authData?.kycStatus != 1) {
+            toast.error("Please complete your KYC first.");
             return false
         }
         if (!file) return toast.error("Please select a file.");
@@ -623,11 +650,12 @@ export default function Profile() {
             } else {
                 response = await response.json()
                 toast.success(response.message)
-                setFile("")
+                setFile(null)
                 setItrFileData({
                     itrFile: response?.data?.itrFile || "",
                     itrStatus: 0
                 })
+                setShowUpgradeModal(false)
             }
         } catch (err) {
             console.error(err);
@@ -839,35 +867,17 @@ export default function Profile() {
                                             </div></>
                                         :
                                         <>
-                                            <div className="col-md-12">
-                                                <h4 className="fs-20 text-black">Upgrade Super Trader {[0, 2].includes(itrFileData?.itrStatus) ? <small className={"font-13 " + (itrFileData?.itrStatus == 0 ? 'text-warning' : 'text-danger')}>{itrFileData?.itrStatus == 0 ? '(Pending)' : '(Rejected)'}</small> : ""}</h4>
-                                                <p className={"mb-0 mt-1 " + (itrFileData?.itrStatus == 0 ? 'text-gray' : (itrFileData?.itrStatus == 2 ? "text-danger" : "text-gray"))}>{itrFileData?.itrStatus == 0 ? 'Waiting for aprroval.' : itrFileData?.itrStatus == 2 ? itrFileData.itrRejectReason : "Upload your ITR file for become super trader."}</p>
-                                            </div>
-                                            <div className={(authData?.kycStatus != 1 ? "position-relative" : "")}>
-                                                {authData?.kycStatus != 1 ?
-                                                    <div className="withoverlay"></div>
-                                                    : ''}
-                                                <div className=" text-center">
-                                                    <div className={"uploadPopup col-md-8 mx-auto"}>
-                                                        <div>
-                                                            <label htmlFor="file-upload" className={"uploadLabel"}>
-                                                                <img src={"/assets/images/" + (file ? "ITRfile.svg" : "file-upload-icon.svg")} alt="Upload File" className={"uploadImage"} />
-                                                            </label>
-                                                            <input
-                                                                id="file-upload"
-                                                                type="file"
-                                                                onChange={handleFileChange}
-                                                                style={{ display: "none" }}
-                                                            />
-                                                            {file && <p className={"selectedFile"}>{file.name}</p>}
-                                                        </div>
-
+                                            <>
+                                                <div className="col-md-12 d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <h4 className="fs-20 text-black">Upgrade Super Trader {[0, 2].includes(itrFileData?.itrStatus) ? <small className={"font-13 " + (itrFileData?.itrStatus == 0 ? 'text-warning' : 'text-danger')}>{itrFileData?.itrStatus == 0 ? '(Pending)' : '(Rejected)'}</small> : ""}</h4>
+                                                        <p className={"mb-0 mt-1 " + (itrFileData?.itrStatus == 0 ? 'text-gray' : (itrFileData?.itrStatus == 2 ? "text-danger" : "text-gray"))}>{itrFileData?.itrStatus == 0 ? 'Waiting for aprroval.' : itrFileData?.itrStatus == 2 ? itrFileData.itrRejectReason : "Upload your ITR file for become super trader."}</p>
                                                     </div>
-                                                    <div className="col-md-12 mt-3">
-                                                        <button className="btn-dark-orange" onClick={() => handleSubmit()} disabled={itrFileLoader}>{itrFileLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} {itrFileData?.itrStatus == 2 || itrFileData?.itrStatus == 0 ? "Update ITR File" : "Upgrade Super Trade"}</button>
-                                                    </div>
+                                                    <button className="btn-dark-orange" onClick={() => setShowUpgradeModal(true)}>
+                                                        {itrFileData?.itrStatus == 2 || itrFileData?.itrStatus == 0 ? "Update ITR File" : "Upgrade Super Trade"}
+                                                    </button>
                                                 </div>
-                                            </div></>
+                                            </></>
                                     }
                                 </div> : ''}
                             <div className="card mb-4">
@@ -1032,6 +1042,50 @@ export default function Profile() {
                     </div>
                 </div>
             </div>
+
+            <Modal show={showUpgradeModal} onHide={() => setShowUpgradeModal(false)} centered className="upload-modal">
+                <Modal.Header closeButton>
+                    <div>
+                        <Modal.Title className="text-white">Upgrade Super Trader</Modal.Title>
+                        <p className="text-gray mb-0 font-14">Upload your ITR file for become super trader.</p>
+                    </div>
+                </Modal.Header>
+                <Modal.Body>
+                    <div className="upload-container text-center">
+                        <label
+                            htmlFor="file-upload-modal"
+                            className="upload-area cursor-pointer w-100 p-5 d-block mb-0"
+                            onDragOver={handleDragOver}
+                            onDrop={handleDrop}
+                        >
+                            <div className="upload-icon-circle mb-3">
+                                <i className="fa fa-upload text-white" style={{ fontSize: '24px' }}></i>
+                            </div>
+                            <p className="text-white mb-2 font-w400 font-17">Click to upload or drag and drop</p>
+                            <p className="text-gray mb-0 font-14">PDF (Max. 10MB)</p>
+                            <input
+                                id="file-upload-modal"
+                                type="file"
+                                onChange={handleFileChange}
+                                style={{ display: "none" }}
+                                accept=".pdf"
+                            />
+                        </label>
+                        {file && (
+                            <div className="mt-3 text-white">
+                                <i className="fa fa-file-pdf-o mr-2 text-warning"></i>
+                                {file.name}
+                            </div>
+                        )}
+                    </div>
+                    <div className="col-md-12 mt-4">
+                        <button className="btn-dark-orange w-100 py-2 rounded-8" onClick={() => handleSubmit()} disabled={itrFileLoader}>
+                            {itrFileLoader ? <i className={'p-1 fa fa-spin spinner-border'}></i> : ''} Upgrade super trade
+                        </button>
+                    </div>
+                </Modal.Body>
+
+            </Modal>
         </>
     )
 }

@@ -204,15 +204,14 @@ const InrDepositRequest = (props) => {
             {authData?.kycStatus !== 1 && <div className="withoverlay"></div>}
 
             <div
-              className={
-                "row text-start " + (authData?.kycStatus !== 1 ? "withopecity" : "")
+              className={(authData?.kycStatus !== 1 ? "withopecity" : "")
               }
             >
               <div className={"row " + (aknDepMdl ? "op2" : "")}>
                 {/* LEFT SIDE */}
                 <div className="col-xl-6 col-md-12">
                   <p className="mb-1 deposit-warning">
-                    <span className="deposit-warning-info"><Image src="/assets/images/annauncement.png" alt="info" width={16} height={16} /></span>
+                    <span className="deposit-warning-info col-auto"><Image src="/assets/images/annauncement.png" alt="info" width={16} height={16} /></span>
                     <span>
                       Please deposit funds
                       only from your own account. Third party deposits will be
@@ -289,7 +288,7 @@ const InrDepositRequest = (props) => {
                     />
                   </div>
 
-                  <div className="form-group mt-3">
+                  <div className="form-group mt-3 mb-3">
                     <label className="mb-1 text-black">TRANSACTION DATE</label>
 
                     <Flatpickr

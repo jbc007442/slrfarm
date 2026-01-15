@@ -18,6 +18,7 @@ import InrWithdrawRequest from '@/components/user/withdraw/InrWithdrawRequest'
 import UsdtWithdrawRequest from '@/components/user/withdraw/UsdtWithdrawRequest'
 import UsdtDepositRequest from '@/components/user/deposit/UsdtDepositRequest'
 import IfvWithdrawRequest from '@/components/user/withdraw/IfvWithdrawRequest'
+import CustomTooltip from '@/components/ui/CustomTooltip'
 import IfvDepositRequest from '@/components/user/deposit/IfvDepositRequest'
 export default function Swap() {
   const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
@@ -196,9 +197,7 @@ export default function Swap() {
           getCnt = getCnt ? JSON.parse(getCnt) : {}
           setFollowStatus({ _t: (getCnt?._t || 0), _tg: (getCnt?._tg || 0), _i: (getCnt?._i || 0), _y: (getCnt?._y || 0) })
         }
-        setTimeout(() => {
-          $('[data-toggle="tooltip"]').tooltip()
-        }, [100])
+
         getWalletData()
       } else {
         const data = await response.json()
@@ -447,7 +446,7 @@ export default function Swap() {
               </div>
             </div>
 
-            <div className='d-flex col-xl-4 col-sm-6 col-md-6'>
+            <div className='d-flex col-xl-4 col-sm-6 col-md-6 mb-2'>
               <div className='card'>
                 <div className='row'>
                   <div className='col-md-7  d-flex align-items-center'>
@@ -476,7 +475,7 @@ export default function Swap() {
                       <Image src={'/assets/images/gift-icon.png'} alt={'gift-icon'} width={24} height={24} unoptimized />
                     </div>
                     <div>
-                      <p className='card-balance mb-0'>{authData?.balance?.PROMOIFV} <span>IFV</span><sup className='cursor-pointer' data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."><Image src={"/assets/images/wallet-info-icon.png"} alt="wallet ifon icon" width={14} height={14} unoptimized /></sup></p>
+                      <p className='card-balance mb-0'>{authData?.balance?.PROMOIFV} <span>IFV</span><CustomTooltip text="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets." placement="top"><sup className='cursor-pointer'><Image src="/assets/images/wallet-info-icon.png" alt="info" width={14} height={14} unoptimized /></sup></CustomTooltip></p>
                       <p className='card-balance-label mb-0'>Promo Balance</p>
                     </div>
                   </div>
@@ -505,7 +504,7 @@ export default function Swap() {
                     </div>
                   </div>
                   <div className='col-md-5 col-4 text-right'>
-                    <p className='mb-1'><span className='text-success font-12'>APR <i className="fa fa-info-circle text-success" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span></p>
+                    <p className='mb-1'><span className='text-success font-12'>APR <CustomTooltip text="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis" placement="top"><i className="fa fa-info-circle text-success"></i></CustomTooltip></span></p>
                     <p className='mb-0 text-20 text-success'>{swapInfo?.lpApr}%</p>
 
                   </div>
@@ -526,7 +525,7 @@ export default function Swap() {
                     </div>
                   </div>
                   <div className='col-md-5 col-4 text-right'>
-                    <p className='mb-1'><span className='text-success font-12'>APR <i className="fa fa-info-circle text-success" data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span></p>
+                    <p className='mb-1'><span className='text-success font-12'>APR <CustomTooltip text="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis" placement="top"><i className="fa fa-info-circle text-success"></i></CustomTooltip></span></p>
                     <p className='mb-0 text-20 text-success'>{swapInfo?.vlpApr}%</p>
                   </div>
                 </div>
@@ -537,7 +536,7 @@ export default function Swap() {
 
           <div className='row mt-4'>
 
-            <div className='col-xl-8 col-md-7 mb-3'>
+            <div className='col-xl-8 col-md-7 mb-3 d-flex'>
               <div className='card'>
                 <div className='col-lg-12'>
                   <ul className='nav nav-tabs friendtab  tsm mb-4' role='tablist'>
@@ -712,7 +711,7 @@ export default function Swap() {
                 </div>
               </div>
             </div>
-            <div className='col-xl-4 col-md-5 mb-3'>
+            <div className='col-xl-4 col-md-5 mb-3 d-flex'>
               <div className='card'>
                 <div className='mb-25'>
                   <h4>Swap <span className='text-swapinfo'>{swapInfo?.pair}</span></h4>

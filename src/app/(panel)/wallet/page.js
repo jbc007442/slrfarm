@@ -11,6 +11,7 @@ import InrDepositHistory from "@/components/user/deposit/InrDepositHistory";
 import InrWithdrawHistory from "@/components/user/withdraw/InrWithdrawHistory";
 import InrWithdrawRequest from "@/components/user/withdraw/InrWithdrawRequest";
 import { getAuth, formatCurrency } from "@/utils/comman";
+import CustomTooltip from "@/components/ui/CustomTooltip";
 import InrDepositRequest from "@/components/user/deposit/InrDepositRequest";
 import AddWhitelistAddress from "@/components/user/profile/AddWhitelistAddress";
 
@@ -57,7 +58,8 @@ export default function Wallet() {
         minIfvWithAmt: response?.data?.minIfvWithAmt,
         ifvWithFee: response?.data?.ifvWithFee,
         ifvUsdtPrice: response?.data?.ifvUsdtPrice,
-        ifvWithRule: response?.data?.ifvWithRule
+        ifvWithRule: response?.data?.ifvWithRule,
+        totalPortfolio: response?.data?.totalPortfolio
       })
       setBankData(response?.data?.bankData)
     }
@@ -151,12 +153,7 @@ export default function Wallet() {
     }
   }, [authData])
 
-  useEffect(() => {
-    // init bootstrap tooltip safely in client
-    setTimeout(() => {
-      $('[data-toggle="tooltip"]').tooltip()
-    }, [100])
-  }, [])
+
 
   const [balInter, setBalInter] = useState()
   const [newBal, setNewBal] = useState()
@@ -287,7 +284,7 @@ export default function Wallet() {
                       <Image src="/assets/images/rupees-icon.png" alt="rupees icon" width={24} height={24} unoptimized />
                     </div>
                     <div>
-                      <p className='card-balance mb-0'>1712.32<sup className='pl-3' data-toggle="tooltip" data-placement="top" title="This is the current value of your total portfolio, e.i. The value of your crypto holding plus the INR balance in your wallet."><Image src={"/assets/images/wallet-info-icon.png"} alt="wallet ifon icon" width={14} height={14} unoptimized /></sup></p>
+                      <p className='card-balance mb-0'>{formatCurrency(walletData?.totalPortfolio)}<CustomTooltip text="This is the current value of your total portfolio, i.e. The value of your crypto holding plus the INR balance in your wallet." placement="top"><sup className='pl-3'><Image src="/assets/images/wallet-info-icon.png" alt="info" width={14} height={14} unoptimized /></sup></CustomTooltip></p>
                       <p className='card-balance-label mb-0'>Total Portfolio Value</p>
                     </div>
                   </div>
@@ -303,7 +300,7 @@ export default function Wallet() {
                       <Image src="/assets/images/doller-icon.png" alt="doller icon" width={24} height={24} unoptimized />
                     </div>
                     <div>
-                      <p className='card-balance mb-0'>Whitelist Crypto Address<sup className='pl-3' data-toggle="tooltip" data-placement="top" title="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets."><Image src={"/assets/images/wallet-info-icon.png"} alt="wallet icon" width={14} height={14} unoptimized /></sup></p>
+                      <p className='card-balance mb-0'>Whitelist Crypto Address<CustomTooltip text="Whitelisting owned crypto wallet addresses is a security practice that verifies your transactions and ownership, after that you are able to deposit assets." placement="top"><sup className='pl-3'><Image src="/assets/images/wallet-info-icon.png" alt="info" width={14} height={14} unoptimized /></sup></CustomTooltip></p>
                       <p className='card-balance-label mb-0'>Add wallet address</p>
                     </div>
                   </div>

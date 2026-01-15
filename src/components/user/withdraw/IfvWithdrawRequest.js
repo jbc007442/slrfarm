@@ -330,8 +330,8 @@ const IfvWithdrawRequest = (props) => {
         {props?.type == 1 ?
             <button className='btn-red' onClick={() => handleWithMdl(true)}>Withdraw</button>
             : <button className='btn-dark-orange w-100' onClick={() => handleWithMdl(true)}>Withdraw IFV</button>}
-        <Modal show={showMdl} centered onHide={() => !addWAddLoader ? handleWithMdl(0) : ''}>
-            <Modal.Header closeButton>
+        <Modal show={showMdl} centered>
+            <Modal.Header>
                 <div className="text-center">
                     <h6>
                         {authData?.kycStatus != 1 ?
@@ -399,16 +399,17 @@ const IfvWithdrawRequest = (props) => {
                         </div>
                     </div>
                 </div>
+                <div className="row mt-4">
+                    {withPinSt && authData?.kycStatus == 1 && authData?.state && ifvWithRule?.isIfvReqPending != 1 ?
+                        <div className="col-md-6"><button className="btn-dark-orange w-100" onClick={() => sendWithReq()} disabled={addWAddLoader}>
+                            <i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
+                        </button></div>
+                        : ''}
+                    <div className="col-md-6 m-auto">
+                        <button className="btn-outline-secondary w-100" onClick={() => !addWAddLoader ? handleWithMdl(0) : ''}>Cancel</button>
+                    </div>
+                </div>
             </Modal.Body>
-
-            <Modal.Footer className="justify-content-center">
-
-                {withPinSt && authData?.kycStatus == 1 && authData?.state && ifvWithRule?.isIfvReqPending != 1 ?
-                    <button className="btn-dark-orange w-100" onClick={() => sendWithReq()} disabled={addWAddLoader}>
-                        <i className={(addWAddLoader ? 'p-1 fa fa-spin spinner-border' : '')}></i> Submit
-                    </button>
-                    : ''}
-            </Modal.Footer>
         </Modal>
     </>
 }

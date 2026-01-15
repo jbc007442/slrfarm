@@ -708,7 +708,7 @@ tbody td {
 
 .tbl-markethis .table th,
 .table td {
-  padding: 12px;
+  padding: 9.5px !important;
 }
 
 .wp-25 {
@@ -1251,7 +1251,8 @@ tbody td {
 }
 
 .deposit-warning-info {
-  width: 9%;
+  width: auto;
+  padding-right: 8px;
 
 }
 
@@ -2316,12 +2317,143 @@ ul.kyc-guid-ul {
   padding-right: 8px;
 }
 
-.tooltip-inner {
-  text-align: left !important;
+/* ===============================================
+   Custom Tooltip Styles
+   =============================================== */
+.custom-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
 }
 
-.tooltip-inner>ul>li {
-  list-style: inside !important;
+.custom-tooltip {
+  position: absolute;
+  background-color: #3a3a3a;
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: normal;
+  z-index: 1000000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  width: max-content;
+  max-width: 280px;
+  text-align: left;
+}
+
+/* Arrow Base */
+.custom-tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+/* Top Placement: Arrow points DOWN */
+.custom-tooltip-top {
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.custom-tooltip-top .custom-tooltip-arrow {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 8px 0 8px;
+  border-color: #3a3a3a transparent transparent transparent;
+}
+
+/* Bottom Placement: Arrow points UP */
+.custom-tooltip-bottom {
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.custom-tooltip-bottom .custom-tooltip-arrow {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 8px 8px 8px;
+  border-color: transparent transparent #3a3a3a transparent;
+}
+
+/* Left Placement: Arrow points RIGHT */
+.custom-tooltip-left {
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.custom-tooltip-left .custom-tooltip-arrow {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 8px 0 8px 8px;
+  border-color: transparent transparent transparent #3a3a3a;
+}
+
+/* Right Placement: Arrow points LEFT */
+.custom-tooltip-right {
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.custom-tooltip-right .custom-tooltip-arrow {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 8px 8px 8px 0;
+  border-color: transparent #3a3a3a transparent transparent;
+}
+
+/* Responsive: Keep tooltip within viewport on mobile/tablet */
+@media (max-width: 991px) {
+  .custom-tooltip {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 40px);
+    width: max-content;
+    z-index: 9999999;
+  }
+
+  .custom-tooltip-top {
+    bottom: auto !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .custom-tooltip-bottom {
+    bottom: auto !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .custom-tooltip-left,
+  .custom-tooltip-right {
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .custom-tooltip-arrow {
+    display: none;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .custom-tooltip {
+    font-size: 12px;
+    padding: 10px 14px;
+    max-width: calc(100vw - 30px);
+  }
 }
 
 .user-box {
@@ -2638,4 +2770,61 @@ ul.kyc-guid-ul {
 
 .liq-mdl {
   --bs-modal-width: 600px !important;
+}
+
+
+
+/* Upload Area Styling */
+.upload-container {
+  padding: 0;
+  margin-bottom: 34px !important;
+  margin-top: 20px;
+
+}
+
+.upload-area {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(44, 44, 44, 1);
+  /* Slightly lighter than modal */
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  padding: 62px 34px !important;
+}
+
+.upload-area:hover {
+  background: #2a2b2c;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.upload-icon-circle {
+  width: 64px;
+  height: 64px;
+  background-color: rgba(224, 104, 14, 1);
+  border-radius: 50%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+
+  /* matching glow */
+}
+
+
+/* Custom Utilities for Modal */
+.rounded-8 {
+  border-radius: 8px !important;
+}
+
+.upload-modal .modal-content {
+  padding: 32px !important;
+  padding-top: 17px !important;
 }
