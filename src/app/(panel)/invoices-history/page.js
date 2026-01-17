@@ -140,7 +140,7 @@ export default function InvoicesHistory() {
                       </table>
                     </div>
                   </div>
-                  {invoiceData.length > 0 ?
+                  {invoiceData.length > 0 && totalPage > 1 ?
                     <div className="col-xl-12 page-pagination">
                       <ReactPaginate
                         breakLabel="..."

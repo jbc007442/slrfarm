@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useState, useContext } from "react"
+import { useEffect, useState, useContext, useMemo } from "react"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
@@ -16,9 +16,30 @@ export default function FarmActivationHistory() {
   const [totalPage, setTotalPage] = useState(0);
   const [status, setStatus] = useState('');
 
-  let sdate = new Date(moment().subtract(1, 'year'));
-  let edate = new Date()
-  const [dateRange, setDateRange] = useState([sdate, edate]);
+  // Centralized filter state with stable default dates (stored as formatted strings)
+  const defaultStartDate = useMemo(() => moment().subtract(1, 'year').format('DD/MM/YYYY'), [])
+  const defaultEndDate = useMemo(() => moment().format('DD/MM/YYYY'), [])
+
+  const [startDate, setStartDate] = useState(defaultStartDate)
+  const [endDate, setEndDate] = useState(defaultEndDate)
+
+  // Memoize Flatpickr options
+  const startOptions = useMemo(() => ({ dateFormat: "d/m/Y" }), [])
+  const endOptions = useMemo(() => ({ dateFormat: "d/m/Y" }), [])
+
+  const handleStartDateChange = useMemo(() => (dates) => {
+    if (dates[0]) {
+      setStartDate(moment(dates[0]).format('DD/MM/YYYY'))
+      setPage(0)
+    }
+  }, [])
+
+  const handleEndDateChange = useMemo(() => (dates) => {
+    if (dates[0]) {
+      setEndDate(moment(dates[0]).format('DD/MM/YYYY'))
+      setPage(0)
+    }
+  }, [])
 
 
   const getFarmData = async () => {
@@ -29,8 +50,8 @@ export default function FarmActivationHistory() {
       body: JSON.stringify({
         page,
         status,
-        sdate: filterdate(dateRange[0], 0),
-        edate: filterdate(dateRange[1], 1),
+        sdate: filterdate(moment(startDate, 'DD/MM/YYYY').toDate(), 0),
+        edate: filterdate(moment(endDate, 'DD/MM/YYYY').toDate(), 1),
         limit: PAGELIMIT
       })
     });
@@ -50,7 +71,7 @@ export default function FarmActivationHistory() {
   }
   useEffect(() => {
     getFarmData()
-  }, [page])
+  }, [page, status, startDate, endDate])
 
   const handlePageClick = (event) => {
     setPage(event.selected)
@@ -76,27 +97,57 @@ export default function FarmActivationHistory() {
             <div className='col-md-12'>
               <div className="card">
                 <div className="row">
-                  <div className="col-md-4 col-sm-5 col-xl-3 mb-2">
-                    <div className="form-group">
-                      <label className="mb-1">Date</label>
-                      <div>
-                        <Flatpickr className="form-control" options={{ mode: "range" }} value={dateRange} dateFormat="Y-m-d" onChange={(e) => setDateRange(e)} />
+                  <div className="col-xl-3 col-lg-12 mb-3 d-flex align-items-center">
+                    <h5 className="text-white text-20 font-w600">Farm Activation History</h5>
+                  </div>
+                  <div className="col-xl-9 col-lg-12 mb-3">
+                    <div className="d-flex align-items-center filter-box gap-3 flex-wrap justify-content-end">
+                      <div className="form-group mb-0" style={{ maxWidth: '150px' }}>
+                        <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(0); }} className="form-control" style={{ height: '42px' }}>
+                          <option value="">All</option>
+                          <option value="1">Active</option>
+                          <option value="3">Eligable for Unstake</option>
+                          <option value="4">Unstaked</option>
+                        </select>
+                      </div>
+                      <div className="date-range-picker mb-0">
+                        <div className="date-input-wrapper">
+                          <Flatpickr
+                            className="date-input"
+                            value={startDate}
+                            options={startOptions}
+                            onChange={handleStartDateChange}
+                            placeholder="DD/MM/YYYY"
+                          />
+                          <span className="calendar-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                              <line x1="16" y1="2" x2="16" y2="6"></line>
+                              <line x1="8" y1="2" x2="8" y2="6"></line>
+                              <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                          </span>
+                        </div>
+                        <span className="date-separator">to</span>
+                        <div className="date-input-wrapper">
+                          <Flatpickr
+                            className="date-input"
+                            value={endDate}
+                            options={endOptions}
+                            onChange={handleEndDateChange}
+                            placeholder="DD/MM/YYYY"
+                          />
+                          <span className="calendar-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                              <line x1="16" y1="2" x2="16" y2="6"></line>
+                              <line x1="8" y1="2" x2="8" y2="6"></line>
+                              <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="col-md-3 col-sm-4 col-xl-3 mb-2">
-                    <div className="form-group">
-                      <label className="mb-1">Status</label>
-                      <select value={status} onChange={(e) => setStatus(e.target.value)} className="form-control">
-                        <option value="">All</option>
-                        <option value="1">Active</option>
-                        <option value="3">Eligable for Unstake</option>
-                        <option value="4">Unstaked</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-2">
-                    <button className='btn-dark-orange ser-btn' disabled={farmLoader} onClick={() => searchdata()}><i className={'p-1 ' + (farmLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
                   </div>
                 </div>
                 <div className="row">
@@ -146,7 +197,7 @@ export default function FarmActivationHistory() {
                       </table>
                     </div>
                   </div>
-                  {farmData.length > 0 ?
+                  {farmData.length > 0 && totalPage > 1 ?
                     <div className="col-xl-12 page-pagination">
                       <ReactPaginate
                         breakLabel="..."

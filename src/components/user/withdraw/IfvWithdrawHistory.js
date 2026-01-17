@@ -2,26 +2,18 @@
 import { useEffect, useContext, useState } from "react";
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import moment from "moment";
-import Flatpickr from "react-flatpickr";
-import "flatpickr/dist/flatpickr.css";
 import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
 import { PAGELIMIT } from "@/utils/constants"
+
 const IfvWithdrawHistory = (props) => {
   const { setIsLogout } = useContext(ContextData);
   const [dLoader, setdLoader] = useState(true);
   const [withList, setWithList] = useState([]);
-  const [withdrawHisLoader, setWithdrawHisLoader] = useState(false);
-  const [withPinSt, setWithPinSt] = useState(false);
   const [totalPage, setTotalPage] = useState(0);
-  const [status, setStatus] = useState("");
-
-  const sdate = new Date(moment().subtract(1, "year"));
-  const edate = new Date();
-
-  const [dateRange, setDateRange] = useState([sdate, edate]);
+  const [currentPage, setCurrentPage] = useState(0);
 
   const getWithdrawHistory = async (page) => {
     let authTkn = getAuth();
@@ -37,9 +29,9 @@ const IfvWithdrawHistory = (props) => {
         body: JSON.stringify({
           page,
           type: "0",
-          status,
-          sdate: filterdate(dateRange[0], 0),
-          edate: filterdate(dateRange[1], 1),
+          status: props.filterStatus,
+          sdate: filterdate(moment(props.startDate, 'DD/MM/YYYY').toDate(), 0),
+          edate: filterdate(moment(props.endDate, 'DD/MM/YYYY').toDate(), 1),
           limit: PAGELIMIT,
         }),
       }
@@ -47,10 +39,8 @@ const IfvWithdrawHistory = (props) => {
 
     if (response.status === 200) {
       response = await response.json();
-      setWithdrawHisLoader(false);
       setdLoader(false);
       setWithList(response.data.withdrawData);
-      setWithPinSt(response.isWithPinSet);
       setTotalPage(response.data.totalPage);
     } else {
       response = await response.json();
@@ -61,19 +51,24 @@ const IfvWithdrawHistory = (props) => {
   };
 
   const handlePageClick = (event) => {
+    setCurrentPage(event.selected);
     getWithdrawHistory(event.selected);
-  };
-
-  const searchdata = () => {
-    setWithdrawHisLoader(true);
-    getWithdrawHistory(0);
   };
 
   useEffect(() => {
     if (props.getIfvWithlist) {
+      setCurrentPage(0);
       getWithdrawHistory(0);
     }
   }, [props.getIfvWithlist]);
+
+  // Re-fetch when filters change (only if this component is active)
+  useEffect(() => {
+    if (!dLoader && props.isActive) {
+      setCurrentPage(0);
+      getWithdrawHistory(0);
+    }
+  }, [props.startDate, props.endDate, props.filterStatus]);
 
   return (
     <>
@@ -83,54 +78,6 @@ const IfvWithdrawHistory = (props) => {
         </div>
       ) : (
         <>
-          <div className="row">
-            <div className="col-md-5 col-sm-5 col-xl-3 mb-2">
-              <div className="form-group">
-                <label className="mb-1">
-                  Date
-                </label>
-                <div>
-                  <Flatpickr className="form-control" options={{ mode: "range", dateFormat: "Y-m-d" }} value={dateRange} onClose={(selectedDates) => { if (selectedDates.length === 2) setDateRange(selectedDates) }} />
-                </div>
-              </div>
-            </div>
-
-            <div className="col-md-4 col-sm-4 col-xl-2 mb-2">
-              <div className="form-group">
-                <label className="mb-1">
-                  Status
-                </label>
-                <select
-                  className="form-control"
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value)}
-                >
-                  <option value="">All</option>
-                  <option value="0">Pending</option>
-                  <option value="1">Approved</option>
-                  <option value="2">Rejected</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="col-md-2 col-md-3 col-sm-3 col-xl-2 mb-3">
-              <button
-                className="btn-dark-orange ser-btn"
-                disabled={withdrawHisLoader}
-                onClick={searchdata}
-              >
-                <i
-                  className={
-                    "p-1 " +
-                    (withdrawHisLoader
-                      ? "fa fa-spin spinner-border mx-1"
-                      : "fa fa-search")
-                  }
-                ></i>
-                Search
-              </button>
-            </div>
-          </div>
           <div className='table-box table-responsive'>
             <table className='table'>
               <thead>
@@ -229,7 +176,7 @@ const IfvWithdrawHistory = (props) => {
             </table>
           </div>
 
-          {withList.length > 0 && (
+          {withList.length > 0 && totalPage > 1 && (
             <div className="col-xl-12 page-pagination">
               <ReactPaginate
                 breakLabel="..."
@@ -241,6 +188,7 @@ const IfvWithdrawHistory = (props) => {
                 renderOnZeroPageCount={null}
                 containerClassName="pagination"
                 activeClassName="active"
+                forcePage={currentPage}
               /></div>
           )}
         </>

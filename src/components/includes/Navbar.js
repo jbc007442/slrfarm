@@ -208,6 +208,8 @@ export function Navbar() {
                         <li className="nav-item"><Link className="nav-link" href="/deposit-history">Deposit History</Link></li>
                         <li className="nav-item"><Link className="nav-link" href="/farm-activation-history">Farm Activation History</Link></li>
                         <li className="nav-item"><Link className="nav-link" href="/promo-bonus-history">Promo Bonus History</Link></li>
+                        <li className="nav-item"><Link className="nav-link" href="/my-trade-history">My Trade History</Link></li>
+                        <li className="nav-item"><Link className="nav-link" href="/transaction-history">Transaction History</Link></li>
 
                       </ul>
                     </li>

@@ -47,7 +47,7 @@ export default function Layout({ children }) {
         <link rel="icon" type="image/png" href="/assets/logo/favicon.png" />
         <link rel="icon" type="image/ico" href="/assets/logo/favicon.ico" />
       </Head>
-      <body>
+      <body className="inner-body">
         <Authcontext>
           <Navbar />
           {children}

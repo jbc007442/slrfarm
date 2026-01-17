@@ -1,24 +1,19 @@
-
 "use client"
 import { useEffect, useContext, useState } from "react"
 import { dateconvert, filterdate, getAuth } from "@/utils/comman"
-import moment from 'moment';
-import Flatpickr from "react-flatpickr";
-import "flatpickr/dist/flatpickr.css";
+import moment from "moment"
 import { ContextData } from "@/context/authcontext"
 import ReactPaginate from 'react-paginate';
 import NoDataFound from "@/components/includes/NoDataFound";
 import { PAGELIMIT } from "@/utils/constants"
+
 const InrDepositHistory = (props) => {
     const { setIsLogout } = useContext(ContextData)
     const [dLoader, setdLoader] = useState(true)
     const [depositList, setDepositList] = useState([])
-    const [depositLoader, setDepositLoader] = useState(false)
     const [totalPage, setTotalPage] = useState(0);
-    const [status, setStatus] = useState('');
-    let sdate = new Date(moment().subtract(1, 'year'));
-    let edate = new Date()
-    const [dateRange, setDateRange] = useState([sdate, edate]);
+    const [currentPage, setCurrentPage] = useState(0);
+
     const getDepositHistory = async (page) => {
         let authTkn = getAuth()
         let response = await fetch(process.env.API_URL + "inr-deposit-list", {
@@ -26,16 +21,15 @@ const InrDepositHistory = (props) => {
             headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
             body: JSON.stringify({
                 page,
-                status,
-                sdate: filterdate(dateRange[0], 0),
-                edate: filterdate(dateRange[1], 1),
+                status: props.filterStatus,
+                sdate: filterdate(moment(props.startDate, 'DD/MM/YYYY').toDate(), 0),
+                edate: filterdate(moment(props.endDate, 'DD/MM/YYYY').toDate(), 1),
                 limit: PAGELIMIT
             })
         });
 
         if (response.status == 200) {
             response = await response.json()
-            setDepositLoader(false)
             setDepositList(response.data?.depositData || [])
             setTotalPage(response.data.totalPage)
             setdLoader(false)
@@ -48,46 +42,30 @@ const InrDepositHistory = (props) => {
     }
 
     const handlePageClick = (event) => {
+        setCurrentPage(event.selected)
         getDepositHistory(event.selected)
-
     };
-    const searchdata = () => {
-        setDepositLoader(true)
-        getDepositHistory(0)
-    }
+
+    // Fetch data when component mounts or when filters change
     useEffect(() => {
         if (props.getInrDeplist) {
+            setCurrentPage(0)
             getDepositHistory(0)
         }
     }, [props.getInrDeplist])
+
+    // Re-fetch when filters change (only if this component is active)
+    useEffect(() => {
+        if (!dLoader && props.isActive) {
+            setCurrentPage(0)
+            getDepositHistory(0)
+        }
+    }, [props.startDate, props.endDate, props.filterStatus])
+
     return <>
         {dLoader ?
             <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
             : <>
-                <div className="row">
-                    <div className="col-md-3 mb-2">
-                        <div className="form-group">
-                            <label className="mb-1">Date</label>
-                            <div>
-                                <Flatpickr className="form-control" options={{ mode: "range", dateFormat: "Y-m-d" }} value={dateRange} onClose={(selectedDates) => { if (selectedDates.length === 2) setDateRange(selectedDates) }} />
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-md-2 mb-2">
-                        <div className="form-group">
-                            <label className="mb-1">Status</label>
-                            <select className='form-control' value={status} onChange={(e) => setStatus(e.target.value)}>
-                                <option value="">All</option>
-                                <option value="0">Pending</option>
-                                <option value="1">Approved</option>
-                                <option value="2">Rejected</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div className="col-md-2 mb-3">
-                        <button className='btn-dark-orange ser-btn' disabled={depositLoader} onClick={() => searchdata()}><i className={'p-1 ' + (depositLoader ? 'fa fa-spin spinner-border mx-1' : 'fa fa-search')}></i> Search</button>
-                    </div>
-                </div>
                 <div className='table-box table-responsive'>
                     <table className='table'>
                         <thead>
@@ -140,7 +118,7 @@ const InrDepositHistory = (props) => {
 
                     </table>
                 </div>
-                {depositList.length > 0 ?
+                {depositList.length > 0 && totalPage > 1 ?
                     <div className="col-xl-12 page-pagination">
                         <ReactPaginate
                             breakLabel="..."
@@ -152,6 +130,7 @@ const InrDepositHistory = (props) => {
                             renderOnZeroPageCount={null}
                             containerClassName="pagination"
                             activeClassName="active"
+                            forcePage={currentPage}
                         /></div>
                     : ''}</>}
     </>

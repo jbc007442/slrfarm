@@ -141,7 +141,7 @@ const HarvestHis = (props) => {
                         </tbody>
                     </table>
                 </div>
-                {harvestData.length > 0 ?
+                {harvestData.length > 0 && hrtotalPage > 1 ?
                     <div className="col-xl-12 page-pagination">
                         <ReactPaginate
                             breakLabel="..."

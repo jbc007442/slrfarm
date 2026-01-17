@@ -162,7 +162,7 @@ export default function PromoBonusHistory() {
                       </table>
                     </div>
                   </div>
-                  {promoBonusData.length > 0 ?
+                  {promoBonusData.length > 0 && totalPage > 1 ?
                     <div className="col-xl-12 page-pagination">
                       <ReactPaginate
                         breakLabel="..."

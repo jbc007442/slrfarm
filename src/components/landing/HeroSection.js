@@ -1,10 +1,11 @@
 'use client'
 import Image from 'next/image';
+import Link from 'next/link';
 import React, { useEffect, useState, useRef, useContext } from 'react';
-import Register from '../auth/Register';
 import toast from 'react-hot-toast';
 import { checkEmail } from '@/utils/comman';
 import { ContextData } from "@/context/authcontext"
+
 export function HeroSection() {
   const { authData } = useContext(ContextData)
   const totalSlides = 3;
@@ -44,9 +45,9 @@ export function HeroSection() {
     if (index === (currentSlide + 2) % totalSlides) return 'invest-card prev2';
     return 'invest-card hidden';
   };
-  const [openMdlReg, setOpenMdlReg] = useState(false);
   const [regEmail, setRegEmail] = useState("");
-  const handleRegModal = () => {
+
+  const handleRegister = () => {
     if (!regEmail) {
       toast.error("Please enter your email");
       return;
@@ -55,7 +56,8 @@ export function HeroSection() {
       toast.error("Invalid email");
       return;
     }
-    setOpenMdlReg(true);
+    // Navigate to register page with email as query param
+    window.location.href = `/register?email=${encodeURIComponent(regEmail)}`;
   };
   const [data, setData] = useState()
   const getdata = async () => {
@@ -90,7 +92,7 @@ export function HeroSection() {
                   <div className="contact-box mb-2">
                     <div className="contact-email-box">
                       <input type="email" className="contact-email-input" placeholder="Enter your email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} />
-                      <button className="register-btn" onClick={() => handleRegModal()}>
+                      <button className="register-btn" onClick={() => handleRegister()}>
                         Register
                         <Image src="/assets/images/arrow.png" width={20} height={20} alt="Arrow Icon" />
                       </button>
@@ -243,7 +245,7 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-      <Register openMdl={openMdlReg} closeRegMdl={() => { setOpenMdlReg(false); setRegEmail('') }} details={{ email: regEmail }} />
+
 
     </>
   );

@@ -156,7 +156,7 @@ export default function HarvestHistory() {
                       </table>
                     </div>
                   </div>
-                  {harvestData.length > 0 ?
+                  {harvestData.length > 0 && totalPage > 1 ?
                     <div className="col-xl-12 page-pagination">
                       <ReactPaginate
                         breakLabel="..."

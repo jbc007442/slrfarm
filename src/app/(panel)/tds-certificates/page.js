@@ -169,7 +169,7 @@ export default function TdsCertificates() {
                       </table>
                     </div>
                   </div>
-                  {tdsData.length > 0 ?
+                  {tdsData.length > 0 && totalPage > 1 ?
                     <div className="col-xl-12 page-pagination">
                       <ReactPaginate
                         breakLabel="..."

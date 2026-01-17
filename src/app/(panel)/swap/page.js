@@ -107,8 +107,8 @@ export default function Swap() {
         body: JSON.stringify({
           page,
           type,
-          sdate: filterdate(dateRange[0], 0),
-          edate: filterdate(dateRange[1], 1),
+          sdate: "",
+          edate: "",
           limit: PAGELIMIT
         })
       })
@@ -610,7 +610,7 @@ export default function Swap() {
                           <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
                           :
                           <>
-                            <div className="row mt-3 mb-3">
+                            {/* <div className="row mt-3 mb-3">
                               <div className="col-xl-4 col-md-4 col-sm-5">
                                 <div className="form-group">
                                   <label className="mb-1">Date</label>
@@ -634,7 +634,7 @@ export default function Swap() {
                               <div className="col-xl-3 col-md-3 col-sm-3 mb-3">
                                 <button className='btn-dark-orange click-btn ser-btn' disabled={swapHisLoader} onClick={() => searchdata()}><i className={'p-1 ' + (swapHisLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
                               </div>
-                            </div>
+                            </div> */}
                             <table className='table'>
                               <thead>
                                 <tr>
@@ -651,7 +651,7 @@ export default function Swap() {
                                   return (
                                     <tr key={k}>
                                       <td>
-                                        <div className='w-maxcontent'>{dateconverttime(s.date)}</div>
+                                        <div className='w-maxcontent'>{dateconvert(s.date)}</div>
                                       </td>
                                       <td>
                                         <div className='w-maxcontent m-auto'><span className={'badge badge-' + (s.buyTicker == 'INR' ? 'danger' : 'success')}>{s.buyTicker == 'INR' ? 'Sell' : 'Buy'}</span></div>
@@ -689,7 +689,7 @@ export default function Swap() {
                                 ) : ''}
                               </tbody>
                             </table>
-                            {swapList.length > 0 ?
+                            {swapList.length > 0 && totalPage > 1 ?
                               <div className="col-xl-12 page-pagination">
                                 <ReactPaginate
                                   breakLabel="..."

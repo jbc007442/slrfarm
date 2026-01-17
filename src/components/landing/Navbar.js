@@ -1,17 +1,14 @@
 'use client'
 import Link from 'next/link';
 import Image from 'next/image';
-import Register from '../auth/Register';
 import { Toaster } from 'react-hot-toast';
-import Login from '../auth/Login';
 import { useEffect, useState, useContext } from 'react';
 import { setCookieData, getCookieData } from '@/utils/comman';
 import { usePathname } from 'next/navigation';
 import { ContextData } from "@/context/authcontext"
+
 export function Navbar() {
   const pathname = usePathname();
-  const [openLogin, setOpenLogin] = useState(false)
-  const [openReg, setOpenReg] = useState(false)
   const [openBanner, setOpenBanner] = useState(false)
   const [mounted, setMounted] = useState(false);
   const { authData } = useContext(ContextData)
@@ -35,38 +32,6 @@ export function Navbar() {
     }
   }, [checkBanner]);
 
-
-
-
-
-  // Listen to mobile menu clicks
-  useEffect(() => {
-    if (!mounted) return;
-
-    const handleMobileClick = (e) => {
-      const target = e.target.closest('[data-mobile-action]');
-      if (target) {
-        const action = target.getAttribute('data-mobile-action');
-        if (action === 'login') {
-          setOpenLogin(true);
-          // Close slicknav menu if open
-          if (window.jQuery && window.jQuery('#menu').slicknav) {
-            window.jQuery('#menu').slicknav('close');
-          }
-        } else if (action === 'register') {
-          setOpenReg(true);
-          if (window.jQuery && window.jQuery('#menu').slicknav) {
-            window.jQuery('#menu').slicknav('close');
-          }
-        }
-      }
-    };
-
-    document.addEventListener('click', handleMobileClick);
-    return () => {
-      document.removeEventListener('click', handleMobileClick);
-    }
-  }, [mounted]);
   return (
     <>
       <Toaster />
@@ -100,10 +65,10 @@ export function Navbar() {
                     ) : (
                       <>
                         <li className="nav-item d-lg-none">
-                          <button className="nav-link mobile-nav-login-btn" data-mobile-action="login">Login</button>
+                          <Link className="nav-link mobile-nav-login-btn" href="/login">Login</Link>
                         </li>
                         <li className="nav-item d-lg-none">
-                          <button className="nav-link mobile-nav-register-btn" data-mobile-action="register">Register</button>
+                          <Link className="nav-link mobile-nav-register-btn" href="/register">Register</Link>
                         </li>
                       </>
                     )}
@@ -111,14 +76,14 @@ export function Navbar() {
                 </div>
                 {!authData?.email && (
                   <div className="header-btn ml-auto">
-                    <button className="login-btn mr-2" onClick={() => setOpenLogin(true)}>Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
-                    <button className="register-btn" onClick={() => setOpenReg(true)}>Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></button>
+                    <Link href="/login" className="login-btn mr-2">Login <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></Link>
+                    <Link href="/register" className="register-btn">Register <Image src="/assets/images/arrow.png" alt="arrow" width={20} height={20} /></Link>
                   </div>
                 )}
               </div>
               {authData?.email && (
                 <div className="header-btn ml-auto">
-                  <a href="/swap"><button className="login-btn mr-2">{authData?.username ? authData.username : ''}</button></a>
+                  <Link href="/swap"><button className="login-btn mr-2">{authData?.username ? authData.username : ''}</button></Link>
                 </div>
               )}
               <div className="navbar-toggle"></div>
@@ -128,8 +93,6 @@ export function Navbar() {
         </div>
 
       </header>
-      {openReg ? <Register openMdl={openReg} closeRegMdl={() => setOpenReg(false)} openLoginMdl={() => { setOpenReg(false); setOpenLogin(true); }} /> : ''}
-      {openLogin ? <Login openMdl={openLogin} closeLoginMdl={() => setOpenLogin(false)} openRegMdl={() => { setOpenLogin(false); setOpenReg(true); }} /> : ''}
     </>
   );
 }

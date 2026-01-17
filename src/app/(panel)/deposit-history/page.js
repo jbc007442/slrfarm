@@ -161,7 +161,7 @@ export default function DepositHistory() {
                       </table>
                     </div>
                   </div>
-                  {depositList.length > 0 ?
+                  {depositList.length > 0 && totalPage > 1 ?
                     <div className="col-xl-12 page-pagination">
                       <ReactPaginate
                         breakLabel="..."

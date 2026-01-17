@@ -3,24 +3,19 @@
 import { useEffect, useContext, useState } from "react";
 import { dateconvert, filterdate, getAuth } from "@/utils/comman";
 import moment from "moment";
-import Flatpickr from "react-flatpickr";
-import "flatpickr/dist/flatpickr.css";
 import { ContextData } from "@/context/authcontext";
 import ReactPaginate from "react-paginate";
 import Link from "next/link";
 import NoDataFound from "@/components/includes/NoDataFound";
 import { PAGELIMIT } from "@/utils/constants"
-const IfvDepositHistory = ({ getIfvDeplist }) => {
+
+const IfvDepositHistory = ({ getIfvDeplist, startDate, endDate, filterStatus, isActive }) => {
   const { setIsLogout } = useContext(ContextData);
 
   const [dLoader, setdLoader] = useState(true);
   const [depositList, setDepositList] = useState([]);
-  const [depositLoader, setDepositLoader] = useState(false);
   const [totalPage, setTotalPage] = useState(0);
-
-  const sdate = new Date(moment().subtract(1, "year"));
-  const edate = new Date();
-  const [dateRange, setDateRange] = useState([sdate, edate]);
+  const [currentPage, setCurrentPage] = useState(0);
 
   const getDepositHistory = async (page) => {
     try {
@@ -37,8 +32,8 @@ const IfvDepositHistory = ({ getIfvDeplist }) => {
           body: JSON.stringify({
             page,
             type: "0",
-            sdate: filterdate(dateRange[0], 0),
-            edate: filterdate(dateRange[1], 1),
+            sdate: filterdate(moment(startDate, 'DD/MM/YYYY').toDate(), 0),
+            edate: filterdate(moment(endDate, 'DD/MM/YYYY').toDate(), 1),
             limit: PAGELIMIT,
           }),
         }
@@ -47,7 +42,6 @@ const IfvDepositHistory = ({ getIfvDeplist }) => {
       const json = await response.json();
 
       if (response.status === 200) {
-        setDepositLoader(false);
         setDepositList(json.data?.depositData || []);
         setTotalPage(json.data.totalPage);
         setdLoader(false);
@@ -62,19 +56,24 @@ const IfvDepositHistory = ({ getIfvDeplist }) => {
   };
 
   const handlePageClick = (event) => {
+    setCurrentPage(event.selected);
     getDepositHistory(event.selected);
-  };
-
-  const searchdata = () => {
-    setDepositLoader(true);
-    getDepositHistory(0);
   };
 
   useEffect(() => {
     if (getIfvDeplist) {
+      setCurrentPage(0);
       getDepositHistory(0);
     }
   }, [getIfvDeplist]);
+
+  // Re-fetch when filters change (only if this component is active)
+  useEffect(() => {
+    if (!dLoader && isActive) {
+      setCurrentPage(0);
+      getDepositHistory(0);
+    }
+  }, [startDate, endDate, filterStatus]);
 
   return (
     <>
@@ -84,36 +83,6 @@ const IfvDepositHistory = ({ getIfvDeplist }) => {
         </div>
       ) : (
         <>
-          <div className="row">
-            <div className="col-md-3 mb-2">
-              <div className="form-group">
-                <label className="mb-1">
-                  Date
-                </label>
-                <Flatpickr className="form-control" options={{ mode: "range", dateFormat: "Y-m-d" }} value={dateRange} onClose={(selectedDates) => { if (selectedDates.length === 2) setDateRange(selectedDates) }} />
-
-              </div>
-            </div>
-
-            <div className="col-md-2 mb-3">
-              <button
-                className="btn-dark-orange ser-btn"
-                disabled={depositLoader}
-                onClick={searchdata}
-              >
-                <i
-                  className={
-                    "p-1 " +
-                    (depositLoader
-                      ? "fa fa-spin spinner-border mx-1"
-                      : "fa fa-search")
-                  }
-                ></i>
-                Search
-              </button>
-            </div>
-          </div>
-
           <div className='table-box table-responsive'>
             <table className='table'>
               <thead>
@@ -174,7 +143,7 @@ const IfvDepositHistory = ({ getIfvDeplist }) => {
             </table>
           </div>
 
-          {depositList.length > 0 && (
+          {depositList.length > 0 && totalPage > 1 && (
             <div className="col-xl-12 page-pagination">
               <ReactPaginate
                 breakLabel="..."
@@ -186,6 +155,7 @@ const IfvDepositHistory = ({ getIfvDeplist }) => {
                 renderOnZeroPageCount={null}
                 containerClassName="pagination"
                 activeClassName="active"
+                forcePage={currentPage}
               />
             </div>
           )}
