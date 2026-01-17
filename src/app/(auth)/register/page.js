@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useContext, useRef } from "react"
+import { useState, useEffect, useContext, useRef, Suspense } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import PhoneInput from 'react-phone-input-2'
@@ -10,7 +10,7 @@ import AuthHeader from '@/components/auth/AuthHeader';
 import { ContextData } from "@/context/authcontext"
 import ReCAPTCHA from "react-google-recaptcha";
 
-export default function RegisterPage() {
+function RegisterContent() {
     const { authData } = useContext(ContextData)
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -212,4 +212,12 @@ export default function RegisterPage() {
             : ''}
         <ReCAPTCHA sitekey={process.env.SITE_KEY} size="invisible" ref={reRef} />
     </>
+}
+
+export default function RegisterPage() {
+    return (
+        <Suspense fallback={<div className="auth-card"><div className="text-center">Loading...</div></div>}>
+            <RegisterContent />
+        </Suspense>
+    )
 }
