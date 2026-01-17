@@ -1,4 +1,4 @@
-import { useEffect, useState, useContext, useMemo } from "react"
+import { useEffect, useState, useContext } from "react"
 import ReactPaginate from 'react-paginate';
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.css";
@@ -7,40 +7,13 @@ import { dateconvert, filterdate, getAuth, truncEmail } from "@/utils/comman";
 import { ContextData } from "@/context/authcontext"
 import NoDataFound from "../includes/NoDataFound";
 import { PAGELIMIT } from "@/utils/constants"
-const Levelfriendlist = () => {
+const Levelfriendlist = ({ filterUsername, filterLevel, filterStartDate, filterEndDate }) => {
   const [fdlistLoader, setFdlistLoader] = useState(true)
   const { setPageLoader, setIsLogout } = useContext(ContextData)
   const [fdData, setFdData] = useState([])
   const [fdLoader, setfdLoader] = useState(false)
   const [page, setPage] = useState(0);
   const [totalPage, setTotalPage] = useState(0);
-  const [username, setUsername] = useState('');
-  const [level, setLevel] = useState('');
-
-  // Centralized filter state with stable default dates (stored as formatted strings)
-  const defaultStartDate = useMemo(() => moment().subtract(1, 'year').format('DD/MM/YYYY'), [])
-  const defaultEndDate = useMemo(() => moment().format('DD/MM/YYYY'), [])
-
-  const [startDate, setStartDate] = useState(defaultStartDate)
-  const [endDate, setEndDate] = useState(defaultEndDate)
-
-  // Memoize Flatpickr options
-  const startOptions = useMemo(() => ({ dateFormat: "d/m/Y" }), [])
-  const endOptions = useMemo(() => ({ dateFormat: "d/m/Y" }), [])
-
-  const handleStartDateChange = useMemo(() => (dates) => {
-    if (dates[0]) {
-      setStartDate(moment(dates[0]).format('DD/MM/YYYY'))
-      setPage(0)
-    }
-  }, [])
-
-  const handleEndDateChange = useMemo(() => (dates) => {
-    if (dates[0]) {
-      setEndDate(moment(dates[0]).format('DD/MM/YYYY'))
-      setPage(0)
-    }
-  }, [])
 
 
   const getFriendData = async () => {
@@ -50,11 +23,11 @@ const Levelfriendlist = () => {
       headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
       body: JSON.stringify({
         page,
-        username,
-        sdate: filterdate(moment(startDate, 'DD/MM/YYYY').toDate(), 0),
-        edate: filterdate(moment(endDate, 'DD/MM/YYYY').toDate(), 1),
+        username: filterUsername,
+        sdate: filterdate(moment(filterStartDate, 'DD/MM/YYYY').toDate(), 0),
+        edate: filterdate(moment(filterEndDate, 'DD/MM/YYYY').toDate(), 1),
         limit: 20,
-        level
+        level: filterLevel
       })
     });
 
@@ -74,7 +47,12 @@ const Levelfriendlist = () => {
   }
   useEffect(() => {
     getFriendData()
-  }, [page, username, level, startDate, endDate])
+  }, [page, filterUsername, filterLevel, filterStartDate, filterEndDate])
+
+  // Reset page when filters change
+  useEffect(() => {
+    setPage(0)
+  }, [filterUsername, filterLevel, filterStartDate, filterEndDate])
 
   const handlePageClick = (event) => {
     setPage(event.selected)
@@ -91,56 +69,7 @@ const Levelfriendlist = () => {
     {fdlistLoader ?
       <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
       : <>
-        <div className="d-flex align-items-center filter-box gap-3 flex-wrap justify-content-end mb-4">
-          <div className="form-group mb-0" style={{ maxWidth: '150px' }}>
-            <input value={username} onChange={(e) => { setUsername(e.target.value); setPage(0); }} className="form-control" placeholder="Enter Username" style={{ height: '42px' }} />
-          </div>
-          <div className="form-group mb-0" style={{ maxWidth: '150px' }}>
-            <select value={level} onChange={(e) => { setLevel(e.target.value); setPage(0); }} className="form-control" style={{ height: '42px' }}>
-              <option value="">All Levels</option>
-              {[...Array(20).keys()].map(i => i + 1).map((i) => {
-                return <option value={i + 1} key={i}>Level {i + 1}</option>
-              })}
-            </select>
-          </div>
-          <div className="date-range-picker mb-0">
-            <div className="date-input-wrapper">
-              <Flatpickr
-                className="date-input"
-                value={startDate}
-                options={startOptions}
-                onChange={handleStartDateChange}
-                placeholder="DD/MM/YYYY"
-              />
-              <span className="calendar-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-              </span>
-            </div>
-            <span className="date-separator">to</span>
-            <div className="date-input-wrapper">
-              <Flatpickr
-                className="date-input"
-                value={endDate}
-                options={endOptions}
-                onChange={handleEndDateChange}
-                placeholder="DD/MM/YYYY"
-              />
-              <span className="calendar-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-              </span>
-            </div>
-          </div>
-        </div>
+
         <div className='table-box table-responsive'>
           <table className='table'>
             <thead>

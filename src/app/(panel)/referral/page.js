@@ -1,7 +1,7 @@
 "use client"
-import { useEffect, useContext, useState } from "react"
+import { useEffect, useContext, useState, useMemo } from "react"
 import { ContextData } from "@/context/authcontext"
-import { getAuth, toFloat } from "@/utils/comman"
+import { getAuth, toFloat, filterdate } from "@/utils/comman"
 import toast, { Toaster } from "react-hot-toast"
 import Modal from 'react-bootstrap/Modal';
 import Myfriendlist from "@/components/referral/Myfriendlist";
@@ -21,6 +21,9 @@ import CountdownTimer from "@/components/referral/CountdownTimer";
 import Link from "next/link";
 import Image from "next/image"
 import { MINIMUM_HARVEST_AMOUNT } from "@/utils/constants"
+import Flatpickr from "react-flatpickr";
+import "flatpickr/dist/flatpickr.css";
+import moment from 'moment';
 
 export default function Referral() {
     const [tabType, setTabType] = useState(0);
@@ -35,6 +38,40 @@ export default function Referral() {
     const [farmExpiredOn, setFarmExpiredOn] = useState(0)
     const [showPromoMdl, setShowPromoMdl] = useState(false)
     const [ifvInrPrice, setIfvInrPrice] = useState()
+
+    // Centralized filter state (Lifted from children)
+    const defaultStartDate = useMemo(() => moment().subtract(1, 'year').format('DD/MM/YYYY'), [])
+    const defaultEndDate = useMemo(() => moment().format('DD/MM/YYYY'), [])
+
+    const [startDate, setStartDate] = useState(defaultStartDate)
+    const [endDate, setEndDate] = useState(defaultEndDate)
+    const [filterUsername, setFilterUsername] = useState('')
+    const [filterLevel, setFilterLevel] = useState('')
+
+    // Memoize Flatpickr options
+    const startOptions = useMemo(() => ({ dateFormat: "d/m/Y" }), [])
+    const endOptions = useMemo(() => ({ dateFormat: "d/m/Y" }), [])
+
+    const handleStartDateChange = useMemo(() => (dates) => {
+        if (dates[0]) {
+            setStartDate(moment(dates[0]).format('DD/MM/YYYY'))
+        }
+    }, [])
+
+    const handleEndDateChange = useMemo(() => (dates) => {
+        if (dates[0]) {
+            setEndDate(moment(dates[0]).format('DD/MM/YYYY'))
+        }
+    }, [])
+
+    // Reset filters when tab changes
+    const handleTabChange = (type) => {
+        setFdType(type)
+        setFilterUsername('')
+        setFilterLevel('')
+        setStartDate(defaultStartDate)
+        setEndDate(defaultEndDate)
+    }
 
 
     const get_referraldata = async () => {
@@ -337,22 +374,82 @@ export default function Referral() {
                                 <div className="mb-4"><p className="ref-title">Refer Friends List</p></div>
                                 <div className="row">
                                     <div className="col-lg-12">
-                                        <ul className="nav nav-tabs friendtab tsm mb-4" role="tablist">
-                                            <li className="nav-item">
-                                                <a className={"nav-link cursor-pointer " + (fdType == 0 ? "active" : "")} data-bs-toggle="tab" onClick={() => { setFdType(0) }}><span>My Friends</span></a>
-                                            </li>
-                                            <li className="nav-item">
-                                                <a className={"nav-link cursor-pointer " + (fdType == 1 ? "active" : "")} data-bs-toggle="tab" onClick={() => { setFdType(1) }}><span>Level Friends</span></a>
-                                            </li>
-                                        </ul>
+
+                                        <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                                            <ul className="nav nav-tabs friendtab tsm" role="tablist">
+                                                <li className="nav-item">
+                                                    <a className={"nav-link cursor-pointer " + (fdType == 0 ? "active" : "")} data-bs-toggle="tab" onClick={() => handleTabChange(0)}><span>My Friends</span></a>
+                                                </li>
+                                                <li className="nav-item">
+                                                    <a className={"nav-link cursor-pointer " + (fdType == 1 ? "active" : "")} data-bs-toggle="tab" onClick={() => handleTabChange(1)}><span>Level Friends</span></a>
+                                                </li>
+                                            </ul>
+
+                                            <div className="d-flex align-items-center filter-box gap-3 flex-wrap justify-content-end">
+                                                <div className="form-group mb-0" style={{ maxWidth: '200px' }}>
+                                                    <input value={filterUsername} onChange={(e) => setFilterUsername(e.target.value)} className="form-control" placeholder="Enter Username" style={{ height: '42px' }} />
+                                                </div>
+                                                {fdType == 1 && (
+                                                    <div className="form-group mb-0" style={{ maxWidth: '150px' }}>
+                                                        <select value={filterLevel} onChange={(e) => setFilterLevel(e.target.value)} className="form-control" style={{ height: '42px' }}>
+                                                            <option value="">All Levels</option>
+                                                            {[...Array(20).keys()].map(i => i + 1).map((i) => {
+                                                                return <option value={i + 1} key={i}>Level {i + 1}</option>
+                                                            })}
+                                                        </select>
+                                                    </div>
+                                                )}
+                                                <div className="date-range-picker mb-0">
+                                                    <div className="date-input-wrapper">
+                                                        <Flatpickr
+                                                            className="date-input"
+                                                            value={startDate}
+                                                            options={startOptions}
+                                                            onChange={handleStartDateChange}
+                                                            placeholder="DD/MM/YYYY"
+                                                        />
+                                                        <span className="calendar-icon">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                                            </svg>
+                                                        </span>
+                                                    </div>
+                                                    <span className="date-separator">to</span>
+                                                    <div className="date-input-wrapper">
+                                                        <Flatpickr
+                                                            className="date-input"
+                                                            value={endDate}
+                                                            options={endOptions}
+                                                            onChange={handleEndDateChange}
+                                                            placeholder="DD/MM/YYYY"
+                                                        />
+                                                        <span className="calendar-icon">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                                            </svg>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                         <div className="fribox">
                                             <div className="tab-content">
-                                                <div className={"tab-pane " + (fdType == 0 ? "active" : "")}>
-                                                    <Myfriendlist />
-                                                </div>
-                                                <div className={"tab-pane " + (fdType == 1 ? "active" : "")}>
-                                                    <Levelfriendlist />
-                                                </div>
+                                                {fdType == 0 && (
+                                                    <div className="tab-pane active">
+                                                        <Myfriendlist filterUsername={filterUsername} filterStartDate={startDate} filterEndDate={endDate} />
+                                                    </div>
+                                                )}
+                                                {fdType == 1 && (
+                                                    <div className="tab-pane active">
+                                                        <Levelfriendlist filterUsername={filterUsername} filterLevel={filterLevel} filterStartDate={startDate} filterEndDate={endDate} />
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                     </div>

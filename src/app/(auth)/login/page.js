@@ -228,7 +228,7 @@ export default function LoginPage() {
                                 </div>
                                 <div className="security-info">
                                     <p className="security-text">Check if your URL is correct</p>
-                                    <p className="security-url"><img src="/assets/images/login-lock.svg" alt="Lock" className="lock-icon" /> <span><span className="text-success">https://</span>account.Infliv.in</span></p>
+                                    <p className="security-url"><img src="/assets/images/login-lock.svg" alt="Lock" className="lock-icon" /> <span><span className="text-success">https://</span>{process.env.DOMAIN_NAME}</span></p>
                                 </div>
                             </div>
                             <div className="row mt-3">

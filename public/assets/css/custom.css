@@ -9771,7 +9771,6 @@ input[type="date"]::-webkit-calendar-picker-indicator,
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: #0c0c0e;
 }
 
 .auth-page-header {
@@ -10115,4 +10114,97 @@ input[type="date"]::-webkit-calendar-picker-indicator,
 
 .flatpickr-current-month .numInputWrapper span.arrowDown:hover:after {
     border-top-color: #e0680e !important;
+}
+
+/* Support Page CSS */
+.support-search-container {
+    max-width: 600px;
+}
+
+.support-search-icon {
+    top: 15px;
+    left: 20px;
+    font-size: 18px;
+}
+
+.support-search-input {
+    background-color: #1e2023;
+    border: 1px solid #2d2f33;
+    border-radius: 8px;
+    padding: 12px 20px 12px 50px;
+    color: #fff;
+    height: 50px;
+}
+
+.support-category-item {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    color: #fff;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 0;
+}
+
+.support-category-item.active {
+    background-color: #3a3d42;
+}
+
+.support-category-icon-box {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.support-category-subtitle {
+    font-size: 11px;
+    display: block;
+    line-height: 1.2;
+}
+
+.support-contact-card {
+    background-color: #2d1e12;
+    border: 1px solid #b76514;
+    border-radius: 12px;
+}
+
+.support-contact-icon-box {
+    width: 48px;
+    height: 48px;
+    background-color: #e28743;
+}
+
+.support-contact-btn {
+    border-radius: 8px;
+}
+
+.support-faq-card {
+    background-color: #232529;
+    border-radius: 12px;
+}
+
+.support-faq-item {
+    border-color: #2d3035 !important;
+    cursor: pointer;
+}
+
+.support-faq-item:hover {
+    background-color: #2d3035 !important;
+}
+
+.support-category-item:hover,
+.support-category-item.active {
+    background-color: #b76514 !important;
+    border-color: #b76514 !important;
+}
+
+.support-category-item.active .text-gray,
+.support-category-item:hover .text-gray {
+    color: #fff !important;
+}
+
+.support-category-item.active .support-category-icon-box,
+.support-category-item:hover .support-category-icon-box {
+    background-color: #fff !important;
+    color: #b76514 !important;
 }

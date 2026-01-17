@@ -210,6 +210,7 @@ export function Navbar() {
                         <li className="nav-item"><Link className="nav-link" href="/promo-bonus-history">Promo Bonus History</Link></li>
                         <li className="nav-item"><Link className="nav-link" href="/my-trade-history">My Trade History</Link></li>
                         <li className="nav-item"><Link className="nav-link" href="/transaction-history">Transaction History</Link></li>
+                        <li className="nav-item"><Link className="nav-link" href="/earning-history">Earning History</Link></li>
 
                       </ul>
                     </li>
@@ -279,6 +280,7 @@ export function Navbar() {
                           <li className="nav-item"><Link className="nav-link" href="/security">Security</Link></li>
                           <li className="nav-item"><Link className="nav-link" href="/invoices-history">Invoices</Link></li>
                           <li className="nav-item"><Link className="nav-link" href="/tds-certificates">TDS Certificates</Link></li>
+                          <li className="nav-item"><Link className="nav-link" href="/support">Help & Support</Link></li>
                           <li className="nav-item"><Link className="nav-link" href="#" onClick={() => logout()}>Logout</Link></li>
                         </ul>
                       </li>

@@ -1,6 +1,7 @@
 
 
-import React, { useEffect, useContext, useState } from "react"
+
+import React, { useEffect, useContext, useState, useMemo } from "react"
 import { dateconvert, filterdate, getAuth } from "@/utils/comman"
 import moment from 'moment';
 import Flatpickr from "react-flatpickr";
@@ -15,20 +16,42 @@ const HarvestHis = (props) => {
     const [harLoader, setHarLoader] = useState(true)
     const [harvestListLoader, setHarvestListLoader] = useState(false)
     const [hrtotalPage, setHrTotalPage] = useState(0);
-    const [dateRange, setDateRange] = useState(() => {
-        const sdate = new Date(moment().subtract(1, 'year'));
-        const edate = new Date();
-        return [sdate, edate];
-    });
-    const get_harvest_history = async (page) => {
+    const [page, setPage] = useState(0)
+
+    // Centralized filter state with stable default dates
+    const defaultStartDate = useMemo(() => moment().subtract(1, 'year').format('DD/MM/YYYY'), [])
+    const defaultEndDate = useMemo(() => moment().format('DD/MM/YYYY'), [])
+
+    const [startDate, setStartDate] = useState(defaultStartDate)
+    const [endDate, setEndDate] = useState(defaultEndDate)
+
+    // Memoize Flatpickr options
+    const startOptions = useMemo(() => ({ dateFormat: "d/m/Y" }), [])
+    const endOptions = useMemo(() => ({ dateFormat: "d/m/Y" }), [])
+
+    const handleStartDateChange = useMemo(() => (dates) => {
+        if (dates[0]) {
+            setStartDate(moment(dates[0]).format('DD/MM/YYYY'))
+            setPage(0)
+        }
+    }, [])
+
+    const handleEndDateChange = useMemo(() => (dates) => {
+        if (dates[0]) {
+            setEndDate(moment(dates[0]).format('DD/MM/YYYY'))
+            setPage(0)
+        }
+    }, [])
+
+    const get_harvest_history = async (currentPage = page) => {
         let authTkn = getAuth()
         let response = await fetch(process.env.API_URL + "get-harvest-history", {
             method: 'POST',
             headers: { 'content-type': 'application/json', 'Authentication': 'Bearer ' + authTkn },
             body: JSON.stringify({
-                page,
-                sdate: filterdate(dateRange[0], 0),
-                edate: filterdate(dateRange[1], 1),
+                page: currentPage,
+                sdate: filterdate(moment(startDate, 'DD/MM/YYYY').toDate(), 0),
+                edate: filterdate(moment(endDate, 'DD/MM/YYYY').toDate(), 1),
                 limit: EARNLIMIT
             })
         });
@@ -47,36 +70,67 @@ const HarvestHis = (props) => {
     }
 
     const handlePageClick = (event) => {
-        get_harvest_history(event.selected)
-
+        setPage(event.selected)
     };
-    const searchdata = () => {
-        setHarvestListLoader(true)
-        get_harvest_history(0)
-    }
+
+    useEffect(() => {
+        get_harvest_history(page)
+    }, [page, startDate, endDate])
+
     useEffect(() => {
         if (props.getHarList) {
             get_harvest_history(0)
         }
     }, [props.getHarList])
+
     return <>
         {harLoader ?
             <div className="preDataLoader h-300"><i className="fa fa-spin spinner-border"></i></div>
             : <>
-                <div className="row mt-4">
-                    <div className="col-md-6 col-sm-7 col-xl-4 mb-2">
-                        <div className="form-group">
-                            <label className="mb-1">Date</label>
-                            <div>
-                                <Flatpickr className="form-control" options={{ mode: "range", dateFormat: "Y-m-d" }} value={dateRange} onClose={(selectedDates) => { if (selectedDates.length === 2) setDateRange(selectedDates) }} />
+                <div className="row mt-3">
+                    <div className="col-lg-12">
+                        <div className="d-flex align-items-center filter-box gap-3 flex-wrap justify-content-start">
+                            <div className="date-range-picker mb-0">
+                                <div className="date-input-wrapper">
+                                    <Flatpickr
+                                        className="date-input"
+                                        value={startDate}
+                                        options={startOptions}
+                                        onChange={handleStartDateChange}
+                                        placeholder="DD/MM/YYYY"
+                                    />
+                                    <span className="calendar-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <span className="date-separator">to</span>
+                                <div className="date-input-wrapper">
+                                    <Flatpickr
+                                        className="date-input"
+                                        value={endDate}
+                                        options={endOptions}
+                                        onChange={handleEndDateChange}
+                                        placeholder="DD/MM/YYYY"
+                                    />
+                                    <span className="calendar-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                        </svg>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div className="col-md-4 col-sm-5 col-xl-3 mb-3">
-                        <button className='btn-dark-orange ser-btn' disabled={harvestListLoader} onClick={() => searchdata()}><i className={'p-1 ' + (harvestListLoader ? 'fa fa-spin spinner-border' : 'fa fa-search')}></i> Search</button>
-                    </div>
                 </div>
-                <div className='table-box table-responsive mt-4'>
+                <div className='table-box table-responsive mt-3'>
                     <table className='table'>
                         <thead>
                             <tr>
@@ -133,11 +187,13 @@ const HarvestHis = (props) => {
                                     </td>
                                 </tr>
                             })}
-                            <tr>
-                                <td colSpan={8} className="col-md-12 text-center">
-                                    <NoDataFound text="Harvest History Not Found" subText="You don't have any harvest history yet." />
-                                </td>
-                            </tr>
+                            {harvestData.length <= 0 ?
+                                <tr>
+                                    <td colSpan={8} className="col-md-12 text-center">
+                                        <NoDataFound text="Harvest History Not Found" subText="You don't have any harvest history yet." />
+                                    </td>
+                                </tr> : ''
+                            }
                         </tbody>
                     </table>
                 </div>
