@@ -614,7 +614,7 @@ export default function Liquidity() {
 															<div className="liq-text">
 																<span>Value of INR-USDT</span>
 															</div>
-															<input type="text" onChange={(e) => calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="liq-input" value={liqData.amount} placeholder="0" />
+															<input type="text" onChange={(e) => calAmount(e.target.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1'))} className="liq-input" value={liqData.amount} placeholder="Enter Amount" />
 														</div>
 													</div>
 												</div>
@@ -814,6 +814,8 @@ export default function Liquidity() {
 										<div>
 											<p className='text-12 text-gray mb-0'>Pay Liquidity Coin</p>
 											<p className="text-20 text-white font-w400 mb-0">{liqData?.liqAmount} <span className="text-12 text-gray"> {liqInfo?.LiqCoinTicker}</span></p>
+											{liqInfo?.LiqCoinTicker == "USDT" ? <p className="text-12 text-white font-w400 mb-0"><small>Value : ₹{toFloat(liqData?.liqAmount / liqInfo?.addLiqRate)}</small></p> : ''}
+
 										</div>
 									</div>
 								</div> : ''}

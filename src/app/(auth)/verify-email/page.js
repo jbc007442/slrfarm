@@ -170,7 +170,7 @@ export default function VerifyEmailPage() {
     return (
         <>
             <div className="auth-card">
-                <AuthHeader text="OTP Verification" subtext="Having trouble? Click 'Resend OTP' to get another verification code. Enter both to verify and activate your account." />
+                <AuthHeader text="OTP Verification" subtext="Having trouble? Click 'Resend OTP' to get another verification code. Enter both to verify and activate your account." bordered={true} />
                 <div className="row mt-3">
                     <div className="col-md-12">
                         <div className="form-group">

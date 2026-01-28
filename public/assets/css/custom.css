@@ -7886,6 +7886,14 @@ tr>td {
     margin-bottom: 10px;
 }
 
+.auth-title-bordered {
+    display: inline-block;
+    color: rgba(255, 255, 255, 1);
+    padding: 7px;
+    border: 1px solid rgba(255, 255, 255, 1);
+    border-radius: 50px;
+}
+
 .auth-subtitle {
     font-size: 14px;
     line-height: 20px;
@@ -9903,7 +9911,7 @@ input[type="date"]::-webkit-calendar-picker-indicator,
 .otp-header-pill {
     border: 1px solid rgba(255, 255, 255, 1);
     border-radius: 50px;
-    padding: 10px 30px;
+    padding: 10px 10px;
     display: inline-block;
     margin-bottom: 20px;
 }
@@ -9911,7 +9919,7 @@ input[type="date"]::-webkit-calendar-picker-indicator,
 .otp-header-pill h4 {
     margin: 0;
     font-size: 28px;
-    font-weight: 600;
+    font-weight: 700;
     color: #fff;
 }
 

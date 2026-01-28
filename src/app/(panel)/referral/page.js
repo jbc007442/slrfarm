@@ -308,14 +308,14 @@ export default function Referral() {
                                     <>
                                         <div className="d-flex align-items-center"><p className="refreicons mb-0"><Image src="/assets/images/coin-bag.png" width={20} height={20} alt="wallet" /></p> <p className="text-14 text-gray mb-0">IFV Balance</p></div>
                                         <div className="row text-center mt-4">
-                                            <div className="col-6">
+                                            <div className="col-6 d-flex">
                                                 <div className="myfriend-active-box">
                                                     <p className="mb-0 text-12 text-success">Main Balance</p>
                                                     <p className="mb-0 text-18 text-success">{authData?.balance?.IFV}</p>
                                                     <p className="mb-0 text-12 text-success">₹{toFloat(authData?.balance?.IFV * ifvInrPrice, 2)}</p>
                                                 </div>
                                             </div>
-                                            <div className="col-6">
+                                            <div className="col-6 d-flex">
                                                 <div className="myfriend-primary-box">
                                                     <p className="mb-0 text-12">Promo Balance</p>
                                                     <p className="mb-0 text-18">{authData?.balance?.PROMOIFV}</p>
