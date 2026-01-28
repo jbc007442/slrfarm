@@ -2314,6 +2314,17 @@ ul.kyc-guid-ul {
   padding-right: 8px;
 }
 
+/* Desktop: Fix tooltip clipping in table-responsive containers */
+@media (min-width: 992px) {
+  .table-responsive {
+    overflow: visible;
+  }
+
+  .farmtbl {
+    overflow: visible;
+  }
+}
+
 /* ===============================================
    Custom Tooltip Styles
    =============================================== */

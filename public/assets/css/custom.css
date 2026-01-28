@@ -9658,6 +9658,43 @@ input[type="date"]::-webkit-calendar-picker-indicator,
     display: none !important;
 }
 
+/* Responsive: Filter box and date picker mobile styles */
+@media (max-width: 767px) {
+    .filter-box {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    .filter-box .form-group {
+        max-width: 100% !important;
+        width: 100%;
+    }
+
+    .filter-box .form-group .form-control {
+        width: 100%;
+    }
+
+    .date-range-picker {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .date-input-wrapper {
+        width: 100%;
+    }
+
+    .date-input-wrapper .date-input {
+        width: 100%;
+    }
+
+    .date-separator {
+        text-align: center;
+        padding: 5px 0;
+    }
+}
+
 /* Flatpickr Dark Theme Override */
 .flatpickr-calendar {
     background: #1a1a1a;
