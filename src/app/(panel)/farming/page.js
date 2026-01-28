@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 import { useEffect, useContext, useState, Fragment } from "react"
 import { ContextData } from "@/context/authcontext"
 import { getAuth, toFloat, dateconvert, get_currenttime } from "@/utils/comman"
@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image"
 import { MINIMUM_HARVEST_AMOUNT } from "@/utils/constants"
+import CustomTooltip from "@/components/ui/CustomTooltip"
 export default function Farming() {
 	const Router = useRouter()
 	const { setPageLoader, setIsLogout, authData, setAuthData } = useContext(ContextData)
@@ -41,9 +42,6 @@ export default function Farming() {
 			response = await response.json()
 			setPlanList(response.data)
 			setGstPerc(response.gstPer)
-			setTimeout(() => {
-				$('[data-toggle="tooltip"]').tooltip()
-			}, [100])
 		} else {
 			response = await response.json()
 			if (response.message == 'Unauthorized') {
@@ -116,9 +114,7 @@ export default function Farming() {
 				// 	openSubbox[k] = false
 				//    setOpenSubbox([...openSubbox])
 				// }
-				setTimeout(() => {
-					$('[data-toggle="tooltip"]').tooltip()
-				}, [1000])
+
 			} else {
 				response = await response.json()
 				if (response.message == 'Unauthorized') {
@@ -310,11 +306,7 @@ export default function Farming() {
 		}
 
 	}
-	useEffect(() => {
-		setTimeout(() => {
-			$('[data-toggle="tooltip"]').tooltip()
-		}, [100])
-	}, [])
+
 	const calStakeAmt = (amt) => {
 		let dAmt = amt.split('.')
 		let nAmt = 0
@@ -387,206 +379,208 @@ export default function Farming() {
 															<td>
 																<div className="w-maxcontent">
 																	<h5 className="title font-w600 mb-2 w-maxcontent"><span className="text-16 text-white">{s.name}</span></h5>
-																	<div className="w-maxcontent"><span className="text-14 text-gray">Filling Period</span> <span className="text-14 text-white">{s.fillPeriod} days</span> <i className="fa fa-question-circle cursor-pointer text-gray font-12" data-toggle="tooltip" data-placement="top" title="Max LP limit filling day’s in Farm"></i></div>
-																</div>
-															</td>
-															<td>
-																<div className="w-maxcontent">
-																	<div className="d-flex align-items-center w-maxcontent">
-																		<div className="project-media">
-																			<div className="farm-pkg">
-																				<span>{s.ticker}</span>
-																			</div>
-																		</div>
-																		<div className="ms-2">
-																			<span className="text-12 text-gray">Maximum Stake</span>
-																			<h5 className="mb-0 text-16 text-white">{s.maxStakeLimit} {s.ticker}</h5>
+																	<div className="w-maxcontent"><span className="text-14 text-gray">Filling Period</span> <span className="text-14 text-white">{s.fillPeriod} days</span> <CustomTooltip text="Max LP limit filling days in Farm" placement="top"><i className="fa fa-question-circle cursor-pointer text-gray font-12"></i></CustomTooltip></div>
+															</div>
+														</td>
+														<td>
+															<div className="w-maxcontent">
+																<div className="d-flex align-items-center w-maxcontent">
+																	<div className="project-media">
+																		<div className="farm-pkg">
+																			<span>{s.ticker}</span>
 																		</div>
 																	</div>
-																</div>
-															</td>
-															<td>
-																<div className="w-maxcontent">
-																	<div className="d-flex align-items-center w-maxcontent">
-																		<div className="ms-2">
-																			<span className="text-12 text-gray">APR <i className="cursor-pointer fa fa-question-circle text-gray " data-toggle="tooltip" data-placement="top" title="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis"></i></span>
-																			<div className="text-success text-16"><span>{s.aprPerc}%</span></div>
-																		</div>
+																	<div className="ms-2">
+																		<span className="text-12 text-gray">Maximum Stake</span>
+																		<h5 className="mb-0 text-16 text-white">{s.maxStakeLimit} {s.ticker}</h5>
 																	</div>
 																</div>
-															</td>
-															<td>
-																<div className="w-maxcontent">
-																	<div className="d-flex align-items-center w-maxcontent">
-																		<div className="ms-2">
-																			<span className="text-12 text-gray">Fee</span>
-																			<div className="text-primary text-16"><span>₹{s.feeAmount} + GST</span></div>
-																		</div>
+															</div>
+														</td>
+														<td>
+															<div className="w-maxcontent">
+																<div className="d-flex align-items-center w-maxcontent">
+																	<div className="ms-2">
+																		<span className="text-12 text-gray">APR <CustomTooltip text="Annual Percentage Rate(APR) refer to the early interest that is calculated on previous fee & distribution basis" placement="top"><i className="cursor-pointer fa fa-question-circle text-gray"></i></CustomTooltip></span>
+																		<div className="text-success text-16"><span>{s.aprPerc}%</span></div>
 																	</div>
 																</div>
-															</td>
-															<td>
-																<div className="w-maxcontent">
-																	<div className="d-flex align-items-center w-maxcontent">
-																		<div className="ms-2">
-																			<span className="text-12 text-gray">Lock for</span>
-																			<h5 className="mb-0 text-16 text-white">{s.lockingPeriod} days</h5>
-																		</div>
+															</div>
+														</td>
+														<td>
+															<div className="w-maxcontent">
+																<div className="d-flex align-items-center w-maxcontent">
+																	<div className="ms-2">
+																		<span className="text-12 text-gray">Fee</span>
+																		<div className="text-primary text-16"><span>₹{s.feeAmount} + GST</span></div>
 																	</div>
 																</div>
-															</td>
-															<td>
-																<div className="w-maxcontent">
-																	<div className="d-flex align-items-center w-maxcontent">
-																		<div className="ms-2">
-																			<span className="text-12 text-gray">Reward till <i className="cursor-pointer fa fa-question-circle text-gray" data-toggle="tooltip" data-placement="top" title="Farm valid days for reward"></i></span>
-																			<h5 className="mb-0 text-16 text-white">{s.rewardPeriod} days</h5>
-																		</div>
+															</div>
+														</td>
+														<td>
+															<div className="w-maxcontent">
+																<div className="d-flex align-items-center w-maxcontent">
+																	<div className="ms-2">
+																		<span className="text-12 text-gray">Lock for</span>
+																		<h5 className="mb-0 text-16 text-white">{s.lockingPeriod} days</h5>
 																	</div>
 																</div>
-															</td>
-															<td className="text-center">
-																<button className="mt-1 w-maxcontent btn-farm-green btn-sm pt-2 pb-2" onClick={() => getActiveFarmData(k)}>Details <i className={"fa fa-caret-" + (openbox[k] ? 'up' : 'down')}></i></button>
-															</td>
-														</tr>
-														{openbox[k] ?
-															<tr>
-																<td colSpan={8} className="sec-tbl sub-menu-package">
-																	<table className="mb-0 table">
-																		<tbody>
-																			<tr className="sub-menu-package">
-																				<td>
-																					<div className="w-maxcontent">
-																						<Link href="/liquidity"><button className="btn-getlp btn-green">Get LP</button></Link>
+															</div>
+														</td>
+														<td>
+															<div className="w-maxcontent">
+																<div className="d-flex align-items-center w-maxcontent">
+																	<div className="ms-2">
+																		<span className="text-12 text-gray">Reward till <CustomTooltip text="Farm valid days for reward" placement="top"><i className="cursor-pointer fa fa-question-circle text-gray"></i></CustomTooltip></span>
+																		<h5 className="mb-0 text-16 text-white">{s.rewardPeriod} days</h5>
+																	</div>
+																</div>
+															</div>
+														</td>
+														<td className="text-center">
+															<button className="mt-1 w-maxcontent btn-farm-green btn-sm pt-2 pb-2" onClick={() => getActiveFarmData(k)}>Details <i className={"fa fa-caret-" + (openbox[k] ? 'up' : 'down')}></i></button>
+														</td>
+													</tr>
+													{
+														openbox[k] ?
+														<tr>
+															<td colSpan={8} className="sec-tbl sub-menu-package">
+																<table className="mb-0 table">
+																	<tbody>
+																		<tr className="sub-menu-package">
+																			<td>
+																				<div className="w-maxcontent">
+																					<Link href="/liquidity"><button className="btn-getlp btn-green">Get LP</button></Link>
+																				</div>
+																			</td>
+																			<td>
+																				<div className="w-maxcontent">
+																					<div><span className="text-12 text-gray">Available {s.ticker}</span></div>
+																					<div className="text-white text-16">{activeFarmData[k]?.LPbalance} {s.ticker}</div>
+																				</div>
+																			</td>
+																			<td>
+																				<div className="w-maxcontent">
+																					<div><span className="text-12 text-gray">Total Staked {s.ticker}</span></div>
+																					<div className="text-white text-16">{activeFarmData[k]?.totalStakeLP} {s.ticker}</div>
+																				</div>
+																			</td>
+																			<td>
+																				<div className="w-maxcontent">
+																					<div className="ms-2">
+																						<p className="text-12 text-gray mb-0">Create New Farm</p>
+																						<button className="btn-dark-orange-md mt-2" onClick={() => handleBuyMdl(1, k)}>Buy Farm <CustomTooltip text="Action to purchase a LP farm space" placement="top"><i className="fa fa-question-circle cursor-pointer"></i></CustomTooltip></button>
 																					</div>
-																				</td>
-																				<td>
-																					<div className="w-maxcontent">
-																						<div><span className="text-12 text-gray">Available {s.ticker}</span></div>
-																						<div className="text-white text-16">{activeFarmData[k]?.LPbalance} {s.ticker}</div>
+																				</div>
+																			</td>
+																			<td>
+																				<div className="w-maxcontent">
+																					<div className="ms-2">
+																						<p className="text-12 text-gray mb-0">Active Farm</p>
+																						<button className="btn-farm-details mt-2" onClick={() => openFarmdetails(k)}>Farm Details <i className={"fa fa-caret-" + (openSubbox[k] ? 'up' : 'down')}></i></button>
 																					</div>
-																				</td>
-																				<td>
-																					<div className="w-maxcontent">
-																						<div><span className="text-12 text-gray">Total Staked {s.ticker}</span></div>
-																						<div className="text-white text-16">{activeFarmData[k]?.totalStakeLP} {s.ticker}</div>
+																				</div>
+																			</td>
+																			<td>
+																				<div className="w-maxcontent">
+																					<button className="btn-green btn-harvest" disabled={harvestLoader || !activeFarmData[k]?.totalRemainHarvestEarn} onClick={() => { !harvestLoader && activeFarmData[k]?.totalRemainHarvestEarn ? handleHarMdl(1, k) : '' }}>Harvest</button>
+																				</div>
+																			</td>
+																			<td>
+																				<div className="w-maxcontent">
+																					<div className="ms-2 text-center">
+																						<span className="text-12 text-gray">Total Earned <CustomTooltip text="Sum of all earning of the same farm plan" placement="top"><i className="fa fa-question-circle cursor-pointer"></i></CustomTooltip></span>
+																						<h5 className="text-white text-16">{activeFarmData[k]?.totalRemainHarvestEarn || 0} INR</h5>
 																					</div>
-																				</td>
-																				<td>
-																					<div className="w-maxcontent">
-																						<div className="ms-2">
-																							<p className="text-12 text-gray mb-0">Create New Farm</p>
-																							<button className="btn-dark-orange-md mt-2" onClick={() => handleBuyMdl(1, k)}>Buy Farm <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Action to purchase a LP farm space"></i></button>
-																						</div>
-																					</div>
-																				</td>
-																				<td>
-																					<div className="w-maxcontent">
-																						<div className="ms-2">
-																							<p className="text-12 text-gray mb-0">Active Farm</p>
-																							<button className="btn-farm-details mt-2" onClick={() => openFarmdetails(k)}>Farm Details <i className={"fa fa-caret-" + (openSubbox[k] ? 'up' : 'down')}></i></button>
-																						</div>
-																					</div>
-																				</td>
-																				<td>
-																					<div className="w-maxcontent">
-																						<button className="btn-green btn-harvest" disabled={harvestLoader || !activeFarmData[k]?.totalRemainHarvestEarn} onClick={() => { !harvestLoader && activeFarmData[k]?.totalRemainHarvestEarn ? handleHarMdl(1, k) : '' }}>Harvest</button>
-																					</div>
-																				</td>
-																				<td>
-																					<div className="w-maxcontent">
-																						<div className="ms-2 text-center">
-																							<span className="text-12 text-gray">Total Earned <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Sum of all earning of the same farm plan"></i></span>
-																							<h5 className="text-white text-16">{activeFarmData[k]?.totalRemainHarvestEarn || 0} INR</h5>
-																						</div>
+																				</div>
+																			</td>
+																		</tr>
+																		{activeFarmData[k]?.list?.length > 0 && openSubbox[k] ?
+																			<tr>
+																				<td colSpan={7} className="farm-sub-row">
+																					<div className="stakebox">
+																						<table className="table mb-0">
+																							<tbody>
+																								{activeFarmData[k].list.map((f, fk) => {
+																									return <tr key={fk}>
+																										<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
+																											<div className="w-maxcontent">
+																												{f?.invoiceId ? <small className="text-success text-12">{f.invoiceId}</small> : ''}
+																												<h5 className="text-14 font-w600 mb-1 mt-2"><span>Farm Enabled</span></h5>
+																												<div className="text-gray text-12">{dateconvert(f.date)}</div>
+																											</div>
+																										</td>
+																										<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
+																											<div className="w-maxcontent">
+																												<p className="text-12 text-gray mb-1">Max Limit <CustomTooltip text="Max limit of LP staking" placement="top"><i className="fa fa-question-circle cursor-pointer"></i></CustomTooltip></p>
+																												<p className="text-white text-16 mb-0">{f.stakeLimit} {f.ticker}</p>
+																											</div>
+																										</td>
+																										<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
+																											<div className="w-maxcontent">
+																												<p className="text-12 text-gray mb-1">Staked <CustomTooltip text="LP staked on this farm of max limit" placement="top"><i className="fa fa-question-circle cursor-pointer"></i></CustomTooltip></p>
+																												<p className="text-white text-16 mb-0">{f.filledStake} {f.ticker}</p>
+																											</div>
+																										</td>
+																										<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
+																											<div className="w-maxcontent">
+																												{f.remainStake > 0 ?
+																													<CountFillingDays fillingEndTime={f.fillPeriodEndOn} k={k + '' + fk} />
+																													:
+																													<CountRewardTime rewardEndOn={f.rewardPeriodEndOn} k={k + '' + fk} />
+																												}
+
+																											</div>
+																										</td>
+																										<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
+																											<div className="w-maxcontent">
+																												<p className="text-12 text-gray mb-1">Remaining LP</p>
+																												<p className="text-white text-16 mb-0">{f.remainStake} {f.ticker}</p>
+																											</div>
+																										</td>
+																										<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
+																											<div className="w-maxcontent">
+																												<CountLockingDays filledStake={f.filledStake} getActiveFarmData={() => getActiveFarmData(k, 1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status} k={k + '' + fk} />
+																											</div>
+																										</td>
+																										<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
+																											<div className="w-maxcontent">
+																												{f.remainStake > 0 && f.fillPeriodEndOn > get_currenttime() && f.isValidForFill ?
+																													<button className="btn-stakelp" onClick={() => handleFillStakeMdl(1, s.name, f.remainStake, f._userfarm, f.fillPeriodEndOn, k)} >Stake {f.ticker}</button>
+
+																													:
+																													<>
+																														<p className="text-12 text-gray mb-1">Earn Reward</p>
+																														<p className="text-white text-16 mb-0">{f?.remainHarvestEarn || 0} INR</p>
+																													</>
+																												}
+																											</div>
+																										</td>
+																									</tr>
+																								})}
+																							</tbody>
+																						</table>
 																					</div>
 																				</td>
 																			</tr>
-																			{activeFarmData[k]?.list?.length > 0 && openSubbox[k] ?
-																				<tr>
-																					<td colSpan={7} className="farm-sub-row">
-																						<div className="stakebox">
-																							<table className="table mb-0">
-																								<tbody>
-																									{activeFarmData[k].list.map((f, fk) => {
-																										return <tr key={fk}>
-																											<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
-																												<div className="w-maxcontent">
-																													{f?.invoiceId ? <small className="text-success text-12">{f.invoiceId}</small> : ''}
-																													<h5 className="text-14 font-w600 mb-1 mt-2"><span>Farm Enabled</span></h5>
-																													<div className="text-gray text-12">{dateconvert(f.date)}</div>
-																												</div>
-																											</td>
-																											<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
-																												<div className="w-maxcontent">
-																													<p className="text-12 text-gray mb-1">Max Limit <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="Max limit of LP staking"></i></p>
-																													<p className="text-white text-16 mb-0">{f.stakeLimit} {f.ticker}</p>
-																												</div>
-																											</td>
-																											<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
-																												<div className="w-maxcontent">
-																													<p className="text-12 text-gray mb-1">Staked <i className="fa fa-question-circle cursor-pointer" data-toggle="tooltip" data-placement="top" title="LP staked on this farm of max limit"></i></p>
-																													<p className="text-white text-16 mb-0">{f.filledStake} {f.ticker}</p>
-																												</div>
-																											</td>
-																											<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
-																												<div className="w-maxcontent">
-																													{f.remainStake > 0 ?
-																														<CountFillingDays fillingEndTime={f.fillPeriodEndOn} k={k + '' + fk} />
-																														:
-																														<CountRewardTime rewardEndOn={f.rewardPeriodEndOn} k={k + '' + fk} />
-																													}
-
-																												</div>
-																											</td>
-																											<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
-																												<div className="w-maxcontent">
-																													<p className="text-12 text-gray mb-1">Remaining LP</p>
-																													<p className="text-white text-16 mb-0">{f.remainStake} {f.ticker}</p>
-																												</div>
-																											</td>
-																											<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
-																												<div className="w-maxcontent">
-																													<CountLockingDays filledStake={f.filledStake} getActiveFarmData={() => getActiveFarmData(k, 1)} lockingEndTime={f.lockingPeriodEndOn} _userfarm={f._userfarm} status={f.status} k={k + '' + fk} />
-																												</div>
-																											</td>
-																											<td style={{ "borderBottom": "#33a0964f 1px solid" }}>
-																												<div className="w-maxcontent">
-																													{f.remainStake > 0 && f.fillPeriodEndOn > get_currenttime() && f.isValidForFill ?
-																														<button className="btn-stakelp" onClick={() => handleFillStakeMdl(1, s.name, f.remainStake, f._userfarm, f.fillPeriodEndOn, k)} >Stake {f.ticker}</button>
-
-																														:
-																														<>
-																															<p className="text-12 text-gray mb-1">Earn Reward</p>
-																															<p className="text-white text-16 mb-0">{f?.remainHarvestEarn || 0} INR</p>
-																														</>
-																													}
-																												</div>
-																											</td>
-																										</tr>
-																									})}
-																								</tbody>
-																							</table>
-																						</div>
-																					</td>
-																				</tr>
-																				: ''}
-																		</tbody>
-																	</table>
-																</td>
-															</tr>
-															: ''}
+																			: ''}
+																	</tbody>
+																</table>
+															</td>
+														</tr>
+														: ''
+													}
 													</Fragment>
 												})}
-											</tbody>
-										</table>
-									</div>
+										</tbody>
+									</table>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
+		</div >
 			<Modal show={showMdl} centered backdrop="static">
 				<Modal.Body className="pb-0">
 					<div className="row mb-3">
